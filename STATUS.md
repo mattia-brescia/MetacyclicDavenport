@@ -20,9 +20,9 @@ Updated 27 December 2026. The state of every node is computed by `scripts/graph.
 
 ## What waits for the author
 
-1. To read `Challenge/Main.lean` (140 lines, only Mathlib). No machine can say whether a statement is that of the
-   paper. For the other results there are the reviews, and the two other files of `Challenge/` for whoever wants to
-   compare them with the paper.
+1. To read `Challenge/Main.lean` (140 lines, only Mathlib), with the help of `docs/READING.md`, which explains the
+   notation. No machine can say whether a statement is that of the paper. For the other results there are the reviews,
+   and the two other files of `Challenge/` for whoever wants to compare them with the paper.
 2. The licence (Apache-2.0 is proposed).
 3. Publication, if and when wanted: before it, remove the absolute paths and the name of the machine from the
    records in `dati/`.

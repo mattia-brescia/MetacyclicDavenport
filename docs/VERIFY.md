@@ -18,7 +18,8 @@ covered.
    dependency by commit (Mathlib `58f6e1ab`). The scripts need Python 3.11 or later. On Linux install also
    `bubblewrap`, which isolates the code to be checked; it needs unprivileged user namespaces, which some systems
    forbid (Ubuntu from 24.04 on, where an AppArmor profile for `bwrap` is needed).
-3. **Read the statements** of the Challenge, and compare them with the introduction of the paper in `sources/`.
+3. **Read the statements** of the Challenge, and compare them with the paper in `sources/`; [READING.md](READING.md)
+   explains the notation.
 4. **Run the machines**: `scripts/verify.sh`. The last line must be `Everything is in order.` It does the following,
    and one can do the same by hand:
 

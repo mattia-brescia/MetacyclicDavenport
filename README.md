@@ -25,7 +25,7 @@ correspondence between the paper and the Lean declarations, [STATUS.md](STATUS.m
 ## What to read
 
 * [Challenge/Main.lean](Challenge/Main.lean): the statements, with all their definitions, in one file
-  which depends only on Mathlib.
+  which depends only on Mathlib. [docs/READING.md](docs/READING.md) explains it to those who do not know Lean.
 * [Challenge/Further.lean](Challenge/Further.lean): the other main results of the paper, in the same form.
 * [Challenge/Labels.lean](Challenge/Labels.lean): all the statements of the paper, each with its label and its number.
 * [Showcase.lean](Showcase.lean): the same theorems as proved by the library, and their axioms.

@@ -97,19 +97,22 @@ their proofs in the kernel, together with those of the library.
 
 ## 4. Verification
 
-The procedure of [VERIFY.md](VERIFY.md) was followed on a clean clone of commit `@@COMMIT@@` (macOS, Apple
-silicon), with `scripts/verify.sh`. The output is in
+The procedure of [VERIFY.md](VERIFY.md) was followed on a clean clone of commit `3e8cbf7` (macOS, Apple
+silicon), with `scripts/verify.sh`; after it only documents have changed. The output is in
 [Audit/reports/2026-12-27_final_verification.txt](../Audit/reports/2026-12-27_final_verification.txt). Each run
-starts from its own copy of the repository, in which nothing of the project has been compiled.
+starts from its own copy of the repository, in which nothing of the project has been compiled. (The sources of the
+packages were not downloaded again, but copied from the working directory: the script checks their commits. The
+compiled files of Mathlib were extracted from the local cache.)
 
 * **The Challenge** (`lake comparator --paranoid`, once for each of the three files). The statements and the
-  definitions coincide with those of the library. The proofs, with everything they use in Mathlib (@@MAIN@@
-  declarations for `Main.lean`, @@FURTHER@@ for `Further.lean`, @@LABELS@@ for `Labels.lean`), are checked again from
+  definitions coincide with those of the library. The proofs, with everything they use in Mathlib (24 182
+  declarations for `Main.lean`, 37 527 for `Further.lean`, 38 346 for `Labels.lean`), are checked again from
   their exported form by the kernel of Lean and by four other programs, `lean4lean`, `nanoda`, `con-leche` and
   `con-ron`. All of them accept.
 * **The whole library** (`lake check --paranoid`). All the declarations of the library, of the vendored files and of
-  the part of Mathlib which they import, @@CHECK@@ in all, are accepted by the same five programs. The only axioms
-  are `propext`, `Classical.choice`, `Quot.sound`.
+  the part of Mathlib which they import, 355 059 in all, are accepted by the same five programs. The only axioms
+  are `propext`, `Classical.choice`, `Quot.sound`. (Lean itself declares also `sorryAx`; `nanoda` writes that it skips
+  it, and nothing uses it.)
 * **Integrity** (`scripts/check.sh`). The source of the paper and the vendored files are the original ones, the
   Challenge is the approved version, the packages are those required by Mathlib. The 193 declarations listed in the
   graph have been reviewed, and no statement has changed since; the dependencies in the graph are those of the proofs.
@@ -197,7 +200,7 @@ What was learnt:
 
 Decisions which only the author can take:
 
-1. to read and approve `Challenge/Main.lean`;
+1. to read and approve `Challenge/Main.lean` ([READING.md](READING.md) explains the notation);
 2. the licence (Apache-2.0 is proposed: it is that of Mathlib and of the files in `vendor/`);
 3. publication, and before it the removal of the absolute paths and of the name of the machine from the
    records in `dati/`;
