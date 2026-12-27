@@ -492,7 +492,7 @@ line = 852
 role = "main"
 kind = "theorem"
 statement = "LA_s(C_2 ⋉ C_q; A, b) for all A, b ≥ 1"
-lean = ["Davenport.FrobeniusData.LAs_of_two"]
+lean = ["Davenport.FrobeniusData.LAs_of_two", "Davenport.FrobeniusData.LAs_of_two_blocks"]
 deps = ["frobenius-structure", "loc:def:alternative", "eq:cyclic-multiwise"]
 
 [[node]]
