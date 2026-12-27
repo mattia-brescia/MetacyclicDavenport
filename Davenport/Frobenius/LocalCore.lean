@@ -82,10 +82,10 @@ theorem exists_forall_cl_eq_of_forall_not_isBlock (hM : 2 ≤ M) {W : Multiset Q
 /-- A sequence of at least `M + 1` external terms, with `M ≥ 4`, contains an `N`-block of length at
 least three.
 
-Remove an `N`-block of length at most `M`, and suppose that it has length two and that the remaining
-terms do not contain `N`-blocks. Then `M - 1` of these have the same generating class `u`. If the
-two terms removed have classes `ju` and `-ju`, where `1 ≤ j ≤ M - 1`, we obtain `N`-blocks of length
-`M - j + 1` and `j + 1`. -/
+Let `B` be an `N`-block contained in the sequence; we may assume that `|B| = 2`. Choose `M - 1` of
+the other terms. If they contain an `N`-block, its union with `B` has length at least three.
+Otherwise they have all the same generating class `u`, and the terms of `B` have classes `ju` and
+`-ju` with `1 ≤ j ≤ M - 1`: we obtain `N`-blocks of length `M - j + 1` and `j + 1`. -/
 theorem exists_isBlock_three_le (hM : 4 ≤ M) {U : Multiset Q} (hU : ∀ g ∈ U, g ∉ F.N)
     (hUc : M + 1 ≤ U.card) : ∃ B ≤ U, IsBlock F.N B ∧ 3 ≤ B.card := by
   obtain ⟨B, hBU, hB, -⟩ := exists_isBlock_N_le F (by omega) (by omega : M ≤ U.card)

@@ -11,6 +11,9 @@
     "Davenport.short_constants"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-  "external_kernels": {"nanoda": ["nanoda_bin"], "lean4lean": ["lean4lean"]}
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
