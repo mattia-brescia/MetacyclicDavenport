@@ -1,0 +1,40 @@
+{
+ "id": "2026-12-27-verifica-linux",
+ "descrizione": "Verifica completa su Linux con la sandbox (scripts/verify.sh --parallel, commit 46f65f1) in una macchina virtuale Ubuntu 24.04: uscita grezza e memoria in uso ogni 5 secondi (secondi dall'epoca, MB di memoria, MB di swap, carico). L'uscita leggibile è in Audit/reports/2026-12-27_linux_verification.txt",
+ "comando": "scripts/verify.sh --parallel",
+ "programmi": [
+  {
+   "file": "scripts/verify.sh",
+   "sha256": "b46497faba68cf69c389e855f18d83c95edbdf2b8a0b6ec7531f577c005d43e1"
+  }
+ ],
+ "ingressi": [
+  {
+   "file": "Audit/comparator/labels.json",
+   "sha256": "40b8c911d8998ff1ef184cad6e7b5e3607efa43f7ee0984d24b6503d6607f443"
+  }
+ ],
+ "cpu_s": null,
+ "data": "2026-12-27",
+ "macchina": "local",
+ "status": "riuscita: Everything is in order, stessi esiti della verifica su macOS (94 righe confrontate); 2636 s di orologio, CPU non misurata",
+ "provenienza": [
+  "/scratch/linux/verification.txt",
+  "/scratch/linux/memory.txt"
+ ],
+ "uscite": [
+  {
+   "file": "memory.txt",
+   "sha256": "fad8ace7c07c96dff942116a78144b9cf07de8b4d5818dc89cf5721f63104ba3",
+   "byte": 13441,
+   "righe": 527
+  },
+  {
+   "file": "verification.txt",
+   "sha256": "77450d598d79f5bc69183a149072f863d26f8c3d07c66058485f3ecc42d2dcec",
+   "byte": 38983,
+   "righe": 201
+  }
+ ],
+ "chiave": "70d789b4a1c72e6f58be9a111c87fc277c3e8b8730a3b493cfc1d876cad5ec99"
+}
