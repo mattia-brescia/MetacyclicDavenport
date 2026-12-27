@@ -18,28 +18,35 @@
   }
  },
  "eq:intro-lower": {
-  "state": "IN PROGRESS",
+  "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.smallDavenport_add_smallDavenport_quotient_le": "Davenport.Transfer.ShortPacking"
+   "Davenport.smallDavenport_add_smallDavenport_quotient_le": "Davenport.Transfer.ShortPacking",
+   "Davenport.IsSplitMetacyclic.le_smallDavenport": "Davenport.Metacyclic.LowerBound"
   }
  },
  "metacyclic-groups": {
-  "state": "IN PROGRESS",
+  "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.MetacyclicGroup": "Davenport.Metacyclic.Defs",
-   "Davenport.IsSplitMetacyclic": "Davenport.Metacyclic.Defs"
+   "Davenport.IsSplitMetacyclic": "Davenport.Metacyclic.Defs",
+   "Davenport.card_metacyclicGroup": "Davenport.Metacyclic.Presentation",
+   "Davenport.IsSplitMetacyclic.nonempty_mulEquiv": "Davenport.Metacyclic.Presentation",
+   "Davenport.IsSplitMetacyclic.coordSubgroup_type": "Davenport.Metacyclic.Quotients",
+   "Davenport.IsSplitMetacyclic.normal_coordSubgroup": "Davenport.Metacyclic.Quotients",
+   "Davenport.IsSplitMetacyclic.quotient_type": "Davenport.Metacyclic.Quotients",
+   "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient": "Davenport.Metacyclic.Quotients"
   }
  },
  "thm:main": {
-  "state": "STATEMENT DRAFTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "thm:one-faithful-prime": {
-  "state": "NOT STARTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "cor:short-constants": {
-  "state": "NOT STARTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "eq:cyclic-multiwise": {
@@ -130,23 +137,28 @@
   }
  },
  "pre:lem:ranktwo": {
-  "state": "IN PROGRESS",
+  "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.hasDisjoint_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian",
-   "Davenport.exists_short_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian"
+   "Davenport.exists_short_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian",
+   "Davenport.davenportFormula_prime_prime": "Davenport.Metacyclic.Reductions"
   }
  },
  "pre:lem:divisible": {
-  "state": "STATEMENT DRAFTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.davenportFormula_of_dvd": "Davenport.Metacyclic.Reductions"
+  }
  },
  "pre:lem:colours": {
-  "state": "STATEMENT DRAFTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "tr:lem:normal": {
-  "state": "STATEMENT DRAFTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.davenportFormula_coordSubgroup": "Davenport.Metacyclic.Reductions"
+  }
  },
  "loc:def:alternative": {
   "state": "KERNEL VERIFIED",
@@ -157,15 +169,19 @@
   }
  },
  "loc:int:transfer": {
-  "state": "STATEMENT DRAFTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.smallDavenport_le_of_LA": "Davenport.Transfer.LocalAlternative"
+  }
  },
  "tr:prop:transfer": {
-  "state": "STATEMENT DRAFTED",
-  "lean": {}
+  "state": "IN PROGRESS",
+  "lean": {
+   "Davenport.davenportFormula_of_dvd_of_modEq_one": "Davenport.Metacyclic.Reductions"
+  }
  },
  "tr:prop:local-input": {
-  "state": "STATEMENT DRAFTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "frobenius-structure": {
@@ -236,7 +252,7 @@
   }
  },
  "loc:lem:moves": {
-  "state": "STATEMENT DRAFTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "loc:def:reduced": {
@@ -254,15 +270,15 @@
   "lean": {}
  },
  "loc:cor:cofactor-one": {
-  "state": "NOT STARTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "loc:thm:dihedral": {
-  "state": "NOT STARTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "loc:thm:three": {
-  "state": "NOT STARTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "pp:thm:ordinary": {
@@ -281,7 +297,7 @@
   }
  },
  "pp:thm:primary": {
-  "state": "STATEMENT DRAFTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "eq:inductive-hypothesis": {
@@ -292,11 +308,11 @@
   }
  },
  "cl:lem:centralizer": {
-  "state": "STATEMENT DRAFTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "cl:lem:large-cofactor": {
-  "state": "STATEMENT DRAFTED",
+  "state": "IN PROGRESS",
   "lean": {}
  },
  "app:prop:nonfaithful": {

@@ -4,12 +4,13 @@
 Usage: scripts/graph.py [--check]
 
 The script asks Lean, for each declaration named in the graph, whether it exists in the library
-`Davenport` (or only in `Skeleton`/`Wip`), in which module, and which axioms it uses. Run
-`lake build Davenport` first. With --check nothing is written, and the exit code is 1 if
+`Davenport`, in which module, and which axioms it uses; the others are searched in the text of
+`Skeleton/` and `Wip/`. Run `lake build Davenport` first. With --check nothing is written, and the exit code is 1 if
 DEPENDENCIES.md is not up to date or if a declaration uses a non-standard axiom.
 """
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -64,9 +65,17 @@ def query(imports, names):
     return res
 
 
-def modules(lib):
-    return sorted(str(p.relative_to(ROOT)).removesuffix(".lean").replace("/", ".")
-                  for p in (ROOT / lib).rglob("*.lean"))
+def drafts(names):
+    """Names declared in Wip/ or Skeleton/, found by a textual search, with their module."""
+    res = {}
+    for lib in ["Skeleton", "Wip"]:
+        for p in sorted((ROOT / lib).rglob("*.lean")):
+            text = p.read_text()
+            for n in names:
+                if re.search(r"^(theorem|lemma|def|structure) (\S+\.)?" + re.escape(n.split(".")[-1])
+                             + r"\b", text, flags=re.M):
+                    res[n] = (str(p.relative_to(ROOT)).removesuffix(".lean").replace("/", "."), set())
+    return res
 
 
 def main():
@@ -75,7 +84,7 @@ def main():
     names = sorted({d for n in nodes for d in n["lean"]})
     main_lib = query(["Davenport"], names)
     rest = [n for n in names if n not in main_lib]
-    draft = query(modules("Skeleton") + modules("Wip"), rest) if modules("Skeleton") else {}
+    draft = drafts(rest)
 
     by_label = {n["label"]: n for n in nodes}
     bad = []
