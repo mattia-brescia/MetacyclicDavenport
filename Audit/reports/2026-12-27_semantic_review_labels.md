@@ -973,3 +973,56 @@ At 41cf334 the statements above are the same, and all the tests of this round pa
 there to the 53 labels, both FAITHFUL: `insertionWeight_lt_iff` (`thm:phase-lemma` as in the introduction,
 lines 108–115) and `smallDavenport_one_of_primary` (Olson's formula for 𝖽(A)). The Lean files of these
 tests are not in the repository.
+
+## Third round (commit cc4bef2)
+
+### The new names in the `lean` lists
+
+FAITHFUL (part): the declaration is one part of the statement of the paper. FAITHFUL (general): it contains
+the statement of the paper as a special case.
+
+| Label | Name | Verdict | What it says |
+|---|---|---|---|
+| `thm:one-faithful-prime` | `IsSplitMetacyclic.hasDisjoint_short_of_one_faithful_prime` | FAITHFUL | The whole theorem |
+| | `IsSplitMetacyclic.sLE_le_of_one_faithful_prime` | FAITHFUL (part) | The case k = 1, as 𝗌_{≤n}(G) ≤ n + m − 1 |
+| | `IsSplitMetacyclic.smallDavenport_eq_of_one_faithful_prime` | Consequence | 𝖽ₖ(G) = kn + m − 2 is not in Theorem 1.2. It follows from the theorem and from (1), and it is the last assertion of Proposition 2.4 for r = q |
+| `cor:short-constants` | `IsSplitMetacyclic.fInv_eq_of_one_faithful_prime` | FAITHFUL (part) | f(G) = n |
+| | `IsSplitMetacyclic.sLE_eq_of_one_faithful_prime` | FAITHFUL (part) | 𝗌_{≤n}(G) = n + m − 1 |
+| `prop:kernel-reduction` | `IsSplitMetacyclic.sLE_le_of_dvd_right` | FAITHFUL (part) | The case k = 1, as 𝗌_{≤n}(G) ≤ n + m − 1: the display in the proof |
+| `pre:lem:ranktwo` | `hasDisjoint_zero_sum_rank_two` | FAITHFUL (part) | The upper bound for 𝖽ⱼ(C_p²), in additive notation |
+| | `exists_short_zero_sum_rank_two` | FAITHFUL (part) | The upper bound for 𝗌_{≤p}(C_p²), in additive notation |
+| `prop:phase-three-factors` | `exists_insertionConfiguration_of_three_factors` | FAITHFUL (general) | Any finite abelian group, with \|V\| a multiple of \|⟨V⟩\|; over C_M this follows from \|V\| = M |
+| `pp:thm:ordinary` | `exists_sublist_prod_eq_one_of_hom` | FAITHFUL (part, general) | The upper bound for D_ord(X); A → X can be any homomorphism |
+| `eq:scalar-filtration` | `one_mem_mixedFiltration` | FAITHFUL (part) | 1 ∈ V_0 |
+| `thm:Kneser` | `Finset.card_add_stabilizer_add_le` | FAITHFUL (general) | Theorem 2.6, for finite subsets of any abelian group |
+| `cauchy-davenport` | `cauchy_davenport_minOrder_mul` | FAITHFUL (part, general) | Two sets, in any group; in C_q the least order of an element ≠ 1 is q |
+| `frobenius-structure` | `IsSplitMetacyclic.exists_frobeniusData_quotient` | FAITHFUL, to other lines | It is the sentence "G/W ≃ C_d ⋉ C_p, with faithful action" of lines 411 and 1029, not an assertion of line 433. Its hypothesis of normality always holds |
+
+For the last one I propose a sentence in the `latex` of `frobenius-structure`: "If $p\mid n$ is a prime and
+$d=\operatorname{ord}_p(\lambda)\ge2$, then the quotient of $G(m,n,\lambda)$ by $\langle x^d,y^p\rangle$ is such
+a group $C_d\ltimes C_p$, and its subgroup of order $p$ is the image of $\langle x^d,y\rangle$."
+
+### The `statement` texts
+
+The texts corrected after the second round are right. Reading all 53 again I found four more which omit a
+hypothesis of the paper and are false as they stand (checked in Lean). They were already there in the second
+round, and I had missed them. The Lean statements have the hypotheses.
+
+| Label | Omitted | Counterexample | Beginning proposed |
+|---|---|---|---|
+| `metacyclic-groups` | t ∣ m, s ∣ n; p ∣ n prime | In G(2,3,2), ⟨x, y²⟩ is the whole group, hence normal, but 2 ∤ λ − 1 | "Order mn. For t ∣ m and s ∣ n, ⟨x^t,y^s⟩ has type …; for a prime p ∣ n, C_G(N/N^p) = …" |
+| `frobenius-structure` | q prime, M ≥ 2, faithful action | C₂ × C₃ has M ∣ q − 1, but C_Q(h) = Q for h ∈ N | "Q = C_M ⋉ C_q with q prime, M ≥ 2 and faithful action, N its subgroup of order q: …" |
+| `lem:prefix-sets` | X zero-sum, over a finite abelian group Γ | (2) fails for X = (g), g ≠ 0, since 𝒫(X) = {0} | "X a zero-sum sequence over a finite abelian group Γ, A, B ⊆ Γ: (1) …" |
+| `cauchy-davenport` | p prime | A₁ = A₂ = {0, 2} in C₄ have a sum of 2 elements, less than 3 | "… for non-empty subsets of C_p, p prime" |
+
+Notation: in `thm:EGZ`, 𝗌_{sh}(C_h) should be 𝗌_{{sh}}(C_h), because the index is the set {sh}. Optional: in
+`def:short-extraction`, "(∞ if there is none)", as in the paper.
+
+The head of `DEPENDENCIES.md` says that for KERNEL VERIFIED "all the declarations are in `Davenport/`". This is
+not exact for `cauchy-davenport`, `thm:Kneser` and `devos-goddyn-mohar`, which list names of Mathlib or PaperLib.
+
+### The `ref` field
+
+I checked all the nodes. For the 55 which are labels of the source, `ref` and `line` agree with a compilation
+of the source and with a separate count of its environments. The other 8 are in the section given. The only
+numbered item without a node is (4), `eq:cost`, the inequality in the statement of Corollary 6.4.

@@ -82,8 +82,8 @@ This module imports the whole library.
 
 * `Sequences`: sequences over a group as multisets, the set `π(S)` of the products of the terms of a
   sequence in all possible orders, disjoint subsequences, blocks with product in a subgroup.
-* `Invariants`: the constants `𝖽ₖ(G)`, `𝗌_L(G)`, `𝗌_{≤ℓ}(G)`, `f(G)`, `e(G)` of a finite group; their
-  behaviour under homomorphisms; cyclic groups.
+* `Invariants`: the constants `𝖽ₖ(G)`, `𝗌_L(G)`, `𝗌_{≤ℓ}(G)`, `f(G)`, `e(G)` of a finite group;
+  their behaviour under homomorphisms; cyclic groups.
 * `Additive`: sumsets and zero-sum sequences over abelian groups.
 * `Transfer`: from a normal subgroup and its quotient to the whole group; insertion of blocks.
 * `Frobenius`: the groups `C_M ⋉ C_q` with `q` prime and faithful action.

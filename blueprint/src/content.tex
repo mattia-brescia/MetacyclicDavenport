@@ -20,24 +20,24 @@ Other cases of the conjecture have been settled under different assumptions on t
 
 Our first main result settles the small Davenport constant part of Bass' conjecture and extends the formula to all the multiwise Davenport constants.
 
-\begin{theorem}\label{thm:main}\lean{Davenport.bass_multiwise, Davenport.bass_multiwise_internal, Davenport.davenportFormula_of_faithful}\leanok 
+\begin{theorem}\label{thm:main}\lean{Davenport.bass_multiwise, Davenport.bass_multiwise_internal, Davenport.davenportFormula_of_faithful}\leanok \uses{loc:def:alternative}
 
 If $\ord_n(\lambda)=m$, then for every positive integer $k$
-\begin{equation}\tag{$\diamond$}\label{eq:bass}
+\[
 \sd_k(G(m,n,\lambda))=kn+m-2.
-\end{equation}
+\tag{$\diamond$}\]
 \end{theorem}
 
 A natural question concerning the small Davenport constant of a finite group is how short a product-one subsequence of a sequence of length $\sd(G)+1$ can always be found. To this end, Babu et al. \cite{BabuEtAl} introduced the invariant $f(G)$, defined as the least positive integer $t$ such that every sequence over $G$ of length $\sd(G)+1$ contains a product-one subsequence of length at most $t$. They conjectured that $f(G)=n$ for every split metacyclic group $G=C_m\ltimes_\lambda C_n$ in which the action is faithful, and proved this when $m$ is prime \cite[Theorem~2 and Conjecture~1]{BabuEtAl}. Notice that, in view of Theorem~\ref{thm:main}, this conjecture is equivalent to saying that, for every such $G$ and every positive integer $k$, every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint product-one subsequences, each of length at most $n$. We prove that this is actually the case whenever $C$ acts faithfully on some subgroup of prime order of $N$.
 
-\begin{theorem}\label{thm:one-faithful-prime}\lean{Davenport.one_faithful_prime, Davenport.one_faithful_prime_internal}
+\begin{theorem}\label{thm:one-faithful-prime}\lean{Davenport.one_faithful_prime, Davenport.one_faithful_prime_internal, Davenport.IsSplitMetacyclic.sLE_le_of_one_faithful_prime, Davenport.IsSplitMetacyclic.hasDisjoint_short_of_one_faithful_prime, Davenport.IsSplitMetacyclic.smallDavenport_eq_of_one_faithful_prime}\leanok 
 
 Let $G=G(m,n,\lambda)$ and suppose that $\ord_q(\lambda)=m$ for some prime divisor $q$ of $n$. Then, for every positive integer $k$, every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $n$.
 \end{theorem}
 
 Denote by $\ssh_{\le n}(G)$ the least positive integer $s$ such that every sequence over $G$ of length at least $s$ contains a non-empty product-one subsequence of length at most $n$.
 
-\begin{corollary}\label{cor:short-constants}\lean{Davenport.short_constants}
+\begin{corollary}\label{cor:short-constants}\lean{Davenport.short_constants, Davenport.IsSplitMetacyclic.sLE_eq_of_one_faithful_prime, Davenport.IsSplitMetacyclic.fInv_eq_of_one_faithful_prime}\leanok \uses{bp:def:constants}
 
 Let $G=G(m,n,\lambda)$ and suppose that $\ord_q(\lambda)=m$ for some prime divisor $q$ of $n$. Then
 $$
@@ -45,7 +45,7 @@ f(G)=n\qquad\text{and}\qquad \ssh_{\le n}(G)=n+m-1.
 $$
 \end{corollary}
 
-\begin{proof}\proves{cor:short-constants}\uses{thm:one-faithful-prime, bp:eq:intro-lower}
+\begin{proof}\proves{cor:short-constants}\leanok \uses{bp:eq:intro-lower, thm:one-faithful-prime, prop:kernel-reduction, bp:metacyclic-groups}
 
 By Theorem~\ref{thm:one-faithful-prime} with $k=1$ and Theorem~\ref{thm:main}, we have
 $$
@@ -154,12 +154,12 @@ Taking $A=1$, $\ell=f(G)$ and $r=k$ in part (1), we get $\sd_k(G)\le\sd(G)+(k-1)
 
 The following proposition shows that, to obtain short product-one subsequences in a split metacyclic group, it is enough to establish a corresponding result in a quotient by a subgroup of the normal cyclic factor.
 
-\begin{proposition}\label{prop:kernel-reduction}\lean{Davenport.sLE_le_of_isCyclic_of_quotient, Davenport.hasDisjoint_short_of_sLE_le_add, Davenport.smallDavenport_le_of_sLE_le_add}\leanok 
+\begin{proposition}\label{prop:kernel-reduction}\lean{Davenport.IsSplitMetacyclic.kernel_reduction, Davenport.sLE_le_of_isCyclic_of_quotient, Davenport.hasDisjoint_short_of_sLE_le_add, Davenport.smallDavenport_le_of_sLE_le_add, Davenport.IsSplitMetacyclic.sLE_le_of_dvd_right}\leanok 
 
 Let $m,n\ge1$, let $\lambda^m\equiv1\pmod n$, and put $G=C_m\ltimes_\lambda C_n=\langle x\rangle\ltimes_\lambda\langle y\rangle$. Let $r$ be a divisor of $n$ such that $\overline G=C_m\ltimes_\lambda C_r$ satisfies $\ssh_{\le r}(\overline G)\le m+r-1$. Then $\sd(G)=n+m-2$, and for every $k\ge1$ every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $n$. In particular $\sd_k(G)=kn+m-2$ for every $k\ge1$.
 \end{proposition}
 
-\begin{proof}\proves{prop:kernel-reduction}\leanok \uses{lem:inductive-short-packing, bp:eq:cyclic-multiwise}
+\begin{proof}\proves{prop:kernel-reduction}\leanok \uses{bp:eq:intro-lower, bp:eq:cyclic-multiwise, lem:inductive-short-packing, bp:metacyclic-groups}
 
 The subgroup $A=\langle y^r\rangle\simeq C_{n/r}$ is normal in $G$, and $G/A\simeq\overline G$. By \eqref{eq:cyclic-multiwise}, $\ssh_{\le n/r}(A)=n/r$. Lemma~\ref{lem:inductive-short-packing}(2), with $\ell=r$ and $\ell'=n/r$, gives
 $$
@@ -184,16 +184,22 @@ $$
 |A_1+\cdots+A_r|\ge\sum_{i=1}^r|A_i|-r+1 .
 $$
 \end{theorem}
+\begin{proof}\proves{scherk}\leanok 
+Kemperman's inequality from google-deepmind/formal-papers (vendored), induction.
+\end{proof}
 
 This is the case of \cite[Corollary~4.1.3(1)]{GeroldingerRuzsa} in which $0$ has exactly one representation as a sum. The abelian form of the result goes back to Scherk \cite{Scherk}, while the non-abelian form is due to Kemperman \cite{Kemperman}.
 
-\begin{theorem}[Kneser \cite{Kneser}]\label{thm:Kneser}\lean{Davenport.kneser_mul_stabilizer, Davenport.kneser_prod_stabilizer}\leanok 
+\begin{theorem}[Kneser \cite{Kneser}]\label{thm:Kneser}\lean{Davenport.kneser_mul_stabilizer, Davenport.kneser_prod_stabilizer, Finset.card_add_stabilizer_add_le}\leanok 
 
 Let $G$ be a finite abelian group, let $A,B\subseteq G$ be non-empty, and put $E=\Stab(A+B)$. Then
 $$
 |A+B|\ge|A+E|+|B+E|-|E|.
 $$
 \end{theorem}
+\begin{proof}\proves{thm:Kneser}\leanok 
+google-deepmind/formal-papers (vendored), induction.
+\end{proof}
 
 More generally, if $A_1,\ldots,A_t$ are non-empty subsets of $G$ and $H=\Stab(A_1+\cdots+A_t)$, then one shows by induction on $t$ that
 $$
@@ -203,13 +209,16 @@ $$
 
 We will also need the following, which is obtained by successive applications of the Erd\H{o}s--Ginzburg--Ziv theorem \cite{EGZ}.
 
-\begin{theorem}\label{thm:EGZ}\lean{Davenport.hasDisjoint_zeroSum_of_card, Davenport.sInv_singleton_mul, Davenport.exists_zeroSum_of_sub_mem}\leanok 
+\begin{theorem}\label{thm:EGZ}\lean{Davenport.hasDisjoint_zeroSum_of_card, Davenport.sInv_singleton_mul, Davenport.exists_zeroSum_of_sub_mem}\leanok \uses{bp:def:constants, bp:def:sequences}
 
 For every $h,s\ge1$, every sequence over $C_h$ of length at least $(s+1)h-1$ contains $s$ pairwise disjoint zero-sum subsequences of length $h$. In particular,
 $$
 \ssh_{\{sh\}}(C_h)=(s+1)h-1.
 $$
 \end{theorem}
+\begin{proof}\proves{thm:EGZ}\leanok 
+Mathlib (n terms out of 2n − 1), induction.
+\end{proof}
 
 For the lower bound in the last assertion, consider the sequence $0^{[sh-1]}g^{[h-1]}$, where $g$ generates $C_h$.
 
@@ -222,7 +231,7 @@ The following arguments are based on the cyclic permutations used by Bass \cite[
 Let $N\trianglelefteq G$ be such that $G/N$ is abelian and $C_G(h)\le N$ for every $1\ne h\in N$. If $B$ is a minimal $N$-block and $1\notin\pi(B)$, then $|\pi(B)|\ge|B|$.
 \end{lemma}
 
-\begin{proof}\proves{lem:minimal-normal-block-cyclic-width}
+\begin{proof}\proves{lem:minimal-normal-block-cyclic-width}\leanok 
 
 Since $B$ is an $N$-block and $G/N$ is abelian, we have that $\pi(B)\subseteq N$. Let $b_1,\ldots,b_\ell$ be an ordering of the terms of $B$ and put $z=b_1\cdots b_\ell$, so that $1\ne z\in N$ by hypothesis. For each $i=1,\ldots,\ell-1$, put $w_i=b_1\cdots b_i$ and let $w_0=1$. Then the minimality of $B$ gives that $w_0,\ldots,w_{\ell-1}$ belong to pairwise distinct cosets of $N$. Now, for each $i=0,\ldots,\ell-1$, consider the cyclic permutations
 $$
@@ -236,7 +245,7 @@ If $z^{w_i}=z^{w_j}$, then $w_jw_i^{-1}\in C_G(z)$. Since $C_G(z)\le N$ by hypot
 Let $N\trianglelefteq G$ be abelian, with $G/N$ abelian and $C_G(h)\le N$ for every $1\ne h\in N$. If $W$ is an $N$-block over $G$ with $|W|\ge|N|$, then $W$ contains a non-empty product-one subsequence.
 \end{lemma}
 
-\begin{proof}\proves{lem:strong-bass-normal-subgroup}\uses{lem:minimal-normal-block-cyclic-width, scherk}
+\begin{proof}\proves{lem:strong-bass-normal-subgroup}\leanok \uses{lem:minimal-normal-block-cyclic-width, scherk}
 
 Assume for a contradiction that $W$ contains no non-empty product-one subsequences and let $W=W_1\cdots W_r$ be a factorization of $W$ into minimal $N$-blocks. Then $\pi(W_i)\subseteq N$ and, by Lemma~\ref{lem:minimal-normal-block-cyclic-width}, we have that $|\pi(W_i)|\ge|W_i|$ for each $i$. Writing $N$ additively, put $A_i=\pi(W_i)\cup\{0\}$. Since $W$ contains no non-empty product-one subsequences, the equation $a_1+\cdots+a_r=0$, with $a_i\in A_i$, has only the solution $a_1=\cdots=a_r=0$. It follows from Theorem \ref{scherk} that
 $$
@@ -248,7 +257,7 @@ a contradiction.
 \subsection{Products of blocks in an abelian normal subgroup}\label{sec:phase-insertion}
 The same conjugation argument allows us to vary the products of several disjoint blocks independently. Let $N$ be an abelian normal subgroup of a finite group $G$ and write $N$ additively. For a sequence $V$ over $G$ with a fixed ordering $v_1\cdots v_\ell$, let $\Omega(V)$ be the set of automorphisms of $N$ induced by conjugation by the proper partial products of this ordering, including the empty product. If $A\subseteq\Aut(N)$ and $w\in N$, we put $w^A=\{w^\alpha:\alpha\in A\}$.
 
-\begin{lemma}\label{lem:block-insertion}\lean{Davenport.block_insertion_subset, Davenport.exists_isProductOne_of_card_le}\leanok \uses{def:H-blocks}
+\begin{lemma}\label{lem:block-insertion}\lean{Davenport.block_insertion_subset, Davenport.exists_isProductOne_of_card_le}\leanok \uses{bp:def:sequences}
 
 Let $N$ be an abelian normal subgroup of $G$ and let $Z,W_1,\ldots,W_\ell$ be pairwise disjoint $N$-blocks over $G$. Choose orderings of their terms with respective products $u,w_1,\ldots,w_\ell$ in $N$.
 \begin{enumerate}
@@ -276,7 +285,7 @@ If $|N|=q$ is prime, $\Aut(N)$ acts regularly on $N\setminus\{0\}$. Thus, for $w
 
 We recall the classical Davenport and short zero-sum bounds for abelian groups of rank two in the form needed here. The first follows from Theorems~5.8.3 and~6.1.5 in \cite{GeroldingerHalterKoch}.
 
-\begin{lemma}\label{pre:lem:ranktwo}\lean{Davenport.hasDisjoint_zero_sum_rank_two, Davenport.exists_short_zero_sum_rank_two, Davenport.davenportFormula_prime_prime}\leanok 
+\begin{lemma}\label{pre:lem:ranktwo}\lean{Davenport.smallDavenport_rank_two, Davenport.sLE_rank_two, Davenport.davenportFormula_prime_prime, Davenport.hasDisjoint_zero_sum_rank_two, Davenport.exists_short_zero_sum_rank_two}\leanok 
 
 For every prime $p$ and $j\ge1$,
 $$
@@ -285,6 +294,9 @@ $$
 \ssh_{\le p}(C_p^2)=3p-2.
 $$
 \end{lemma}
+\begin{proof}\proves{pre:lem:ranktwo}\leanok \uses{bp:eq:intro-lower, bp:metacyclic-groups, pp:thm:ordinary, bp:eq:inductive-hypothesis}
+The paper quotes this result; it is proved in the library.
+\end{proof}
 
 The following lemma extends the argument of \cite[Theorem~4.1]{BresciaMazumdar} to the higher constants, and can also be derived from Han and Zhang's results \cite[Theorem~1.2 and Lemma~3.2(1)]{HanZhang}.
 
@@ -292,7 +304,7 @@ The following lemma extends the argument of \cite[Theorem~4.1]{BresciaMazumdar} 
 
 If $m\mid n$, then, for every compatible action, $\sd_k(G(m,n,\lambda))=kn+m-2$ for all $k\ge1$, and $\ssh_{\le n}(G(m,n,\lambda))\le n+2m-2$.
 \end{lemma}
-\begin{proof}\proves{pre:lem:divisible}\uses{pre:lem:ranktwo, lem:inductive-short-packing, bp:eq:cyclic-multiwise, bp:eq:intro-lower, bp:metacyclic-groups}
+\begin{proof}\proves{pre:lem:divisible}\leanok \uses{pre:lem:ranktwo, lem:inductive-short-packing, bp:eq:cyclic-multiwise, bp:eq:intro-lower, bp:metacyclic-groups}
 
 We use induction on $m$. We can assume that $m>1$, since otherwise $G$ is cyclic. Let $p$ be the least prime dividing $m$ and put $H=G^p$. Then $C$ centralizes $N/N^p$, since the order of $\Aut(N/N^p)$ is $p-1$. Thus $[N,C]\le N^p$ and the natural map onto $N/N^p\times C/C^p$ has kernel $H=N^pC^p$. In particular, $H$ is normal in $G$, $H\simeq G(m/p,n/p,\lambda^p)$, and $G/H\simeq C_p^2$. The induction hypothesis, Lemma~\ref{lem:inductive-short-packing}(3) and Lemma~\ref{pre:lem:ranktwo} give
 $$
@@ -308,11 +320,11 @@ This completes the proof.
 \end{proof}
 The partition of a Frobenius group by its kernel and its conjugate complements gives a useful bound for the number of terms outside a normal subgroup in an extension.
 
-\begin{lemma}\label{pre:lem:colours}\lean{Davenport.card_filter_notMem_le}\leanok 
+\begin{lemma}\label{pre:lem:colours}\lean{Davenport.card_filter_notMem_le}\leanok \uses{bp:def:constants, bp:def:sequences, def:H-blocks}
 
 Let $K\trianglelefteq X$ and suppose that $X/K$ is a Frobenius group $C_d\ltimes C_q$, where $q$ is prime. Let $L$ be the preimage in $X$ of the normal subgroup $C_q$. Let $S$ be a $u$-short-free sequence over $X$. If $d(\sd(K)+1)\le u$, then $|S(X\setminus L)|\le d\sd(K)+q(d-1)$.
 \end{lemma}
-\begin{proof}\proves{pre:lem:colours}\uses{bp:frobenius-structure, bp:eq:cyclic-multiwise}
+\begin{proof}\proves{pre:lem:colours}\leanok \uses{bp:frobenius-structure}
 
 The sets of non-identity elements of the $q$ conjugates of a complement of $L/K$ in $X/K$ give a partition of $(X/K)\setminus(L/K)$. Let $S_1,\ldots,S_q$ be the corresponding subsequences of $S(X\setminus L)$ and assume for a contradiction that $|S(X\setminus L)|>d\sd(K)+q(d-1)$. Extract from each $S_i$ pairwise disjoint $K$-blocks of length at most $d$ until at most $d-1$ terms remain. As the total number of remaining terms is at most $q(d-1)$, we have extracted at least $\sd(K)+1$ such blocks. Thus choosing a product in $K$ for each of these blocks, we obtain a sequence over $K$ of length at least $\sd(K)+1$, which therefore contains a non-empty product-one subsequence of length at most $\sd(K)+1$. The union of the corresponding blocks is a product-one subsequence of $S$ of length at most $d(\sd(K)+1)\le u$, contradicting the assumption that $S$ is $u$-short-free.
 \end{proof}
@@ -324,7 +336,7 @@ We now return to the split metacyclic group $G=G(m,n,\lambda)=NC$. If $A\le N$ a
 For each prime $p\mid n$ put $L_p=C_G(N/N^p)$. Clearly, $L_p=N(C\cap L_p)$.
 
 
-\begin{lemma}\label{tr:lem:normal}\lean{Davenport.davenportFormula_coordSubgroup}\leanok 
+\begin{lemma}\label{tr:lem:normal}\lean{Davenport.davenportFormula_coordSubgroup, Davenport.smallDavenport_coordSubgroup}\leanok 
 
 Suppose that $C$ acts faithfully on $N$ and that $\sd_j(G(m',n',\lambda'))=jn'+m'-2$ for every $j\ge1$ and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$. If $s\mid n$, $t\mid m$ and $\langle x^t,y^s\rangle$ is a proper normal subgroup of $G$, then
 $$
@@ -332,7 +344,7 @@ $$
 \qquad(k\ge1).
 $$
 \end{lemma}
-\begin{proof}\proves{tr:lem:normal}\uses{pre:lem:divisible, lem:inductive-short-packing, bp:metacyclic-groups, bp:eq:intro-lower}
+\begin{proof}\proves{tr:lem:normal}\leanok \uses{bp:eq:inductive-hypothesis, pre:lem:divisible, lem:inductive-short-packing, bp:metacyclic-groups, bp:eq:intro-lower}
 
 Proceed by induction on the order of the subgroup $H=AB$, where $A=N^s$ and $B=C^t$, and put $n'=|A|=n/s$, $m'=|B|=m/t$. If $B$ acts faithfully on $A$, the assertion follows from the hypothesis, since $H$ is a proper subgroup of $G$. Suppose now that $h=|C_B(A)|>1$. As $H$ is normal in $G$, we have $[N,B]\le A$, so $B$ acts trivially on $N/A$. Since $B$ acts faithfully on $N$, the map
 $$
@@ -345,9 +357,9 @@ $$
 The usual sequence in the two generators gives equality.
 \end{proof}
 
-We now show how \eqref{eq:bass} can be deduced from suitable statements about Frobenius groups. Let $q$ be prime, let $M\ge2$ divide $q-1$, and let $Q=C_M\ltimes C_q$ with faithful action and normal subgroup $N\simeq C_q$. A sequence over $Q$ will be called \emph{short} if its length is at most $q$.
+We now show how ($\diamond$) can be deduced from suitable statements about Frobenius groups. Let $q$ be prime, let $M\ge2$ divide $q-1$, and let $Q=C_M\ltimes C_q$ with faithful action and normal subgroup $N\simeq C_q$. A sequence over $Q$ will be called \emph{short} if its length is at most $q$.
 
-\begin{definition}\label{loc:def:alternative}\lean{Davenport.FrobeniusData.LA, Davenport.FrobeniusData.LAs, Davenport.FrobeniusData.LAs.LA}\leanok \uses{def:H-blocks}
+\begin{definition}\label{loc:def:alternative}\lean{Davenport.FrobeniusData.LA, Davenport.FrobeniusData.LAs, Davenport.FrobeniusData.LAs.LA}\leanok \uses{def:H-blocks, bp:frobenius-structure}
 
 Let $A,b\ge1$ be integers, and let $S$ be a sequence over $Q$ of length $Aq+bM-1$. Consider the following conditions:
 \begin{enumerate}
@@ -366,7 +378,7 @@ The local alternative allows us to use the argument of Lemma~\ref{lem:inductive-
 
 Let $A,b,k$ be positive integers. Let $H\le K$ be normal subgroups of a finite group $G$ and suppose that there is an isomorphism $G/H\simeq Q$ mapping $K/H$ onto the normal subgroup of order $q$ of $Q$. If $\sd_k(H)\le A+b-2$, $\sd_k(K)\le Aq+b-2$, and $\mathrm{LA}(A,b)$ holds in $Q$, then $\sd_k(G)\le Aq+bM-2$.
 \end{proposition}
-\begin{proof}\proves{loc:int:transfer}
+\begin{proof}\proves{loc:int:transfer}\leanok 
 
 Map a sequence of length $Aq+bM-1$ to $G/H$ and apply $\mathrm{LA}(A,b)$. In case (I) we obtain more than $\sd_k(H)$ pairwise disjoint $H$-blocks, while in case (II) we obtain more than $\sd_k(K)$ pairwise disjoint $K$-blocks. Choosing a product of each block in $H$ or $K$, respectively, we obtain a sequence containing $k$ pairwise disjoint product-one subsequences. Concatenate the corresponding ordered blocks, in the prescribed orders, to obtain $k$ disjoint product-one subsequences of the original sequence.
 \end{proof}
@@ -383,7 +395,7 @@ and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$, an
 $\mathrm{LA}(C_d\ltimes C_p;kn/p,m/d)$ holds for every $k\ge1$.
 \end{enumerate}
 \end{proposition}
-\begin{proof}\proves{tr:prop:transfer}\uses{tr:lem:normal, pre:lem:ranktwo, lem:inductive-short-packing, loc:int:transfer, bp:metacyclic-groups}
+\begin{proof}\proves{tr:prop:transfer}\leanok \uses{bp:eq:intro-lower, lem:inductive-short-packing, pre:lem:ranktwo, bp:metacyclic-groups, tr:lem:normal, loc:int:transfer, bp:frobenius-structure, bp:eq:inductive-hypothesis}
 
 In (1), $C$ centralizes $N/N^p$, so, as in the proof of Lemma~\ref{pre:lem:divisible}, $H=G^p=N^pC^p$ and $G/H\simeq C_p^2$. The result follows from Lemmas~\ref{tr:lem:normal}, \ref{pre:lem:ranktwo} and~\ref{lem:inductive-short-packing}(3).
 
@@ -434,7 +446,7 @@ Whenever we use $\mathcal{P}(X)$, an ordering of $X$ is understood. If $X$ is a 
 
 For the reader's convenience, we record the following elementary observations.
 
-\begin{lemma}\label{lem:prefix-sets}\lean{Davenport.IsMinimalZeroSum.card_partialSums, Davenport.IsMinimalZeroSum.partialSums_swap_sdiff, Davenport.sub_ne_univ_iff_of_card_eq}\leanok 
+\begin{lemma}\label{lem:prefix-sets}\lean{Davenport.IsMinimalZeroSum.card_partialSums, Davenport.closure_partialSums, Davenport.IsMinimalZeroSum.card_le_card_closure, Davenport.IsMinimalZeroSum.card_eq_card_closure_iff, Davenport.IsMinimalZeroSum.partialSums_swap_sdiff, Davenport.sub_eq_univ_of_card_lt, Davenport.sub_ne_univ_iff_of_card_eq}\leanok 
 
 Let $\Gamma$ be a finite abelian group, and let $X$ be a zero-sum sequence over $\Gamma$.
 \begin{enumerate}
@@ -469,12 +481,12 @@ For $X\subseteq C_M$ we put $\lambda^X=\{\lambda^x:x\in X\}$. Thus $\Omega(V)$ c
 
 Put $c_\ell=\lceil(q-1)/\ell\rceil$ for $1\le\ell\le q-1$. In particular $c_M=c$.
 
-\begin{corollary}\label{loc:pre:completion}\lean{Davenport.FrobeniusData.exists_completion}\leanok 
+\begin{corollary}\label{loc:pre:completion}\lean{Davenport.FrobeniusData.exists_completion, Davenport.FrobeniusData.card_add_ceilDiv_le}\leanok \uses{def:H-blocks}
 
 Let $F$ be a minimal $N$-block of length $\ell\ge2$ in a sequence $S$ over $Q$, and let $R'$ be a subsequence of $S$ disjoint from $F$, consisting of at least $c_\ell$ non-identity terms in $N$. Then there is $U\mathrel{\mid} R'$ with $|U|\le c_\ell$ such that $FU$ is product-one, of length at most $\ell+c_\ell$. If moreover $c\ge2$, then $\ell+c_\ell\le(q-1)/2+2\le q$.
 \end{corollary}
 
-\begin{proof}\proves{loc:pre:completion}\uses{lem:prefix-sets, bp:eq:insertion-partial-sums, lem:block-insertion}
+\begin{proof}\proves{loc:pre:completion}\leanok \uses{lem:block-insertion, bp:eq:insertion-partial-sums}
 
 Choose $c_\ell$ terms $r_1,\ldots,r_{c_\ell}$ of $R'$. By Lemma~\ref{lem:prefix-sets}(1), $|\mathcal{P}(F)|=\ell$, while $\mathcal{P}(r_j)=\{0\}$ for every $j$. Hence
 $$\sum_{j=1}^{c_\ell}|\Omega(r_j)\Omega(F)^{-1}|=c_\ell\ell\ge q-1,$$
@@ -483,12 +495,12 @@ and the first assertion follows from Lemma~\ref{lem:block-insertion}(2), applied
 
 \subsection{Terms in a coset of the kernel}\label{loc:pre:sec:fixed}
 
-\begin{lemma}\label{loc:lem:fixed-points}\lean{Davenport.FrobeniusData.card_external_le, Davenport.FrobeniusData.count_lt_addOrderOf_cl}\leanok 
+\begin{lemma}\label{loc:lem:fixed-points}\lean{Davenport.FrobeniusData.card_external_le, Davenport.FrobeniusData.count_lt_addOrderOf_cl}\leanok \uses{bp:def:sequences}
 
 Let $S$ be an $M$-short-free sequence over $Q$. Then $e\le q(M-1)$, and each element of non-zero class $i$ occurs fewer than $\ord(i)$ times in $S$.
 \end{lemma}
 
-\begin{proof}\proves{loc:lem:fixed-points}\uses{bp:frobenius-structure, bp:eq:cyclic-multiwise}
+\begin{proof}\proves{loc:lem:fixed-points}\leanok \uses{bp:frobenius-structure}
 
 The terms of $S$ in each conjugate of $C$ form a product-one free sequence and hence number at most $M-1$. Since the non-identity elements of these conjugates partition $Q\setminus N$, we have $e\le q(M-1)$. The second assertion follows from the fact that every element of non-zero class $i$ has order $\ord(i)$.
 \end{proof}
@@ -502,7 +514,7 @@ Let $u$ generate $C_M$, and let $S$ be an $M$-short-free sequence over $Q$.
 \end{enumerate}
 \end{lemma}
 
-\begin{proof}\proves{loc:lem:multiplicity}\uses{bp:frobenius-structure, loc:lem:fixed-points, bp:cauchy-davenport}
+\begin{proof}\proves{loc:lem:multiplicity}\leanok \uses{bp:frobenius-structure, loc:lem:fixed-points, bp:cauchy-davenport}
 
 By Lemma~\ref{loc:lem:fixed-points}, every element of class $u$ occurs at most $M-1$ times in $S$. Let $T\mathrel{\mid} S$ consist of $iM$ terms of class $u$ for some positive integer $i$. Order the terms of $T$ so that equal terms are consecutive and distribute them cyclically into $M$ subsequences of length $i$. As each run of equal terms has length at most $M-1$, each of these subsequences is squarefree. Let $t\in Q$ have class $u$, so that $\ord(t)=M$, and write the supports of the $M$ subsequences as $A_1t,\ldots,A_Mt$, with $A_j\subseteq N$ and $|A_j|=i$ for every $j$.
 
@@ -522,7 +534,7 @@ For the proof of Theorem~\ref{thm:prime-kernel-short-extraction-general} we need
 If a sequence over $Q$ contains $q+1$ terms in the same coset of $N$, then it contains a non-empty product-one subsequence of length at most $q$.
 \end{proposition}
 
-\begin{proof}\proves{prop:general-identity-free-heavy-class}\uses{bp:eq:cyclic-multiwise, lem:minimal-normal-block-cyclic-width, bp:cauchy-davenport, bp:frobenius-structure}
+\begin{proof}\proves{prop:general-identity-free-heavy-class}\leanok \uses{bp:cauchy-davenport, lem:minimal-normal-block-cyclic-width, bp:frobenius-structure}
 
 Let $W$ consist of $q+1$ terms with class $a$, put $r=\ord(a)$, and suppose for a contradiction that $W$ is $q$-short-free. If $a=0$, any $q$ terms of $W$ lie in $N\simeq C_q$ and contain a non-empty product-one subsequence by \eqref{eq:cyclic-multiwise}. If $r=2$, the coset of $N$ in question has only $q$ elements, each of order $2$, so $W$ contains two equal terms, and they form a product-one subsequence. Hence $r\ge3$.
 
@@ -541,7 +553,7 @@ Since $A+D=\bigcup_{j=1}^3\pi(X)w_j$, every element of this sumset is a product 
 
 By Proposition~\ref{prop:kernel-reduction}, in order to prove Theorem~\ref{thm:one-faithful-prime} it suffices to show that every sequence over $Q$ of length $q+M-1$ contains a non-empty product-one subsequence of length at most $q$. We will thus prove the following.
 
-\begin{theorem}\label{thm:prime-kernel-short-extraction-general}\lean{Davenport.FrobeniusData.sLE_le, Davenport.FrobeniusData.hasDisjoint_short}\leanok 
+\begin{theorem}\label{thm:prime-kernel-short-extraction-general}\lean{Davenport.FrobeniusData.sLE_le, Davenport.FrobeniusData.hasDisjoint_short, Davenport.FrobeniusData.smallDavenport_eq}\leanok 
 
 Let $q$ be a prime, let $M\mid q-1$, and let $Q=C_M\ltimes C_q$ have faithful action. Then $\ssh_{\le q}(Q)\le q+M-1$. Consequently, for every $k\ge1$, every sequence over $Q$ of length at least $kq+M-1$ contains $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $q$, and $\sd_k(Q)=kq+M-2$.
 \end{theorem}
@@ -555,7 +567,7 @@ The case of prime $M$ and that of $\Hol(C_5)$ were already proved by Babu, Bera,
 Let $S$ be a $q$-short-free sequence over $Q$ of length $q+M-1$ and let $T$ be the image of $S$ in $Q/N\simeq C_M$. Then $T$ has no zero-sum subsequence of length $q$, every element of $C_M$ occurs at most $q$ times in $T$, and there exist a non-trivial proper subgroup $J$ of $C_M$ and a coset $C_0$ of $J$ not containing $0$ such that all but at most $[C_M:J]-2$ terms of $T$ belong to $C_0$. In particular, if $M$ is prime, then $\ssh_{\le q}(Q)\le q+M-1$.
 \end{proposition}
 
-\begin{proof}\proves{prop:concentration}\uses{lem:strong-bass-normal-subgroup, prop:general-identity-free-heavy-class, bp:devos-goddyn-mohar}
+\begin{proof}\proves{prop:concentration}\leanok \uses{lem:strong-bass-normal-subgroup, bp:frobenius-structure, prop:general-identity-free-heavy-class, bp:devos-goddyn-mohar}
 
 If $T$ had a zero-sum subsequence of length $q$, the corresponding subsequence of $S$ would be an $N$-block of length $q=|N|$, and Lemma~\ref{lem:strong-bass-normal-subgroup} would give a non-empty product-one subsequence of length at most $q$. The bound on the multiplicities follows from Proposition~\ref{prop:general-identity-free-heavy-class}.
 
@@ -572,7 +584,7 @@ since $q\equiv1\pmod M$. As $0\notin\Sigma_q(T)$, the coset $C_0=b+J$ satisfies 
 
 \subsection{Zero-sum sequences of length $M$}\label{sec:phase-lemma}
 
-\begin{definition}\label{def:insertion-configuration}\lean{Davenport.IsInsertionConfiguration, Davenport.insertionWeight}\leanok 
+\begin{definition}\label{def:insertion-configuration}\lean{Davenport.IsInsertionConfiguration, Davenport.insertionWeight, Davenport.insertionLength}\leanok 
 
 Let $V$ be a sequence over a finite cyclic group. An \emph{insertion configuration} in $V$ is a family $(Z;W_1,\ldots,W_\ell)$, with $\ell\ge0$, of pairwise disjoint non-empty ordered zero-sum subsequences of $V$. We define its \emph{weight} to be
 $$
@@ -585,12 +597,12 @@ Since $0\in\mathcal{P}(Z)$, the $j$-th summand of the weight is at least $|\math
 
 We first consider zero-sum sequences which admit a factorization into at least three minimal zero-sum sequences.
 
-\begin{proposition}\label{prop:phase-three-factors}\lean{Davenport.phase_three_factors}\leanok 
+\begin{proposition}\label{prop:phase-three-factors}\lean{Davenport.phase_three_factors, Davenport.exists_insertionConfiguration_of_three_factors}\leanok \uses{def:insertion-configuration}
 
 Let $V$ be a non-homogeneous zero-sum sequence over $C_M\setminus\{0\}$ of length $M$. If $V$ has a factorization into at least three minimal zero-sum sequences, then it contains an insertion configuration of weight at least $M$.
 \end{proposition}
 
-\begin{proof}\proves{prop:phase-three-factors}\leanok \uses{lem:prefix-sets, thm:Kneser}
+\begin{proof}\proves{prop:phase-three-factors}\leanok \uses{thm:Kneser, lem:prefix-sets}
 
 Suppose for a contradiction that there is no such configuration and choose a factorization $V=F_1\cdots F_\nu$ into the largest possible number of minimal zero-sum sequences. Put $L=\langle V\rangle$ and $d=|L|$. Since each $F_i$ has length at most $d$, we have $\nu\ge M/d$. If equality holds, all factors have length $d$ and hence, by Lemma~\ref{lem:prefix-sets}(3), are of the form $g_i^{[d]}$ for some generator $g_i$ of $L$. As $V$ is not homogeneous, we may assume that $g_2=ug_1$ with $2\le u\le d-1$. Then $g_1^{[d-u]}g_2$ is a zero-sum subsequence of $F_1F_2$ whose complement is zero-sum and has length greater than $d$. Factoring these two subsequences contradicts the choice of $\nu$. Therefore $\nu\ge M/d+1$ and, by hypothesis, $\nu\ge3$.
 
@@ -617,7 +629,7 @@ By Lemma~\ref{lem:prefix-sets}(4), we obtain $A-B_2=L$, a contradiction.
 
 We can now prove the following inverse result on zero-sum sequences over $C_M$.
 
-\begin{theorem}\label{thm:phase-lemma}\lean{Davenport.phase_lemma}\leanok 
+\begin{theorem}\label{thm:phase-lemma}\lean{Davenport.phase_lemma, Davenport.insertionWeight_lt_iff}\leanok 
 
 Let $M\ge2$ and let $V$ be a zero-sum sequence over $C_M\setminus\{0\}$ of length $M$. Then $V$ contains no insertion configuration of weight at least $M$ if and only if $V$ is homogeneous or
 $$
@@ -672,7 +684,7 @@ where $\alpha_Z,\alpha_W\in\{\tau,-\tau\}$, $\beta_Z\ne\alpha_Z$ and $\beta_W\ne
 
 \subsection{Proof of Theorem~\ref{thm:prime-kernel-short-extraction-general}}\label{sec:proofs-prime-kernel}
 
-\begin{proof}[Proof of Theorem~\ref{thm:prime-kernel-short-extraction-general}]\proves{thm:prime-kernel-short-extraction-general}\uses{prop:kernel-reduction, bp:eq:cyclic-multiwise, prop:concentration, thm:EGZ, lem:block-insertion, bp:eq:insertion-partial-sums, thm:phase-lemma, bp:frobenius-structure}
+\begin{proof}[Proof of Theorem~\ref{thm:prime-kernel-short-extraction-general}]\proves{thm:prime-kernel-short-extraction-general}\leanok \uses{bp:eq:intro-lower, bp:eq:cyclic-multiwise, prop:kernel-reduction, thm:EGZ, bp:frobenius-structure, lem:prefix-sets, bp:eq:insertion-partial-sums, prop:concentration, thm:phase-lemma}
 
 By Proposition~\ref{prop:kernel-reduction} it is enough to show that $\ssh_{\le q}(Q)\le q+M-1$. The assertion follows from \eqref{eq:cyclic-multiwise} if $M=1$ and from Proposition~\ref{prop:concentration} if $M$ is prime.
 
@@ -702,7 +714,7 @@ $$
 if $u\ne v$ the four terms can be ordered to have product $1$. Thus any two such disjoint pairs have the same product. Given two occurrences $g,g'$ of class $1$, choose a further occurrence $g''$ of class $1$ and two distinct occurrences $z,z'$ of class $3$. Then $gz=g''z'=g'z$, so $g=g'$. Hence all terms of class $1$ are equal to the same element $g$ of order $4$. Since $\mathsf v_1(T_0)\ge4$, we have $g^{[4]}\mathrel{\mid} S$, contrary to the assumption that $S$ is $q$-short-free. This completes the proof.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:one-faithful-prime}]\proves{thm:one-faithful-prime}\uses{thm:prime-kernel-short-extraction-general, prop:kernel-reduction, bp:metacyclic-groups}
+\begin{proof}[Proof of Theorem~\ref{thm:one-faithful-prime}]\proves{thm:one-faithful-prime}\leanok \uses{bp:eq:intro-lower, prop:kernel-reduction, bp:metacyclic-groups, thm:prime-kernel-short-extraction-general}
 
 Let $q$ be a prime divisor of $n$ with $\ord_q(\lambda)=m$. By Theorem~\ref{thm:prime-kernel-short-extraction-general}, we have $\ssh_{\le q}(C_m\ltimes_\lambda C_q)\le q+m-1$, so Proposition~\ref{prop:kernel-reduction} applies with $r=q$.
 \end{proof}
@@ -718,7 +730,7 @@ The aim of this section is to prove Proposition~\ref{tr:prop:local-input}. We ke
 
 We first give some reductions which allow us to prove $\mathrm{LA}_{\mathsf s}$ by induction on the parameters $A$ and $b$, and by extracting suitably short product-one subsequences.
 
-\begin{lemma}\label{loc:lem:moves}\lean{Davenport.FrobeniusData.hasDisjoint_short_of_saving, Davenport.FrobeniusData.LAs_one, Davenport.FrobeniusData.LAs_of_forall_isReduced}\leanok \uses{loc:def:alternative}
+\begin{lemma}\label{loc:lem:moves}\lean{Davenport.FrobeniusData.hasDisjoint_short_of_saving, Davenport.FrobeniusData.hasDisjoint_short, Davenport.FrobeniusData.LAs_one, Davenport.FrobeniusData.LAs_of_not_isShortFree, Davenport.FrobeniusData.hasDisjoint_isBlock_of_card_external_le, Davenport.FrobeniusData.LAs_of_forall_isReduced}\leanok \uses{loc:def:alternative, loc:def:reduced}
 
 Let $A,b\ge1$ and let $S=E\cdot R$ be a sequence over $Q$ of length $Aq+bM-1$.
 \begin{enumerate}
@@ -732,7 +744,7 @@ then $S$ satisfies \textup{(I$_{\mathsf s}$)}. Here $r=0$ is allowed.
 \item If $S$ does not satisfy \textup{(II)}, then $e\ge bM+1$ and $|R|\le Aq-2$.
 \end{enumerate}
 \end{lemma}
-\begin{proof}\proves{loc:lem:moves}\uses{thm:prime-kernel-short-extraction-general}
+\begin{proof}\proves{loc:lem:moves}\leanok \uses{prop:kernel-reduction, thm:prime-kernel-short-extraction-general}
 
 (1) If $r<A+b-1$, put $k=A+b-1-r$. Removing the $P_j$ leaves a sequence of length
 $$
@@ -747,7 +759,7 @@ Apply Theorem~\ref{thm:prime-kernel-short-extraction-general}. Part (2) follows 
 
 By parts (3) and (4) of the preceding lemma, in proving the local alternative by induction on $b$ we may restrict ourselves to sequences of the following type.
 
-\begin{definition}\label{loc:def:reduced}\lean{Davenport.FrobeniusData.IsReduced}\leanok \uses{loc:def:alternative}
+\begin{definition}\label{loc:def:reduced}\lean{Davenport.FrobeniusData.IsReduced}\leanok \uses{bp:frobenius-structure}
 
 Let $A,b\ge1$. A sequence $S$ over $Q$ is said to be \emph{reduced for $(A,b)$} if $|S|=Aq+bM-1$, $S$ is $M$-short-free and more than $bM$ terms of $S$ lie outside $N$.
 \end{definition}
@@ -758,12 +770,12 @@ We call $q-|P|$ the \emph{saving} of a short product-one subsequence $P$. By par
 
 We say that an $N$-block is \emph{completed} if it is extended to a product-one sequence by adjoining further terms. We now show that sufficiently many normal terms allow us to complete $N$-blocks with the required total saving.
 
-\begin{proposition}\label{loc:prop:core}\lean{Davenport.FrobeniusData.hasDisjoint_short_of_isReduced}
+\begin{proposition}\label{loc:prop:core}\lean{Davenport.FrobeniusData.hasDisjoint_short_of_isReduced}\leanok 
 
 Let $M\ge4$, $c\in\{2,3\}$, $b\ge2$ and $A\ge b-1$. If a sequence $S=E\cdot R$ is reduced for $(A,b)$ and $|R|\ge(b-1)(q-1)$, then it satisfies \textup{(I$_{\mathsf s}$)}.
 \end{proposition}
 
-\begin{proof}\proves{loc:prop:core}\uses{thm:EGZ, loc:lem:moves, loc:pre:completion, loc:lem:multiplicity, lem:block-insertion, bp:cauchy-davenport, lem:prefix-sets}
+\begin{proof}\proves{loc:prop:core}\leanok \uses{bp:cauchy-davenport, thm:EGZ, lem:block-insertion, loc:pre:completion, loc:lem:multiplicity, loc:lem:moves}
 
 Put $v=(q-1)/2$. By Theorem~\ref{thm:EGZ}, we can partition $bM+1$ external terms into $b-1$ $N$-blocks of length $M$ and a remaining sequence $U$ of length $M+1$. Our aim is to obtain at most $A+b-1$ pairwise disjoint short product-one subsequences with total saving at least $(b-1)(q-M)$, so that we can apply Lemma~\ref{loc:lem:moves}(1). We first consider the non-minimal blocks individually and then the minimal blocks in pairs of distinct classes. In either case, starting with $j$ blocks ($j=1$ or $2$), we shall obtain at most $2j$ pairwise disjoint short product-one subsequences, using at most $j(q-1)$ normal terms and with total saving at least $j(q-M)$.
 
@@ -824,7 +836,7 @@ Let $M\ge4$, $c\in\{2,3\}$ and $A,b\ge1$, with $A\ge b-1$. If
 \end{equation}
 then $\mathrm{LA}_{\mathsf s}(A,b)$ holds.
 \end{corollary}
-\begin{proof}\proves{loc:thm:main}\uses{loc:lem:moves, loc:lem:fixed-points, loc:prop:core}
+\begin{proof}\proves{loc:thm:main}\leanok \uses{loc:lem:moves, loc:lem:fixed-points, loc:prop:core}
 
 We proceed by induction on $b$, the case $b=1$ being Lemma~\ref{loc:lem:moves}(2). Since $q>M+1$, we have
 $$
@@ -842,12 +854,12 @@ so Proposition~\ref{loc:prop:core} applies, a contradiction.
 
 \subsection{The case $q=M+1$}\label{loc:core:sec:cofactor-one}
 
-\begin{proposition}\label{loc:cor:cofactor-one}\lean{Davenport.FrobeniusData.LAs_of_cofactor_one}
+\begin{proposition}\label{loc:cor:cofactor-one}\lean{Davenport.FrobeniusData.LAs_of_cofactor_one}\leanok 
 
 Let $q=M+1$ be prime, $M\ge4$ and $A\ge M-2$. Then $\mathrm{LA}_{\mathsf s}(A,b)$ holds for every $b\ge1$.
 \end{proposition}
 
-\begin{proof}\proves{loc:cor:cofactor-one}\uses{loc:lem:moves, loc:lem:fixed-points, thm:prime-kernel-short-extraction-general, loc:pre:completion}
+\begin{proof}\proves{loc:cor:cofactor-one}\leanok \uses{loc:lem:moves, loc:lem:fixed-points, thm:prime-kernel-short-extraction-general, loc:pre:completion}
 
 We proceed by induction on $b$, where the case $b=1$ follows from Lemma~\ref{loc:lem:moves}(2). Suppose that $b\ge2$ and that a sequence $S=E\cdot R$ of length $Aq+bM-1$ satisfies neither \textup{(I$_{\mathsf s}$)} nor \textup{(II)}. By the induction hypothesis and Lemma~\ref{loc:lem:moves}(3),(4), $S$ is reduced. By Lemma~\ref{loc:lem:fixed-points}, we have
 $$
@@ -862,12 +874,12 @@ It remains to prove part (1) of Proposition~\ref{tr:prop:local-input}, that is, 
 
 Suppose first that $M=2$. Then $Q$ is a dihedral group of order $2q$. We shall complete disjoint pairs of reflections by constructing a tree whose vertices lie in $Q\setminus N$ and whose edges are labelled by terms of $R$.
 
-\begin{theorem}\label{loc:thm:dihedral}\lean{Davenport.FrobeniusData.LAs_of_two}\uses{loc:def:alternative}
+\begin{theorem}\label{loc:thm:dihedral}\lean{Davenport.FrobeniusData.LAs_of_two, Davenport.FrobeniusData.LAs_of_two_blocks}\leanok \uses{loc:def:alternative}
 
 Let $M=2$. Then $\mathrm{LA}_{\mathsf s}(A,b)$ holds for all $A,b\ge1$. Moreover, the $N$-blocks in \textup{(II)} may be chosen to be single terms of $N$ or pairs of reflections.
 \end{theorem}
 
-\begin{proof}\proves{loc:thm:dihedral}\uses{bp:frobenius-structure, bp:eq:cyclic-multiwise}
+\begin{proof}\proves{loc:thm:dihedral}\leanok \uses{bp:frobenius-structure}
 
 Let $S=E\cdot R$ be a sequence of length $Aq+2b-1$. Since every $N$-block contains a term of $N$ or a pair of reflections, the maximum number of pairwise disjoint $N$-blocks in $S$ is
 $$
@@ -910,12 +922,12 @@ Note that condition \textup{(II)} need not hold even for a reduced sequence: whe
 
 We are left with the case $(M,q)=(3,7)$, where the bounds on the number of external terms allow us to apply Corollary~\ref{loc:pre:completion} directly.
 
-\begin{theorem}\label{loc:thm:three}\lean{Davenport.FrobeniusData.LAs_of_three}
+\begin{theorem}\label{loc:thm:three}\lean{Davenport.FrobeniusData.LAs_of_three}\leanok 
 
 If $(M,q)=(3,7)$, then $\mathrm{LA}_{\mathsf s}(A,b)$ holds whenever $A\ge b\ge1$.
 \end{theorem}
 
-\begin{proof}\proves{loc:thm:three}\uses{loc:lem:moves, loc:lem:multiplicity, loc:lem:fixed-points, loc:pre:completion}
+\begin{proof}\proves{loc:thm:three}\leanok \uses{loc:lem:moves, loc:lem:multiplicity, loc:lem:fixed-points, loc:pre:completion}
 
 We proceed by induction on $b$, the case $b=1$ following from Lemma~\ref{loc:lem:moves}(2). Suppose that $b\ge2$ and that a sequence $S=E\cdot R$ of length $7A+3b-1$ satisfies neither \textup{(I$_{\mathsf s}$)} nor \textup{(II)}. By the induction hypothesis and Lemma~\ref{loc:lem:moves}(3),(4), $S$ is reduced. Let $s\ge t$ be the numbers of terms in the two non-zero classes. By Lemma~\ref{loc:lem:multiplicity}(1), we have $s,t\le8$, while Lemma~\ref{loc:lem:moves}(4) and Lemma~\ref{loc:lem:fixed-points} give $3b+1\le e=s+t\le14$.
 Forming $t$ pairs of opposite classes and then triples of the remaining class, we obtain at least
@@ -931,7 +943,7 @@ $$
 Hence, if $|R|\ge6$, there are at least $6(b-1)$ normal terms and we can complete $2b-2$ of these blocks. Otherwise $b=2$, $|R|=5$ and $e=14$, so one of the two classes contains at least seven terms. We can then complete two disjoint triples of this class using at most four normal terms. In both cases we obtain $2b-2\le A+b-1$ pairwise disjoint product-one subsequences of length at most five, with total saving at least $4(b-1)=(b-1)(q-M)$. Lemma~\ref{loc:lem:moves}(1) gives a contradiction.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{tr:prop:local-input}]\proves{tr:prop:local-input}\uses{loc:thm:dihedral, loc:thm:three, loc:cor:cofactor-one, loc:thm:main}
+\begin{proof}[Proof of Proposition~\ref{tr:prop:local-input}]\proves{tr:prop:local-input}\leanok \uses{loc:thm:dihedral, loc:thm:three, loc:cor:cofactor-one, loc:thm:main}
 
 Part (1) follows from Theorems~\ref{loc:thm:dihedral} and~\ref{loc:thm:three}, part (2) from Proposition~\ref{loc:cor:cofactor-one}, and part (3) from Corollary~\ref{loc:thm:main}.
 \end{proof}
@@ -941,7 +953,7 @@ Part (1) follows from Theorems~\ref{loc:thm:dihedral} and~\ref{loc:thm:three}, p
 We first consider the ordered Davenport constant $D_{\mathrm{ord}}(X)$ of a finite group $X$, namely the least positive integer $\ell$ such that, for every ordered sequence $g_1\cdots g_\ell$ over $X$, there are indices $i_1<\cdots<i_s$ with $s\ge1$ and $g_{i_1}\cdots g_{i_s}=1$. Clearly $\sd(X)+1\le D_{\mathrm{ord}}(X)$. The invariant goes back to Olson and White \cite{OlsonWhite}. Dimitrov \cite{Dimitrov} bounded it for finite $p$-groups by the Loewy length of the group algebra over $\mathbb F_p$. Godara, Joshi and Mazumdar computed it for a class of split metacyclic $p$-groups with $p$ odd \cite[Theorem~1.5(ii) and Corollary~1.6]{GodaraJoshiMazumdar} and for generalized dihedral groups \cite[Theorem~1.1]{GodaraJoshiMazumdarII}. For split metacyclic $p$-groups the formula for the small Davenport constant is already known \cite[Theorem~1.2]{BresciaMazumdar}. By considering a suitable filtration of the group algebra, we can determine both invariants for certain split extensions of abelian $p$-groups of arbitrary rank by cyclic groups.
 
 
-\begin{theorem}\label{pp:thm:ordinary}\lean{Davenport.orderedDavenport_eq_and_smallDavenport_eq, Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini, Davenport.exists_sublist_prod_eq_one_of_primary}\leanok \uses{bp:def:constants}
+\begin{theorem}\label{pp:thm:ordinary}\lean{Davenport.orderedDavenport_eq_and_smallDavenport_eq, Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini, Davenport.exists_sublist_prod_eq_one_of_primary, Davenport.orderedDavenport_eq_card_add_smallDavenport, Davenport.smallDavenport_one_of_primary, Davenport.exists_sublist_prod_eq_one_of_hom}\leanok \uses{bp:def:constants}
 
 Let $p$ be a prime, $r\mid p-1$ and $\alpha=p^a$, where $a\ge0$. Let
 $$
@@ -1039,12 +1051,12 @@ Since $\sd(X)+1\le D_{\mathrm{ord}}(X)$, the result follows.
 
 Notice that, in Theorem~\ref{pp:thm:ordinary}, the kernel of the action of $\langle x\rangle$ on $A/\Phi(A)$ is $\langle x^r\rangle$, and $x^r$ induces on $A$ an automorphism of $p$-power order. Hence the order of $x$ is of the form $r\alpha$, with $\alpha$ a power of $p$, if and only if the kernel of the action of $\langle x\rangle$ on $A$ is a $p$-group. We now apply the theorem to split metacyclic groups with a normal cyclic subgroup of prime-power order.
 
-\begin{theorem}\label{pp:thm:primary}\lean{Davenport.davenportFormula_of_primary}\leanok 
+\begin{theorem}\label{pp:thm:primary}\lean{Davenport.IsSplitMetacyclic.smallDavenport_eq_of_isPGroup, Davenport.IsSplitMetacyclic.exists_eq_orderOf_mul_pow, Davenport.davenportFormula_of_primary}\leanok \uses{loc:def:alternative}
 
 Let $G=G(m,p^b,\lambda)$, where $p$ is a prime and $b\ge1$. If $m\le p^b$ and $C_C(N)$ is a $p$-group, then $\sd_k(G)=kp^b+m-2$ for every $k\ge1$.
 \end{theorem}
 
-\begin{proof}\proves{pp:thm:primary}\uses{pre:lem:divisible, thm:one-faithful-prime, tr:prop:local-input, loc:int:transfer, pre:lem:colours, pp:thm:ordinary, bp:eq:intro-lower, bp:metacyclic-groups}
+\begin{proof}\proves{pp:thm:primary}\leanok \uses{bp:eq:intro-lower, thm:one-faithful-prime, pre:lem:divisible, pre:lem:colours, bp:metacyclic-groups, loc:int:transfer, tr:prop:local-input, bp:frobenius-structure, pp:thm:ordinary}
 
 Put $B=p^b$ and $r=\ord_p(\lambda)$. Since $C_C(N)$ is a $p$-group, we have $m=r\alpha$, where $\alpha$ is a power of $p$. If $r=1$, then $m\mid B$ and the result follows from Lemma~\ref{pre:lem:divisible}, while if $\alpha=1$, then $\ord_p(\lambda)=m$ and we can apply Theorem~\ref{thm:one-faithful-prime}. We may therefore assume that $r\ge2$ and $\alpha\ge p$. Since $r\alpha\le B$, we have $\alpha\mid B/p$.
 
@@ -1098,7 +1110,7 @@ By Theorem~\ref{pp:thm:primary}, it remains to consider the case where $n$ is no
 \end{equation}
 for every $j\ge1$ and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$.
 
-\begin{lemma}\label{cl:lem:centralizer}\lean{Davenport.div_orderOf_lt_div}\leanok 
+\begin{lemma}\label{cl:lem:centralizer}\lean{Davenport.div_orderOf_lt_div, Davenport.smallDavenport_coordSubgroup, Davenport.smallDavenport_quotient_zpowers}\leanok 
 
 Suppose that $n$ is not a prime power and that \eqref{eq:inductive-hypothesis} holds. Let $p$ be a prime divisor of $n$ such that $d=\ord_p(\lambda)>1$, and put $A=n/p$ and $b=m/d$. Let $L=C_G(N/N^p)$, $D=C\cap L$ and $W=N^pD$. Then $b<A$ and, for every $j\ge1$, we have
 $$
@@ -1110,7 +1122,7 @@ $$
 $$
 \end{lemma}
 
-\begin{proof}\proves{cl:lem:centralizer}\uses{tr:lem:normal, bp:metacyclic-groups}
+\begin{proof}\proves{cl:lem:centralizer}\leanok \uses{bp:metacyclic-groups, tr:lem:normal, bp:eq:inductive-hypothesis}
 
 Notice first that $L=C_G(U_p)=ND$ and that $|D|=b$. The formula for $W$ follows from Lemma~\ref{tr:lem:normal}, while that for $L$ follows directly from \eqref{eq:inductive-hypothesis}, since $D$ acts faithfully on $N$.
 
@@ -1147,7 +1159,7 @@ We next show that, if $p\ge4d+1$, we can construct a short product-one subsequen
 Suppose that $n$ is not a prime power and that \eqref{eq:inductive-hypothesis} holds. Let $p$ be the least prime divisor of $n$ and suppose that $d=\ord_p(\lambda)>1$. If $p\ge4d+1$, then $\sd_k(G)=kn+m-2$ for every $k\ge1$.
 \end{proposition}
 
-\begin{proof}\proves{cl:lem:large-cofactor}\uses{cl:lem:centralizer, pre:lem:colours, lem:block-insertion, bp:eq:cyclic-multiwise, bp:eq:inductive-hypothesis}
+\begin{proof}\proves{cl:lem:large-cofactor}\leanok \uses{bp:eq:intro-lower, lem:block-insertion, pre:lem:colours, bp:metacyclic-groups, bp:frobenius-structure, bp:eq:inductive-hypothesis, cl:lem:centralizer}
 
 Put $A=n/p$, $b=m/d$, $L=C_G(N/N^p)$, $D=C\cap L$ and $W=N^pD$. Moreover, let $Z=U_p$, $J=L/Z$, $t=(p-1)/2$ and $h=tA+b-1$. By Lemma~\ref{cl:lem:centralizer}, we have $b<A$. Notice also that $t\ge2d$ and that $A>p$, since $p$ is the least prime divisor of $n$ and $n$ is not a prime power.
 
@@ -1215,9 +1227,9 @@ By Lemma~\ref{lem:block-insertion}(2), we can complete $T$ with some of the bloc
 
 We are now in a position to complete the proof of our main theorem.
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]\proves{thm:main}\uses{bp:eq:intro-lower, bp:eq:cyclic-multiwise, lem:inductive-short-packing, pp:thm:primary, tr:prop:transfer, cl:lem:centralizer, cl:lem:large-cofactor, tr:prop:local-input}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]\proves{thm:main}\leanok \uses{bp:eq:intro-lower, bp:eq:cyclic-multiwise, lem:inductive-short-packing, bp:metacyclic-groups, tr:prop:transfer, tr:prop:local-input, pp:thm:primary, cl:lem:centralizer, cl:lem:large-cofactor}
 
-The lower bound follows from \eqref{eq:intro-lower}. For the upper bound, we proceed by induction on $mn$, proving \eqref{eq:bass} for all $k\ge1$ simultaneously. If $m=1$, the group is cyclic and we are done, and if $n$ is a prime power, the result follows from Theorem~\ref{pp:thm:primary}. We may therefore assume that $m>1$ and that $n$ is not a power of a prime. Thus we may assume that \eqref{eq:inductive-hypothesis} holds.
+The lower bound follows from \eqref{eq:intro-lower}. For the upper bound, we proceed by induction on $mn$, proving ($\diamond$) for all $k\ge1$ simultaneously. If $m=1$, the group is cyclic and we are done, and if $n$ is a prime power, the result follows from Theorem~\ref{pp:thm:primary}. We may therefore assume that $m>1$ and that $n$ is not a power of a prime. Thus we may assume that \eqref{eq:inductive-hypothesis} holds.
 
 Let $p$ be the least prime divisor of $n$ and put $d=\ord_p(\lambda)$. Suppose first that $d=1$. If $p\mid m$, Proposition~\ref{tr:prop:transfer}(1) applies. Otherwise, since the kernel of the natural homomorphism from $\Aut(N_p)$ onto $\Aut(N_p/\Phi(N_p))$ is a $p$-group, where $N_p$ is the Sylow $p$-subgroup of $N$, we have that $C$ centralizes $N_p$, so that $C$ acts faithfully on $N/U_p$. By induction and Lemma~\ref{lem:inductive-short-packing}(3), we have
 $$
@@ -1248,12 +1260,12 @@ Thus part (3) of Proposition~\ref{tr:prop:local-input} applies, completing the p
 
 Although the faithfulness hypothesis in Bass' conjecture cannot be dropped in general (see for instance \cite{AvelarBrocheroRibas}), Theorem~\ref{thm:main} allows us to replace it by suitable conditions on the centralizer $C_C(N)$. For a prime $p$ and a positive integer $t$, we denote by $v_p(t)$ the exponent of $p$ in the prime factorization of $t$.
 
-\begin{proposition}\label{app:prop:nonfaithful}
+\begin{proposition}\label{app:prop:nonfaithful}\lean{Davenport.bass_multiwise_nonfaithful, Davenport.IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful, Davenport.davenportFormula_of_nonfaithful}\leanok 
 
 Let $G=G(m,n,\lambda)$ and put $K=C_C(N)$. Suppose that, for every prime divisor $p$ of $|K|$, we have $v_p(m)\le v_p(n)$ and $\lambda\equiv1\pmod p$. Then $\sd_k(G)=kn+m-2$ for every $k\ge1$.
 \end{proposition}
 
-\begin{proof}\proves{app:prop:nonfaithful}\uses{thm:main}
+\begin{proof}\proves{app:prop:nonfaithful}\leanok \uses{thm:main, lem:inductive-short-packing, pre:lem:ranktwo, bp:eq:intro-lower, bp:metacyclic-groups}
 
 Let $M$ be the product of the orders of the Sylow subgroups of $C$ corresponding to the prime divisors of $|K|$. By hypothesis, $M\mid n$ and, for every prime divisor $p$ of $M$, the action of $C$ on $N/N^p$ is trivial. Write $M=p_1\cdots p_r$, where the $p_i$ are primes, not necessarily distinct, and put $M_0=1$ and $M_i=p_1\cdots p_i$ for $1\le i\le r$. Setting $G_i=N^{M_i}C^{M_i}$, we obtain a characteristic series
 $$
@@ -1268,9 +1280,9 @@ $$
 Applying Lemma~\ref{lem:inductive-short-packing}(3) and Lemma~\ref{pre:lem:ranktwo} at each step of the above series, we get $\sd_k(G)\le kn+m-2$. The reverse inequality follows from \eqref{eq:intro-lower}.
 \end{proof}
 
-When $n$ is a prime power, the results of Section~\ref{sec:primary} allow us to characterize the actions for which \eqref{eq:bass} holds.
+When $n$ is a prime power, the results of Section~\ref{sec:primary} allow us to characterize the actions for which ($\diamond$) holds.
 
-\begin{corollary}\label{app:cor:primary-nonfaithful}
+\begin{corollary}\label{app:cor:primary-nonfaithful}\lean{Davenport.bass_multiwise_prime_pow_iff, Davenport.IsSplitMetacyclic.forall_smallDavenport_eq_iff_of_prime_pow, Davenport.IsSplitMetacyclic.orderedDavenport_eq_of_isPGroup}\leanok \uses{bp:def:constants}
 
 Let $G=G(m,p^b,\lambda)$, where $p$ is a prime and $b\ge1$. Then the following conditions are equivalent:
 \begin{enumerate}
@@ -1280,7 +1292,7 @@ Let $G=G(m,p^b,\lambda)$, where $p$ is a prime and $b\ge1$. Then the following c
 Moreover, if these conditions are satisfied, then $D_{\mathrm{ord}}(G)=p^b+m-1$.
 \end{corollary}
 
-\begin{proof}\proves{app:cor:primary-nonfaithful}\uses{app:prop:nonfaithful}
+\begin{proof}\proves{app:cor:primary-nonfaithful}\leanok \uses{bp:eq:intro-lower, bp:metacyclic-groups, pp:thm:ordinary, pp:thm:primary}
 
 Put $B=p^b$ and suppose first that (1) holds. The sequence $x^{[km-1]}y^{[B-1]}$ shows that $\sd_k(G)\ge km+B-2$ for every $k\ge1$, so that $m\le B$ (take $k=2$). If, for a contradiction, $C_C(N)$ contains a subgroup $H$ of prime order $q\ne p$, then $NH$ is a normal cyclic subgroup of order $qB$ and $G/NH$ is cyclic of order $m/q$. Taking $qB-1$ copies of a generator of $NH$ and $m/q-1$ copies of an element generating $G/NH$ modulo $NH$, we get
 $$
@@ -1293,7 +1305,7 @@ Conversely, if (2) holds, then (1) follows from Theorem~\ref{pp:thm:primary}, wh
 
 Another consequence of Proposition~\ref{app:prop:nonfaithful} is that we can determine the multiwise Davenport constants of all central quotients of split metacyclic groups with faithful action.
 
-\begin{corollary}\label{app:cor:central-quotients}
+\begin{corollary}\label{app:cor:central-quotients}\lean{Davenport.bass_multiwise_quotient_center, Davenport.bass_multiwise_quotient_center_internal}\leanok 
 
 Let $G=G(m,n,\lambda)=NC$, where $C$ acts faithfully on $N$, and let $Z$ be a subgroup of $Z(G)$. Then
 $$
@@ -1302,7 +1314,7 @@ $$
 for every $k\ge1$.
 \end{corollary}
 
-\begin{proof}\proves{app:cor:central-quotients}\uses{app:prop:nonfaithful}
+\begin{proof}\proves{app:cor:central-quotients}\leanok \uses{app:prop:nonfaithful, bp:metacyclic-groups}
 
 By faithfulness, $Z(G)\le N$, so that $G/Z$ is split metacyclic, with normal cyclic subgroup $N/Z$ of order $n'=n/|Z|$ and complement $CZ/Z\simeq C$. Put $K=C_C(N/Z)$ and let $p$ be a prime divisor of $|K|$. Let $H$ be the subgroup of order $p$ of $K$.
 
@@ -1311,7 +1323,7 @@ For every prime divisor $q$ of $n$, denote by $N_q$ the Sylow $q$-subgroup of $N
 
 Geroldinger, Grynkiewicz and Schmid \cite{GeroldingerGrynkiewiczSchmid} determined $\ssh_{r\mathbb N}(G)$ for all finite abelian groups of rank at most two. The study of these constants was extended to non-abelian groups by Zhao and Zhong \cite{ZhaoZhongCongruence}, who dealt mainly with dihedral groups and metacyclic groups of order the product of two primes. We obtain the following multiwise extension.
 
-\begin{corollary}\label{cor:congruence}
+\begin{corollary}\label{cor:congruence}\lean{Davenport.isLeast_dvd_card_of_faithful, Davenport.sInv_dvd_card_of_faithful, Davenport.isLeast_dvd_card_of_coprime}\leanok 
 
 Let $G=G(m,n,\lambda)=NC$, where $C$ acts faithfully on $N$, let $r$ be a positive integer and put $h=\gcd(n,r)$ and $\ell=\operatorname{lcm}(n,r)$. If $\gcd(m,h)=1$ and $\lambda\equiv1\pmod h$, then, for every $k\ge1$, the least length of a sequence over $G$ which guarantees $k$ pairwise disjoint non-empty product-one subsequences, each of length divisible by $r$, is $k\ell+mh-1$. In particular,
 $$
@@ -1319,7 +1331,7 @@ $$
 $$
 \end{corollary}
 
-\begin{proof}\proves{cor:congruence}\uses{thm:main}
+\begin{proof}\proves{cor:congruence}\leanok \uses{thm:main, lem:inductive-short-packing, bp:metacyclic-groups, app:prop:nonsplit}
 
 Put $X=G\times C_r$ and let $z$ generate $C_r$. If $p$ is a prime divisor of $h$, then $p\nmid m$ and $\lambda\equiv1\pmod p$, so $C$ centralizes the Sylow $p$-subgroup of $N$. It follows that $C$ acts faithfully on $N^h$. Put $H=N^hC\times\langle z^h\rangle$. Since $n/h$ and $r/h$ are coprime, $H=C\ltimes(N^h\times\langle z^h\rangle)$ is a split metacyclic group in which $C$, of order $m$, acts faithfully on a normal cyclic subgroup of order $\ell/h$. Hence, by Theorem~\ref{thm:main}, we have
 $$
@@ -1346,12 +1358,12 @@ In particular, when $\gcd(n,r)=1$, the hypotheses of Corollary~\ref{cor:congruen
 
 Recall that $\eta(G)=\ssh_{\le\exp(G)}(G)$, where $\exp(G)$ is the exponent of $G$. In \cite{BresciaMazumdar} this invariant was computed for the Frobenius case. We obtain the following more general result.
 
-\begin{corollary}\label{cor:eta}
+\begin{corollary}\label{cor:eta}\lean{Davenport.short_constants_exponent, Davenport.IsSplitMetacyclic.isLeast_length_short_exponent, Davenport.IsSplitMetacyclic.sLE_exponent_eq}\leanok \uses{bp:def:constants}
 
 Let $G=G(m,n,\lambda)$ and suppose that, for every prime divisor $p$ of $|C_C(N)|$, we have $v_p(m)\le v_p(n)$ and $\lambda\equiv1\pmod p$. If $m\nmid n$ or $\ord_q(\lambda)=m$ for some prime divisor $q$ of $n$, then, for every $k\ge1$, the least length of a sequence over $G$ which guarantees $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $\exp(G)$, is $kn+m-1$. In particular, $\eta(G)=n+m-1$.
 \end{corollary}
 
-\begin{proof}\proves{cor:eta}\uses{thm:one-faithful-prime}
+\begin{proof}\proves{cor:eta}\leanok \uses{thm:one-faithful-prime, bp:metacyclic-groups, app:prop:nonfaithful}
 
 By Proposition~\ref{app:prop:nonfaithful}, we have $\sd_k(G)=kn+m-2$, which gives the lower bound. On the other hand, the sequence $x^{[km-1]}y^{[n-1]}$ shows that $\sd_k(G)\ge km+n-2$ for every $k\ge1$, so that $m\le n$ (take $k=2$).
 
@@ -1376,14 +1388,14 @@ for every prime $p\ge5$.
 
 Several product-one invariants of metacyclic groups with a cyclic subgroup of index two have been determined (see for instance \cite{BabuEtAl,OhRibasZhaoZhong,RibasNonsplit,YangZhangFeng}). The argument used in Lemma~\ref{pre:lem:divisible} also applies to metacyclic groups which need not be split.
 
-\begin{proposition}\label{app:prop:nonsplit}
+\begin{proposition}\label{app:prop:nonsplit}\lean{Davenport.smallDavenport_of_nonsplit, Davenport.sLE_le_of_nonsplit, Davenport.smallDavenport_of_natCard_eq_exponent, Davenport.nonsplit_hypotheses_of_natCard_eq_exponent}\leanok 
 
 Let $G$ be a finite metacyclic group with a normal cyclic subgroup $N$ of order $n$ such that $G/N$ is cyclic of order $m$. Suppose that $m\mid n$ and that there is an element $x$ of $G$ such that $G=N\langle x\rangle$ and $x^m\in N^m$. Then, for every $k\ge1$,
 $$
 \sd_k(G)=kn+m-2\qquad\text{and}\qquad \ssh_{\le n}(G)\le n+2m-2.$$
 \end{proposition}
 
-\begin{proof}\proves{app:prop:nonsplit}\uses{thm:main}
+\begin{proof}\proves{app:prop:nonsplit}\leanok \uses{bp:eq:intro-lower, bp:eq:cyclic-multiwise, lem:inductive-short-packing, pre:lem:ranktwo}
 
 Let $y$ generate $N$. We proceed by induction on $m$. The case $m=1$ is clear. Let $p$ be the least prime divisor of $m$. Since the order of the automorphism induced by $x$ on $N$ divides $m$, it follows that $x$ acts trivially on $N/N^p$. Moreover, $x^m\in N^m\le N^p$. Hence the natural map from $G$ onto $C_p^2$ sending $x$ and $y$ to two independent generators has kernel $H=\langle x^p,y^p\rangle$.
 
@@ -1419,7 +1431,7 @@ for every $k\ge1$.
 
 For a finite $p$-group $G$, denote by $L(G)$ the Loewy length of $\mathbb F_p[G]$, namely the least positive integer $\ell$ such that the $\ell$-th power of its Jacobson radical is zero. Dimitrov \cite{Dimitrov} proved that $D_{\mathrm{ord}}(G)\le L(G)$ and conjectured that equality holds for every finite $p$-group. This conjecture has been verified for several classes of $p$-groups (see \cite{GodaraJoshiMazumdar,GodaraJoshiMazumdarII}). The filtration constructed in the proof of Theorem~\ref{pp:thm:ordinary} allows us to verify it for the following class of groups.
 
-\begin{corollary}\label{app:cor:dimitrov}
+\begin{corollary}\label{app:cor:dimitrov}\lean{Davenport.loewyLength, Davenport.orderedDavenport_le_loewyLength, Davenport.orderedDavenport_eq_loewyLength}\leanok 
 
 Let $G$ be a finite $p$-group which is the semidirect product of an abelian normal subgroup $A$ by a cyclic subgroup $C$. If $C$ acts trivially on $A/\Phi(A)$, then
 $$
@@ -1427,7 +1439,7 @@ D_{\mathrm{ord}}(G)=\sd(G)+1=L(G).
 $$
 \end{corollary}
 
-\begin{proof}\proves{app:cor:dimitrov}\uses{app:prop:nonsplit}
+\begin{proof}\proves{app:cor:dimitrov}\leanok \uses{pp:thm:ordinary, bp:eq:scalar-filtration}
 
 We may assume that $A\ne1$, for otherwise $G$ is cyclic. Let $m=|C|$ and use the notation of the proof of Theorem~\ref{pp:thm:ordinary}, with $\xi=1$. By \eqref{eq:scalar-filtration}, we have $V_t(1-g)\subseteq V_{t+1}$ for every $g\in G$. Since the Jacobson radical $J$ of $\mathbb F_p[G]$ coincides with its augmentation ideal, we have $V_tJ\subseteq V_{t+1}$ and hence $J^t\subseteq V_t$ for every $t\ge0$. In particular, $J^{m+\delta}=0$, so that $L(G)\le m+\delta$. On the other hand, by Theorem~\ref{pp:thm:ordinary} and the result of Dimitrov quoted above, we have
 $$
@@ -1569,7 +1581,7 @@ Q.~Zhong, On the inverse problem of the $k$-th Davenport constants for groups of
 \section{Definitions, structural facts and external results}
 This section collects the nodes of the dependency graph which in the paper are not labelled environments: definitions given in the text, displayed formulas and theorems quoted from the literature. The preceding sections are the text of the paper, with the same numbers.
 
-\begin{definition}[Sequences, product sets, disjoint subsequences]\label{bp:def:sequences}\lean{Davenport.prodSet, Davenport.IsProductOne, Davenport.HasDisjoint}\leanok 
+\begin{definition}[Sequences, product sets, disjoint subsequences]\label{bp:def:sequences}\lean{Davenport.prodSet, Davenport.IsProductOne, Davenport.HasDisjoint, Davenport.hasDisjoint_iff_indexed}\leanok 
 A sequence over a group $G$ is a finite sequence of elements of $G$, taken up to the order of its terms. For a sequence $S$, $\pi(S)$ is the set of the products of the terms of $S$ in all possible orders. A sequence is \emph{product-one} if it is non-empty and $1\in\pi(S)$. Two subsequences are \emph{disjoint} if they consist of different occurrences of the terms of $S$.
 \end{definition}
 
@@ -1580,14 +1592,14 @@ For $k\ge1$, $\sd_k(G)$ is the largest length of a sequence over the finite grou
 \begin{lemma}[Lower bound]\label{bp:eq:intro-lower}\lean{Davenport.smallDavenport_add_smallDavenport_quotient_le, Davenport.IsSplitMetacyclic.le_smallDavenport}\leanok \uses{bp:def:constants}
 If $A$ is a normal subgroup of the finite group $G$, then $\sd_k(A)+\sd(G/A)\le\sd_k(G)$. In particular, $\sd_k(C_m\ltimes C_n)\ge kn+m-2$, for every action.
 \end{lemma}
-\begin{proof}\uses{bp:eq:cyclic-multiwise, bp:metacyclic-groups}
+\begin{proof}\leanok \uses{bp:eq:cyclic-multiwise, bp:metacyclic-groups}
 See the text of the paper.
 \end{proof}
 
-\begin{lemma}[The groups]\label{bp:metacyclic-groups}\lean{Davenport.MetacyclicGroup, Davenport.IsSplitMetacyclic, Davenport.card_metacyclicGroup, Davenport.IsSplitMetacyclic.nonempty_mulEquiv, Davenport.IsSplitMetacyclic.coordSubgroup_type, Davenport.IsSplitMetacyclic.normal_coordSubgroup, Davenport.IsSplitMetacyclic.quotient_type, Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient}\leanok 
-Let $\lambda^m\equiv1\pmod n$. The group $G(m,n,\lambda)=\langle x,y\mid x^m=y^n=1,\ y^x=y^\lambda\rangle$ has order $mn$. For $t\mid m$ and $s\mid n$, the subgroup $\langle x^t,y^s\rangle$ is isomorphic to $G(m/t,n/s,\lambda^t)$; it is normal if and only if $s\mid\lambda^t-1$, and then the quotient is isomorphic to $G(t,s,\lambda)$.
+\begin{lemma}[The groups]\label{bp:metacyclic-groups}\lean{Davenport.MetacyclicGroup, Davenport.IsSplitMetacyclic, Davenport.card_metacyclicGroup, Davenport.isSplitMetacyclic_metacyclicGroup, Davenport.IsSplitMetacyclic.nonempty_mulEquiv, Davenport.IsSplitMetacyclic.coordSubgroup_type, Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff, Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le, Davenport.IsSplitMetacyclic.quotient_type, Davenport.IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff, Davenport.IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup}\leanok 
+Let $\lambda^m\equiv1\pmod n$. The group $G(m,n,\lambda)=\langle x,y\mid x^m=y^n=1,\ y^x=y^\lambda\rangle$ has order $mn$. For $t\mid m$ and $s\mid n$, the subgroup $\langle x^t,y^s\rangle$ is isomorphic to $G(m/t,n/s,\lambda^t)$; it is normal if and only if $s\mid\lambda^t-1$, that is if and only if $[N,\langle x^t\rangle]\le N^s$, where $N=\langle y\rangle$, and then the quotient is isomorphic to $G(t,s,\lambda)$. For a prime $p\mid n$ the centralizer of $N/N^p$ in $G$ is $L_p=\langle x^d,y\rangle=N(\langle x\rangle\cap L_p)$, where $d=\operatorname{ord}_p(\lambda)$.
 \end{lemma}
-\begin{proof}
+\begin{proof}\leanok 
 See the text of the paper.
 \end{proof}
 
@@ -1598,7 +1610,7 @@ For the cyclic group $C_n$ we have $\sd_k(C_n)=kn-1$ for every $k\ge1$, and $\ss
 See the text of the paper.
 \end{proof}
 
-\begin{theorem}[Cauchy–Davenport, t sets]\label{bp:cauchy-davenport}\lean{Davenport.min_card_le_card_prod, Davenport.min_card_le_card_sum}\leanok 
+\begin{theorem}[Cauchy–Davenport, t sets]\label{bp:cauchy-davenport}\lean{Davenport.min_card_le_card_prod, Davenport.min_card_le_card_sum, cauchy_davenport_minOrder_mul}\leanok 
 If $A_1,\ldots,A_t$ are non-empty subsets of a group of prime order $p$, then $|A_1\cdots A_t|\ge\min\{p,\sum|A_i|-t+1\}$.
 \end{theorem}
 \begin{proof}\leanok 
@@ -1612,30 +1624,44 @@ Let $T$ be a sequence over a finite abelian group $A$, let $1\le\ell\le|T|$, let
 google-deepmind/formal-papers (vendored).
 \end{proof}
 
-\begin{lemma}[The groups C_M ⋉ C_q]\label{bp:frobenius-structure}\lean{Davenport.FrobeniusData, Davenport.FrobeniusData.natCard_eq, Davenport.FrobeniusData.dvd_sub_one, Davenport.FrobeniusData.commutator_le_N, Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl, Davenport.FrobeniusData.exists_colouring}\leanok 
-Let $q$ be a prime and let $Q=C_M\ltimes C_q$ with faithful action, $M\mid q-1$. Then the normal subgroup $N$ of order $q$ contains the centralizers of its non-identity elements, the set $Q\setminus N$ is partitioned by the non-identity elements of the $q$ conjugates of $C_M$, and each element of $Q\setminus N$ has the same order as its image in $Q/N$.
+\begin{lemma}[The groups C_M ⋉ C_q]\label{bp:frobenius-structure}\lean{Davenport.FrobeniusData, Davenport.nonempty_frobeniusData_iff, Davenport.FrobeniusData.nonempty_mulEquiv, Davenport.FrobeniusData.natCard_eq, Davenport.FrobeniusData.dvd_sub_one, Davenport.FrobeniusData.commutator_le_N, Davenport.FrobeniusData.exists_isComplement', Davenport.FrobeniusData.existsUnique_mem_conj_smul, Davenport.FrobeniusData.conj_smul_eq_centralizer, Davenport.FrobeniusData.centralizer_eq_N, Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl, Davenport.FrobeniusData.exists_colouring, Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient}\leanok 
+Let $q$ be a prime, let $M\ge2$ and let $Q=C_M\ltimes C_q$ with faithful action, so that $M\mid q-1$; the group $Q$ is determined by $q$ and $M$ up to isomorphism. Let $N$ be the normal subgroup of order $q$ and let $C$ be a complement of $N$. Then $C_Q(h)=N$ for every $1\ne h\in N$. Every element $g\in Q\setminus N$ belongs to a unique conjugate of $C$, which is also its centralizer, and has the same order as its image in $Q/N$. The $q$ conjugates of $C$ cover $Q\setminus N$. If $p\mid n$ is a prime and $d=\operatorname{ord}_p(\lambda)\ge2$, then the quotient of $G(m,n,\lambda)$ by $\langle x^d,y^p\rangle$ is such a group $C_d\ltimes C_p$, and its subgroup of order $p$ is the image of $\langle x^d,y\rangle$.
 \end{lemma}
-\begin{proof}
+\begin{proof}\leanok \uses{bp:metacyclic-groups}
 See the text of the paper.
 \end{proof}
 
-\begin{lemma}[Weights of insertions and partial sums]\label{bp:eq:insertion-partial-sums}\lean{Davenport.FrobeniusData.ncard_inv_Omega_mul_Omega, Davenport.FrobeniusData.exists_isProductOne_of_insertionConfiguration}\leanok 
-Let $Z$ and $W$ be ordered $N$-blocks over $Q$. Then $|\Omega(Z)^{-1}\Omega(W)|=|\mathcal P(W)-\mathcal P(Z)|$, where $\mathcal P$ denotes the set of the proper partial sums of the sequence of the classes modulo $N$.
+\begin{lemma}[Weights of insertions and partial sums]\label{bp:eq:insertion-partial-sums}\lean{Davenport.FrobeniusData.ncard_inv_Omega_mul_Omega, Davenport.FrobeniusData.exists_isProductOne_of_insertionConfiguration}\leanok \uses{def:insertion-configuration}
+Let $Z$ and $W$ be ordered sequences over $Q$. Then $|\Omega(W)\Omega(Z)^{-1}|=|\mathcal P(W)-\mathcal P(Z)|$, where $\mathcal P$ denotes the set of the proper partial sums of the sequence of the classes modulo $N$.
 \end{lemma}
-\begin{proof}\uses{lem:block-insertion, bp:frobenius-structure}
+\begin{proof}\leanok \uses{lem:block-insertion, bp:frobenius-structure}
 See the text of the paper.
 \end{proof}
 
-\begin{lemma}[Weighted filtration of the group algebra]\label{bp:eq:scalar-filtration}\lean{Davenport.exists_sublist_prod_eq_one_of_filtration, Davenport.ActsAsScalar.mul_one_sub_single_mem}\leanok 
-Let $V_t=\sum_jP_j(x)I^{\max(t-j,0)}$, where $I$ is generated by the augmentation ideal of $\mathbb F_p[A]$. Then $V_t(1-g)\subseteq V_{t+1}$ after rescaling each term $g$ by the appropriate power of $\xi$, and $V_{m+\delta}=0$.
+\begin{lemma}[Weighted filtration of the group algebra]\label{bp:eq:scalar-filtration}\lean{Davenport.groupFiltration, Davenport.mul_one_sub_single_mem_groupFiltration, Davenport.groupFiltration_eq_bot, Davenport.exists_sublist_prod_eq_one_of_filtration, Davenport.one_mem_mixedFiltration}\leanok 
+Let $V_t=\sum_{i+j\ge t}P_j(x)I^i$, where $I$ is the augmentation ideal of $\mathbb F_p[A]$ and $P_j(Z)=\prod_{h<j}(Z-\xi^h)$. Then $V_t(1-\xi^{-tu}g)\subseteq V_{t+1}$ for every $g=x^uv$ with $v\in A$. Moreover $1\in V_0$ and $V_{m+\delta}=0$, where $m$ is the order of $x$ and $\delta=\sum_\nu(p^{b_\nu}-1)$.
 \end{lemma}
 \begin{proof}\leanok 
 See the text of the paper.
 \end{proof}
 
-\begin{lemma}[Inductive hypothesis]\label{bp:eq:inductive-hypothesis}\lean{Davenport.DavenportFormula, Davenport.InductiveHypothesis}\leanok 
+\begin{lemma}[Inductive hypothesis]\label{bp:eq:inductive-hypothesis}\lean{Davenport.DavenportFormula, Davenport.InductiveHypothesis}\leanok \uses{bp:def:constants}
 The formula $\sd_j(G(m',n',\lambda'))=jn'+m'-2$ holds for every $j\ge1$ and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$.
 \end{lemma}
-\begin{proof}\leanok 
+\begin{proof}\leanok \uses{bp:metacyclic-groups}
+See the text of the paper.
+\end{proof}
+
+\begin{lemma}[Remarks of the introduction]\label{bp:introduction-remarks}\lean{Davenport.IsSplitMetacyclic.faithful_iff, Davenport.IsSplitMetacyclic.fInv_eq_iff, Davenport.nonempty_metacyclicGroup_six_fourteen_mulEquiv, Davenport.center_metacyclicGroup_six_fourteen_ne_bot, Davenport.fInv_metacyclicGroup_six_fourteen, Davenport.smallDavenport_metacyclicGroup_six_fourteen}\leanok 
+Let $G=G(m,n,\lambda)$, with $N=\langle y\rangle$ and $C=\langle x\rangle$. The action of $C$ on $N$ is faithful if and only if $\operatorname{ord}_n(\lambda)=m$. In this case $f(G)=n$ if and only if, for every $k\ge1$, every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint product-one subsequences of length at most $n$. The group $G(6,14,3)\simeq C_2\times\Hol(C_7)$ is not a Frobenius group; it has $f(G)=14$ and $\sd_k(G)=14k+4$ for every $k\ge1$.
+\end{lemma}
+\begin{proof}\leanok \uses{bp:eq:intro-lower, thm:main, thm:one-faithful-prime, cor:short-constants, prop:kernel-reduction, bp:metacyclic-groups}
+See the text of the paper.
+\end{proof}
+
+\begin{lemma}[The invariant e(G) and the holomorph of a group of prime order]\label{bp:holomorph}\lean{Davenport.eInv, Davenport.isGreatest_eInv, Davenport.fInv_le_eInv, Davenport.eInv_le, Davenport.fInv_holomorph, Davenport.smallDavenport_holomorph, Davenport.fInv_lt_eInv_lt_holomorph}\leanok 
+For a finite group $G$ let $e(G)$ be the largest length of a product-one sequence containing no proper non-empty product-one subsequence. Then $f(G)\le e(G)\le\sd(G)+1$. If $G=\Hol(C_p)$, where $p$ is a prime, then $f(G)=p$ and $\sd_k(G)=kp+p-3$ for every $k\ge1$; if moreover $p\ge5$, then $f(G)<e(G)<\sd(G)+1$.
+\end{lemma}
+\begin{proof}\leanok \uses{bp:introduction-remarks, thm:main, cor:short-constants, bp:metacyclic-groups, bp:frobenius-structure}
 See the text of the paper.
 \end{proof}

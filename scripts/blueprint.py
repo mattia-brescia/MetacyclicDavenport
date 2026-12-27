@@ -45,6 +45,9 @@ def notes(label, proof):
 body = paper[paper.index("\\section{Introduction}"):paper.index("\\end{document}")]
 body = re.sub(r"\\texorpdfstring\{((?:[^{}]|\{[^{}]*\})*)\}\{[^{}]*\}", r"\1", body)
 body = body.replace("\\subseq", "\\mathrel{\\mid}")
+# The formula with a symbol instead of a number must not take a number.
+body = re.sub(r"\\begin\{equation\}\\tag\{\$\\diamond\$\}\\label\{eq:bass\}(.*?)\\end\{equation\}",
+              r"\\[\1\\tag{$\\diamond$}\\]", body, flags=re.S).replace("\\eqref{eq:bass}", "($\\diamond$)")
 
 out, last, pos = [], None, 0
 pattern = re.compile(r"\\begin\{(%s)\}(\[[^\n]*?\])?\\label\{([^}]*)\}|"
@@ -61,6 +64,16 @@ for m in pattern.finditer(body):
         if target in nodes:
             out.append("\\proves{" + target + "}" + notes(target, True) + "\n")
 out.append(body[pos:])
+text = "".join(out)
+
+# The statements which the paper quotes without a proof: the graph needs a proof to show their state.
+for label in sorted(inside & set(nodes)):
+    if nodes[label]["kind"] == "definition" or f"\\proves{{{label}}}" in text:
+        continue
+    end = re.compile(r"\\end\{(?:%s)\}\n" % ENVS).search(text, text.index(f"\\label{{{label}}}")).end()
+    note = nodes[label].get("source") or "The paper quotes this result; it is proved in the library"
+    text = (text[:end] + f"\\begin{{proof}}\\proves{{{label}}}{notes(label, True)}\n{note}.\n\\end{{proof}}\n"
+            + text[end:])
 
 pre = ["\\section{Definitions, structural facts and external results}\n",
        "This section collects the nodes of the dependency graph which in the paper are not labelled ",
@@ -79,6 +92,6 @@ for label, n in nodes.items():
         pre.append(f"\\begin{{proof}}{notes(label, True)}\n"
                    + (f"{src}." if src else "See the text of the paper.") + "\n\\end{proof}\n")
 # The additional section goes last, so that the numbers are those of the paper.
-(ROOT / "blueprint/src/content.tex").write_text("".join(out) + "\n" + "".join(pre))
+(ROOT / "blueprint/src/content.tex").write_text(text + "\n" + "".join(pre))
 print(f"{len(inside & set(nodes))} statements of the paper and "
       f"{sum(1 for x in nodes if x not in inside)} other nodes")

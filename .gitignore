@@ -6,7 +6,7 @@
 /blueprint/print/
 /blueprint/src/web.paux
 __pycache__/
-/.tools/
+/.tools
 /.claude/settings.local.json
 /Audit/tmp*.lean
 /blueprint/plastex.log

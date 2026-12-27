@@ -106,7 +106,7 @@ variable {X : Type*} [Group X]
 
 omit [Fact p.Prime] in
 /-- `x⁻ᵏ v xᵏ = v ^ ξᵏ w ^ p` if `x⁻¹ v x = v ^ ξ w ^ p` for every `v`. -/
-theorem exists_conj_pow_eq {A : Subgroup X} [A.Normal] [IsMulCommutative A] {x : X} {ξ : ℤ}
+theorem exists_conj_pow_eq {A : Subgroup X} [IsMulCommutative A] {x : X} {ξ : ℤ}
     (hact : ∀ v ∈ A, ∃ w ∈ A, x⁻¹ * v * x = v ^ ξ * w ^ p) (k : ℕ) :
     ∀ v ∈ A, ∃ w ∈ A, (x ^ k)⁻¹ * v * x ^ k = v ^ ξ ^ k * w ^ p := by
   induction k with

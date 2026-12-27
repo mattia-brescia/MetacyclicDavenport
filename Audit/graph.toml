@@ -61,7 +61,7 @@ title = "The groups G(m,n,λ), their coordinate subgroups and quotients"
 line = 345
 role = "main"
 kind = "text"
-statement = "Order mn; ⟨x^t,y^s⟩ has type (m/t, n/s, λ^t), is normal iff s ∣ λ^t − 1 iff [N,⟨x^t⟩] ≤ N^s, quotient of type (t,s,λ); C_G(N/N^p) = N(C ∩ C_G(N/N^p)) = ⟨x^d,y⟩, d = ord_p(λ)"
+statement = "Order mn. For t ∣ m and s ∣ n, ⟨x^t,y^s⟩ has type (m/t, n/s, λ^t), is normal iff s ∣ λ^t − 1 iff [N,⟨x^t⟩] ≤ N^s, and then the quotient has type (t,s,λ). For a prime p ∣ n, C_G(N/N^p) = N(C ∩ C_G(N/N^p)) = ⟨x^d,y⟩, d = ord_p(λ)"
 lean = ["Davenport.MetacyclicGroup", "Davenport.IsSplitMetacyclic", "Davenport.card_metacyclicGroup", "Davenport.isSplitMetacyclic_metacyclicGroup", "Davenport.IsSplitMetacyclic.nonempty_mulEquiv", "Davenport.IsSplitMetacyclic.coordSubgroup_type", "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff", "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le", "Davenport.IsSplitMetacyclic.quotient_type", "Davenport.IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff", "Davenport.IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup"]
 deps = []
 
@@ -83,7 +83,7 @@ title = "Short disjoint subsequences, action faithful modulo a prime"
 line = 80
 role = "main"
 kind = "theorem"
-statement = "If ord_q(λ) = m for a prime q ∣ n, every sequence of length ≥ kn + m − 1 has k disjoint product-one subsequences of length ≤ n"
+statement = "If ord_q(λ) = m for a prime q ∣ n, every sequence of length ≥ kn + m − 1 has k disjoint product-one subsequences of length ≤ n; hence, by (1), 𝖽ₖ(G) = kn + m − 2"
 lean = ["Davenport.one_faithful_prime", "Davenport.one_faithful_prime_internal", "Davenport.IsSplitMetacyclic.sLE_le_of_one_faithful_prime", "Davenport.IsSplitMetacyclic.hasDisjoint_short_of_one_faithful_prime", "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_one_faithful_prime"]
 deps = ["eq:intro-lower", "prop:kernel-reduction", "metacyclic-groups", "thm:prime-kernel-short-extraction-general"]
 
@@ -129,7 +129,7 @@ title = "Short extraction invariants"
 line = 160
 role = "main"
 kind = "definition"
-statement = "𝗌_L(G): the least s such that every sequence of length ≥ s has a product-one subsequence whose length is in L; 𝗌_{≤ℓ}(G) is the case L = [1,ℓ]"
+statement = "𝗌_L(G): the least s such that every sequence of length ≥ s has a product-one subsequence whose length is in L (∞ if there is none); 𝗌_{≤ℓ}(G) is the case L = [1,ℓ]"
 lean = ["Davenport.sInv", "Davenport.sLE"]
 deps = ["def:sequences"]
 
@@ -163,7 +163,7 @@ title = "Cauchy–Davenport, t sets"
 line = 211
 role = "external"
 kind = "theorem"
-statement = "|A₁ ⋯ A_t| ≥ min(p, Σ|A_i| − t + 1) for non-empty subsets of C_p"
+statement = "|A₁ ⋯ A_t| ≥ min(p, Σ|A_i| − t + 1) for non-empty subsets of C_p, p prime"
 lean = ["Davenport.min_card_le_card_prod", "Davenport.min_card_le_card_sum", "cauchy_davenport_minOrder_mul"]
 source = "Mathlib (two sets), induction"
 deps = []
@@ -212,7 +212,7 @@ title = "Erdős–Ginzburg–Ziv, multiwise"
 line = 242
 role = "external"
 kind = "theorem"
-statement = "Every sequence of length ≥ (s+1)h − 1 over C_h has s disjoint zero-sum subsequences of length h, and 𝗌_{sh}(C_h) = (s+1)h − 1; a version for terms in one coset, used in Section 5"
+statement = "Every sequence of length ≥ (s+1)h − 1 over C_h has s disjoint zero-sum subsequences of length h, and 𝗌_{{sh}}(C_h) = (s+1)h − 1; a version for terms in one coset, used in Section 5"
 lean = ["Davenport.hasDisjoint_zeroSum_of_card", "Davenport.sInv_singleton_mul", "Davenport.exists_zeroSum_of_sub_mem"]
 source = "Mathlib (n terms out of 2n − 1), induction"
 deps = ["def:constants", "def:sequences"]
@@ -342,12 +342,12 @@ deps = ["loc:thm:dihedral", "loc:thm:three", "loc:cor:cofactor-one", "loc:thm:ma
 [[node]]
 label = "frobenius-structure"
 ref = "Section 4"
-latex = "Let $q$ be a prime, let $M\\ge2$ and let $Q=C_M\\ltimes C_q$ with faithful action, so that $M\\mid q-1$; the group $Q$ is determined by $q$ and $M$ up to isomorphism. Let $N$ be the normal subgroup of order $q$ and let $C$ be a complement of $N$. Then $C_Q(h)=N$ for every $1\\ne h\\in N$. Every element $g\\in Q\\setminus N$ belongs to a unique conjugate of $C$, which is also its centralizer, and has the same order as its image in $Q/N$. The $q$ conjugates of $C$ cover $Q\\setminus N$."
+latex = "Let $q$ be a prime, let $M\\ge2$ and let $Q=C_M\\ltimes C_q$ with faithful action, so that $M\\mid q-1$; the group $Q$ is determined by $q$ and $M$ up to isomorphism. Let $N$ be the normal subgroup of order $q$ and let $C$ be a complement of $N$. Then $C_Q(h)=N$ for every $1\\ne h\\in N$. Every element $g\\in Q\\setminus N$ belongs to a unique conjugate of $C$, which is also its centralizer, and has the same order as its image in $Q/N$. The $q$ conjugates of $C$ cover $Q\\setminus N$. If $p\\mid n$ is a prime and $d=\\operatorname{ord}_p(\\lambda)\\ge2$, then the quotient of $G(m,n,\\lambda)$ by $\\langle x^d,y^p\\rangle$ is such a group $C_d\\ltimes C_p$, and its subgroup of order $p$ is the image of $\\langle x^d,y\\rangle$."
 title = "The groups C_M ⋉ C_q"
 line = 433
 role = "main"
 kind = "text"
-statement = "Order Mq, M ∣ q−1, Q determined by q and M; C_Q(h) = N for 1 ≠ h ∈ N; each g ∉ N lies in a unique conjugate of a complement, which is its centralizer; the q conjugates cover Q∖N; ord(g) = ord(gN) for g ∉ N"
+statement = "Q = C_M ⋉ C_q with q prime, M ≥ 2 and faithful action, N its subgroup of order q: order Mq, M ∣ q−1, Q determined by q and M; C_Q(h) = N for 1 ≠ h ∈ N; each g ∉ N lies in a unique conjugate of a complement, which is its centralizer; the q conjugates cover Q∖N; ord(g) = ord(gN) for g ∉ N. For a prime p ∣ n with d = ord_p(λ) ≥ 2, G(m,n,λ)/⟨x^d,y^p⟩ is such a group C_d ⋉ C_p"
 lean = ["Davenport.FrobeniusData", "Davenport.nonempty_frobeniusData_iff", "Davenport.FrobeniusData.nonempty_mulEquiv", "Davenport.FrobeniusData.natCard_eq", "Davenport.FrobeniusData.dvd_sub_one", "Davenport.FrobeniusData.commutator_le_N", "Davenport.FrobeniusData.exists_isComplement'", "Davenport.FrobeniusData.existsUnique_mem_conj_smul", "Davenport.FrobeniusData.conj_smul_eq_centralizer", "Davenport.FrobeniusData.centralizer_eq_N", "Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl", "Davenport.FrobeniusData.exists_colouring", "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient"]
 deps = ["metacyclic-groups"]
 
@@ -369,7 +369,7 @@ title = "Partial sums of minimal zero-sum sequences"
 line = 453
 role = "main"
 kind = "lemma"
-statement = "(1) |𝒫(X)| = |X| if X is minimal; (2) ⟨𝒫(X)⟩ = ⟨X⟩; (3) |X| ≤ |⟨X⟩| if X is minimal, with equality iff X is constant; (4) A − B = Γ if |A| + |B| > |Γ|, and the case of equality"
+statement = "For X zero-sum over a finite abelian group Γ and A, B ⊆ Γ: (1) |𝒫(X)| = |X| if X is minimal; (2) ⟨𝒫(X)⟩ = ⟨X⟩; (3) |X| ≤ |⟨X⟩| if X is minimal, with equality iff X is constant; (4) A − B = Γ if |A| + |B| > |Γ|, and the case of equality"
 lean = ["Davenport.IsMinimalZeroSum.card_partialSums", "Davenport.closure_partialSums", "Davenport.IsMinimalZeroSum.card_le_card_closure", "Davenport.IsMinimalZeroSum.card_eq_card_closure_iff", "Davenport.IsMinimalZeroSum.partialSums_swap_sdiff", "Davenport.sub_eq_univ_of_card_lt", "Davenport.sub_ne_univ_iff_of_card_eq"]
 deps = []
 

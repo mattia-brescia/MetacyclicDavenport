@@ -14,7 +14,7 @@ Statements of Sections 1-8 of arXiv:2612.37532v1, written as closely as possible
 the paper and deduced from the statements of the library; the filtration `V_t` of Section 7 compared
 with its definition in the paper; counterexamples which show that some hypotheses cannot be omitted.
 Nothing in the library depends on this file. The report is
-`Audit/reports/2026-12-27_semantic_review_labels.md`, second round.
+`Audit/reports/2026-12-27_semantic_review_labels.md`, second and third round.
 -/
 
 @[expose] public section
@@ -659,9 +659,10 @@ theorem card_conjugates {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M
     have h4 : c⁻¹ * ((m : Q)⁻¹ * (n * c * (n : Q)⁻¹) * m) = 1 := by
       refine Subgroup.disjoint_def.1 hC.disjoint ?_ (C.mul_mem (C.inv_mem hc) h2)
       rw [F.mem_N_iff]
-      simp [F.cl_mul, F.cl_inv, F.mem_N_iff.1 n.2, F.mem_N_iff.1 m.2]
+      simp [F.cl_mul, F.cl_inv, F.mem_N_iff.1 n.property, F.mem_N_iff.1 m.property]
     by_contra hne
-    refine hcN (F.mem_ker_of_commute ((m : Q)⁻¹ * n) (F.N.mul_mem (F.N.inv_mem m.2) n.2) ?_ c ?_)
+    refine hcN (F.mem_ker_of_commute ((m : Q)⁻¹ * n)
+      (F.N.mul_mem (F.N.inv_mem m.property) n.property) ?_ c ?_)
     · rw [ne_eq, inv_mul_eq_one]; exact fun h => hne (Subtype.ext h.symm)
     · rw [inv_mul_eq_one] at h4
       change c * ((m : Q)⁻¹ * n) = (m : Q)⁻¹ * n * c
@@ -671,6 +672,156 @@ theorem card_conjugates {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M
     refine ⟨⟨n, hn⟩, Subtype.ext ?_⟩
     change MulAut.conj n • C = MulAut.conj (n * d) • C
     rw [map_mul, mul_smul, Subgroup.conj_smul_eq_self_of_mem hd]
+
+end
+
+section
+
+open scoped Pointwise
+
+/-! ## Third round: the forms in which a statement is used elsewhere give the words of the paper -/
+
+/-- `thm:one-faithful-prime` for `G(m,n,λ)`. -/
+example {m n q : ℕ} {lam : ℤ} (hm : 0 < m) (hn : 0 < n) (hl : lam ^ m ≡ 1 [ZMOD n]) (hq : q.Prime)
+    (hqn : q ∣ n) (ho : orderOf (lam : ZMod q) = m) {k : ℕ} (S : Multiset (MetacyclicGroup m n lam))
+    (hS : k * n + m - 1 ≤ S.card) : HasDisjoint (fun T => IsProductOne T ∧ T.card ≤ n) k S :=
+  (isSplitMetacyclic_metacyclicGroup hm hn hl).hasDisjoint_short_of_one_faithful_prime hq hqn ho hS
+
+/-- `cor:short-constants` for `G(m,n,λ)`. -/
+example {m n q : ℕ} {lam : ℤ} (hm : 0 < m) (hn : 0 < n) (hl : lam ^ m ≡ 1 [ZMOD n]) (hq : q.Prime)
+    (hqn : q ∣ n) (ho : orderOf (lam : ZMod q) = m) :
+    fInv (MetacyclicGroup m n lam) = n ∧ sLE n (MetacyclicGroup m n lam) = ((n + m - 1 : ℕ) : ℕ∞) :=
+  have h := isSplitMetacyclic_metacyclicGroup hm hn hl
+  ⟨h.fInv_eq_of_one_faithful_prime hq hqn ho, h.sLE_eq_of_one_faithful_prime hq hqn ho⟩
+
+/-- `1 ∈ V_0`. -/
+example {p : ℕ} [Fact p.Prime] {A X : Type*} [CommGroup A] [Group X] (j : A →* X) (ξ : ZMod p)
+    (x : X) :
+    (1 : MonoidAlgebra (ZMod p) X) ∈ groupFiltration p j ξ x 0 :=
+  one_mem_mixedFiltration
+
+/-- Cauchy–Davenport for two subsets of a group of prime order. -/
+example {G : Type*} [Group G] [Fintype G] [DecidableEq G] {q : ℕ} (hq : q.Prime)
+    (hG : Nat.card G = q) {s t : Finset G} (hs : s.Nonempty) (ht : t.Nonempty) :
+    min q (s.card + t.card - 1) ≤ (s * t).card := by
+  have h : (q : ℕ∞) ≤ Monoid.minOrder G := by
+    refine Monoid.le_minOrder.2 fun a ha _ => ?_
+    have : orderOf a = q := by
+      have h1 := orderOf_dvd_natCard a
+      rw [hG] at h1
+      exact ((Nat.dvd_prime hq).1 h1).resolve_left (by rwa [orderOf_eq_one_iff])
+    rw [this]
+  have h2 := (min_le_min_right _ h).trans (cauchy_davenport_minOrder_mul hs ht)
+  rcases le_total q (s.card + t.card - 1) with hle | hle
+  · rw [min_eq_left (by exact_mod_cast hle)] at h2
+    rw [min_eq_left hle]
+    exact_mod_cast h2
+  · rw [min_eq_right (by exact_mod_cast hle)] at h2
+    rw [min_eq_right hle]
+    exact_mod_cast h2
+
+/-- Kneser's theorem with the stabilizer as a subgroup. -/
+example {G : Type*} [AddCommGroup G] [Finite G] [DecidableEq G] {A B : Finset G} (hA : A.Nonempty)
+    (hB : B.Nonempty) (E : AddSubgroup G) (hE : ∀ g, g ∈ E ↔ g +ᵥ (A + B) = A + B) :
+    ((A : Set G) + E).ncard + ((B : Set G) + E).ncard ≤ (A + B).card + Nat.card E := by
+  have h : ((A + B).addStabilizer : Set G) = E := by
+    ext g
+    rw [Finset.mem_coe, Finset.mem_addStabilizer_iff (hA.add hB), SetLike.mem_coe, hE]
+  have h2 := Finset.card_add_stabilizer_add_le hA hB
+  have h3 : Nat.card E = (A + B).addStabilizer.card := by
+    rw [← Set.ncard_coe_finset, h]; rfl
+  rw [h3, ← h, ← Finset.coe_add, ← Finset.coe_add, Set.ncard_coe_finset, Set.ncard_coe_finset]
+  exact h2
+
+/-- In `exists_frobeniusData_quotient` the hypothesis of normality always holds: `G/⟨x^d,y^p⟩` is a
+group `C_d ⋉ C_p` with faithful action, and its subgroup of order `p` is the image of `⟨x^d,y⟩`. -/
+example {G : Type*} [Group G] {m n p : ℕ} {lam : ℤ} {x y : G} (h : IsSplitMetacyclic m n lam x y)
+    (hpn : p ∣ n) : (coordSubgroup x y (orderOf (lam : ZMod p)) p).Normal := by
+  have hd : orderOf (lam : ZMod p) ∣ m := by
+    rw [orderOf_dvd_iff_pow_eq_one]
+    have h1 := (h.pow_modEq_one).of_dvd (Int.natCast_dvd_natCast.2 hpn)
+    simpa using (ZMod.intCast_eq_intCast_iff _ _ _).2 h1
+  rw [h.normal_coordSubgroup_iff hd hpn, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
+  push_cast
+  rw [pow_orderOf_eq_one, sub_self]
+
+/-- `|C_C(N)| = m / ord_n(λ)`: the hypothesis of `davenportFormula_of_nonfaithful` is that of the
+paper. -/
+example {m n : ℕ} {lam : ℤ} (hm : 0 < m) (hn : 0 < n) (hl : lam ^ m ≡ 1 [ZMOD n])
+    (hp : ∀ p : ℕ, p.Prime →
+      p ∣ Nat.card ↥(Subgroup.zpowers (PresentedGroup.of 0 : MetacyclicGroup m n lam) ⊓
+      Subgroup.centralizer (Subgroup.zpowers (PresentedGroup.of 1 : MetacyclicGroup m n lam) :
+        Set (MetacyclicGroup m n lam))) →
+      padicValNat p m ≤ padicValNat p n ∧ lam ≡ 1 [ZMOD p]) {k : ℕ} (hk : 1 ≤ k) :
+    smallDavenport k (MetacyclicGroup m n lam) = k * n + m - 2 :=
+  bass_multiwise_nonfaithful hm hn hl hp hk
+
+/-- The value of `𝖽ₖ` for one faithful prime follows from the two assertions of the paper: the
+extraction of `thm:one-faithful-prime` and the lower bound `eq:intro-lower`. -/
+example {G : Type*} [Group G] {m n : ℕ} {lam : ℤ} {x y : G} (h : IsSplitMetacyclic m n lam x y)
+    {k : ℕ} (hk : 1 ≤ k) (hext : ∀ S : Multiset G, k * n + m - 1 ≤ S.card →
+      HasDisjoint (fun T => IsProductOne T ∧ T.card ≤ n) k S)
+    (hlow : k * n + m - 2 ≤ smallDavenport k G) :
+    smallDavenport k G = k * n + m - 2 := by
+  have := h.finite
+  refine le_antisymm ?_ hlow
+  have hkn : 1 ≤ k * n := Nat.mul_pos hk h.pos_right
+  have hm := h.pos_left
+  by_contra hlt
+  push Not at hlt
+  obtain ⟨⟨S, hcard, hS⟩, -⟩ := isGreatest_smallDavenport (G := G) hk
+  exact hS ((hext S (by omega)).mono fun _ _ hT => hT.1)
+
+/-! ## Third round: hypotheses which cannot be omitted -/
+
+/-- `metacyclic-groups`: without `s ∣ n` the criterion is false. In `G(2,3,2)` the subgroup `⟨x,y²⟩`
+is the whole group, and `2 ∤ 2¹ - 1`. -/
+example :
+    (coordSubgroup (PresentedGroup.of 0 : MetacyclicGroup 2 3 2) (PresentedGroup.of 1) 1 2).Normal ∧
+      ¬ (2 : ℤ) ∣ 2 ^ 1 - 1 := by
+  have h := isSplitMetacyclic_metacyclicGroup (m := 2) (n := 3) (lam := 2) (by norm_num)
+    (by norm_num) (by decide)
+  refine ⟨?_, by norm_num⟩
+  suffices hT : coordSubgroup (PresentedGroup.of 0 : MetacyclicGroup 2 3 2)
+      (PresentedGroup.of 1) 1 2 = ⊤ by
+    rw [hT]; infer_instance
+  have h3 : (PresentedGroup.of 1 : MetacyclicGroup 2 3 2) ^ 3 = 1 := by
+    have h4 := pow_orderOf_eq_one (PresentedGroup.of 1 : MetacyclicGroup 2 3 2)
+    rwa [h.orderOf_y] at h4
+  rw [eq_top_iff, ← h.sup_eq_top, sup_le_iff, Subgroup.zpowers_le, Subgroup.zpowers_le]
+  constructor
+  · have h1 := pow_right_mem_coordSubgroup (PresentedGroup.of 0 : MetacyclicGroup 2 3 2)
+      (PresentedGroup.of 1) 1 2
+    have h2 := Subgroup.pow_mem _ h1 2
+    rwa [← pow_mul, show 2 * 2 = 3 + 1 by norm_num, pow_add, h3, one_mul, pow_one] at h2
+  · have h1 := pow_left_mem_coordSubgroup (PresentedGroup.of 0 : MetacyclicGroup 2 3 2)
+      (PresentedGroup.of 1) 1 2
+    rwa [pow_one] at h1
+
+/-- `lem:prefix-sets` (2): false for a sequence which is not zero-sum. -/
+example : AddSubgroup.closure ((partialSums [(1 : ZMod 2)] : Finset (ZMod 2)) : Set (ZMod 2)) ≠
+    AddSubgroup.closure {x | x ∈ ([1] : List (ZMod 2))} := by
+  intro h
+  have h1 : (1 : ZMod 2) ∈ AddSubgroup.closure {x | x ∈ ([1] : List (ZMod 2))} :=
+    AddSubgroup.subset_closure (by simp)
+  rw [← h, show (partialSums [(1 : ZMod 2)] : Finset (ZMod 2)) = {0} by decide,
+    Finset.coe_singleton, AddSubgroup.closure_singleton_zero, AddSubgroup.mem_bot] at h1
+  exact absurd h1 (by decide)
+
+/-- `cauchy-davenport`: false in `C_4`. -/
+example : ¬ min 4 (({0, 2} : Finset (ZMod 4)).card + ({0, 2} : Finset (ZMod 4)).card - 1) ≤
+    (({0, 2} : Finset (ZMod 4)) + {0, 2}).card := by decide
+
+/-- `frobenius-structure`: `C_2 × C_3` has order `Mq` with `M ∣ q - 1`, and `C_Q(y) ≠ N`. -/
+example : 2 ∣ 3 - 1 ∧ ∃ x y : Multiplicative (ZMod 2) × Multiplicative (ZMod 3),
+    orderOf y = 3 ∧ x ∈ Subgroup.centralizer {y} ∧ x ∉ Subgroup.zpowers y := by
+  refine ⟨by norm_num, (.ofAdd 1, 1), (1, .ofAdd 1), ?_, ?_, ?_⟩
+  · rw [Prod.orderOf]; simp [orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_one]
+  · rw [Subgroup.mem_centralizer_singleton_iff]; exact mul_comm _ _
+  · rintro ⟨k, hk⟩
+    have := congrArg Prod.fst hk
+    simp only [Prod.pow_fst, one_zpow] at this
+    exact absurd this (by decide)
 
 end
 
