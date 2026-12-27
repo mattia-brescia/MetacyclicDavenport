@@ -245,8 +245,7 @@ theorem davenportFormula_of_isPrimePow {m n : ℕ} {lam : ℤ} (hm : 0 < m)
     have h2 := orderOf_dvd_prime_sub_one hp hm.ne' (hlam.of_dvd (Int.natCast_dvd_natCast.2 hpe))
     rw [hr] at h2
     exact (Nat.le_of_dvd (Nat.sub_pos_of_lt hp.one_lt) h2).trans (Nat.sub_le p 1)
-  -- the hypothesis `0 < r`, here `hr0`, is needed for the truth of `davenportFormula_of_primary`
-  refine davenportFormula_of_primary hp (Nat.le_add_left 1 e) hlam hr ?_
+  refine davenportFormula_of_primary hp (Nat.le_add_left 1 e) hr0 hlam hr ?_
   rw [pow_succ']
   exact Nat.mul_le_mul hrp (Nat.pow_le_pow_right hp.pos ha)
 

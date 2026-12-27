@@ -38,7 +38,7 @@ types `(r p^a, p^e, λ)`. As in the paper, the cases `r = 1` and `a = 0` are `pr
   type `(r p^a, p^e, λ)` with `ord_p(λ) = r` and `r p^a ≤ p^e`.
 * `Davenport.IsSplitMetacyclic.smallDavenport_eq_of_isPGroup` : `pp:thm:primary` in the words of the
   paper.
-* `Davenport.davenportFormula_of_primary_of_pos` : `pp:thm:primary` for the presented groups.
+* `Davenport.davenportFormula_of_primary` : `pp:thm:primary` for the presented groups.
 * `Davenport.davenportFormula_of_faithful_of_prime_pow` : the case of `thm:main` in which `n` is a
   power of a prime.
 -/
@@ -355,7 +355,7 @@ end IsSplitMetacyclic
 
 The hypothesis `0 < r`, i.e. `p ∤ λ`, cannot be omitted. If `r = 0`, the other hypotheses hold when
 `p ∣ λ`, but in this case the relations give `y = 1` and `G(0, p^e, λ) = ⟨x⟩` is infinite cyclic. -/
-theorem davenportFormula_of_primary_of_pos {p a e r : ℕ} {lam : ℤ} (hp : p.Prime) (he : 1 ≤ e)
+theorem davenportFormula_of_primary {p a e r : ℕ} {lam : ℤ} (hp : p.Prime) (he : 1 ≤ e)
     (hr0 : 0 < r) (hlam : lam ^ (r * p ^ a) ≡ 1 [ZMOD (p ^ e : ℕ)])
     (hr : orderOf (lam : ZMod p) = r) (hle : r * p ^ a ≤ p ^ e) :
     DavenportFormula (r * p ^ a) (p ^ e) lam := fun _ hk =>
@@ -376,6 +376,6 @@ theorem davenportFormula_of_faithful_of_prime_pow {m p e : ℕ} {lam : ℤ} (hm 
     (Int.modEq_iff_dvd.2 (hord ▸ natCast_dvd_pow_orderOf_sub_one (p ^ e) lam)).symm
   rw [hord] at ha
   subst ha
-  exact davenportFormula_of_primary_of_pos hp he (Nat.pos_of_mul_pos_right hm) hlam rfl hle
+  exact davenportFormula_of_primary hp he (Nat.pos_of_mul_pos_right hm) hlam rfl hle
 
 end Davenport
