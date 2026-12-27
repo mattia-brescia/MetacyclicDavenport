@@ -47,7 +47,7 @@ orchestrator then changed imports, names and docstrings, and added what the revi
 | Review | Object | Report and tests |
 |---|---|---|
 | `referee` | the definitions and `Challenge/Main.lean` | `Audit/reports/2026-12-27_semantic_review_definitions.md`, `Tests/SemanticChecks.lean` |
-| `referee2` | the 53 labels of Sections 1–8, in three rounds | `Audit/reports/2026-12-27_semantic_review_labels.md`, `Tests/SemanticChecksLabels.lean` |
+| `referee2` | the 53 labels of Sections 1–8, in three rounds; in a fourth one, the statements proposed by the third reviewer | `Audit/reports/2026-12-27_semantic_review_labels.md`, `Tests/SemanticChecksLabels.lean` |
 | `referee3` | Section 9 and the introduction, in two rounds | `Audit/reports/2026-12-27_semantic_review_section9.md`, `Tests/SemanticChecksSection9.lean` |
 
 Decisions of the author: the mandate. Those which are waiting for the author are in `STATUS.md`.

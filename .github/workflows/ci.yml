@@ -1,4 +1,4 @@
-# Runs only if the author publishes the repository on GitHub.
+# Runs only if the author publishes the repository on GitHub. Not tested yet: the repository has no remote.
 name: CI
 on:
   push:
@@ -9,17 +9,33 @@ permissions:
   contents: read
 jobs:
   build:
+    name: Build, integrity, axioms
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
+          auto-config: "false"
+          build: "true"
           build-args: "Davenport Challenge Tests"
-      - name: Integrity checks and axioms
-        run: scripts/check.sh
-      - name: Sandbox for the comparator
-        run: sudo apt-get update && sudo apt-get install -y bubblewrap
-      - name: Comparator, all the bundled kernels
-        run: |
-          lake comparator --paranoid
-          lake comparator --paranoid --config=Audit/comparator/further.json
+      - run: scripts/check.sh
+  comparator:
+    name: Comparator in the sandbox, all the bundled kernels
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        config: [comparator.json, Audit/comparator/further.json]
+    steps:
+      - uses: actions/checkout@v4
+      # Only Lean and the compiled Mathlib: the comparator must start without a build of this project.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+      # The runners of GitHub forbid the user namespaces which bubblewrap needs (README of lean-action).
+      - run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: lake comparator --paranoid --config=${{ matrix.config }}

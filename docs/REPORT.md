@@ -20,9 +20,9 @@ include the cases in which `m` and `n` are not coprime, those in which the actio
 modulo no prime divisor of `n`, and the trivial cases `m = 1`, `n = 1`.
 
 All the 50 numbered statements of the paper are in the library: Sections 2–8, on which the two theorems
-depend, and Section 9. So are the assertions which the paper makes without a number, in the introduction and
-after Corollaries 9.5 and 9.6. [DEPENDENCIES.md](../DEPENDENCIES.md) gives the Lean names for each label;
-[DIFFERENCES.md](DIFFERENCES.md) says what has been left out, which is only literature quoted without use.
+depend, and Section 9. So are the claims which the paper makes in the text without a number, with few exceptions
+which are listed at the end of [DIFFERENCES.md](DIFFERENCES.md). [DEPENDENCIES.md](../DEPENDENCIES.md) gives the
+Lean names for each label.
 
 ## 2. Do the statements say what the paper says?
 
@@ -41,7 +41,7 @@ The kernel cannot answer this question. What has been done about it:
   the paper: the definitions and the final statements, the 53 labels of Sections 1–8 with the external
   theorems, and Section 9 with the introduction. No statement was found to be weaker than the one of the
   paper or different from it. Twelve labels were found incomplete, because a secondary assertion had been
-  left out, and four assertions without a number were missing; all of them have been added and reviewed
+  left out, and nine claims without a number were missing; all of them have been added and reviewed
   again. The reports are in [Audit/reports](../Audit/reports).
 * **Tests.** `Tests/` contains the statements of the paper written again by the reviewers in its own words and
   deduced from the library, small cases computed by hand, and counterexamples showing that some hypotheses
@@ -91,7 +91,7 @@ same kernels as the rest.
 ## 4. Verification
 
 The procedure of [VERIFY.md](VERIFY.md) was followed on a clean clone of commit `@@COMMIT@@` (macOS, Apple
-silicon). The output is in
+silicon), with `scripts/verify.sh`. The output is in
 [Audit/reports/2026-12-27_final_verification.txt](../Audit/reports/2026-12-27_final_verification.txt).
 
 * **Build.** The library, the Challenge and the tests compile. The only `sorry` are in `Challenge/`, which
