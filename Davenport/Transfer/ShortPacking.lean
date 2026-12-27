@@ -121,8 +121,9 @@ theorem smallDavenport_add_smallDavenport_quotient_le [Finite G] (A : Subgroup G
         rw [Multiset.filter_eq_nil]
         intro b hb
         obtain ⟨c, -, rfl⟩ := Multiset.mem_map.1 hb
-        exact not_not.2 c.2
-      calc U.filter (· ∉ A) ≤ (S.map A.subtype + T').filter (· ∉ A) := Multiset.filter_le_filter _ hU
+        exact not_not.2 c.property
+      calc U.filter (· ∉ A)
+          ≤ (S.map A.subtype + T').filter (· ∉ A) := Multiset.filter_le_filter _ hU
         _ ≤ T' := by
           rw [Multiset.filter_add, h1, zero_add]
           exact Multiset.filter_le _ _
@@ -143,7 +144,7 @@ theorem smallDavenport_add_smallDavenport_quotient_le [Finite G] (A : Subgroup G
     rw [Multiset.filter_add, Multiset.filter_eq_nil.2 hT'A, add_zero, Multiset.filter_eq_self]
     intro b hb
     obtain ⟨c, -, rfl⟩ := Multiset.mem_map.1 hb
-    exact c.2
+    exact c.property
   rw [h4] at h3
   exact (hasDisjoint_isProductOne_map_iff A.subtype_injective).1 h3
 

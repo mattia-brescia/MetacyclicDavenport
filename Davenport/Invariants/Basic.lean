@@ -52,7 +52,7 @@ theorem exists_isProductOne_le_of_card_le [Finite G] {S : Multiset G} (h : Nat.c
     Fintype.exists_ne_map_eq_of_card_lt (fun i : Fin (Nat.card G + 1) => (l.take i).prod) hcard
   wlog hlt : i < j generalizing i j
   · exact this j i hij.symm hprod.symm (lt_of_le_of_ne (not_lt.1 hlt) hij.symm)
-  have hj : (j : ℕ) ≤ Nat.card G := Nat.lt_succ_iff.1 j.2
+  have hj : (j : ℕ) ≤ Nat.card G := Nat.lt_succ_iff.1 j.isLt
   have hij' : (i : ℕ) < j := hlt
   have hlen : ((l.drop i).take (j - i)).length = j - i := by
     rw [List.length_take, List.length_drop]
