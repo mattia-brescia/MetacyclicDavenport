@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute the state of every node of Audit/graph.toml and write DEPENDENCIES.md.
+"""Compute the state of every node of Audit/graph.toml; write DEPENDENCIES.md, Audit/state.json.
 
 Usage: scripts/graph.py [--check]
 
@@ -158,6 +158,9 @@ def main():
             sys.exit(1)
     else:
         target.write_text(text)
+        state = {n["label"]: {"state": n["state"], "lean": {d: main_lib[d][0] for d in n["lean"]
+                                                            if d in main_lib}} for n in nodes}
+        (ROOT / "Audit/state.json").write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n")
     sys.exit(1 if bad else 0)
 
 

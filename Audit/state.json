@@ -1,0 +1,330 @@
+{
+ "def:sequences": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.prodSet": "Davenport.Sequences.Defs",
+   "Davenport.IsProductOne": "Davenport.Sequences.Defs",
+   "Davenport.HasDisjoint": "Davenport.Sequences.Defs"
+  }
+ },
+ "def:constants": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.smallDavenport": "Davenport.Invariants.Defs",
+   "Davenport.sInv": "Davenport.Invariants.Defs",
+   "Davenport.sLE": "Davenport.Invariants.Defs",
+   "Davenport.fInv": "Davenport.Invariants.Defs",
+   "Davenport.isGreatest_smallDavenport": "Davenport.Invariants.Basic"
+  }
+ },
+ "eq:intro-lower": {
+  "state": "IN PROGRESS",
+  "lean": {
+   "Davenport.smallDavenport_add_smallDavenport_quotient_le": "Davenport.Transfer.ShortPacking"
+  }
+ },
+ "metacyclic-groups": {
+  "state": "IN PROGRESS",
+  "lean": {
+   "Davenport.MetacyclicGroup": "Davenport.Metacyclic.Defs",
+   "Davenport.IsSplitMetacyclic": "Davenport.Metacyclic.Defs"
+  }
+ },
+ "thm:main": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "thm:one-faithful-prime": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "cor:short-constants": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "eq:cyclic-multiwise": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.smallDavenport_of_isCyclic": "Davenport.Invariants.Cyclic",
+   "Davenport.sLE_natCard_of_isCyclic": "Davenport.Invariants.Cyclic"
+  }
+ },
+ "def:H-blocks": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.IsBlock": "Davenport.Sequences.Defs",
+   "Davenport.IsMinimalBlock": "Davenport.Sequences.Defs"
+  }
+ },
+ "def:short-extraction": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.sInv": "Davenport.Invariants.Defs",
+   "Davenport.sLE": "Davenport.Invariants.Defs"
+  }
+ },
+ "lem:inductive-short-packing": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.hasDisjoint_isBlock_of_sLE": "Davenport.Transfer.ShortPacking",
+   "Davenport.sLE_mul_le": "Davenport.Transfer.ShortPacking",
+   "Davenport.smallDavenport_le_smallDavenport_quotient": "Davenport.Transfer.ShortPacking"
+  }
+ },
+ "prop:kernel-reduction": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.sLE_le_of_isCyclic_of_quotient": "Davenport.Transfer.KernelReduction",
+   "Davenport.hasDisjoint_short_of_sLE_le_add": "Davenport.Transfer.KernelReduction",
+   "Davenport.smallDavenport_le_of_sLE_le_add": "Davenport.Transfer.KernelReduction"
+  }
+ },
+ "cauchy-davenport": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.min_card_le_card_prod": "Davenport.Additive.CauchyDavenport",
+   "Davenport.min_card_le_card_sum": "Davenport.Additive.CauchyDavenport"
+  }
+ },
+ "scherk": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.kemperman_scherk": "Davenport.Additive.Scherk",
+   "Davenport.kemperman_scherk_add": "Davenport.Additive.Scherk"
+  }
+ },
+ "thm:Kneser": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.kneser_mul_stabilizer": "Davenport.Additive.Kneser",
+   "Davenport.kneser_prod_stabilizer": "Davenport.Additive.Kneser"
+  }
+ },
+ "devos-goddyn-mohar": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Multiset.card_subsumSet_ge_add_stabilizer": "PaperLib.Combinatorics.Additive.SubproductStabilizer"
+  }
+ },
+ "thm:EGZ": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.hasDisjoint_zeroSum_of_card": "Davenport.Additive.ErdosGinzburgZiv",
+   "Davenport.sInv_singleton_mul": "Davenport.Additive.ErdosGinzburgZiv",
+   "Davenport.exists_zeroSum_of_sub_mem": "Davenport.Additive.ErdosGinzburgZiv"
+  }
+ },
+ "lem:minimal-normal-block-cyclic-width": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "lem:strong-bass-normal-subgroup": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "lem:block-insertion": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.block_insertion_subset": "Davenport.Transfer.BlockInsertion",
+   "Davenport.exists_isProductOne_of_card_le": "Davenport.Transfer.BlockInsertion"
+  }
+ },
+ "pre:lem:ranktwo": {
+  "state": "IN PROGRESS",
+  "lean": {
+   "Davenport.hasDisjoint_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian",
+   "Davenport.exists_short_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian"
+  }
+ },
+ "pre:lem:divisible": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "pre:lem:colours": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "tr:lem:normal": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "loc:def:alternative": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.FrobeniusData.LA": "Davenport.Frobenius.Defs",
+   "Davenport.FrobeniusData.LAs": "Davenport.Frobenius.Defs",
+   "Davenport.FrobeniusData.LAs.LA": "Davenport.Frobenius.Reduced"
+  }
+ },
+ "loc:int:transfer": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "tr:prop:transfer": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "tr:prop:local-input": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "frobenius-structure": {
+  "state": "IN PROGRESS",
+  "lean": {
+   "Davenport.FrobeniusData": "Davenport.Frobenius.Defs"
+  }
+ },
+ "metamn": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "lem:prefix-sets": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.IsMinimalZeroSum.card_partialSums": "Davenport.Additive.PrefixSets",
+   "Davenport.IsMinimalZeroSum.partialSums_swap_sdiff": "Davenport.Additive.PrefixSets",
+   "Davenport.sub_ne_univ_iff_of_card_eq": "Davenport.Additive.PrefixSets"
+  }
+ },
+ "eq:insertion-partial-sums": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "loc:pre:completion": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "loc:lem:fixed-points": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "loc:lem:multiplicity": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "prop:general-identity-free-heavy-class": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "thm:prime-kernel-short-extraction-general": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "prop:concentration": {
+  "state": "IN PROGRESS",
+  "lean": {
+   "Davenport.exists_coset_of_no_zeroSum": "Davenport.Additive.Concentration"
+  }
+ },
+ "def:insertion-configuration": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.IsInsertionConfiguration": "Davenport.Additive.InsertionConfiguration",
+   "Davenport.insertionWeight": "Davenport.Additive.InsertionConfiguration"
+  }
+ },
+ "prop:phase-three-factors": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.phase_three_factors": "Davenport.Additive.PhaseThreeFactors"
+  }
+ },
+ "thm:phase-lemma": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.phase_lemma": "Davenport.Additive.PhaseLemma"
+  }
+ },
+ "loc:lem:moves": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "loc:def:reduced": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.FrobeniusData.IsReduced": "Davenport.Frobenius.Reduced"
+  }
+ },
+ "loc:prop:core": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "loc:thm:main": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "loc:cor:cofactor-one": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "loc:thm:dihedral": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "loc:thm:three": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "pp:thm:ordinary": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.orderedDavenport_eq_and_smallDavenport_eq": "Davenport.Primary.OrderedDavenport",
+   "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini": "Davenport.Primary.OrderedDavenport",
+   "Davenport.exists_sublist_prod_eq_one_of_primary": "Davenport.Primary.GroupAlgebraFiltration"
+  }
+ },
+ "eq:scalar-filtration": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.exists_sublist_prod_eq_one_of_filtration": "Davenport.Primary.GroupAlgebraFiltration",
+   "Davenport.ActsAsScalar.mul_one_sub_single_mem": "Davenport.Primary.GroupAlgebraFiltration"
+  }
+ },
+ "pp:thm:primary": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "eq:inductive-hypothesis": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.DavenportFormula": "Davenport.Metacyclic.Formula",
+   "Davenport.InductiveHypothesis": "Davenport.Metacyclic.Formula"
+  }
+ },
+ "cl:lem:centralizer": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "cl:lem:large-cofactor": {
+  "state": "STATEMENT DRAFTED",
+  "lean": {}
+ },
+ "app:prop:nonfaithful": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "app:cor:primary-nonfaithful": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "app:cor:central-quotients": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "cor:congruence": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "cor:eta": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "app:prop:nonsplit": {
+  "state": "NOT STARTED",
+  "lean": {}
+ },
+ "app:cor:dimitrov": {
+  "state": "NOT STARTED",
+  "lean": {}
+ }
+}
