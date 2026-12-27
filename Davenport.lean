@@ -28,3 +28,7 @@ public import Davenport.Additive.PrefixSets
 public import Davenport.Additive.PhaseThreeFactors
 public import Davenport.Additive.PhaseLemma
 public import Davenport.Transfer.LocalAlternative
+public import Davenport.Metacyclic.Basic
+public import Davenport.Metacyclic.Presentation
+public import Davenport.Metacyclic.Quotients
+public import Davenport.Metacyclic.LowerBound

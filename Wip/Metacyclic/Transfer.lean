@@ -5,7 +5,8 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Defs
-public import Skeleton.Metacyclic
+public import Davenport.Metacyclic.LowerBound
+public import Davenport.Metacyclic.Quotients
 public import Skeleton.Transfer
 public import Wip.Metacyclic.Reductions
 public import Mathlib

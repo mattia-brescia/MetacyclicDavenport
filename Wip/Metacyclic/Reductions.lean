@@ -8,7 +8,8 @@ public import Davenport.Invariants.Cyclic
 public import Davenport.Metacyclic.Formula
 public import Davenport.Primary.ElementaryAbelian
 public import Davenport.Transfer.ShortPacking
-public import Skeleton.Metacyclic
+public import Davenport.Metacyclic.LowerBound
+public import Davenport.Metacyclic.Quotients
 public import Mathlib
 
 /-!

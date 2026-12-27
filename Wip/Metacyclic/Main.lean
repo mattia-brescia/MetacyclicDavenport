@@ -4,7 +4,8 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Skeleton.Metacyclic
+public import Davenport.Metacyclic.LowerBound
+public import Davenport.Metacyclic.Quotients
 public import Wip.Metacyclic.Final
 public import Mathlib
 

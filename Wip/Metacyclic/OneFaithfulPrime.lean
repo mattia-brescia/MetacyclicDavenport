@@ -7,7 +7,8 @@ module
 public import Davenport.Metacyclic.Formula
 public import Davenport.Transfer.KernelReduction
 public import Skeleton.Extraction
-public import Skeleton.Metacyclic
+public import Davenport.Metacyclic.LowerBound
+public import Davenport.Metacyclic.Quotients
 public import Mathlib
 
 /-!

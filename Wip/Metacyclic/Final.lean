@@ -6,7 +6,8 @@ module
 
 public import Davenport.Frobenius.Reduced
 public import Skeleton.LocalInput
-public import Skeleton.Metacyclic
+public import Davenport.Metacyclic.LowerBound
+public import Davenport.Metacyclic.Quotients
 public import Skeleton.Primary
 public import Skeleton.Transfer
 public import Wip.Metacyclic.Reductions

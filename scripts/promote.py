@@ -21,7 +21,7 @@ PROVED_BY = {
     "LocalCore": ["Frobenius.LocalCore"],
     "LocalInput": ["Frobenius.LocalInput"],
     "Transfer": ["Transfer.LocalAlternative", "Transfer.Colours", "Transfer.LargeCofactor"],
-    "Metacyclic": ["Metacyclic.Basic", "Metacyclic.Presentation", "Metacyclic.Quotients",
+    "Metacyclic": ["Frobenius.Class", "Metacyclic.Basic", "Metacyclic.Presentation", "Metacyclic.Quotients",
                    "Metacyclic.LowerBound"],
     "Reductions": ["Metacyclic.Reductions"],
     "Primary": ["Metacyclic.Primary"],
