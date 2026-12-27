@@ -4,12 +4,17 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
+public import Davenport.Metacyclic.Coordinate
 public import Davenport.Metacyclic.Formula
-public import Davenport.Transfer.KernelReduction
-public import Davenport.Frobenius.ShortExtraction
-public import Davenport.Metacyclic.LowerBound
-public import Davenport.Metacyclic.Quotients
-public import Mathlib
+public import Mathlib.GroupTheory.Complement
+import Davenport.Frobenius.ShortExtraction
+import Davenport.Invariants.Basic
+import Davenport.Invariants.Cyclic
+import Davenport.Metacyclic.LowerBound
+import Davenport.Metacyclic.Quotients
+import Davenport.Transfer.KernelReduction
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Faithful action on a subgroup of prime order

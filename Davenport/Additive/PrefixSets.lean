@@ -4,8 +4,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Mathlib
 public import Davenport.Sequences.PartialProducts
+public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+public import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Algebra.Group.Action.Pointwise.Finset
+import Mathlib.Data.ZMod.QuotientGroup
 
 /-!
 # Partial sums and minimal zero-sum sequences

@@ -4,8 +4,7 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Metacyclic.Defs
-public import Mathlib
+public import Mathlib.Algebra.Group.Subgroup.Lattice
 
 /-!
 # Coordinate subgroups

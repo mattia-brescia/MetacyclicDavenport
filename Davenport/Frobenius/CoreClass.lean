@@ -4,10 +4,20 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Additive.CauchyDavenport
-public import Davenport.Transfer.BlockInsertion
-public import Davenport.Frobenius.CoreBlocks
-public import Mathlib
+public import Davenport.Frobenius.Class
+public import Davenport.Frobenius.CoreSaving
+public import Davenport.Sequences.PartialProducts
+public import Mathlib.Data.Multiset.Fintype
+import Davenport.Additive.CauchyDavenport
+import Davenport.Frobenius.CoreBlocks
+import Davenport.Frobenius.Cosets
+import Davenport.Frobenius.Structure
+import Davenport.Transfer.BlockInsertion
+import Mathlib.Algebra.Group.Pointwise.Finset.BigOperators
+import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
+import Mathlib.Algebra.Torsor.Defs
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Group
 
 /-!
 # Completion of `N`-blocks of length `M` of one class

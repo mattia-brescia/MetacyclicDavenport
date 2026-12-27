@@ -4,10 +4,16 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Additive.CauchyDavenport
-public import Davenport.Sequences.Basic
 public import Davenport.Sequences.PartialProducts
-public import Mathlib
+public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.Data.Set.Card
+import Davenport.Additive.CauchyDavenport
+import Mathlib.Algebra.Group.Equiv.Finite
+import Mathlib.Algebra.Group.Pointwise.Finset.BigOperators
+import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
+import Mathlib.Data.Fintype.Perm
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Group
 
 /-!
 # Insertion of blocks in an abelian normal subgroup

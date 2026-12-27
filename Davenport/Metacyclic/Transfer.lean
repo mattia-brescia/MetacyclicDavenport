@@ -5,13 +5,12 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Defs
-public import Davenport.Metacyclic.LowerBound
-public import Davenport.Metacyclic.Quotients
-public import Davenport.Transfer.LocalAlternative
-public import Davenport.Transfer.Colours
-public import Davenport.Transfer.LargeCofactor
-public import Davenport.Metacyclic.Reductions
-public import Mathlib
+public import Davenport.Metacyclic.Coordinate
+public import Davenport.Metacyclic.Formula
+import Davenport.Metacyclic.LowerBound
+import Davenport.Metacyclic.Quotients
+import Davenport.Metacyclic.Reductions
+import Davenport.Transfer.LocalAlternative
 
 /-!
 # Transfer through a Frobenius quotient

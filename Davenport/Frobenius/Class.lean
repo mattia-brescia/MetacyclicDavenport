@@ -5,8 +5,7 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Defs
-public import Davenport.Sequences.Basic
-public import Mathlib
+import Davenport.Sequences.Basic
 
 /-!
 # Classes modulo the Frobenius kernel, written additively

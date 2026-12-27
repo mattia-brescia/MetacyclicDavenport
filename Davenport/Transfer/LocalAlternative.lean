@@ -5,8 +5,10 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Defs
-public import Davenport.Transfer.ShortPacking
-public import Mathlib
+public import Davenport.Invariants.Defs
+import Davenport.Invariants.Basic
+import Davenport.Sequences.Basic
+import Davenport.Transfer.ShortPacking
 
 /-!
 # From the local alternative to a bound for `𝖽ₖ(G)`

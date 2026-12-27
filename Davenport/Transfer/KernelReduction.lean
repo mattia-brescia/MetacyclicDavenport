@@ -4,9 +4,16 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Invariants.Cyclic
-public import Davenport.Transfer.ShortPacking
-public import Mathlib
+public import Davenport.Invariants.Defs
+public import Mathlib.GroupTheory.QuotientGroup.Defs
+public import Mathlib.SetTheory.Cardinal.Finite
+import Davenport.Invariants.Basic
+import Davenport.Invariants.Cyclic
+import Davenport.Sequences.Basic
+import Davenport.Transfer.ShortPacking
+import Mathlib.Algebra.Torsor.Defs
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Ring
 
 /-!
 # Reduction to a quotient by a cyclic normal subgroup

@@ -4,17 +4,23 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
+public import Davenport.Frobenius.Defs
+public import Davenport.Metacyclic.Coordinate
 public import Davenport.Metacyclic.Formula
-public import Davenport.Primary.OrderedDavenport
-public import Davenport.Frobenius.LocalInput
-public import Davenport.Metacyclic.LowerBound
-public import Davenport.Metacyclic.Quotients
-public import Davenport.Metacyclic.Reductions
-public import Davenport.Transfer.LocalAlternative
-public import Davenport.Transfer.Colours
-public import Davenport.Transfer.LargeCofactor
-public import Davenport.Metacyclic.OneFaithfulPrime
-public import Mathlib
+public import Mathlib.GroupTheory.PGroup
+import Davenport.Frobenius.LocalInput
+import Davenport.Frobenius.Reduced
+import Davenport.Invariants.Basic
+import Davenport.Metacyclic.LowerBound
+import Davenport.Metacyclic.OneFaithfulPrime
+import Davenport.Metacyclic.Quotients
+import Davenport.Metacyclic.Reductions
+import Davenport.Primary.OrderedDavenport
+import Davenport.Sequences.Basic
+import Davenport.Transfer.Colours
+import Davenport.Transfer.LocalAlternative
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Normal cyclic subgroups of prime power order

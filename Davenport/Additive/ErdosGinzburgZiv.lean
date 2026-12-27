@@ -5,10 +5,9 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Invariants.Defs
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.GroupTheory.SpecificGroups.Cyclic
-
+public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Combinatorics.Additive.ErdosGinzburgZiv
+
 
 /-!
 # Disjoint zero-sum subsequences of prescribed length over a cyclic group

@@ -5,8 +5,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Invariants.Defs
-public import Davenport.Sequences.Basic
-public import Mathlib
+public import Mathlib.SetTheory.Cardinal.Finite
+import Davenport.Sequences.Basic
+import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Ring
 
 /-!
 # Basic theory of the Davenport constants

@@ -4,8 +4,13 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Invariants.Basic
-public import Mathlib
+public import Davenport.Invariants.Defs
+public import Mathlib.GroupTheory.QuotientGroup.Defs
+import Davenport.Invariants.Basic
+import Davenport.Sequences.Basic
+import Mathlib.GroupTheory.Index
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Ring
 
 /-!
 # Passing to a quotient and to the corresponding normal subgroup

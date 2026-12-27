@@ -4,11 +4,27 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Additive.ErdosGinzburgZiv
-public import Davenport.Additive.PhaseLemma
-public import Davenport.Frobenius.Concentration
-public import Davenport.Transfer.KernelReduction
-public import Mathlib
+public import Davenport.Additive.InsertionConfiguration
+public import Davenport.Frobenius.Class
+public import Davenport.Invariants.Defs
+import Davenport.Additive.ErdosGinzburgZiv
+import Davenport.Additive.PhaseLemma
+import Davenport.Additive.PhaseThreeFactors
+import Davenport.Frobenius.Concentration
+import Davenport.Frobenius.Insertion
+import Davenport.Frobenius.Structure
+import Davenport.Invariants.Basic
+import Davenport.Invariants.Cyclic
+import Davenport.Sequences.Basic
+import Davenport.Transfer.KernelReduction
+import Davenport.Transfer.ShortPacking
+import Mathlib.Algebra.Group.TypeTags.Finite
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Data.Fintype.Lattice
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import Mathlib.Tactic.Group
+import Mathlib.Tactic.Linarith
 
 /-!
 # Short product-one subsequences over a Frobenius group

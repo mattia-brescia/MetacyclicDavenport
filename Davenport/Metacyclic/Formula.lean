@@ -6,7 +6,6 @@ module
 
 public import Davenport.Invariants.Defs
 public import Davenport.Metacyclic.Defs
-public import Mathlib
 
 /-!
 # The formula for the multiwise Davenport constants, by type

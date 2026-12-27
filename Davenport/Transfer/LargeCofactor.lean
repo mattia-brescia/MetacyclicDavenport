@@ -4,10 +4,22 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Transfer.BlockInsertion
-public import Davenport.Transfer.LocalAlternative
-public import Davenport.Transfer.Colours
-public import Mathlib
+public import Davenport.Frobenius.Defs
+public import Davenport.Invariants.Defs
+public import Davenport.Sequences.Basic
+public import Davenport.Sequences.PartialProducts
+import Davenport.Invariants.Basic
+import Davenport.Transfer.BlockInsertion
+import Davenport.Transfer.Colours
+import Davenport.Transfer.LocalAlternative
+import Davenport.Transfer.ShortPacking
+import Mathlib.Algebra.Group.TypeTags.Finite
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Algebra.Torsor.Defs
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+import Mathlib.Tactic.Group
+import Mathlib.Tactic.Linarith
 
 /-!
 # Frobenius quotients with a large cofactor

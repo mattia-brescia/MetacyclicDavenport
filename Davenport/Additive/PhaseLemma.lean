@@ -4,7 +4,12 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Additive.PhaseThreeFactors
+public import Davenport.Additive.InsertionConfiguration
+public import Davenport.Additive.PrefixSets
+import Davenport.Additive.PhaseThreeFactors
+import Mathlib.Data.Int.Interval
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+import Mathlib.Tactic.Abel
 
 /-!
 # The inverse theorem on zero-sum sequences of length `M` over `C_M`

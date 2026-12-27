@@ -5,13 +5,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Defs
-public import Davenport.Invariants.Basic
-public import Davenport.Sequences.CyclicPermutations
-public import Davenport.Frobenius.Structure
-public import Davenport.Frobenius.Insertion
-public import Davenport.Frobenius.Cosets
-public import Davenport.Frobenius.HeavyClass
-public import Mathlib
+public import Davenport.Invariants.Defs
+import Davenport.Frobenius.Structure
+import Davenport.Invariants.Basic
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Terms outside the preimage of a Frobenius kernel

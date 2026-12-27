@@ -6,10 +6,9 @@ module
 
 public import Davenport.Metacyclic.Defs
 public import Mathlib.GroupTheory.Complement
-public import Mathlib.GroupTheory.SpecificGroups.Cyclic
-
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
+
 
 /-!
 # Basic theory of split metacyclic groups

@@ -4,19 +4,13 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.Polynomial.AlgebraMap
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.RingTheory.Ideal.Operations
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
-
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.RingTheory.Ideal.Quotient.Defs
+public import Mathlib.RingTheory.Ideal.Span
 import Mathlib.FieldTheory.KummerExtension
-import Mathlib.GroupTheory.GroupAction.ConjAct
 import Mathlib.Tactic.NoncommRing
+
 
 /-!
 # Ordered product-one subsequences from a filtration of the group algebra

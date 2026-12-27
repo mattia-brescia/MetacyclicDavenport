@@ -4,13 +4,12 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Additive.Concentration
-public import Davenport.Sequences.CyclicPermutations
-public import Davenport.Frobenius.Structure
-public import Davenport.Frobenius.Insertion
-public import Davenport.Frobenius.Cosets
-public import Davenport.Frobenius.HeavyClass
-public import Mathlib
+public import Davenport.Frobenius.Class
+import Davenport.Additive.Concentration
+import Davenport.Frobenius.HeavyClass
+import Davenport.Frobenius.Structure
+import Davenport.Sequences.Basic
+import Davenport.Sequences.CyclicPermutations
 
 /-!
 # Concentration in one coset, for sequences over a Frobenius group

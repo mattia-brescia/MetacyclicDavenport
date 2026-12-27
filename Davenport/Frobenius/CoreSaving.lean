@@ -4,8 +4,16 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Sequences.Basic
-public import Mathlib
+public import Davenport.Sequences.Defs
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Data.Nat.Prime.Defs
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Order.Monoid.Multiset
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
 
 /-!
 # Families of short product-one subsequences and their savings

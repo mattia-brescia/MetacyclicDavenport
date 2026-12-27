@@ -4,10 +4,14 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
+public import Davenport.Frobenius.Class
 public import Davenport.Frobenius.Reduced
-public import Davenport.Invariants.Basic
-public import Davenport.Frobenius.Moves
-public import Mathlib
+public import Mathlib.Algebra.Field.ZMod
+import Davenport.Frobenius.Moves
+import Davenport.Invariants.Basic
+import Davenport.Sequences.Basic
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+import Mathlib.Tactic.Abel
 
 /-!
 # The local alternative for complements of order two

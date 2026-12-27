@@ -4,13 +4,9 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-public import Mathlib.Algebra.Pointwise.Stabilizer
-public import Mathlib.Data.Set.Card
-
-import PaperLib.Combinatorics.Additive.Kneser
+public import PaperLib.Combinatorics.Additive.Kneser
 import PaperLib.Combinatorics.Additive.TupleSubproduct
+
 
 /-!
 # Kneser's theorem

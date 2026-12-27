@@ -4,8 +4,13 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Invariants.Basic
-public import Mathlib
+public import Davenport.Invariants.Defs
+public import Mathlib.GroupTheory.OrderOfElement
+import Davenport.Invariants.Basic
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Torsor.Defs
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Davenport constants of cyclic groups

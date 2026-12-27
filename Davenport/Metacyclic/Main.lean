@@ -4,10 +4,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Metacyclic.LowerBound
-public import Davenport.Metacyclic.Quotients
-public import Davenport.Metacyclic.Final
-public import Mathlib
+public import Davenport.Invariants.Defs
+public import Davenport.Metacyclic.Defs
+public import Mathlib.GroupTheory.Complement
+import Davenport.Metacyclic.Final
+import Davenport.Metacyclic.Presentation
 
 /-!
 # Bass' conjecture for all the multiwise Davenport constants

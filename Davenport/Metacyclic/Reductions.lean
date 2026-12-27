@@ -4,13 +4,18 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Invariants.Cyclic
 public import Davenport.Metacyclic.Formula
-public import Davenport.Primary.ElementaryAbelian
-public import Davenport.Transfer.ShortPacking
-public import Davenport.Metacyclic.LowerBound
-public import Davenport.Metacyclic.Quotients
-public import Mathlib
+import Davenport.Invariants.Basic
+import Davenport.Invariants.Cyclic
+import Davenport.Metacyclic.LowerBound
+import Davenport.Metacyclic.Quotients
+import Davenport.Primary.ElementaryAbelian
+import Davenport.Sequences.Basic
+import Davenport.Transfer.ShortPacking
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.GroupTheory.Nilpotent
 
 /-!
 # Reductions for split metacyclic groups

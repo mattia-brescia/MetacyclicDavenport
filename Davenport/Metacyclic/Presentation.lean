@@ -4,8 +4,10 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Invariants.Basic
+public import Davenport.Invariants.Defs
 public import Davenport.Metacyclic.Basic
+public import Mathlib.Data.Fin.VecNotation
+import Davenport.Invariants.Basic
 
 /-!
 # The group `G(m,n,λ)` defined by its presentation

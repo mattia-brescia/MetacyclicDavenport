@@ -5,9 +5,13 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Additive.InsertionConfiguration
-public import Davenport.Frobenius.Structure
-public import Davenport.Sequences.CyclicPermutations
-public import Mathlib
+public import Davenport.Frobenius.Class
+import Davenport.Additive.PhaseThreeFactors
+import Davenport.Frobenius.Structure
+import Davenport.Sequences.Basic
+import Davenport.Sequences.CyclicPermutations
+import Davenport.Transfer.BlockInsertion
+import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Insertions in Frobenius groups

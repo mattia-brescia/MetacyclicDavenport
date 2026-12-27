@@ -4,9 +4,12 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Invariants.Cyclic
 public import Davenport.Metacyclic.Presentation
-public import Davenport.Transfer.ShortPacking
+import Davenport.Invariants.Basic
+import Davenport.Invariants.Cyclic
+import Davenport.Transfer.ShortPacking
+import Mathlib.Algebra.Group.TypeTags.Finite
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-!
 # The lower bound for the Davenport constants of split metacyclic groups

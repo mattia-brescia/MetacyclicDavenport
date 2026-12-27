@@ -4,8 +4,13 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Frobenius.Cosets
-public import Mathlib
+public import Davenport.Frobenius.Class
+import Davenport.Frobenius.Cosets
+import Davenport.Frobenius.Structure
+import Davenport.Sequences.Basic
+import Davenport.Sequences.CyclicPermutations
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Group
 
 /-!
 # More than `q` terms in the same coset of the Frobenius kernel

@@ -7,6 +7,11 @@ module
 public import Davenport.Frobenius.Defs
 public import Davenport.Metacyclic.Coordinate
 public import Davenport.Metacyclic.Presentation
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.Data.ZMod.QuotientGroup
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Ring
 
 /-!
 # Coordinate subgroups and their quotients

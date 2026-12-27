@@ -5,8 +5,9 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Class
-public import Davenport.Transfer.BlockInsertion
-public import Mathlib
+import Davenport.Transfer.BlockInsertion
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import Mathlib.Tactic.Group
 
 /-!
 # Structure of the Frobenius groups `C_M ⋉ C_q`

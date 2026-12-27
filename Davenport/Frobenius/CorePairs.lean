@@ -4,8 +4,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Frobenius.CoreBlocks
-public import Mathlib
+public import Davenport.Frobenius.Class
+public import Davenport.Frobenius.CoreSaving
+import Davenport.Frobenius.CoreBlocks
+import Davenport.Sequences.Basic
+import Mathlib.Tactic.Abel
 
 /-!
 # Completion of `N`-blocks of length `M`: non-minimal blocks and pairs of blocks

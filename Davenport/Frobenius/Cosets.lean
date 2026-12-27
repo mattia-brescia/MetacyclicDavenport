@@ -4,12 +4,16 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Additive.CauchyDavenport
+public import Davenport.Frobenius.Class
 public import Davenport.Frobenius.Reduced
-public import Davenport.Frobenius.Structure
-public import Davenport.Invariants.Basic
-public import Davenport.Sequences.CyclicPermutations
-public import Mathlib
+import Davenport.Additive.CauchyDavenport
+import Davenport.Frobenius.Structure
+import Davenport.Invariants.Basic
+import Davenport.Sequences.Basic
+import Davenport.Sequences.CyclicPermutations
+import Mathlib.Combinatorics.Additive.CauchyDavenport
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Group
 
 /-!
 # Terms in a coset of the Frobenius kernel

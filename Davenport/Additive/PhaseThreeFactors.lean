@@ -6,7 +6,11 @@ module
 
 public import Davenport.Additive.InsertionConfiguration
 public import Davenport.Additive.PrefixSets
-import PaperLib.Combinatorics.Additive.Kneser
+public import PaperLib.Combinatorics.Additive.Kneser
+import Mathlib.Algebra.Torsor.Defs
+import Mathlib.Data.ZMod.QuotientGroup
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 /-!
 # Zero-sum sequences with at least three minimal factors

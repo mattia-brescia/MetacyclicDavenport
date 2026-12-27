@@ -5,7 +5,12 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Sequences.Defs
-public import Mathlib
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.GroupTheory.Commutator.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Order.Lattice.Nat
+import Mathlib.Tactic.Ring
 
 /-!
 # Product sets, blocks and disjoint subsequences

@@ -4,12 +4,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Frobenius.Reduced
-public import Davenport.Frobenius.LocalCore
-public import Davenport.Frobenius.CofactorOne
-public import Davenport.Frobenius.Dihedral
-public import Davenport.Frobenius.Three
-public import Mathlib
+public import Davenport.Frobenius.Defs
+import Davenport.Frobenius.CofactorOne
+import Davenport.Frobenius.Dihedral
+import Davenport.Frobenius.LocalCore
+import Davenport.Frobenius.Three
 
 /-!
 # The cases of the local alternative used in the main theorem

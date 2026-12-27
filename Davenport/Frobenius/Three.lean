@@ -4,15 +4,17 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
+public import Davenport.Frobenius.Class
 public import Davenport.Frobenius.Reduced
-public import Davenport.Sequences.CyclicPermutations
-public import Davenport.Frobenius.Structure
-public import Davenport.Frobenius.Insertion
-public import Davenport.Frobenius.Cosets
-public import Davenport.Frobenius.HeavyClass
-public import Davenport.Frobenius.CofactorOne
-public import Davenport.Frobenius.Moves
-public import Mathlib
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.GroupTheory.Nilpotent
+import Davenport.Frobenius.CofactorOne
+import Davenport.Frobenius.Cosets
+import Davenport.Frobenius.Insertion
+import Davenport.Frobenius.Moves
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # The local alternative for complements of order three

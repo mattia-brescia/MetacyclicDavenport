@@ -4,17 +4,25 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Frobenius.Reduced
-public import Davenport.Frobenius.LocalInput
-public import Davenport.Metacyclic.LowerBound
-public import Davenport.Metacyclic.Quotients
-public import Davenport.Metacyclic.Primary
-public import Davenport.Transfer.LocalAlternative
-public import Davenport.Transfer.Colours
-public import Davenport.Transfer.LargeCofactor
-public import Davenport.Metacyclic.Reductions
-public import Davenport.Metacyclic.Transfer
-public import Mathlib
+public import Davenport.Metacyclic.Coordinate
+public import Davenport.Metacyclic.Formula
+import Davenport.Frobenius.LocalInput
+import Davenport.Frobenius.Reduced
+import Davenport.Invariants.Basic
+import Davenport.Metacyclic.LowerBound
+import Davenport.Metacyclic.Primary
+import Davenport.Metacyclic.Quotients
+import Davenport.Metacyclic.Reductions
+import Davenport.Metacyclic.Transfer
+import Davenport.Transfer.LargeCofactor
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Data.Nat.Factorization.PrimePow
+import Mathlib.RingTheory.Coprime.Lemmas
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # The remaining faithful actions and the main theorem

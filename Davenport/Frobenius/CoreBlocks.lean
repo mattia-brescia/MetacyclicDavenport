@@ -4,15 +4,13 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Frobenius.Reduced
-public import Davenport.Invariants.Basic
-public import Davenport.Sequences.CyclicPermutations
-public import Davenport.Frobenius.Structure
-public import Davenport.Frobenius.Insertion
-public import Davenport.Frobenius.Cosets
-public import Davenport.Frobenius.HeavyClass
+public import Davenport.Frobenius.Class
 public import Davenport.Frobenius.CoreSaving
-public import Mathlib
+import Davenport.Frobenius.Insertion
+import Davenport.Invariants.Basic
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Group.TypeTags.Finite
+import Mathlib.Tactic.Abel
 
 /-!
 # Minimal blocks of external terms

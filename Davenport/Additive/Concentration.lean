@@ -4,10 +4,8 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.GroupTheory.Index
+public import PaperLib.Combinatorics.Additive.SubproductStabilizer
 
-import PaperLib.Combinatorics.Additive.SubproductStabilizer
 
 /-!
 # Concentration in one coset

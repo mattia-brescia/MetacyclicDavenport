@@ -5,9 +5,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Reduced
-public import Davenport.Invariants.Basic
-public import Davenport.Frobenius.ShortExtraction
-public import Mathlib
+import Davenport.Frobenius.ShortExtraction
+import Davenport.Invariants.Basic
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Group.TypeTags.Finite
+import Mathlib.Tactic.Group
 
 /-!
 # Reductions for the local alternative

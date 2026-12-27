@@ -5,14 +5,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Reduced
-public import Davenport.Frobenius.ShortExtraction
-public import Davenport.Sequences.CyclicPermutations
-public import Davenport.Frobenius.Structure
-public import Davenport.Frobenius.Insertion
-public import Davenport.Frobenius.Cosets
-public import Davenport.Frobenius.HeavyClass
-public import Davenport.Frobenius.Moves
-public import Mathlib
+import Davenport.Frobenius.Cosets
+import Davenport.Frobenius.Insertion
+import Davenport.Frobenius.Moves
+import Davenport.Frobenius.ShortExtraction
+import Davenport.Sequences.Basic
 
 /-!
 # The local alternative for `q = M + 1`

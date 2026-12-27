@@ -4,9 +4,16 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Additive.Scherk
-public import Davenport.Sequences.Basic
-public import Mathlib
+public import Davenport.Sequences.Defs
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Set.Card
+public import Mathlib.GroupTheory.Commutator.Basic
+import Davenport.Additive.Scherk
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.List
+import Mathlib.Tactic.Group
 
 /-!
 # Blocks and cyclic permutations

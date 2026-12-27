@@ -4,11 +4,10 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.GroupTheory.Order.Min
-
 import Mathlib.Combinatorics.Additive.CauchyDavenport
+
 
 /-!
 # The Cauchy–Davenport theorem for several sets

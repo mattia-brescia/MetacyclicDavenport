@@ -4,11 +4,20 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Davenport.Additive.ErdosGinzburgZiv
-public import Davenport.Frobenius.Moves
-public import Davenport.Frobenius.CoreClass
-public import Davenport.Frobenius.CorePairs
-public import Mathlib
+public import Davenport.Frobenius.Class
+public import Davenport.Frobenius.CoreSaving
+public import Davenport.Frobenius.Reduced
+import Davenport.Additive.ErdosGinzburgZiv
+import Davenport.Frobenius.CoreBlocks
+import Davenport.Frobenius.CoreClass
+import Davenport.Frobenius.CorePairs
+import Davenport.Frobenius.Cosets
+import Davenport.Frobenius.Moves
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
 
 /-!
 # The local alternative for cofactors two and three

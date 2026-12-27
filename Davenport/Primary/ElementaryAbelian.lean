@@ -5,9 +5,11 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Sequences.Defs
-public import Davenport.Primary.GroupAlgebraFiltration
-
+public import Mathlib.Algebra.Field.ZMod
+import Davenport.Primary.GroupAlgebraFiltration
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.IntervalCases
+
 
 /-!
 # Zero-sum sequences over abelian `p`-groups

@@ -6,12 +6,12 @@ module
 
 public import Davenport.Invariants.Defs
 public import Davenport.Metacyclic.Defs
-public import Davenport.Primary.GroupAlgebraFiltration
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.GroupTheory.Frattini
-
+import Davenport.Primary.GroupAlgebraFiltration
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.GroupTheory.IndexNormal
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
 
 /-!
 # The ordered Davenport constant
