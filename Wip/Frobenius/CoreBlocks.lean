@@ -49,6 +49,11 @@ theorem exists_isBlock_N_le (hM : 0 < M) {T : Multiset Q} (hT : M ≤ T.card) :
   rw [Multiset.card_map] at hUc
   exact ⟨B, hBT, (isBlock_ker_iff_isProductOne_map F.cls).2 hU, hUc.trans hc.le⟩
 
+/-- The class of a sequence whose terms have all the same class `u`. -/
+theorem sum_map_cl_eq {B : Multiset Q} {u : ZMod M} (hB : ∀ g ∈ B, F.cl g = u) :
+    (B.map F.cl).sum = B.card • u := by
+  rw [Multiset.map_congr rfl hB, Multiset.map_const', Multiset.sum_replicate]
+
 /-- A minimal `N`-block has length at most `M`. -/
 theorem card_le_of_isMinimalBlock (hM : 0 < M) {B : Multiset Q} (hB : IsMinimalBlock F.N B) :
     B.card ≤ M := by
@@ -200,9 +205,8 @@ theorem exists_forall_cl_eq (hM : 2 ≤ M) {B : Multiset Q} (hB : IsMinimalBlock
     induction V using Quotient.inductionOn with | h V =>
     exact F.cl_eq_cl_of_isMinimalBlock hM hB (by simpa using hBc)
   refine ⟨F.cl g, ?_, hall⟩
-  have hsum : ∀ T ≤ B, (T.map F.cl).sum = T.card • F.cl g := fun T hT => by
-    rw [Multiset.map_congr rfl fun x hx => hall x (Multiset.mem_of_le hT hx), Multiset.map_const',
-      Multiset.sum_replicate]
+  have hsum : ∀ T ≤ B, (T.map F.cl).sum = T.card • F.cl g := fun T hT =>
+    F.sum_map_cl_eq fun x hx => hall x (Multiset.mem_of_le hT hx)
   have hMu : M • F.cl g = 0 := by
     have h1 := (F.isBlock_N_iff.1 hB.1).2
     rwa [hsum B le_rfl, hBc] at h1
