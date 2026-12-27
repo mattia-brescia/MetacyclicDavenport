@@ -7,6 +7,8 @@ module
 public import Davenport.Sequences.Defs
 public import Davenport.Primary.GroupAlgebraFiltration
 
+import Mathlib.Tactic.IntervalCases
+
 /-!
 # Zero-sum sequences over abelian `p`-groups
 

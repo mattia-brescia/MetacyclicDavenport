@@ -4,7 +4,19 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Mathlib
+public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+
+import Mathlib.Algebra.CharP.Algebra
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.FieldTheory.KummerExtension
+import Mathlib.GroupTheory.GroupAction.ConjAct
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # Ordered product-one subsequences from a filtration of the group algebra
@@ -159,6 +171,7 @@ noncomputable def augIdeal : Ideal (MonoidAlgebra k A) :=
 
 variable {k A}
 
+/-- The generators `v - 1` of the augmentation ideal. -/
 theorem single_sub_one_mem_augIdeal (v : A) :
     MonoidAlgebra.single v (1 : k) - 1 ∈ augIdeal k A :=
   Ideal.subset_span ⟨v, rfl⟩
@@ -227,11 +240,12 @@ noncomputable def augClass : A →* Multiplicative (MonoidAlgebra k A ⧸ augIde
     rw [this, pow_two]
     exact Ideal.mul_mem_mul (single_sub_one_mem_augIdeal v) (single_sub_one_mem_augIdeal w)
 
+/-- The homomorphism `augClass` maps `v` to the class of `v - 1`. -/
 theorem toAdd_augClass (v : A) : (augClass (k := k) v).toAdd =
     Ideal.Quotient.mk (augIdeal k A ^ 2) (MonoidAlgebra.single v 1 - 1) := rfl
 
-/-- If `v ↦ v ^ c * w ^ p`, the class of `v - 1` modulo the square of the augmentation ideal is
-multiplied by `c`. -/
+/-- In characteristic `p`, `v ^ c w ^ p - 1 ≡ c (v - 1)` modulo the square of the augmentation
+ideal. -/
 theorem single_zpow_mul_pow_sub_mem {p : ℕ} [CharP k p] (c : ℤ) (v w : A) :
     MonoidAlgebra.single (v ^ c * w ^ p) (1 : k) - 1 -
       (c : k) • (MonoidAlgebra.single v 1 - 1) ∈ augIdeal k A ^ 2 := by
@@ -247,6 +261,7 @@ theorem single_zpow_mul_pow_sub_mem {p : ℕ} [CharP k p] (c : ℤ) (v w : A) :
 
 variable (σ : A →* A)
 
+/-- The algebra endomorphism induced by `σ` maps `v - 1` to `σ v - 1`. -/
 theorem mapDomain_single_sub_one (v : A) :
     MonoidAlgebra.mapDomainAlgHom k k σ (MonoidAlgebra.single v 1 - 1) =
       MonoidAlgebra.single (σ v) 1 - 1 := by
@@ -335,12 +350,15 @@ variable {k : Type*} [CommRing k]
 noncomputable def scalarPoly (ξ : k) (j : ℕ) : k[X] :=
   ∏ h ∈ Finset.range j, (X - C (ξ ^ h))
 
+/-- `P_0 = 1`. -/
 theorem scalarPoly_zero (ξ : k) : scalarPoly ξ 0 = 1 := by simp [scalarPoly]
 
+/-- `P_{j+1}(Z) = P_j(Z) (Z - ξ ^ j)`. -/
 theorem scalarPoly_succ (ξ : k) (j : ℕ) :
     scalarPoly ξ (j + 1) = scalarPoly ξ j * (X - C (ξ ^ j)) :=
   Finset.prod_range_succ _ _
 
+/-- `P_i` divides `P_j` for `i ≤ j`. -/
 theorem scalarPoly_dvd (ξ : k) {i j : ℕ} (h : i ≤ j) : scalarPoly ξ i ∣ scalarPoly ξ j :=
   Finset.prod_dvd_prod_of_subset _ _ _ (Finset.range_mono h)
 
@@ -388,12 +406,15 @@ namespace ActsAsScalar
 
 variable {V : ℕ → Submodule k R} {g h : R} {c d : k}
 
+/-- The identity acts as the scalar `1`. -/
 theorem one (V : ℕ → Submodule k R) : ActsAsScalar V 1 1 := fun t w _ => by simp
 
+/-- The terms of the filtration are stable under an element which acts as a scalar. -/
 theorem mul_mem (hV : Antitone V) (hg : ActsAsScalar V g c) {t : ℕ} {w : R} (hw : w ∈ V t) :
     w * g ∈ V t := by
   simpa using add_mem (hV (Nat.le_succ t) (hg t w hw)) (Submodule.smul_mem _ (c ^ t) hw)
 
+/-- If `g` acts as `c` and `h` acts as `d`, then `g h` acts as `c d`. -/
 theorem mul (hV : Antitone V) (hg : ActsAsScalar V g c) (hh : ActsAsScalar V h d) :
     ActsAsScalar V (g * h) (c * d) := fun t w hw => by
   have : w * (g * h) - (c * d) ^ t • w =
@@ -402,11 +423,25 @@ theorem mul (hV : Antitone V) (hg : ActsAsScalar V g c) (hh : ActsAsScalar V h d
   rw [this]
   exact add_mem (hh.mul_mem hV (hg t w hw)) (Submodule.smul_mem _ _ (hh t w hw))
 
+/-- If `g` acts as `c`, then `g ^ u` acts as `c ^ u`. -/
 theorem pow (hV : Antitone V) (hg : ActsAsScalar V g c) (u : ℕ) :
     ActsAsScalar V (g ^ u) (c ^ u) := by
   induction u with
   | zero => simpa using one V
   | succ u ih => rw [pow_succ, pow_succ]; exact ih.mul hV hg
+
+/-- `eq:scalar-filtration`: if the element `g` of `X` acts on a filtration of the monoid algebra
+`k[X]` as a scalar `c ≠ 0`, then `V_t (1 - c ^ (-t) g) ⊆ V_{t + 1}`. -/
+theorem mul_one_sub_single_mem {k X : Type*} [Field k] [Monoid X]
+    {V : ℕ → Submodule k (MonoidAlgebra k X)} {g : X} {c : k} (hc : c ≠ 0)
+    (hg : ActsAsScalar V (MonoidAlgebra.single g 1) c) {t : ℕ} {w : MonoidAlgebra k X}
+    (hw : w ∈ V t) : w * (1 - MonoidAlgebra.single g (c ^ t)⁻¹) ∈ V (t + 1) := by
+  have : w * (1 - MonoidAlgebra.single g (c ^ t)⁻¹) =
+      -(c ^ t)⁻¹ • (w * MonoidAlgebra.single g 1 - c ^ t • w) := by
+    rw [neg_smul, smul_sub, smul_smul, inv_mul_cancel₀ (pow_ne_zero t hc), one_smul,
+      ← mul_smul_comm, MonoidAlgebra.smul_single, smul_eq_mul, mul_one, mul_sub, mul_one, neg_sub]
+  rw [this]
+  exact Submodule.smul_mem _ _ (hg t w hw)
 
 end ActsAsScalar
 
@@ -427,13 +462,16 @@ noncomputable def mixedFiltration (t : ℕ) : Submodule k R :=
 
 variable {I φ ξ x}
 
+/-- `P_j(x) I ^ i ⊆ V_t` for `t ≤ i + j`. -/
 theorem mem_mixedFiltration {t i j : ℕ} (h : t ≤ i + j) {a : B} (ha : a ∈ I ^ i) :
     aeval x (scalarPoly ξ j) * φ a ∈ mixedFiltration I φ ξ x t :=
   Submodule.subset_span ⟨i, j, h, a, ha, rfl⟩
 
+/-- `V_t ⊆ V_s` for `s ≤ t`. -/
 theorem mixedFiltration_antitone : Antitone (mixedFiltration I φ ξ x) := fun _ _ hst =>
   Submodule.span_mono fun _ ⟨i, j, h, hw⟩ => ⟨i, j, hst.trans h, hw⟩
 
+/-- `1 ∈ V_0`. -/
 theorem one_mem_mixedFiltration : 1 ∈ mixedFiltration I φ ξ x 0 := by
   have := mem_mixedFiltration (I := I) (φ := φ) (ξ := ξ) (x := x) (t := 0) (i := 0) (j := 0)
     le_rfl (a := 1) (by simp)
@@ -513,7 +551,9 @@ section Group
 variable {p : ℕ} [Fact p.Prime]
 
 /-- `pp:thm:ordinary`, upper bound, in terms of a homomorphism `j : A → X` from an abelian group `A`
-generated by elements `y i` with `(y i) ^ (p ^ b i) = 1`. -/
+generated by elements `y i` with `(y i) ^ (p ^ b i) = 1`. Every element of `X` has the form
+`x ^ u j(v)`, and `σ` is the endomorphism `v ↦ v ^ x` of `A`. The homomorphism `j` need not be
+injective, and nothing is assumed on the intersection of its image with `⟨x⟩`. -/
 theorem exists_sublist_prod_eq_one_of_hom {A X : Type*} [CommGroup A] [Group X]
     {ι : Type*} [Fintype ι] {y : ι → A} (hy : Subgroup.closure (Set.range y) = ⊤) {b : ι → ℕ}
     (hb : ∀ i, y i ^ p ^ b i = 1) (j : A →* X) {x : X} {r a : ℕ} (hr : 0 < r)
@@ -557,15 +597,7 @@ theorem exists_sublist_prod_eq_one_of_hom {A X : Type*} [CommGroup A] [Group X]
       have := (hact_x.pow hV u).mul hV (hact_A v)
       rwa [hz, MonoidAlgebra.single_pow, one_pow, MonoidAlgebra.single_mul_single, mul_one,
         mul_one] at this
-    have hc : ((ξ : ZMod p) ^ u) ^ t ≠ 0 := pow_ne_zero _ (pow_ne_zero _ hξ0)
-    refine ⟨(((ξ : ZMod p) ^ u) ^ t)⁻¹, fun w hw => ?_⟩
-    have : w * (1 - MonoidAlgebra.single (x ^ u * j v) (((ξ : ZMod p) ^ u) ^ t)⁻¹) =
-        -(((ξ : ZMod p) ^ u) ^ t)⁻¹ • (w * MonoidAlgebra.single (x ^ u * j v) 1 -
-          ((ξ : ZMod p) ^ u) ^ t • w) := by
-      rw [neg_smul, smul_sub, smul_smul, inv_mul_cancel₀ hc, one_smul, ← mul_smul_comm,
-        MonoidAlgebra.smul_single, smul_eq_mul, mul_one, mul_sub, mul_one, neg_sub]
-    rw [this]
-    exact Submodule.smul_mem _ _ (hg t w hw)
+    exact ⟨_, fun w hw => hg.mul_one_sub_single_mem (pow_ne_zero u hξ0) hw⟩
   · refine mixedFiltration_eq_bot ?_ (augIdeal_pow_eq_bot hy hb)
     rw [scalarPoly_eq hr hξ, map_sub, map_pow, aeval_X, map_one, hz, MonoidAlgebra.single_pow, hx,
       one_pow, MonoidAlgebra.one_def, sub_self]

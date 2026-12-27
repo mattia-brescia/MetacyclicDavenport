@@ -7,6 +7,11 @@ module
 public import Davenport.Invariants.Defs
 public import Davenport.Metacyclic.Defs
 public import Davenport.Primary.GroupAlgebraFiltration
+public import Mathlib.GroupTheory.Frattini
+
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.GroupTheory.IndexNormal
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-!
 # The ordered Davenport constant
@@ -21,9 +26,12 @@ constants are compared by the inequality `𝖽(X) + 1 ≤ D_ord(X)`, valid for e
 * `Davenport.orderedDavenport_le_card` : `D_ord(X) ≤ |X|` for every finite group `X`.
 * `Davenport.smallDavenport_one_add_one_le_orderedDavenport` : `𝖽(X) + 1 ≤ D_ord(X)` for every
   finite group `X`.
-* `Davenport.not_isProductOne_of_le` : the sequence of the lower bound is product-one free, for any
-  finite abelian normal subgroup `A` with `A ⊓ ⟨x⟩ = 1`.
-* `Davenport.orderedDavenport_eq_and_smallDavenport_eq` : `pp:thm:ordinary`.
+* `Davenport.orderOf_sub_one_add_sum_le_smallDavenport_one` : the lower bound for `𝖽(X)`, for any
+  finite abelian normal subgroup `A` of `X` with `A ⊓ ⟨x⟩ = 1`.
+* `Davenport.orderedDavenport_eq_and_smallDavenport_eq` : `pp:thm:ordinary`, where the action of `x`
+  on `A / Φ(A)` is described by `x⁻¹ v x = v ^ ξ w ^ p`.
+* `Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini` : the same theorem, where `Φ(A)`
+  is the Frattini subgroup `frattini A` of Mathlib.
 * `Davenport.IsSplitMetacyclic.orderedDavenport_eq_of_primary` and
   `Davenport.IsSplitMetacyclic.smallDavenport_one_eq_of_primary` : the case of the split metacyclic
   groups `G(r p ^ a, p ^ b, λ)` with `ord_p(λ) = r`, used in `pp:thm:primary` for `k = 1`.
@@ -41,7 +49,7 @@ variable {X : Type*} [Group X] [Finite X]
 
 /-- Over a finite group `X`, an ordered sequence of length at least `|X|` contains a non-empty block
 of consecutive terms with product `1`. -/
-theorem exists_sublist_prod_eq_one_of_card_le {l : List X} (hl : Nat.card X ≤ l.length) :
+private theorem exists_sublist_prod_eq_one_of_card_le {l : List X} (hl : Nat.card X ≤ l.length) :
     ∃ t : List X, t.Sublist l ∧ t ≠ [] ∧ t.prod = 1 := by
   have := Fintype.ofFinite X
   obtain ⟨i, j, hij, h⟩ := Fintype.exists_ne_map_eq_of_card_lt
@@ -209,10 +217,10 @@ private theorem eq_zero_of_prod_pow_eq_one {ι : Type*} [Fintype ι] [DecidableE
     simp [hj]
   · simp
 
-/-- **`pp:thm:ordinary`, lower bound.** Let `A` be a normal subgroup of `X`, direct product of
-cyclic groups `⟨yᵢ⟩` of orders `n i`, with `A ⊓ ⟨x⟩ = 1` and `ord(x) = m`. Then the sequence
-`x^{[m-1]} ∏ᵢ yᵢ^{[n i - 1]}` has no product-one subsequence. -/
-theorem not_isProductOne_of_le {X : Type*} [Group X] {ι : Type*} [Fintype ι] [DecidableEq ι]
+/-- Let `A` be a normal subgroup of `X`, direct product of cyclic groups `⟨yᵢ⟩` of orders `n i`,
+with `A ⊓ ⟨x⟩ = 1` and `ord(x) = m`. The sequence `x^{[m-1]} ∏ᵢ yᵢ^{[n i - 1]}` has no product-one
+subsequence. -/
+private theorem not_isProductOne_of_le {X : Type*} [Group X] {ι : Type*} [Fintype ι] [DecidableEq ι]
     {n : ι → ℕ} (hn : ∀ i, 0 < n i) (A : Subgroup X) [A.Normal]
     (e : A ≃* Multiplicative (∀ i, ZMod (n i))) {x : X} (hx : 0 < orderOf x)
     (hinf : A ⊓ Subgroup.zpowers x = ⊥) {T : Multiset X}
@@ -251,6 +259,26 @@ theorem not_isProductOne_of_le {X : Type*} [Group X] {ι : Type*} [Fintype ι] [
   have hc0 := eq_zero_of_prod_pow_eq_one (fun i => by have := hc i; have := hn i; omega) hpow
   exact hT0 (Finset.sum_eq_zero fun i _ => by rw [hc0 i, Multiset.replicate_zero])
 
+/-- **`pp:thm:ordinary`, lower bound.** Let `A` be a normal subgroup of the finite group `X`,
+isomorphic to a direct product of cyclic groups `⟨yᵢ⟩` of orders `n i`, and let `x` be an element of
+order `m` with `A ⊓ ⟨x⟩ = 1`. Then the product-one free sequence `x^{[m-1]} ∏ᵢ yᵢ^{[n i - 1]}` gives
+`m - 1 + ∑ i, (n i - 1) ≤ 𝖽(X)`. Nothing is assumed on the orders or on the action of `x`. -/
+theorem orderOf_sub_one_add_sum_le_smallDavenport_one {X : Type*} [Group X] [Finite X] {ι : Type*}
+    [Fintype ι] {n : ι → ℕ} (hn : ∀ i, 0 < n i) (A : Subgroup X) [A.Normal]
+    (e : A ≃* Multiplicative (∀ i, ZMod (n i))) {x : X}
+    (hinf : A ⊓ Subgroup.zpowers x = ⊥) :
+    orderOf x - 1 + ∑ i, (n i - 1) ≤ smallDavenport 1 X := by
+  classical
+  have h := card_le_smallDavenport_one (X := X)
+    (S := Multiset.replicate (orderOf x - 1) x +
+      ∑ i, Multiset.replicate (n i - 1) (e.symm (.ofAdd (Pi.single i 1)) : X)) ?_
+  · simpa using h
+  · rintro ⟨F, hF, hP, hle⟩
+    obtain ⟨T, rfl⟩ := Multiset.card_eq_one.1 hF
+    rw [Multiset.sum_singleton] at hle
+    exact not_isProductOne_of_le hn A e (orderOf_pos x) hinf hle
+      (hP T (Multiset.mem_singleton_self T))
+
 end LowerBound
 
 /-! ### The theorem -/
@@ -265,7 +293,9 @@ cyclic groups of orders `p ^ b i` and let `X` be the semidirect product of `A` b
 multiplication by an element `ξ` of order `r` of `𝔽_pˣ`, represented here by an integer. Then
 `D_ord(X) = 𝖽(X) + 1 = r p ^ a + ∑ i, (p ^ b i - 1)`.
 
-The hypotheses `s ≥ 1` and `b_ν ≥ 1` of the paper are not needed. -/
+The hypotheses `s ≥ 1` and `b_ν ≥ 1` of the paper are not needed, and `X` is not assumed to be
+finite, since this follows from the other hypotheses. See
+`orderedDavenport_eq_and_smallDavenport_eq_of_frattini` for the version with `Φ(A)`. -/
 theorem orderedDavenport_eq_and_smallDavenport_eq {X : Type*} [Group X] {ι : Type*} [Fintype ι]
     {b : ι → ℕ} (A : Subgroup X) [A.Normal] (e : A ≃* Multiplicative (∀ i, ZMod (p ^ b i)))
     {x : X} {r a : ℕ} (hr : r ∣ p - 1) (hx : orderOf x = r * p ^ a)
@@ -292,18 +322,59 @@ theorem orderedDavenport_eq_and_smallDavenport_eq {X : Type*} [Group X] {ι : Ty
     · rw [← hx]; omega
     · rw [← hx, pow_orderOf_eq_one]
   have h₂ := smallDavenport_one_add_one_le_orderedDavenport X
-  have h₃ : r * p ^ a - 1 + ∑ i, (p ^ b i - 1) ≤ smallDavenport 1 X := by
-    have := card_le_smallDavenport_one (X := X)
-      (S := Multiset.replicate (orderOf x - 1) x +
-        ∑ i, Multiset.replicate (p ^ b i - 1) (e.symm (.ofAdd (Pi.single i 1)) : X)) ?_
-    · simpa [hx] using this
-    · rintro ⟨F, hF, hP, hle⟩
-      obtain ⟨T, rfl⟩ := Multiset.card_eq_one.1 hF
-      rw [Multiset.sum_singleton] at hle
-      exact not_isProductOne_of_le (fun i => pow_pos hp.pos _) A e hm hinf hle
-        (hP T (Multiset.mem_singleton_self T))
+  have h₃ := orderOf_sub_one_add_sum_le_smallDavenport_one (fun i => pow_pos hp.pos (b i)) A e hinf
   rw [← hx] at *
   omega
+
+/-- In a direct product `A` of cyclic groups of orders `p ^ b i`, every element of the Frattini
+subgroup is a `p`-th power, i.e. `Φ(A) ≤ A ^ p`. -/
+theorem exists_pow_eq_of_mem_frattini {A : Type*} [Group A] {ι : Type*} {b : ι → ℕ}
+    (e : A ≃* Multiplicative (∀ i, ZMod (p ^ b i))) {v : A} (hv : v ∈ frattini A) :
+    ∃ w, w ^ p = v := by
+  have hp : p.Prime := Fact.out
+  have key (i : ι) : ∃ d : ZMod (p ^ b i), p • d = (e v).toAdd i := by
+    rcases eq_or_ne (b i) 0 with hb | hb
+    · have : Subsingleton (ZMod (p ^ b i)) := by rw [hb, pow_zero]; infer_instance
+      exact ⟨0, Subsingleton.elim _ _⟩
+    -- the `i`-th coordinate modulo `p` maps `Φ(A)` to `Φ(C_p) = 1`
+    let g : (∀ i, ZMod (p ^ b i)) →+ ZMod p :=
+      (ZMod.castHom (dvd_pow_self p hb) (ZMod p)).toAddMonoidHom.comp
+        (Pi.evalAddMonoidHom (fun i => ZMod (p ^ b i)) i)
+    have hg : Function.Surjective g :=
+      (ZMod.castHom_surjective (dvd_pow_self p hb)).comp (Function.surjective_eval i)
+    have hbot : IsCoatom (⊥ : Subgroup (Multiplicative (ZMod p))) := by
+      apply Subgroup.isCoatom_of_index_prime
+      simpa using hp
+    have h1 : g.toMultiplicative.comp e.toMonoidHom v = 1 := Subgroup.mem_bot.1
+      (frattini_le_coatom hbot (frattini_le_comap_frattini_of_surjective
+        (φ := g.toMultiplicative.comp e.toMonoidHom) (hg.comp e.surjective) hv))
+    have h2 : ZMod.castHom (dvd_pow_self p hb) (ZMod p) ((e v).toAdd i) = 0 :=
+      congrArg Multiplicative.toAdd h1
+    have : NeZero (p ^ b i) := ⟨(pow_pos hp.pos _).ne'⟩
+    rw [← ZMod.natCast_zmod_val ((e v).toAdd i), map_natCast, ZMod.natCast_eq_zero_iff] at h2
+    obtain ⟨k, hk⟩ := h2
+    refine ⟨k, ?_⟩
+    rw [← ZMod.natCast_zmod_val ((e v).toAdd i), hk, nsmul_eq_mul, Nat.cast_mul]
+  choose d hd using key
+  refine ⟨e.symm (.ofAdd d), e.injective ?_⟩
+  rw [map_pow, MulEquiv.apply_symm_apply, ← ofAdd_nsmul]
+  exact congrArg Multiplicative.ofAdd (funext hd)
+
+/-- **`pp:thm:ordinary`**, with the hypothesis on the action in the words of the paper: `x` acts on
+`A / Φ(A)` as multiplication by `ξ`, where `Φ(A)` is the Frattini subgroup. -/
+theorem orderedDavenport_eq_and_smallDavenport_eq_of_frattini {X : Type*} [Group X] {ι : Type*}
+    [Fintype ι] {b : ι → ℕ} (A : Subgroup X) [A.Normal]
+    (e : A ≃* Multiplicative (∀ i, ZMod (p ^ b i)))
+    {x : X} {r a : ℕ} (hr : r ∣ p - 1) (hx : orderOf x = r * p ^ a)
+    (hinf : A ⊓ Subgroup.zpowers x = ⊥) (hsup : A ⊔ Subgroup.zpowers x = ⊤)
+    {ξ : ℤ} (hξ : orderOf (ξ : ZMod p) = r)
+    (hact : ∀ v : A, ∃ w ∈ frattini A, x⁻¹ * v * x = v ^ ξ * w) :
+    orderedDavenport X = r * p ^ a + ∑ i, (p ^ b i - 1) ∧
+      smallDavenport 1 X + 1 = r * p ^ a + ∑ i, (p ^ b i - 1) := by
+  refine orderedDavenport_eq_and_smallDavenport_eq A e hr hx hinf hsup hξ fun v hv => ?_
+  obtain ⟨w, hw, h⟩ := hact ⟨v, hv⟩
+  obtain ⟨u, rfl⟩ := exists_pow_eq_of_mem_frattini e hw
+  exact ⟨u, u.property, by simpa using h⟩
 
 /-- In a split metacyclic group, `x⁻¹ v x = v ^ λ` for every `v ∈ ⟨y⟩`. -/
 private theorem IsSplitMetacyclic.conj_zpow_y {G : Type*} [Group G] {m n : ℕ} {lam : ℤ} {x y : G}
