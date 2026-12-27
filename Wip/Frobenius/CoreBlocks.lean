@@ -21,18 +21,18 @@ terms (`loc:pre:completion`), in terms of the total saving.
 
 ## Main statements
 
-* `Davenport.FrobeniusData.exists_isBlock_N_le` : a sequence of length `M` contains an `N`-block.
-* `Davenport.FrobeniusData.IsMinimalBlock.card_le` : a minimal `N`-block has length at most `M`.
-* `Davenport.FrobeniusData.exists_forall_cl_eq` : in a minimal `N`-block of length `M` all the terms
+* `Davenport.FrobeniusData.Core.exists_isBlock_N_le` : a sequence of length `M` contains an `N`-block.
+* `Davenport.FrobeniusData.Core.card_le_of_isMinimalBlock` : a minimal `N`-block has length at most `M`.
+* `Davenport.FrobeniusData.Core.exists_forall_cl_eq` : in a minimal `N`-block of length `M` all the terms
   have the same class, and this class generates `C_M`.
-* `Davenport.FrobeniusData.hasSaving_sum_of_isMinimalBlock` : completion of disjoint minimal blocks.
+* `Davenport.FrobeniusData.Core.hasSaving_sum_of_isMinimalBlock` : completion of disjoint minimal blocks.
 -/
 
 @[expose] public section
 
 namespace Davenport
 
-namespace FrobeniusData
+namespace FrobeniusData.Core
 
 variable {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M q)
 
@@ -58,7 +58,7 @@ theorem sum_map_cl_eq {B : Multiset Q} {u : ZMod M} (hB : ∀ g ∈ B, F.cl g = 
 theorem card_le_of_isMinimalBlock (hM : 0 < M) {B : Multiset Q} (hB : IsMinimalBlock F.N B) :
     B.card ≤ M := by
   by_contra! hlt
-  obtain ⟨T, hTB, hT, hTc⟩ := F.exists_isBlock_N_le hM hlt.le
+  obtain ⟨T, hTB, hT, hTc⟩ := exists_isBlock_N_le F hM hlt.le
   exact hB.2 T (lt_of_le_of_ne hTB fun h => by rw [h] at hTc; omega) hT
 
 /-- An `N`-block consisting of external terms has length at least `2`. -/
@@ -91,17 +91,17 @@ theorem exists_two_isMinimalBlock {B : Multiset Q} (hB : IsBlock F.N B)
     rintro rfl
     simp at hTB
   obtain ⟨B₁, hB₁T, hB₁⟩ := hT.exists_isMinimalBlock_le
-  obtain ⟨B₂, hB₂U, hB₂⟩ := (F.isBlock_of_add hB hT hU).exists_isMinimalBlock_le
+  obtain ⟨B₂, hB₂U, hB₂⟩ := (isBlock_of_add F hB hT hU).exists_isMinimalBlock_le
   exact ⟨B₁, B₂, add_le_add hB₁T hB₂U, hB₁, hB₂⟩
 
 /-- An `N`-block of length at most `3` consisting of external terms is minimal. -/
 theorem isMinimalBlock_of_card_le_three {B : Multiset Q} (hB : IsBlock F.N B)
     (hBE : ∀ g ∈ B, g ∉ F.N) (hc : B.card ≤ 3) : IsMinimalBlock F.N B := by
   by_contra h
-  obtain ⟨B₁, B₂, hle, hB₁, hB₂⟩ := F.exists_two_isMinimalBlock hB h
-  have h1 := F.two_le_card_of_isBlock hB₁.1 fun g hg =>
+  obtain ⟨B₁, B₂, hle, hB₁, hB₂⟩ := exists_two_isMinimalBlock F hB h
+  have h1 := two_le_card_of_isBlock F hB₁.1 fun g hg =>
     hBE g (Multiset.mem_of_le hle (Multiset.mem_add.2 (Or.inl hg)))
-  have h2 := F.two_le_card_of_isBlock hB₂.1 fun g hg =>
+  have h2 := two_le_card_of_isBlock F hB₂.1 fun g hg =>
     hBE g (Multiset.mem_of_le hle (Multiset.mem_add.2 (Or.inr hg)))
   have h3 := Multiset.card_le_card hle
   rw [Multiset.card_add] at h3
@@ -110,7 +110,7 @@ theorem isMinimalBlock_of_card_le_three {B : Multiset Q} (hB : IsBlock F.N B)
 /-- Two external terms of opposite classes form a minimal `N`-block. -/
 theorem isMinimalBlock_pair {g g' : Q} (hg : g ∉ F.N) (hg' : g' ∉ F.N)
     (h : F.cl g + F.cl g' = 0) : IsMinimalBlock F.N {g, g'} := by
-  refine F.isMinimalBlock_of_card_le_three (F.isBlock_N_iff.2 ⟨by simp, ?_⟩) ?_ (by simp)
+  refine isMinimalBlock_of_card_le_three F (F.isBlock_N_iff.2 ⟨by simp, ?_⟩) ?_ (by simp)
   · simpa using h
   · intro x hx
     rcases Multiset.mem_cons.1 hx with rfl | hx
@@ -119,7 +119,7 @@ theorem isMinimalBlock_pair {g g' : Q} (hg : g ∉ F.N) (hg' : g' ∉ F.N)
       exact hg'
 
 /-- If `u` generates `C_M`, every element of `C_M` is `k • u` for some `k < M`. -/
-theorem _root_.Davenport.exists_nsmul_eq_of_addOrderOf_eq (hM : 0 < M) {u : ZMod M}
+theorem exists_nsmul_eq_of_addOrderOf_eq (hM : 0 < M) {u : ZMod M}
     (hu : addOrderOf u = M) (x : ZMod M) : ∃ k < M, k • u = x := by
   have : NeZero M := ⟨hM.ne'⟩
   have h1 : Function.Injective fun k : Fin M => (k : ℕ) • u := by
@@ -203,10 +203,10 @@ theorem exists_forall_cl_eq (hM : 2 ≤ M) {B : Multiset Q} (hB : IsMinimalBlock
     obtain ⟨V, rfl⟩ := Multiset.exists_cons_of_mem
       ((Multiset.mem_cons.1 hg).resolve_left (Ne.symm hgg))
     induction V using Quotient.inductionOn with | h V =>
-    exact F.cl_eq_cl_of_isMinimalBlock hM hB (by simpa using hBc)
+    exact cl_eq_cl_of_isMinimalBlock F hM hB (by simpa using hBc)
   refine ⟨F.cl g, ?_, hall⟩
   have hsum : ∀ T ≤ B, (T.map F.cl).sum = T.card • F.cl g := fun T hT =>
-    F.sum_map_cl_eq fun x hx => hall x (Multiset.mem_of_le hT hx)
+    sum_map_cl_eq F fun x hx => hall x (Multiset.mem_of_le hT hx)
   have hMu : M • F.cl g = 0 := by
     have h1 := (F.isBlock_N_iff.1 hB.1).2
     rwa [hsum B le_rfl, hBc] at h1
@@ -275,6 +275,6 @@ theorem hasSaving_sum_of_isMinimalBlock (hq : q.Prime) {a b : ℕ} (hqab : q = a
     · rw [Multiset.sum_cons]
       abel
 
-end FrobeniusData
+end FrobeniusData.Core
 
 end Davenport
