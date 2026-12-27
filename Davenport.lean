@@ -33,3 +33,8 @@ public import Davenport.Metacyclic.Presentation
 public import Davenport.Metacyclic.Quotients
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Reductions
+public import Davenport.Sequences.CyclicPermutations
+public import Davenport.Frobenius.Structure
+public import Davenport.Frobenius.Insertion
+public import Davenport.Frobenius.Cosets
+public import Davenport.Frobenius.HeavyClass
