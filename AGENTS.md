@@ -61,3 +61,16 @@ corresponds to a labelled statement of the paper carries the label in its docstr
 The declarations proved, with file and full statement; the output of `#print axioms` for each main
 one; anything left open, with the exact goal; any change of strategy with respect to the paper; any
 doubt about a statement. Report failures as failures.
+
+## Skeletons
+
+`Skeleton/X.lean` contains the statements of one nucleus, with `sorry`, so that the nuclei which
+depend on it can be developed before it is proved. The names and the statements are fixed.
+
+* The agent who proves a skeleton module writes the proofs in `Davenport/…`, with the **same names
+  and the same statements**, and never imports the module it is proving.
+* A file which uses statements not yet proved lives in `Wip/`, with the path it will have in
+  `Davenport/` (for instance `Wip/Frobenius/Moves.lean`), and imports the skeleton modules it needs.
+  When these are proved, the orchestrator moves the file to `Davenport/` and replaces the imports.
+  Such a file must itself contain no `sorry`: the only ones are in the skeletons it imports.
+* A skeleton statement which is false, or awkward to use, is reported at once with the reason.

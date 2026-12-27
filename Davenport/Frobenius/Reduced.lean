@@ -63,6 +63,10 @@ structure IsReduced (A b : ℕ) (S : Multiset Q) : Prop where
   isShortFree : IsShortFree M S
   lt_card_external : b * M < (F.external S).card
 
+/-- `LA_s(A,b)` implies `LA(A,b)`. -/
+theorem LAs.LA {A b : ℕ} (h : F.LAs A b) : F.LA A b := fun S hS =>
+  (h S hS).imp (fun h1 => h1.mono fun _ _ hT => hT.1) id
+
 end FrobeniusData
 
 end Davenport

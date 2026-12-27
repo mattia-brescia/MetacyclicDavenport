@@ -13,7 +13,7 @@ public import Mathlib
 /-!
 # Skeleton: split metacyclic groups and their coordinate subgroups (Section 3)
 
-**Provisional**, see `Skeleton/Frobenius.lean`. A group with `IsSplitMetacyclic m n lam x y` is said
+**Provisional**, see `AGENTS.md`, section "Skeletons". A group with `IsSplitMetacyclic m n lam x y` is said
 to have *type* `(m, n, λ)`. The type determines the group up to isomorphism, and it is inherited by
 the coordinate subgroups and by their quotients:
 

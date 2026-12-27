@@ -12,7 +12,7 @@ public import Mathlib
 /-!
 # Skeleton: transfer through Frobenius quotients (Sections 2.6, 3 and 8)
 
-**Provisional**, see `Skeleton/Frobenius.lean`. The statements are about arbitrary finite groups
+**Provisional**, see `AGENTS.md`, section "Skeletons". The statements are about arbitrary finite groups
 with a Frobenius quotient; metacyclic groups do not appear.
 -/
 
