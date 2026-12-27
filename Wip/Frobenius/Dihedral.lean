@@ -258,9 +258,54 @@ theorem hasDisjoint_isLinkedPair_mul (hq : q.Prime) {g z : Q} (hg : g ∉ F.N) (
   · refine ⟨P, hPt, hP, ((Multiset.le_cons_of_notMem hgP).1 hPU).trans ?_⟩
     exact (Multiset.le_cons_self _ _).trans (Multiset.le_cons_self _ _)
 
-/-- The tree in the proof of `loc:thm:dihedral`. For every sequence `R` of less than `q` terms of
-`N`, different from `1`, there is a set `V` of `|R| + 1` elements of `Q ∖ N` such that, for every
-subset `X` of `V` with `2t` elements, the sequence `X · R` contains `t` disjoint linked pairs. -/
+/-- The inductive step in the construction of the tree. Suppose that, for every subset `X` of `V`
+with `2t` elements, the sequence `X · R` contains `t` disjoint linked pairs. If the vertex `gz` and
+the label `z` are added, where `g ∈ V`, the same holds for `V ∪ {gz}` and `R · z`. Indeed, let
+`gz ∈ X`: if `g ∈ X`, then `g` and `gz` are linked by `z`; otherwise one replaces `gz` by `g`. -/
+theorem hasDisjoint_isLinkedPair_insert [DecidableEq Q] (hq : q.Prime) {g z : Q} (hg : g ∉ F.N)
+    (hz : z ∈ F.N) {V : Finset Q} (hgV : g ∈ V) {R : Multiset Q}
+    (hV : ∀ (t : ℕ) (X : Finset Q), X ⊆ V → X.card = 2 * t →
+      HasDisjoint F.IsLinkedPair t (X.val + R))
+    {t : ℕ} {X : Finset Q} (hX : X ⊆ insert (g * z) V) (hXt : X.card = 2 * t) :
+    HasDisjoint F.IsLinkedPair t (X.val + z ::ₘ R) := by
+  by_cases hgzX : g * z ∈ X
+  · obtain ⟨Y, hY, rfl⟩ : ∃ Y : Finset Q, g * z ∉ Y ∧ insert (g * z) Y = X :=
+      ⟨X.erase (g * z), Finset.notMem_erase _ _, Finset.insert_erase hgzX⟩
+    have hYV : Y ⊆ V := fun x hx => (Finset.mem_insert.1 (hX (Finset.mem_insert_of_mem hx))
+      ).resolve_left fun h => hY (h ▸ hx)
+    rw [Finset.card_insert_of_notMem hY] at hXt
+    rw [Finset.insert_val_of_notMem hY]
+    by_cases hgY : g ∈ Y
+    · -- the new vertex is paired with its parent
+      obtain ⟨Y', hY', rfl⟩ : ∃ Y' : Finset Q, g ∉ Y' ∧ insert g Y' = Y :=
+        ⟨Y.erase g, Finset.notMem_erase _ _, Finset.insert_erase hgY⟩
+      rw [Finset.card_insert_of_notMem hY'] at hXt
+      obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
+      have h1 := hV s Y' ((Finset.subset_insert _ _).trans hYV) (by omega)
+      have h2 : F.IsLinkedPair (g ::ₘ g * z ::ₘ {z}) :=
+        ⟨g, g * z, {z}, hg, fun h => hg ((Subgroup.mul_mem_cancel_right _ hz).1 h),
+          linked_mul g hz, rfl⟩
+      rw [Finset.insert_val_of_notMem hY']
+      refine hasDisjoint_succ.2 ⟨_, _, ?_, h2, h1⟩
+      rw [← Multiset.singleton_add g, ← Multiset.singleton_add (g * z),
+        ← Multiset.singleton_add g, ← Multiset.singleton_add (g * z), ← Multiset.singleton_add z]
+      abel
+    · -- the new vertex is replaced by its parent
+      have h1 := hV t (insert g Y) (Finset.insert_subset hgV hYV)
+        (by rw [Finset.card_insert_of_notMem hgY]; exact hXt)
+      rw [Finset.insert_val_of_notMem hgY, Multiset.cons_add] at h1
+      have h2 := hasDisjoint_isLinkedPair_mul hq hg hz h1
+      rwa [Multiset.cons_add, Multiset.add_cons]
+  · have hXV : X ⊆ V := fun x hx => (Finset.mem_insert.1 (hX hx)).resolve_left
+      fun h => hgzX (h ▸ hx)
+    exact (hV t X hXV hXt).mono_seq (add_le_add_right (Multiset.le_cons_self _ _) _)
+
+/-- The tree in the proof of `loc:thm:dihedral`, without graphs. For every sequence `R` of less than
+`q` terms of `N`, different from `1`, there is a set `V` of `|R| + 1` elements of `Q ∖ N` such that,
+for every subset `X` of `V` with `2t` elements, the sequence `X · R` contains `t` disjoint linked
+pairs. The set `V` is constructed as in the paper, by adding `gz` with `g ∈ V` and `gz ∉ V` for each
+term `z` of `R`; the pairing by edge-disjoint paths, which the paper obtains by minimizing the total
+length of the paths, is part of the statement proved by induction. -/
 theorem exists_vertices (F : FrobeniusData Q 2 q) (hq : q.Prime) {R : Multiset Q}
     (hR : ∀ z ∈ R, z ∈ F.N ∧ z ≠ 1) (hRq : R.card < q) :
     ∃ V : Finset Q, V.card = R.card + 1 ∧ (∀ g ∈ V, g ∉ F.N) ∧
@@ -284,43 +329,13 @@ theorem exists_vertices (F : FrobeniusData Q 2 q) (hq : q.Prime) {R : Multiset Q
     obtain ⟨V, hVcard, hVN, hV⟩ := ih (fun x hx => hR x (Multiset.mem_cons_of_mem hx)) (by omega)
     obtain ⟨g, hgV, hgz⟩ := F.exists_mul_notMem hq hz hz1 (V := V)
       (Finset.card_pos.1 (by omega)) (by omega)
-    refine ⟨insert (g * z) V, ?_, ?_, fun t X hX hXt => ?_⟩
+    refine ⟨insert (g * z) V, ?_, ?_, fun t X hX hXt =>
+      hasDisjoint_isLinkedPair_insert hq (hVN g hgV) hz hgV hV hX hXt⟩
     · rw [Finset.card_insert_of_notMem hgz, hVcard, Multiset.card_cons]
     · intro x hx
       rcases Finset.mem_insert.1 hx with rfl | hx
       · exact fun h => hVN g hgV ((Subgroup.mul_mem_cancel_right _ hz).1 h)
       · exact hVN x hx
-    by_cases hgzX : g * z ∈ X
-    · obtain ⟨Y, hY, rfl⟩ : ∃ Y : Finset Q, g * z ∉ Y ∧ insert (g * z) Y = X :=
-        ⟨X.erase (g * z), Finset.notMem_erase _ _, Finset.insert_erase hgzX⟩
-      have hYV : Y ⊆ V := fun x hx => (Finset.mem_insert.1 (hX (Finset.mem_insert_of_mem hx))
-        ).resolve_left fun h => hY (h ▸ hx)
-      rw [Finset.card_insert_of_notMem hY] at hXt
-      rw [Finset.insert_val_of_notMem hY]
-      by_cases hgY : g ∈ Y
-      · -- the new vertex is paired with its parent
-        obtain ⟨Y', hY', rfl⟩ : ∃ Y' : Finset Q, g ∉ Y' ∧ insert g Y' = Y :=
-          ⟨Y.erase g, Finset.notMem_erase _ _, Finset.insert_erase hgY⟩
-        rw [Finset.card_insert_of_notMem hY'] at hXt
-        obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
-        have h1 := hV s Y' ((Finset.subset_insert _ _).trans hYV) (by omega)
-        have h2 : F.IsLinkedPair (g ::ₘ g * z ::ₘ {z}) :=
-          ⟨g, g * z, {z}, hVN g hgV, fun h => hVN g hgV ((Subgroup.mul_mem_cancel_right _ hz).1 h),
-            linked_mul g hz, rfl⟩
-        rw [Finset.insert_val_of_notMem hY']
-        refine hasDisjoint_succ.2 ⟨_, _, ?_, h2, h1⟩
-        rw [← Multiset.singleton_add g, ← Multiset.singleton_add (g * z),
-          ← Multiset.singleton_add g, ← Multiset.singleton_add (g * z), ← Multiset.singleton_add z]
-        abel
-      · -- the new vertex is replaced by its parent
-        have h1 := hV t (insert g Y) (Finset.insert_subset hgV hYV)
-          (by rw [Finset.card_insert_of_notMem hgY]; exact hXt)
-        rw [Finset.insert_val_of_notMem hgY, Multiset.cons_add] at h1
-        have h2 := hasDisjoint_isLinkedPair_mul hq (hVN g hgV) hz h1
-        rwa [Multiset.cons_add, Multiset.add_cons]
-    · have hXV : X ⊆ V := fun x hx => (Finset.mem_insert.1 (hX hx)).resolve_left
-        fun h => hgzX (h ▸ hx)
-      exact (hV t X hXV hXt).mono_seq (add_le_add_right (Multiset.le_cons_self _ _) _)
 
 /-! ### Reductions -/
 
@@ -431,7 +446,8 @@ theorem hasDisjoint_short_of_card_normal_le_mul (hq : q.Prime) (a : ℕ) {b : �
         exact (F.hasDisjoint_short_of_card_normal_le hq (S := U) (by omega) (by omega)).mono_seq
           (Multiset.le_cons_self U z)
 
-/-- `loc:thm:dihedral`: if `M = 2`, then `LA_s(A,b)` holds for all `A, b ≥ 1`. -/
+/-- `loc:thm:dihedral`: if `M = 2`, then `LA_s(A,b)` holds for all `A, b ≥ 1`. The tree used in the
+paper is replaced by an induction on the normal terms, see `exists_vertices`. -/
 theorem LAs_of_two (F : FrobeniusData Q 2 q) (hq : q.Prime) {A b : ℕ} (hA : 1 ≤ A) (hb : 1 ≤ b) :
     F.LAs A b := by
   intro S hS
