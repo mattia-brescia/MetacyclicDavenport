@@ -1,0 +1,72 @@
+{
+ "id": "2026-12-27-costanti-gruppi-piccoli",
+ "descrizione": "Costanti di gruppi piccoli per esaustione: d, s_{<=n}, f di G(m,n,lambda) con azione fedele (brute); d+1 e D_ord di 13 gruppi non abeliani di ordine al più 16 (dord); LA e LA_s, e loro alterazioni, nel gruppo di ordine 6 (lamut)",
+ "comando": "python3 brute.py > brute.txt; python3 dord.py > dord.txt; python3 lamut.py > lamut.txt",
+ "programmi": [
+  {
+   "file": "/scratch/ref/arch/brute.py",
+   "sha256": "0c194667832f8bc6b4a997d79db9e74c118a024164a65c0a04308761398c4b7d"
+  },
+  {
+   "file": "/scratch/ref/arch/dord.py",
+   "sha256": "0d620b1095d4cf4fd72d23fab79b6ee88ca2a887281e5e68b9625d7daebecb46"
+  },
+  {
+   "file": "/scratch/ref/arch/lamut.py",
+   "sha256": "c014b363181e71908f2562055047a4d0d0ec2c30097a95ebc6b413f7d9f73fba"
+  }
+ ],
+ "ingressi": [],
+ "cpu_s": 3.0,
+ "data": "2026-12-27",
+ "macchina": "local",
+ "status": "calcolo esatto (programma unico)",
+ "provenienza": [
+  "/scratch/ref/arch/brute.py",
+  "/scratch/ref/arch/brute.txt",
+  "/scratch/ref/arch/dord.py",
+  "/scratch/ref/arch/dord.txt",
+  "/scratch/ref/arch/lamut.py",
+  "/scratch/ref/arch/lamut.txt"
+ ],
+ "uscite": [
+  {
+   "file": "brute.py",
+   "sha256": "0c194667832f8bc6b4a997d79db9e74c118a024164a65c0a04308761398c4b7d",
+   "byte": 3198,
+   "righe": 96
+  },
+  {
+   "file": "brute.txt",
+   "sha256": "44145e0c05a0a2a0c31735df90859bd21feb1d82159bc494c2114691b6fb0a8f",
+   "byte": 1896,
+   "righe": 20
+  },
+  {
+   "file": "dord.py",
+   "sha256": "0d620b1095d4cf4fd72d23fab79b6ee88ca2a887281e5e68b9625d7daebecb46",
+   "byte": 3332,
+   "righe": 74
+  },
+  {
+   "file": "dord.txt",
+   "sha256": "9bfae8d5d74269b82f1a6d8ee47adf128dc23c15d9b0962d1b591675b9d9a5e1",
+   "byte": 427,
+   "righe": 13
+  },
+  {
+   "file": "lamut.py",
+   "sha256": "c014b363181e71908f2562055047a4d0d0ec2c30097a95ebc6b413f7d9f73fba",
+   "byte": 2487,
+   "righe": 47
+  },
+  {
+   "file": "lamut.txt",
+   "sha256": "2e812f817c176f4753052395c978ae2bc2667885d6ff75532ee86ea9fd31620d",
+   "byte": 1295,
+   "righe": 26
+  }
+ ],
+ "nota": "Per (C2xC2):C4, di ordine 16, d+1 = 6 e D_ord = 7: l'azione non è scalare e pp:thm:ordinary non si applica.",
+ "chiave": "090912e91a18b159cf1f034416e1553a172ad4d832e432e225becf978b88b256"
+}
