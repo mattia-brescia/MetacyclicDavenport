@@ -40,6 +40,7 @@ scripts/graph.py                 # recompute DEPENDENCIES.md
 scripts/graph_deps.py            # compare the declared dependencies with those of the proofs
 scripts/challenge_labels.py      # write Challenge/Labels.lean again, when new statements have been reviewed
 scripts/verify.sh                # complete verification, only in a clean clone (docs/VERIFY.md)
+Audit/sandbox.sh                 # only on Linux: does the sandbox of the comparator hold on this machine?
 Audit/sabotage.py                # after a change of the checks: do they still notice all the known alterations?
 ```
 

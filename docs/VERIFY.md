@@ -17,7 +17,9 @@ covered.
 2. **Toolchain.** Install `elan`; the file `lean-toolchain` selects Lean v4.37.1. `lake-manifest.json` fixes every
    dependency by commit (Mathlib `58f6e1ab`). The scripts need Python 3.11 or later. On Linux install also
    `bubblewrap`, which isolates the code to be checked; it needs unprivileged user namespaces, which some systems
-   forbid (Ubuntu from 24.04 on, where an AppArmor profile for `bwrap` is needed).
+   forbid (Ubuntu from 24.04 on: `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`). To see that the
+   sandbox works on your machine: `Audit/sandbox.sh`. On a Mac there is no sandbox, but there is a way to have one,
+   [below](#linux-on-a-mac).
 3. **Read the statements** of the Challenge, and compare them with the paper in `sources/`; [READING.md](READING.md)
    explains the notation.
 4. **Run the machines**: `scripts/verify.sh`. The last line must be `Everything is in order.` It does the following,
@@ -49,6 +51,27 @@ covered.
    proofs) which would fail if a definition did not mean what it should. The three files `SemanticChecks*.lean`
    were written by the reviewers of the statements.
 
+## Linux on a Mac
+
+With [Lima](https://lima-vm.io) (`brew install lima`) and the virtual machine described in `scripts/linux.yaml`, which
+does not see the files of the Mac:
+
+```bash
+limactl start --name=lean --tty=false scripts/linux.yaml
+git bundle create /tmp/repo.bundle main
+limactl copy /tmp/repo.bundle lean:repo.bundle
+limactl shell --workdir /home/lean/work lean bash -lc 'git clone -b main ../repo.bundle checkout'
+limactl shell --workdir /home/lean/work/checkout lean bash -lc Audit/sandbox.sh
+limactl shell --workdir /home/lean/work/checkout lean bash -lc 'scripts/verify.sh --parallel'
+limactl delete --force lean
+```
+
+The machine is made for a Mac with at least 24 GB of memory; `cpus` and `memory` can be changed in the file.
+
+Measured on a Mac with 18 cores and 24 GB: `scripts/verify.sh` takes 36 minutes on macOS, and with `--parallel`
+44 minutes in this machine, with a peak of 8 GB of memory in use by the programs. Of the four runs made at the same
+time, the comparators took 12, 14 and 13 minutes, `lake check --paranoid` 41.
+
 ## What has to be trusted
 
 * The kernel of Lean, or one of the independent checkers (with `--paranoid`, `lean4lean`, `nanoda`, `con-leche` and
@@ -66,5 +89,6 @@ covered.
 * **Without a sandbox, that is on macOS** (option `--inadvisably-no-sandbox`): that the library does not tamper with the
   verification while it is compiled. It contains no code which is run during the compilation. `scripts/check_text.py`
   looks for it, but no list of words is complete: a verdict which does not depend on the good faith of the authors needs
-  Linux, where the comparator and `lake check` compile the library in a sandbox. The last step, the build with
-  `scripts/check.sh`, has no sandbox in any case: it is there to notice mistakes.
+  Linux, where the comparator and `lake check` compile the library in a sandbox. It has been obtained:
+  `Audit/reports/2026-12-27_linux_verification.txt`. The last step, the build with `scripts/check.sh`, has no sandbox
+  in any case: it is there to notice mistakes.

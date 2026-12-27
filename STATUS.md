@@ -10,8 +10,9 @@ Updated 27 December 2026. The state of every node is computed by `scripts/graph.
   proved in `Davenport/`, without `sorry` and with the axioms `propext`, `Classical.choice`, `Quot.sound` only.
 * **The statements have been reviewed** by agents who had not written them (`Audit/reports/`) and are frozen: the three
   files of `Challenge/` contain all of them, with the labels of the paper. All the nodes of the graph are FULLY VERIFIED.
-* **Verification**: the output of `scripts/verify.sh` on a clean clone is in
-  `Audit/reports/2026-12-27_final_verification.txt`.
+* **Verification**: `scripts/verify.sh` accepts a clean clone on macOS (output in
+  `Audit/reports/2026-12-27_final_verification.txt`) and on Linux, where the comparator and `lake check` compile the
+  library in a sandbox (`2026-12-27_linux_verification.txt`).
 * **Audit**: two rounds, by an agent with no part in the work (`Audit/reports/2026-12-27_audit.md`,
   `2026-12-27_audit2.md`). It had no objection to the theorems. With altered copies of the library it deceived the
   procedure of verification, the second time after a first correction. The ways which it found are closed, and
@@ -29,9 +30,6 @@ Updated 27 December 2026. The state of every node is computed by `scripts/graph.
 4. The remarks on the paper in `docs/DIFFERENCES.md`: no error was found, some proofs can be shortened.
 5. If wanted, an audit by Codex or by another reviewer: `Audit/BRIEF.md` is ready to be handed over. The first
    auditor was an instance of the model which wrote the library.
-6. A run of `scripts/verify.sh`, or of the workflow in `.github/`, on Linux: there the comparator and `lake check`
-   compile the library in a sandbox, and one does not have to trust that it leaves them alone. It has not been possible
-   on this Mac.
 
 ## How to resume
 

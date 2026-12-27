@@ -97,12 +97,18 @@ their proofs in the kernel, together with those of the library.
 
 ## 4. Verification
 
-The procedure of [VERIFY.md](VERIFY.md) was followed on a clean clone of commit `3e8cbf7` (macOS, Apple
-silicon), with `scripts/verify.sh`; after it only documents have changed. The output is in
-[Audit/reports/2026-12-27_final_verification.txt](../Audit/reports/2026-12-27_final_verification.txt). Each run
-starts from its own copy of the repository, in which nothing of the project has been compiled. (The sources of the
-packages were not downloaded again, but copied from the working directory: the script checks their commits. The
-compiled files of Mathlib were extracted from the local cache.)
+The procedure of [VERIFY.md](VERIFY.md) was followed twice, with `scripts/verify.sh`, on clean clones, and the results
+are the same:
+
+* on macOS (Apple silicon), without a sandbox, at commit `3e8cbf7`:
+  [output](../Audit/reports/2026-12-27_final_verification.txt). The sources and the compiled files of Mathlib came from
+  local copies; the script checks their commits;
+* on Linux (Ubuntu 24.04 in a virtual machine on the same computer), with the sandbox, at commit `46f65f1`:
+  [output](../Audit/reports/2026-12-27_linux_verification.txt). Lean and Mathlib were downloaded from their official
+  sources.
+
+Between the two commits, and after them, only documents and the scripts which organize the runs have changed. Each run
+starts from its own copy of the repository, in which nothing of the project has been compiled.
 
 * **The Challenge** (`lake comparator --paranoid`, once for each of the three files). The statements and the
   definitions coincide with those of the library. The proofs, with everything they use in Mathlib (24 182
@@ -120,11 +126,12 @@ compiled files of Mathlib were extracted from the local cache.)
 * **Tests.** The library, the Challenge and the tests compile. The only `sorry` are in `Challenge/`, which states
   the theorems without proving them.
 
-So the correctness of the proofs does not depend on trust in whoever wrote them, with one reservation. On macOS
-these programs work without a sandbox, and a library written to deceive could interfere with them while it is
-compiled. This one contains nothing which could do it, as both `scripts/check_text.py` and the auditor, with
-programs of its own, have verified; but before a publication the runs should be repeated on Linux, where the
-comparator and `lake check` have a sandbox. `.github/workflows/ci.yml` does it; it has never been run.
+So the correctness of the proofs does not depend on trust in whoever wrote them. A library written to deceive could
+interfere with these programs while it is compiled; on Linux the comparator and `lake check` compile it in a sandbox,
+where it sees neither the files of the user nor the network, and can change only the compiled files of its own copy.
+`Audit/sandbox.sh` tries this with a small library which attempts to do harm: without the sandbox it succeeds, with it it
+does not. The last step, the build with `scripts/check.sh`, has no sandbox: it notices mistakes, and no claim on the
+theorems rests on it. The workflow `.github/workflows/ci.yml` repeats the runs on GitHub; it has never been run.
 
 **The two audits.** An agent with no part in the work followed [Audit/BRIEF.md](../Audit/BRIEF.md) and tried to
 refute the claims of the project. It could not refute those about the theorems. It showed instead, by altering copies

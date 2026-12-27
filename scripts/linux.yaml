@@ -1,0 +1,40 @@
+# A virtual machine with Ubuntu 24.04, in which bubblewrap isolates the code to be checked. For Lima
+# (https://lima-vm.io, `brew install lima`); how to use it is in docs/VERIFY.md.
+minimumLimaVersion: 2.0.0
+base: template:_images/ubuntu-24.04
+cpus: 12
+memory: 16GiB
+disk: 100GiB
+mounts: [] # the machine sees no file of the host
+containerd:
+  system: false
+  user: false
+user:
+  name: lean
+  home: /home/lean
+provision:
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eu -o pipefail
+    export DEBIAN_FRONTEND=noninteractive
+    command -v bwrap > /dev/null || { apt-get update; apt-get install -y bubblewrap curl git python3 xfsprogs; }
+    # Ubuntu forbids to ordinary users the namespaces which bubblewrap needs.
+    echo kernel.apparmor_restrict_unprivileged_userns=0 > /etc/sysctl.d/60-bubblewrap.conf
+    sysctl --system > /dev/null
+    # With copy-on-write the copies of the packages take neither time nor space.
+    [ -e /var/work.img ] || { truncate -s 80G /var/work.img; mkfs.xfs -q /var/work.img; }
+    mkdir -p /home/lean/work
+    mountpoint -q /home/lean/work || mount -o loop,noatime /var/work.img /home/lean/work
+    chown lean: /home/lean/work
+    [ -e /swapfile ] || { fallocate -l 16G /swapfile; chmod 600 /swapfile; mkswap /swapfile > /dev/null; }
+    swapon --show=NAME --noheadings | grep -qx /swapfile || swapon /swapfile
+- mode: user
+  script: |
+    #!/bin/bash
+    set -eu -o pipefail
+    [ -e ~/.elan ] && exit
+    cd "$(mktemp -d)"
+    curl -sSfL "https://github.com/leanprover/elan/releases/latest/download/elan-$(uname -m)-unknown-linux-gnu.tar.gz" |
+      tar xz
+    ./elan-init -y --default-toolchain none
