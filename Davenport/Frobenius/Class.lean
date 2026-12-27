@@ -1,0 +1,86 @@
+/-
+Copyright (c) 2026 Mattia Brescia. All rights reserved.
+Authors: Mattia Brescia, with the assistance of Claude (see README.md)
+-/
+module
+
+public import Davenport.Frobenius.Defs
+public import Davenport.Sequences.Basic
+public import Mathlib
+
+/-!
+# Classes modulo the Frobenius kernel, written additively
+
+For `F : FrobeniusData Q M q` the *class* of `g : Q` is an element of the cyclic group `Q/N`, which
+the paper writes additively as `C_M = ℤ/Mℤ`. Here `F.cl g : ZMod M` is this class, and the class of
+a sequence is the sum of the classes of its terms.
+
+## Main statements
+
+* `Davenport.FrobeniusData.cl_prod_eq` : the class of every product of a sequence.
+* `Davenport.FrobeniusData.isBlock_N_iff` : `N`-blocks are the non-empty sequences of class `0`.
+* `Davenport.FrobeniusData.isMinimalBlock_N_iff` : minimal `N`-blocks in terms of classes.
+-/
+
+@[expose] public section
+
+namespace Davenport
+
+namespace FrobeniusData
+
+variable {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M q)
+
+/-- The class of an element of `Q`, as an element of `ℤ/Mℤ`. -/
+def cl (g : Q) : ZMod M := (F.cls g).toAdd
+
+@[simp] theorem cl_one : F.cl 1 = 0 := by simp [cl]
+
+@[simp] theorem cl_mul (g h : Q) : F.cl (g * h) = F.cl g + F.cl h := by simp [cl]
+
+@[simp] theorem cl_inv (g : Q) : F.cl g⁻¹ = -F.cl g := by simp [cl]
+
+@[simp] theorem cl_pow (g : Q) (k : ℕ) : F.cl (g ^ k) = k • F.cl g := by simp [cl]
+
+theorem cl_surjective : Function.Surjective F.cl := fun i => by
+  obtain ⟨g, hg⟩ := F.cls_surjective (Multiplicative.ofAdd i)
+  exact ⟨g, by rw [cl, hg, toAdd_ofAdd]⟩
+
+theorem mem_N_iff {g : Q} : g ∈ F.N ↔ F.cl g = 0 := by
+  rw [MonoidHom.mem_ker, cl, toAdd_eq_zero]
+
+theorem cl_list_prod (l : List Q) : F.cl l.prod = (l.map F.cl).sum := by
+  induction l with
+  | nil => simp
+  | cons g l ih => rw [List.prod_cons, cl_mul, ih, List.map_cons, List.sum_cons]
+
+/-- Every product of `S` has class equal to the sum of the classes of the terms of `S`. -/
+theorem cl_prod_eq {S : Multiset Q} {g : Q} (hg : g ∈ prodSet S) : F.cl g = (S.map F.cl).sum := by
+  obtain ⟨l, rfl, rfl⟩ := hg
+  rw [cl_list_prod, Multiset.map_coe, Multiset.sum_coe]
+
+/-- The `N`-blocks are the non-empty sequences of class `0`. -/
+theorem isBlock_N_iff {B : Multiset Q} : IsBlock F.N B ↔ B ≠ 0 ∧ (B.map F.cl).sum = 0 := by
+  constructor
+  · rintro ⟨h0, a, ha, haN⟩
+    exact ⟨h0, by rw [← F.cl_prod_eq ha, F.mem_N_iff.1 haN]⟩
+  · rintro ⟨h0, h⟩
+    obtain ⟨a, ha⟩ := prodSet_nonempty B
+    exact ⟨h0, a, ha, F.mem_N_iff.2 (by rw [F.cl_prod_eq ha, h])⟩
+
+/-- All the products of an `N`-block belong to `N`. -/
+theorem prodSet_subset_N {B : Multiset Q} (hB : IsBlock F.N B) : prodSet B ⊆ F.N := fun _ hg =>
+  F.mem_N_iff.2 (by rw [F.cl_prod_eq hg, (F.isBlock_N_iff.1 hB).2])
+
+/-- Minimal `N`-blocks in terms of classes. -/
+theorem isMinimalBlock_N_iff {B : Multiset Q} :
+    IsMinimalBlock F.N B ↔ (B ≠ 0 ∧ (B.map F.cl).sum = 0) ∧
+      ∀ T < B, T ≠ 0 → (T.map F.cl).sum ≠ 0 := by
+  simp only [IsMinimalBlock, isBlock_N_iff, not_and, ne_eq]
+
+theorem isBlock_N_singleton {g : Q} : IsBlock F.N {g} ↔ g ∈ F.N := by
+  rw [isBlock_N_iff, mem_N_iff]
+  simp
+
+end FrobeniusData
+
+end Davenport
