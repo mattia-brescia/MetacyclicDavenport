@@ -6,15 +6,17 @@ module
 
 public import Davenport
 public import Mathlib
+public import Tests.SemanticChecks
 
 /-!
 # Semantic checks: the labelled statements of Sections 1-8
 
 Statements of Sections 1-8 of arXiv:2612.37532v1, written as closely as possible to the words of
 the paper and deduced from the statements of the library; the filtration `V_t` of Section 7 compared
-with its definition in the paper; counterexamples which show that some hypotheses cannot be omitted.
-Nothing in the library depends on this file. The report is
-`Audit/reports/2026-12-27_semantic_review_labels.md`, second and third round.
+with its definition in the paper; counterexamples which show that some hypotheses cannot be omitted;
+the claims without a label which the library does not state. Nothing in the library depends on this
+file. The report is `Audit/reports/2026-12-27_semantic_review_labels.md`, from the second to the
+fourth round.
 -/
 
 @[expose] public section
@@ -822,6 +824,338 @@ example : 2 ∣ 3 - 1 ∧ ∃ x y : Multiplicative (ZMod 2) × Multiplicative (Z
     have := congrArg Prod.fst hk
     simp only [Prod.pow_fst, one_zpow] at this
     exact absurd this (by decide)
+
+end
+
+section
+
+variable {Q : Type*} [Group Q] {M q : ℕ}
+
+/-! ## Fourth round: claims without a label which the library does not state
+
+They are made in the running text of Sections 3-7, at the lines of `Bass_multiwise.tex` given below.
+The first three are immediate. -/
+
+/-- Line 382: the conclusions of `LA(A,b)` and `LA_s(A,b)` hold also for longer sequences. -/
+example {A b : ℕ} (F : FrobeniusData Q M q) :
+    (F.LA A b ↔ ∀ S : Multiset Q, A * q + b * M - 1 ≤ S.card →
+      HasDisjoint IsProductOne (A + b - 1) S ∨ HasDisjoint (IsBlock F.N) (A * q + b - 1) S) ∧
+    (F.LAs A b ↔ ∀ S : Multiset Q, A * q + b * M - 1 ≤ S.card →
+      HasDisjoint (fun T => IsProductOne T ∧ T.card ≤ q) (A + b - 1) S ∨
+        HasDisjoint (IsBlock F.N) (A * q + b - 1) S) := by
+  refine ⟨⟨fun h S hS => ?_, fun h S hS => h S hS.ge⟩, ⟨fun h S hS => ?_, fun h S hS => h S hS.ge⟩⟩
+  all_goals
+    obtain ⟨T, hT, hTc⟩ := exists_le_card_eq hS
+    exact (h T hTc).imp (fun h1 => h1.mono_seq hT) fun h1 => h1.mono_seq hT
+
+/-- Line 414: the conditions on `A` in `tr:prop:local-input` are preserved when `A` increases. -/
+example {c A A' b : ℕ} (hAA' : A ≤ A')
+    (h : (M = 2 ∨ (M = 3 ∧ q = 7 ∧ b ≤ A)) ∨ (c = 1 ∧ 4 ≤ M ∧ M ≤ A + 2) ∨
+      (4 ≤ M ∧ (c = 2 ∨ c = 3) ∧ b ≤ A + 1 ∧
+        0 ≤ ((A : ℤ) - b - M + 2) * q + b * (M + 1) - 2)) :
+    (M = 2 ∨ (M = 3 ∧ q = 7 ∧ b ≤ A')) ∨ (c = 1 ∧ 4 ≤ M ∧ M ≤ A' + 2) ∨
+      (4 ≤ M ∧ (c = 2 ∨ c = 3) ∧ b ≤ A' + 1 ∧
+        0 ≤ ((A' : ℤ) - b - M + 2) * q + b * (M + 1) - 2) := by
+  rcases h with (h | ⟨h1, h2, h3⟩) | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3, h4⟩
+  · exact .inl (.inl h)
+  · exact .inl (.inr ⟨h1, h2, h3.trans hAA'⟩)
+  · exact .inr (.inl ⟨h1, h2, by omega⟩)
+  · refine .inr (.inr ⟨h1, h2, by omega, h4.trans ?_⟩)
+    have : (A : ℤ) ≤ A' := by exact_mod_cast hAA'
+    gcongr
+
+/-- Line 484: `c_M = c`, where `c_ℓ = ⌈(q-1)/ℓ⌉` and `c = (q-1)/M`. -/
+example {c : ℕ} (hM : 0 < M) (hc : q - 1 = M * c) : (q - 1) ⌈/⌉ M = c := by
+  rw [hc, Nat.ceilDiv_eq_add_pred_div, show M * c + M - 1 = (M - 1) + M * c by omega,
+    Nat.add_mul_div_left _ _ hM, Nat.div_eq_of_lt (by omega), zero_add]
+
+/-- Line 479: `Ω(V)` consists of the multiplications by the elements of `λ^{𝒫(V)}`, where `𝒫(V)` is
+the set of the partial sums of the classes of the terms of `V`. -/
+theorem Omega_eq (hq : q.Prime) {x y : Q} {lam : ℤ} (F : FrobeniusData Q M q)
+    (hN : F.N = Subgroup.zpowers y) (hx : F.cl x = 1) (h : IsSplitMetacyclic M q lam x y)
+    (V : List Q) :
+    Omega F.N V = {φ | ∃ i ∈ partialSums (V.map F.cl), ∀ w : F.N, φ w = w ^ lam ^ i.val} := by
+  have : NeZero M := ⟨h.pos_left.ne'⟩
+  have key (g : Q) (w : F.N) :
+      (MulAut.conjNormal g⁻¹ : MulAut F.N) w = w ^ lam ^ (F.cl g).val := by
+    have h1 : F.cl g⁻¹ = F.cl (x ^ (F.cl g).val)⁻¹ := by
+      rw [F.cl_inv, F.cl_inv, F.cl_pow, hx, nsmul_one, ZMod.natCast_zmod_val]
+    rw [(F.conjNormal_eq_iff hq).2 h1]
+    obtain ⟨w, hw⟩ := w
+    obtain ⟨j, rfl⟩ : w ∈ Subgroup.zpowers y := hN ▸ hw
+    refine Subtype.ext ?_
+    rw [MulAut.conjNormal_apply, inv_inv]
+    change (x ^ (F.cl g).val)⁻¹ * y ^ j * x ^ (F.cl g).val = (y ^ j) ^ lam ^ (F.cl g).val
+    rw [h.conj_zpow_y, zpow_mul]
+  ext φ
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    exact ⟨_, F.mem_partialSums_map_cl.2 ⟨p, hp, rfl⟩, key _⟩
+  · rintro ⟨i, hi, hφ⟩
+    obtain ⟨p, hp, rfl⟩ := F.mem_partialSums_map_cl.1 hi
+    exact ⟨p, hp, MulEquiv.ext fun w => by rw [hφ, key]⟩
+
+/-- Line 706: the kernel of the restriction `Aut(C_{q^e}) → Aut(C_q)` has order `q^{e-1}`. Here
+`C_{q^e}` is `ℤ/q^e`, and its subgroup of order `q` consists of the `v` with `qv = 0`. -/
+theorem card_ker_restriction (hq : q.Prime) {e : ℕ} (he : 1 ≤ e) :
+    Nat.card {φ : ZMod (q ^ e) ≃+ ZMod (q ^ e) // ∀ v, q • v = 0 → φ v = v} = q ^ (e - 1) := by
+  have hqe : q ∣ q ^ e := dvd_pow_self q (by omega)
+  have : NeZero (q ^ e) := ⟨(pow_pos hq.pos e).ne'⟩
+  have : NeZero q := ⟨hq.ne_zero⟩
+  have hmul (φ : ZMod (q ^ e) ≃+ ZMod (q ^ e)) (v : ZMod (q ^ e)) : φ v = φ 1 * v := by
+    rw [mul_comm, ← v.intCast_zmod_cast, ← zsmul_eq_mul, ← map_zsmul, zsmul_one]
+  have hcast (a : ZMod (q ^ e)) : ZMod.castHom hqe (ZMod q) a = 0 ↔ (q : ZMod (q ^ e)) ∣ a := by
+    rw [← ZMod.natCast_zmod_val a, map_natCast, ZMod.natCast_eq_zero_iff]
+    refine ⟨fun h => Nat.cast_dvd_cast h, fun h => ?_⟩
+    obtain ⟨t, ht⟩ := h
+    have h1 := congrArg (ZMod.castHom hqe (ZMod q)) ht
+    rwa [map_mul, map_natCast, map_natCast, CharP.cast_eq_zero (ZMod q) q, zero_mul,
+      ZMod.natCast_eq_zero_iff] at h1
+  let E : (ZMod (q ^ e) ≃+ ZMod (q ^ e)) ≃ (ZMod (q ^ e))ˣ :=
+    (ZMod.AddAutEquivUnits (q ^ e)).toEquiv.trans Additive.toMul
+  have hE (φ : ZMod (q ^ e) ≃+ ZMod (q ^ e)) : ((E φ : (ZMod (q ^ e))ˣ) : ZMod (q ^ e)) = φ 1 := rfl
+  have hiff (φ : ZMod (q ^ e) ≃+ ZMod (q ^ e)) :
+      (∀ v, q • v = 0 → φ v = v) ↔ E φ ∈ (ZMod.unitsMap hqe).ker := by
+    have h1 : E φ ∈ (ZMod.unitsMap hqe).ker ↔ (q : ZMod (q ^ e)) ∣ φ 1 - 1 := by
+      rw [← hcast, map_sub, map_one (ZMod.castHom hqe (ZMod q)), sub_eq_zero, ← hE,
+        MonoidHom.mem_ker, Units.ext_iff]
+      rfl
+    rw [h1]
+    constructor
+    · intro h
+      have h2 : q • ((q ^ (e - 1) : ℕ) : ZMod (q ^ e)) = 0 := by
+        rw [nsmul_eq_mul, ← Nat.cast_mul, ← pow_succ', Nat.sub_add_cancel he, ZMod.natCast_self]
+      have h3 := h _ h2
+      rw [hmul, ← sub_eq_zero, ← sub_one_mul, ← ZMod.natCast_zmod_val (φ 1 - 1), ← Nat.cast_mul,
+        ZMod.natCast_eq_zero_iff] at h3
+      rw [← ZMod.natCast_zmod_val (φ 1 - 1)]
+      refine Nat.cast_dvd_cast (Nat.dvd_of_mul_dvd_mul_right (pow_pos hq.pos (e - 1)) ?_)
+      rwa [← pow_succ', Nat.sub_add_cancel he]
+    · rintro ⟨t, ht⟩ v hv
+      rw [hmul, ← sub_eq_zero, ← sub_one_mul, ht, mul_right_comm, ← nsmul_eq_mul, hv, zero_mul]
+  rw [Nat.card_congr (E.subtypeEquiv hiff)]
+  have h1 := (ZMod.unitsMap hqe).ker.card_mul_index
+  rw [Subgroup.index_ker, MonoidHom.range_eq_top.2 (ZMod.unitsMap_surjective hqe),
+    Subgroup.card_top, Nat.card_eq_fintype_card (α := (ZMod q)ˣ), ZMod.card_units_eq_totient,
+    Nat.card_eq_fintype_card (α := (ZMod (q ^ e))ˣ), ZMod.card_units_eq_totient,
+    Nat.totient_prime hq, Nat.totient_prime_pow hq (by omega)] at h1
+  exact Nat.eq_of_mul_eq_mul_right (Nat.sub_pos_of_lt hq.one_lt) h1
+
+/-- Line 850: if `M = 2`, then `Q` is a dihedral group of order `2q`. -/
+theorem nonempty_mulEquiv_dihedralGroup (F : FrobeniusData Q 2 q) (hq : q.Prime) :
+    Nat.card Q = 2 * q ∧ Nonempty (Q ≃* DihedralGroup q) := by
+  have h2 := F.dvd_sub_one two_pos hq
+  have : Fact q.Prime := ⟨hq⟩
+  have hq2 : 2 < q := lt_of_le_of_ne hq.two_le (by rintro rfl; norm_num at h2)
+  have hord : orderOf ((-1 : ℤ) : ZMod q) = 2 := by
+    rw [Int.cast_neg, Int.cast_one, orderOf_neg_one, ZMod.ringChar_zmod_n, ite_eq_right hq2.ne']
+  exact ⟨F.natCard_eq, F.nonempty_mulEquiv
+    ((SemanticChecks.isSplitMetacyclic_dihedral hq.pos).frobeniusData hq hord) hq⟩
+
+/-- In a finite abelian `p`-group the `p`-th powers belong to the Frattini subgroup. The converse is
+`exists_pow_eq_of_mem_frattini`. -/
+theorem pow_mem_frattini {p : ℕ} {A : Type*} [CommGroup A] [Finite A] (hA : IsPGroup p A) (v : A) :
+    v ^ p ∈ frattini A := by
+  rw [frattini, Order.radical]
+  refine Subgroup.mem_iInf.2 fun H => Subgroup.mem_iInf.2 fun hH => ?_
+  by_contra hv
+  -- otherwise `H` and `v ^ p` generate `A`, so that `v ^ (1 - pk) ∈ H` for some `k`
+  have h1 : H ⊔ Subgroup.zpowers (v ^ p) = ⊤ :=
+    hH.2 _ (lt_of_le_of_ne le_sup_left fun h =>
+      hv (h ▸ Subgroup.mem_sup_right (Subgroup.mem_zpowers _)))
+  obtain ⟨h, hh, _, ⟨k, rfl⟩, hk⟩ := Subgroup.mem_sup.1 (h1 ▸ Subgroup.mem_top v)
+  obtain ⟨j, hj⟩ := hA v
+  have h2 : v ^ (1 - p * k : ℤ) ∈ H := by
+    have h3 : v ^ (1 - p * k : ℤ) = h := by
+      rw [zpow_sub, zpow_one, zpow_mul, zpow_natCast, mul_inv_eq_iff_eq_mul]
+      exact hk.symm
+    rwa [h3]
+  have h3 : IsCoprime (1 - p * k : ℤ) ((p : ℤ) ^ j) :=
+    IsCoprime.pow_right ⟨1, k, by ring⟩
+  obtain ⟨a, b, hab⟩ := h3
+  refine hv (H.pow_mem ?_ p)
+  have h4 : v = (v ^ (1 - p * k : ℤ)) ^ a := by
+    have h5 : v ^ ((p : ℤ) ^ j) = 1 := by rw [← hj]; exact_mod_cast rfl
+    conv_lhs => rw [← zpow_one v, ← hab, zpow_add, mul_comm b, zpow_mul v ((p : ℤ) ^ j), h5,
+      one_zpow, mul_one, mul_comm a, zpow_mul]
+  rw [h4]
+  exact H.zpow_mem h2 a
+
+open scoped IsMulCommutative in
+/-- Line 1020, in the words of the paper. In the situation of `pp:thm:ordinary`, where `x` acts on
+`A/Φ(A)` as multiplication by `ξ`, of order `r` modulo `p`: the kernel of the action of `⟨x⟩` on
+`A/Φ(A)` is `⟨x^r⟩`; `x^r` induces on `A` an automorphism of `p`-power order; the order of `x` is
+`rα`, with `α` a power of `p`, if and only if the kernel of the action of `⟨x⟩` on `A` is a
+`p`-group. -/
+theorem comment_ordinary {p : ℕ} [Fact p.Prime] {X : Type*} [Group X] [Finite X] {ι : Type*}
+    {b : ι → ℕ} {A : Subgroup X} [A.Normal] [IsMulCommutative A]
+    (e : A ≃* Multiplicative (∀ i, ZMod (p ^ b i))) (hA : IsPGroup p A) (hA1 : A ≠ ⊥)
+    {x : X} {ξ : ℤ} {r : ℕ} (hr : orderOf (ξ : ZMod p) = r)
+    (hact : ∀ v : A, ∃ w ∈ frattini A, x⁻¹ * v * x = v ^ ξ * w) :
+    (∀ z ∈ Subgroup.zpowers x,
+      (∀ v : A, ∃ w ∈ frattini A, z⁻¹ * v * z = v * w) ↔ z ∈ Subgroup.zpowers (x ^ r)) ∧
+    (∃ a, orderOf (MulAut.conjNormal (x ^ r)⁻¹ : MulAut A) = p ^ a) ∧
+    ((∃ a, orderOf x = r * p ^ a) ↔
+      IsPGroup p (Subgroup.zpowers x ⊓ Subgroup.centralizer (A : Set X) : Subgroup X)) := by
+  subst hr
+  have hcomm : ∀ {a b : X}, a ∈ A → b ∈ A → Commute a b := fun ha hb =>
+    congrArg Subtype.val (mul_comm' (⟨_, ha⟩ : A) ⟨_, hb⟩)
+  have hact' : ∀ v ∈ A, ∃ w ∈ A, x⁻¹ * v * x = v ^ ξ * w ^ p := fun v hv => by
+    obtain ⟨w, hw, h⟩ := hact ⟨v, hv⟩
+    obtain ⟨u, rfl⟩ := exists_pow_eq_of_mem_frattini e hw
+    exact ⟨u, u.property, by simpa using h⟩
+  obtain ⟨E, hE⟩ := IsPGroup.iff_card.1 hA
+  have hexp : ∀ v ∈ A, v ^ p ^ E = 1 := fun v hv => by
+    rw [← hE]
+    exact congrArg Subtype.val (pow_card_eq_one' (x := (⟨v, hv⟩ : A)))
+  obtain ⟨v₀, hv₀, hv₀p⟩ : ∃ v₀ ∈ A, ∀ w ∈ A, v₀ ≠ w ^ p := by
+    by_contra! h
+    exact hA1 ((Subgroup.eq_bot_iff_forall A).2 (eq_one_of_forall_exists_eq_pow hexp h))
+  refine ⟨fun z hz => ?_, ?_, exists_orderOf_eq_mul_pow_iff hA hA1 hact'⟩
+  · obtain ⟨j, rfl⟩ := mem_powers_iff_mem_zpowers.2 hz
+    change (∀ v : A, ∃ w ∈ frattini A, (x ^ j)⁻¹ * (v : X) * x ^ j = v * w) ↔
+      x ^ j ∈ Subgroup.zpowers (x ^ orderOf (ξ : ZMod p))
+    constructor
+    · intro h
+      have h1 : orderOf ((ξ ^ j : ℤ) : ZMod p) ∣ orderOf (1 : X) :=
+        orderOf_dvd_orderOf_of_not_exists_pow (x := 1) (fun v hv => by
+          obtain ⟨w, hw, h2⟩ := exists_conj_pow_eq hact' j v hv
+          obtain ⟨u, hu, h3⟩ := h ⟨v, hv⟩
+          obtain ⟨u, rfl⟩ := exists_pow_eq_of_mem_frattini e hu
+          refine ⟨w * (u : X)⁻¹, A.mul_mem hw (A.inv_mem u.property), ?_⟩
+          rw [(hcomm hw (A.inv_mem u.property)).mul_pow, ← mul_assoc, ← h2, h3]
+          simp) hv₀ hv₀p
+      rw [orderOf_one, Nat.dvd_one, orderOf_eq_one_iff, Int.cast_pow] at h1
+      obtain ⟨i, rfl⟩ := orderOf_dvd_of_pow_eq_one h1
+      rw [pow_mul]
+      exact Subgroup.npow_mem_zpowers _ i
+    · intro h v
+      obtain ⟨i, hi⟩ := mem_powers_iff_mem_zpowers.2 h
+      change (x ^ orderOf (ξ : ZMod p)) ^ i = x ^ j at hi
+      rw [← hi, ← pow_mul]
+      obtain ⟨w, hw, h1⟩ := exists_conj_pow_eq hact' (orderOf (ξ : ZMod p) * i) v v.property
+      obtain ⟨c, hc⟩ : (p : ℤ) ∣ ξ ^ (orderOf (ξ : ZMod p) * i) - 1 := by
+        rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+        push_cast
+        rw [pow_mul, pow_orderOf_eq_one, one_pow, sub_self]
+      refine ⟨(v ^ c * ⟨w, hw⟩) ^ p, pow_mem_frattini hA _, ?_⟩
+      rw [h1, show ξ ^ (orderOf (ξ : ZMod p) * i) = 1 + c * p by linear_combination hc]
+      change (v : X) ^ (1 + c * p : ℤ) * w ^ p = v * ((v : X) ^ c * w) ^ p
+      rw [(hcomm (A.zpow_mem v.property c) hw).mul_pow, zpow_add, zpow_one, zpow_mul, zpow_natCast,
+        mul_assoc]
+  · have h1 := pow_mem_centralizer_of_pow_eq_one hact' hexp (pow_orderOf_eq_one (ξ : ZMod p))
+    have h2 : (MulAut.conjNormal (x ^ orderOf (ξ : ZMod p))⁻¹ : MulAut A) ^ p ^ E = 1 := by
+      rw [← map_pow, inv_pow, ← pow_mul]
+      ext v
+      rw [MulAut.conjNormal_apply, inv_inv, mul_assoc,
+        Subgroup.mem_centralizer_iff.1 h1 v v.property, inv_mul_cancel_left]
+      rfl
+    obtain ⟨a, -, ha⟩ := (Nat.dvd_prime_pow Fact.out).1 (orderOf_dvd_of_pow_eq_one h2)
+    exact ⟨a, ha⟩
+
+open DihedralGroup in
+/-- Line 892: the sequence of the comment after `loc:thm:dihedral` is reduced for `(1,2)`. -/
+example (F : FrobeniusData (DihedralGroup 5) 2 5) :
+    F.IsReduced 1 2 {sr 0, sr 1, sr 2, sr 3, sr 4, r 1, r 1, r 1} := by
+  refine ⟨rfl, ?_, ?_⟩
+  · rintro ⟨T, hT, hT1, hTc⟩
+    have h0 := Multiset.card_pos.2 hT1.1
+    obtain hc | hc : T.card = 1 ∨ T.card = 2 := by omega
+    · obtain ⟨g, rfl⟩ := Multiset.card_eq_one.1 hc
+      have h1 := hT1.2
+      rw [prodSet_singleton, Set.mem_singleton_iff] at h1
+      subst h1
+      exact absurd hT (by decide)
+    · obtain ⟨g, h, rfl⟩ := Multiset.card_eq_two.1 hc
+      rw [isProductOne_pair] at hT1
+      revert hT hT1
+      revert g h
+      decide
+  · have key : ∀ i : ZMod 5, (sr i : DihedralGroup 5) ^ 5 ≠ 1 := by decide
+    have hN (i : ZMod 5) : sr i ∉ F.N := fun h => by
+      have h1 := pow_card_eq_one' (x := (⟨sr i, h⟩ : F.N))
+      rw [F.card_ker] at h1
+      exact key i (congrArg Subtype.val h1)
+    have h1 : ({sr 0, sr 1, sr 2, sr 3, sr 4} : Multiset (DihedralGroup 5)) ≤
+        F.external {sr 0, sr 1, sr 2, sr 3, sr 4, r 1, r 1, r 1} := by
+      classical
+      rw [FrobeniusData.external, Multiset.le_filter]
+      refine ⟨by decide, fun a ha => ?_⟩
+      simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at ha
+      rcases ha with rfl | rfl | rfl | rfl | rfl <;> exact hN _
+    exact lt_of_lt_of_le (by decide) (Multiset.card_le_card h1)
+
+/-! ## Fourth round: statements of the library in the words of the paper -/
+
+/-- Line 59: the sequence `x^{[m-1]} y^{[kn-1]}` does not contain `k` pairwise disjoint product-one
+subsequences. This is the case `r = 1` of `IsSplitMetacyclic.not_hasDisjoint_dvd_card`. -/
+example {G : Type*} [Group G] {m n : ℕ} {lam : ℤ} {x y : G} (h : IsSplitMetacyclic m n lam x y)
+    {k : ℕ} (hk : 1 ≤ k) : ¬ HasDisjoint IsProductOne k
+      (Multiset.replicate (m - 1) x + Multiset.replicate (k * n - 1) y) := by
+  simpa using h.not_hasDisjoint_dvd_card one_pos (by simp) (by simp [Int.modEq_one]) hk
+
+/-- Line 140: `𝖽ₖ(G) + 1` is the least length forcing `k` pairwise disjoint product-one
+subsequences. This is the case of a trivial `P` in `isLeast_smallDavenport_add_one`. -/
+example {G : Type*} [Group G] [Finite G] {k : ℕ} (hk : 1 ≤ k) :
+    IsLeast {s : ℕ | ∀ S : Multiset G, s ≤ S.card → HasDisjoint IsProductOne k S}
+      (smallDavenport k G + 1) := by
+  simpa using isLeast_smallDavenport_add_one (G := G) (P := fun _ => True) hk fun S hS =>
+    (hasDisjoint_of_smallDavenport_lt hS).mono fun _ _ h => ⟨h, trivial⟩
+
+/-- Line 442, "together with (1), this gives `𝖽(Q) = q + M - 2`": the bound follows from
+`exists_isProductOne_le_of_maximal_block`, because a sequence of length `q + M - 1` contains an
+`N`-block, and so a maximal one. -/
+theorem smallDavenport_of_maximal_block (F : FrobeniusData Q M q) (hM : 0 < M) (hq : q.Prime) :
+    smallDavenport 1 Q = q + M - 2 := by
+  have : Finite Q := F.finite hM hq.pos
+  refine le_antisymm (smallDavenport_le_of_forall fun S hS => ?_) ?_
+  · obtain ⟨S', hS', hc⟩ := exists_le_card_eq (S := S) (n := q + M - 1) (by omega)
+    obtain ⟨B, hB, hBN, -⟩ := hasDisjoint_one.1
+      (F.hasDisjoint_isBlock_of_mul_le hM (k := 1) (S := S') (by have := hq.pos; omega))
+    classical
+    obtain ⟨W, hW⟩ := Set.Finite.exists_maximal (s := {W | W ≤ S' ∧ IsBlock F.N W})
+      ((Set.finite_Iic S').subset fun W hW => hW.1) ⟨B, hB, hBN⟩
+    obtain ⟨-, -, T, hT, hT1⟩ := F.exists_isProductOne_le_of_maximal_block hM hq hc hW.prop.1
+      hW.prop.2 fun W' h1 h2 h3 => le_antisymm (hW.le_of_ge ⟨h1, h2⟩ h3) h3
+    exact hasDisjoint_one.2 ⟨T, (hT.trans hW.prop.1).trans hS', hT1⟩
+  · obtain ⟨x, y, lam, h, -⟩ := F.exists_isSplitMetacyclic hq
+    simpa using h.le_smallDavenport le_rfl
+
+/-- Line 193, with the first inequality. -/
+example {G : Type*} [Group G] [Finite G] (A : Subgroup G) [A.Normal] :
+    ((smallDavenport 1 G + 1 : ℕ) : ℕ∞) ≤ sLE (fInv A * fInv (G ⧸ A)) G ∧
+    sLE (fInv A * fInv (G ⧸ A)) G ≤
+      ((fInv (G ⧸ A) * smallDavenport 1 A + smallDavenport 1 (G ⧸ A) + 1 : ℕ) : ℕ∞) :=
+  ⟨smallDavenport_add_one_le_sLE _ G, sLE_fInv_mul_fInv_le A⟩
+
+/-- The clause "`thm:one-faithful-prime` for `C_M ⋉ C_{q^e}`, `M ∣ q - 1`" of the node
+`unlabelled-remarks` needs the hypothesis `ord_{q^e}(λ) = M`: both conclusions fail for
+`C_2 × C_3`, of type `(2,3,1)`. -/
+example : 2 ∣ 3 - 1 ∧
+    (¬ ∀ S : Multiset (MetacyclicGroup 2 (3 ^ 1) 1), S.card = 1 * 3 ^ 1 + 2 - 1 →
+      HasDisjoint (fun T => IsProductOne T ∧ T.card ≤ 3 ^ 1) 1 S) ∧
+    smallDavenport 1 (MetacyclicGroup 2 (3 ^ 1) 1) ≠ 1 * 3 ^ 1 + 2 - 2 := by
+  have h := isSplitMetacyclic_metacyclicGroup (m := 2) (n := 3 ^ 1) (lam := 1) (by norm_num)
+    (by norm_num) (by decide)
+  have : Finite (MetacyclicGroup 2 (3 ^ 1) 1) := h.finite
+  have h1 : 5 ≤ smallDavenport 1 (MetacyclicGroup 2 (3 ^ 1) 1) :=
+    le_trans (by norm_num) (h.mul_add_div_le_smallDavenport_one Nat.prime_two (by
+      rw [h.natCard_zpowers_inf_centralizer]; simp) (by norm_num))
+  refine ⟨by norm_num, fun H => ?_, fun H => absurd (H ▸ h1) (by norm_num)⟩
+  have h2 : smallDavenport 1 (MetacyclicGroup 2 (3 ^ 1) 1) ≤ 3 :=
+    smallDavenport_le_of_forall fun S hS => (H S hS).mono fun _ _ h => h.1
+  exact absurd (h1.trans h2) (by norm_num)
+
+/-- `davenportFormula_of_nonfaithful` in the words of `app:prop:nonfaithful`, with `|C_C(N)|`. -/
+example {m n : ℕ} {lam : ℤ} (hm : 0 < m) (hn : 0 < n) (hl : lam ^ m ≡ 1 [ZMOD n])
+    (hK : ∀ p, p.Prime →
+      p ∣ Nat.card (Subgroup.zpowers (PresentedGroup.of 0 : MetacyclicGroup m n lam) ⊓
+        Subgroup.centralizer (Subgroup.zpowers (PresentedGroup.of 1 : MetacyclicGroup m n lam)) :
+          Subgroup (MetacyclicGroup m n lam)) →
+      padicValNat p m ≤ padicValNat p n ∧ lam ≡ 1 [ZMOD p]) {k : ℕ} (hk : 1 ≤ k) :
+    smallDavenport k (MetacyclicGroup m n lam) = k * n + m - 2 :=
+  davenportFormula_of_nonfaithful hm hn hl (fun p hp hpK => hK p hp (by
+    rwa [(isSplitMetacyclic_metacyclicGroup hm hn hl).natCard_zpowers_inf_centralizer])) k hk
 
 end
 
