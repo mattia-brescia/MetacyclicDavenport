@@ -1114,4 +1114,221 @@ theorem forall_eq_or_exists_eq_replicate [IsAddCyclic Γ] (h0 : (0 : Γ) ∉ V) 
 
 end Inverse
 
+/-! ### Sequences without configurations of large weight -/
+
+section Converse
+
+variable [DecidableEq Γ]
+
+omit [DecidableEq Γ] in
+/-- The length of an insertion configuration in `V` is at most `|V|`. -/
+theorem IsInsertionConfiguration.length_le {V : Multiset Γ} {Z : List Γ} {W : List (List Γ)}
+    (h : IsInsertionConfiguration V Z W) : Z.length + (W.map List.length).sum ≤ V.card := by
+  have h₁ := Multiset.card_le_card (isInsertionConfiguration_iff.1 h).2.2.2.2
+  have h₂ : ∀ W : List (List Γ),
+      (W.map fun w : List Γ => (w : Multiset Γ)).sum.card = (W.map List.length).sum := by
+    intro W
+    induction W with
+    | nil => simp
+    | cons w W ih => simp [ih]
+  rwa [Multiset.card_add, h₂, Multiset.coe_card] at h₁
+
+omit [DecidableEq Γ] in
+theorem IsInsertionConfiguration.head_le {V : Multiset Γ} {Z : List Γ} {W : List (List Γ)}
+    (h : IsInsertionConfiguration V Z W) : (Z : Multiset Γ) ≤ V :=
+  (Multiset.le_add_right _ _).trans (isInsertionConfiguration_iff.1 h).2.2.2.2
+
+omit [DecidableEq Γ] in
+theorem IsInsertionConfiguration.mem_le {V : Multiset Γ} {Z : List Γ} {W : List (List Γ)}
+    (h : IsInsertionConfiguration V Z W) {w : List Γ} (hw : w ∈ W) : (w : Multiset Γ) ≤ V := by
+  refine le_trans ?_ ((Multiset.le_add_left _ _).trans (isInsertionConfiguration_iff.1 h).2.2.2.2)
+  exact List.single_le_sum (fun _ _ => Multiset.zero_le _) _ (List.mem_map.2 ⟨w, hw, rfl⟩)
+
+/-- The implication (⇐) of `thm:phase-lemma` for homogeneous sequences: if all the terms of `V` are
+equal to `b`, then every zero-sum subsequence has a multiple of `ord b` terms, and its partial sums
+are multiples of `b`. Hence the weight of an insertion configuration `(Z; W₁, …, W_ℓ)` is at most
+`∑ⱼ |Wⱼ| < |V|`. -/
+theorem insertionWeight_lt_card_of_forall_eq [Finite Γ] {V : Multiset Γ} {b : Γ}
+    (hb : ∀ x ∈ V, x = b) {Z : List Γ} {W : List (List Γ)} (h : IsInsertionConfiguration V Z W) :
+    insertionWeight Z W < V.card := by
+  have hsub : ∀ l : List Γ, (l : Multiset Γ) ≤ V → l.sum = 0 →
+      ∀ x ∈ partialSums l, x ∈ AddSubgroup.zmultiples b := by
+    intro l hl hs
+    refine partialSums_subset_closure hs fun x hx => ?_
+    rw [hb x (Multiset.mem_of_le hl hx)]
+    exact AddSubgroup.mem_zmultiples b
+  have hw : ∀ w ∈ W, (partialSums Z - partialSums w).card ≤ w.length := by
+    intro w hw
+    have h₁ : (partialSums Z - partialSums w).card ≤ addOrderOf b := by
+      rw [← Nat.card_zmultiples, ← card_toFinset_eq]
+      refine Finset.card_le_card fun x hx => ?_
+      obtain ⟨y, hy, z, hz, rfl⟩ := Finset.mem_sub.1 hx
+      rw [Set.Finite.mem_toFinset]
+      exact sub_mem (hsub Z h.head_le h.head_sum y hy)
+        (hsub w (h.mem_le hw) (h.sum_eq_zero w hw) z hz)
+    refine h₁.trans (addOrderOf_le_of_nsmul_eq_zero (List.length_pos_iff.2 (h.ne_nil w hw)) ?_)
+    have h₂ : w = List.replicate w.length b :=
+      List.eq_replicate_iff.2 ⟨rfl, fun x hx => hb x (Multiset.mem_of_le (h.mem_le hw) hx)⟩
+    have h₃ := h.sum_eq_zero w hw
+    rwa [h₂, List.sum_replicate] at h₃
+  have h₁ : insertionWeight Z W ≤ (W.map List.length).sum := List.sum_le_sum hw
+  have h₂ := h.length_le
+  have h₃ := List.length_pos_iff.2 h.head_ne_nil
+  omega
+
+/-- Let `Z = g^[i] a g^[j]` be an ordered zero-sum sequence. Then `𝒫(Z)` is contained in the
+progression `{-j g, …, -g, 0, g, …, i g}`. -/
+theorem exists_zsmul_eq_of_mem_partialSums {g a : Γ} {i j : ℕ}
+    (hs : (List.replicate i g ++ a :: List.replicate j g).sum = 0) {x : Γ}
+    (hx : x ∈ partialSums (List.replicate i g ++ a :: List.replicate j g)) :
+    ∃ k : ℤ, -(j : ℤ) ≤ k ∧ k ≤ i ∧ k • g = x := by
+  obtain ⟨p, ⟨q, hpq⟩, rfl⟩ := (mem_partialSums_of_sum_eq_zero hs).1 hx
+  -- a sum of `n ≤ i` terms preceding `a`
+  have key : ∀ r : List Γ, p ++ r = List.replicate i g →
+      ∃ k : ℤ, -(j : ℤ) ≤ k ∧ k ≤ i ∧ k • g = p.sum := by
+    intro r hr
+    obtain ⟨hlen, hp, -⟩ := List.append_eq_replicate_iff.1 hr
+    refine ⟨p.length, by omega, by omega, ?_⟩
+    conv_rhs => rw [hp, List.sum_replicate]
+    exact natCast_zsmul g p.length
+  rcases List.append_eq_append_iff.1 hpq with ⟨r, hr, -⟩ | ⟨r, hr, hr'⟩
+  · exact key r hr.symm
+  rcases r with _ | ⟨a', r⟩
+  · exact key [] (by rw [hr, List.append_nil, List.append_nil])
+  -- the opposite of a sum of `n ≤ j` terms following `a`
+  · rw [List.cons_append, List.cons.injEq] at hr'
+    obtain ⟨hlen, -, hq⟩ := List.append_eq_replicate_iff.1 hr'.2.symm
+    refine ⟨-(q.length : ℤ), by omega, by omega, ?_⟩
+    rw [← hpq, List.sum_append] at hs
+    rw [neg_smul, natCast_zsmul, eq_neg_of_add_eq_zero_left hs]
+    conv_rhs => rw [hq, List.sum_replicate]
+
+/-- Let `g` have order `M ≥ 2`. Every non-empty zero-sum subsequence of `V = g^[M-2] w₁ w₂` has a
+term different from `g`. -/
+theorem one_le_countP_ne {M : ℕ} {g w₁ w₂ : Γ} (hM : 2 ≤ M) (hg : addOrderOf g = M)
+    (h₁ : w₁ ≠ g) (h₂ : w₂ ≠ g) {l : List Γ} (hl0 : l ≠ []) (hs : l.sum = 0)
+    (hl : (l : Multiset Γ) ≤ Multiset.replicate (M - 2) g + {w₁, w₂}) :
+    1 ≤ l.countP (· ≠ g) := by
+  by_contra! hlt
+  have hall : ∀ x ∈ l, x = g := by
+    intro x hx
+    by_contra hne
+    have := List.countP_eq_zero.1 (by omega : l.countP (· ≠ g) = 0) x hx
+    simp [hne] at this
+  have hrep : l = List.replicate l.length g := List.eq_replicate_iff.2 ⟨rfl, hall⟩
+  have hle : l.length ≤ M - 2 := by
+    have h₃ := Multiset.count_le_of_le g hl
+    rw [Multiset.count_add, Multiset.count_replicate_self, Multiset.insert_eq_cons,
+      Multiset.count_cons_of_ne h₁.symm, Multiset.count_singleton, ite_eq_right h₂.symm, add_zero,
+      Multiset.coe_count] at h₃
+    rwa [hrep, List.count_replicate_self] at h₃
+  have h₄ := List.length_pos_iff.2 hl0
+  have h₅ : l.length • g = 0 := by
+    rw [hrep, List.sum_replicate] at hs
+    exact hs
+  have := addOrderOf_le_of_nsmul_eq_zero h₄ h₅
+  omega
+
+/-- If an ordered zero-sum sequence `Z` has exactly one term different from `g`, then `𝒫(Z)` is
+contained in a progression with difference `g` and `|Z|` elements, which contains `0`. -/
+theorem exists_progression_of_countP_eq_one {g : Γ} {l : List Γ} (hs : l.sum = 0)
+    (h1 : l.countP (· ≠ g) = 1) :
+    ∃ i j : ℕ, i + j + 1 = l.length ∧
+      ∀ x ∈ partialSums l, ∃ k : ℤ, -(j : ℤ) ≤ k ∧ k ≤ i ∧ k • g = x := by
+  obtain ⟨a, ha, hag⟩ := List.countP_pos_iff.1 (by omega : 0 < l.countP (· ≠ g))
+  obtain ⟨p, q, rfl⟩ := List.append_of_mem ha
+  rw [List.countP_append, List.countP_cons, ite_eq_left hag] at h1
+  have hrep : ∀ r : List Γ, r.countP (· ≠ g) = 0 → r = List.replicate r.length g := by
+    intro r hr
+    refine List.eq_replicate_iff.2 ⟨rfl, fun x hx => ?_⟩
+    by_contra hne
+    have := List.countP_eq_zero.1 hr x hx
+    simp [hne] at this
+  have hp := hrep p (by omega)
+  have hq := hrep q (by omega)
+  refine ⟨p.length, q.length, by simp; omega, fun x hx => ?_⟩
+  rw [hp, hq] at hs hx
+  exact exists_zsmul_eq_of_mem_partialSums hs hx
+
+/-- The implication (⇐) of `thm:phase-lemma` for the sequence `V = g^[M-2] w₁ w₂`, where `g` has
+order `M` and `w₁, w₂ ≠ g`. Every zero-sum subsequence contains one of the terms `w₁, w₂`, so that a
+configuration of positive weight consists of two blocks `Z, W`, each with exactly one term different
+from `g`. The sets `𝒫(Z)` and `𝒫(W)` are progressions with difference `g`, and the weight is at most
+`|Z| + |W| - 1 ≤ M - 1`. -/
+theorem insertionWeight_lt_of_eq_replicate_add {M : ℕ} {g w₁ w₂ : Γ} (hM : 2 ≤ M)
+    (hg : addOrderOf g = M) (h₁ : w₁ ≠ g) (h₂ : w₂ ≠ g) {Z : List Γ} {W : List (List Γ)}
+    (h : IsInsertionConfiguration (Multiset.replicate (M - 2) g + {w₁, w₂}) Z W) :
+    insertionWeight Z W < M := by
+  have hZ := one_le_countP_ne hM hg h₁ h₂ h.head_ne_nil h.head_sum h.head_le
+  have hW : ∀ w ∈ W, 1 ≤ w.countP (· ≠ g) := fun w hw =>
+    one_le_countP_ne hM hg h₁ h₂ (h.ne_nil w hw) (h.sum_eq_zero w hw) (h.mem_le hw)
+  -- there are at most two terms different from `g`
+  have hcount : Z.countP (· ≠ g) + (W.map (List.countP (· ≠ g))).sum ≤ 2 := by
+    have h₃ := Multiset.countP_le_of_le (· ≠ g) (isInsertionConfiguration_iff.1 h).2.2.2.2
+    have h₄ : ∀ W : List (List Γ), (W.map fun w : List Γ => (w : Multiset Γ)).sum.countP (· ≠ g) =
+        (W.map (List.countP (· ≠ g))).sum := by
+      intro W
+      induction W with
+      | nil => simp
+      | cons w W ih => simp [ih]
+    rw [Multiset.countP_add, h₄, Multiset.coe_countP, Multiset.countP_add] at h₃
+    refine h₃.trans ?_
+    have h₅ : (Multiset.replicate (M - 2) g).countP (· ≠ g) = 0 :=
+      Multiset.countP_eq_zero.2 fun x hx => by simp [Multiset.eq_of_mem_replicate hx]
+    rw [h₅, zero_add]
+    exact Multiset.countP_le_card _ _
+  have hlen := h.length_le
+  rw [show (Multiset.replicate (M - 2) g + {w₁, w₂}).card = M by simp; omega] at hlen
+  rcases W with _ | ⟨w, _ | ⟨w', W⟩⟩
+  · simp only [insertionWeight, List.map_nil, List.sum_nil]
+    omega
+  · have hw := hW w (by simp)
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hcount hlen
+    obtain ⟨i, j, hij, hZP⟩ := exists_progression_of_countP_eq_one h.head_sum
+      (by omega : Z.countP (· ≠ g) = 1)
+    obtain ⟨i', j', hij', hwP⟩ := exists_progression_of_countP_eq_one (h.sum_eq_zero w (by simp))
+      (by omega : w.countP (· ≠ g) = 1)
+    have hsub : partialSums Z - partialSums w ⊆
+        (Finset.Icc (-(j : ℤ) - i') (i + j')).image fun k => k • g := by
+      intro x hx
+      obtain ⟨y, hy, z, hz, rfl⟩ := Finset.mem_sub.1 hx
+      obtain ⟨k, hk₁, hk₂, rfl⟩ := hZP y hy
+      obtain ⟨k', hk₁', hk₂', rfl⟩ := hwP z hz
+      exact Finset.mem_image.2 ⟨k - k', Finset.mem_Icc.2 ⟨by omega, by omega⟩, sub_smul _ _ _⟩
+    have h₆ := (Finset.card_le_card hsub).trans Finset.card_image_le
+    rw [Int.card_Icc] at h₆
+    simp only [insertionWeight, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+    omega
+  · have hw := hW w (by simp)
+    have hw' := hW w' (by simp)
+    simp only [List.map_cons, List.sum_cons] at hcount
+    omega
+
+end Converse
+
+/-- `thm:phase-lemma`: let `M ≥ 2` and let `V` be a zero-sum sequence over `C_M ∖ {0}` of length `M`.
+Then `V` contains no insertion configuration of weight at least `M` if and only if `V` is homogeneous
+or `V = g^[M-2] w₁ w₂` with `ord g = M` and `w₁, w₂ ≠ g`. -/
+theorem phase_lemma {M : ℕ} (hM : 2 ≤ M) (V : Multiset (ZMod M)) (h0 : (0 : ZMod M) ∉ V)
+    (hsum : V.sum = 0) (hcard : V.card = M) :
+    (¬ ∃ Z W, IsInsertionConfiguration V Z W ∧ M ≤ insertionWeight Z W) ↔
+      (∃ b, V = Multiset.replicate M b) ∨
+      (∃ g w₁ w₂, addOrderOf g = M ∧ w₁ ≠ g ∧ w₂ ≠ g ∧
+        V = Multiset.replicate (M - 2) g + {w₁, w₂}) := by
+  have : NeZero M := ⟨by omega⟩
+  constructor
+  · intro hno
+    have hcard' : V.card = Fintype.card (ZMod M) := by rw [hcard, ZMod.card]
+    rcases forall_eq_or_exists_eq_replicate h0 hsum hcard' (by rwa [ZMod.card]) with h | h
+    · obtain ⟨b, hb⟩ := Multiset.exists_mem_of_ne_zero (Multiset.card_pos.1 (by omega) : V ≠ 0)
+      exact Or.inl ⟨b, Multiset.eq_replicate.2 ⟨hcard, fun x hx => h x hx b hb⟩⟩
+    · rw [ZMod.card] at h
+      exact Or.inr h
+  · rintro (⟨b, hV⟩ | ⟨g, w₁, w₂, hg, h₁, h₂, hV⟩) ⟨Z, W, hconf, hle⟩
+    · have := insertionWeight_lt_card_of_forall_eq (b := b)
+        (fun x hx => Multiset.eq_of_mem_replicate (hV ▸ hx)) hconf
+      omega
+    · have := insertionWeight_lt_of_eq_replicate_add hM hg h₁ h₂ (hV ▸ hconf)
+      omega
+
 end Davenport
