@@ -1026,3 +1026,173 @@ not exact for `cauchy-davenport`, `thm:Kneser` and `devos-goddyn-mohar`, which l
 I checked all the nodes. For the 55 which are labels of the source, `ref` and `line` agree with a compilation
 of the source and with a separate count of its environments. The other 8 are in the section given. The only
 numbered item without a node is (4), `eq:cost`, the inequality in the statement of Corollary 6.4.
+
+## Fourth round (commit `f226bcd`)
+
+| Point | Object | Verdict |
+|---|---|---|
+| 1 | `isLeast_fInv` (165) | FAITHFUL |
+| 1 | `smallDavenport_le_add_mul_fInv`, `sLE_fInv_mul_fInv_le`, `smallDavenport_le_fInv_mul_add`, `fInv_le_fInv_mul_fInv` (193) | FAITHFUL |
+| 1 | `card_partialSums_replicate` (586) | FAITHFUL |
+| 1 | `one_faithful_prime_of_prime_pow` (706) | FAITHFUL |
+| 2 | `exists_orderOf_eq_mul_pow_iff` (1020) and the new sentence in the `statement` of `pp:thm:ordinary` | FAITHFUL, to the second sentence of the comment |
+| 3 | `FrobeniusData.exists_isProductOne_le_of_maximal_block` (441) | FAITHFUL |
+| 4 | `davenportFormula_of_nonfaithful` (1224) | FAITHFUL |
+| 5 | `statement` and `latex` of the accessory nodes, except the next one | FAITHFUL; `metamn` with a remark |
+| 5 | `statement` of `unlabelled-remarks` | NOT FAITHFUL: the last clause omits a hypothesis |
+| 6 | "What is not formalized", the four items of the list | true; the first and the third WITH REMARK |
+| 6 | "What is not formalized", last paragraph | NOT FAITHFUL |
+
+No Lean statement has to be changed; the texts to be corrected are in points 5 and 6. "Test" refers to the last
+section of `Tests/SemanticChecksLabels.lean`.
+
+### 1–4. The ten statements
+
+* `isLeast_fInv`. The equality is between values in ℕ∞, so that no ℓ with 𝗌_{≤ℓ}(G) = ∞ is in the set.
+* Line 193. For k = 0 the first inequality says 0 ≤ 𝖽(G), because of the truncated subtraction; the paper has
+  k ≥ 1. The first inequality of the second display, 𝖽(G) + 1 ≤ 𝗌_{≤f(A)f(G/A)}(G), is
+  `smallDavenport_add_one_le_sLE`.
+* `card_partialSums_replicate`. The hypothesis 0 < k says that W is not empty, as in
+  `def:insertion-configuration`. The other two claims of line 586 are `card_partialSums_le_card_sub` and
+  `IsMinimalZeroSum.card_partialSums`.
+* `one_faithful_prime_of_prime_pow`. M ≥ 1 follows from M ∣ q − 1. The first assertion, ord_q(λ) = M, is the
+  faithfulness of the action on the subgroup of order q.
+* `exists_orderOf_eq_mul_pow_iff`. It does not assume that X is a semidirect product; A ≠ 1 is implicit in the
+  paper, where s ≥ 1 and b_ν ≥ 1. The two claims of the first sentence of the comment are not in it: see point 6.
+  Test `comment_ordinary` has the whole comment, with Φ(A) as the Frattini subgroup.
+* `exists_isProductOne_le_of_maximal_block`. "Maximal" is for inclusion, which is the weaker hypothesis. The
+  last assertion of the remark, 𝖽(Q) = q + M − 2, follows from it as in the paper (test
+  `smallDavenport_of_maximal_block`).
+* `davenportFormula_of_nonfaithful`. The number m / ord_n(λ) is |C_C(N)|; a test states it with C_C(N).
+
+### 5. The accessory nodes
+
+I read the eleven texts literally, with the conventions of the main nodes: k ≥ 1 (`def:constants`), and
+C_M ⋉ C_q is the group with q prime, M ≥ 2 and faithful action (`frobenius-structure`).
+
+* **`unlabelled-remarks`, `statement`.** The last clause, "thm:one-faithful-prime for C_M ⋉ C_{q^e}, M ∣ q − 1",
+  omits ord_{q^e}(λ) = M. As it stands it is false: C₂ × C₃ = G(2,3,1) has M = 2 ∣ q − 1, but 𝖽 = 5 and not 3,
+  and a sequence of length 4 need not have a product-one subsequence of length at most 3 (test). In the
+  previous clause W must be non-empty. The `latex` has all the hypotheses and is right. Replace the text from
+  "|𝒫(W)| = ord(b)" to the end by
+
+  > |𝒫(W)| = ord(b) if W is non-empty and zero-sum with all terms equal to b; if q is prime, e ≥ 1, M ∣ q − 1 and
+  > ord_{q^e}(λ) = M, then ord_q(λ) = M, so that thm:one-faithful-prime applies to C_M ⋉_λ C_{q^e} and
+  > 𝖽ₖ = kq^e + M − 2
+
+* **`metamn`, `statement`.** Right with the conventions above, but it does not say over which group S is.
+  Optional: "If S is a sequence over Q = C_M ⋉ C_q, |S| = q + M − 1 and W is a maximal N-block of S, then …;
+  hence 𝖽(Q) = q + M − 2. …".
+
+### 6. "What is not formalized"
+
+The four items are true. For the second: the lower bound p + 1 ≤ e(Hol(C_p)) is the inequality f < e, since
+f = p. For the fourth: the tests have the sequences of the paper and the bounds for both of them; I added that
+the sequence of line 892 is reduced.
+
+**First item.** Section 7 also quotes results on another invariant: line 923 mentions that D_ord is known for
+generalized dihedral groups, and this is not in the library. Replace "in Section 9" by "in Sections 7 and 9".
+
+**Third item.** The words in quotation marks are not in the paper. Line 107 gives G(6,14,3) as an example in a
+class larger than that of Frobenius groups. Proposed text:
+
+> * The notion of a Frobenius group. Line 107 implies that `G(6,14,3)` is not a Frobenius group: the library proves that
+>   the centre is not trivial; the statement itself, with the usual definition, is in
+>   `Tests/SemanticChecksSection9.lean`.
+
+**Last paragraph.** I extracted from the source all the text outside proofs and labelled environments, and
+looked for each claim in the library. The paragraph is not true, for two reasons.
+
+1. Seven claims are neither in the library nor among the exceptions of the list. All of them are true, and now
+   they are tests. Four have some content: lines 479, 706 (the order of the kernel), 850, 1020 (the kernel of
+   the action on A/Φ(A)). Three are immediate: lines 382 (longer sequences), 414, 484. The third referee had
+   already remarked that line 850 follows from its tests.
+2. The files and the nodes named are not all. Claims of the introduction and of Section 9 are also in
+   `Metacyclic/Basic.lean`, `Primary/Olson.lean`, `Metacyclic/NonFaithfulPrimary.lean`,
+   `Metacyclic/Congruence.lean`, `Metacyclic/NonSplit.lean` and `Primary/LoewyLength.lean`; there are claims in
+   Sections 3, 4 and 6 too; and many claims are listed by the node of a label, or by no node.
+
+Proposed text:
+
+> The other claims which the paper makes without a label are in the library, except for those below. The table in the
+> fourth round of `Audit/reports/2026-12-27_semantic_review_labels.md` gives the declaration for each of them, and the
+> node of the graph which lists it, if there is one. The exceptions are proved in `Tests/SemanticChecksLabels.lean`:
+>
+> * the conclusions of the local alternative hold also for longer sequences (line 382), the conditions on `A` in
+>   `tr:prop:local-input` are preserved when `A` increases (line 414), and `c_M = c` (line 484);
+> * `Ω(V)` consists of the multiplications by the elements of `λ^{𝒫(V)}` (line 479); the library has the consequence
+>   `eq:insertion-partial-sums`;
+> * the kernel of the restriction `Aut(C_{q^e}) → Aut(C_q)` has order `q^{e-1}` (line 706); the library uses only that
+>   `ord_{q^e}(λ) / ord_q(λ)` is a power of `q`;
+> * for `M = 2` the group `Q` is a dihedral group of order `2q` (line 850);
+> * in `pp:thm:ordinary` the kernel of the action of `⟨x⟩` on `A/Φ(A)` is `⟨x^r⟩` (line 1020).
+
+As an alternative, the four theorems with some content can be moved to the library, and the list reduced to
+the first item.
+
+Claims without a label, section by section. Definitions, announcements of labelled results and quotations of
+the literature which are not in the library are left out; among the last there is that faithfulness cannot be
+dropped (65, 1222), for which `Tests/SemanticChecksSection9.lean` has the example G(2,3,1). Section 8 has no
+such claim. A dash in the last column means that no node lists the declaration. Line 59 is the case r = 1 of
+the theorem given, and line 140 the case of a trivial P (tests); the sequence of line 249 is in the proof of
+the theorem given.
+
+| Section | Line | Claim | Declaration | Node |
+|---|---|---|---|---|
+| 1 | 55–57 | G = NC, N ≃ C_n normal, C ≃ C_m, N ∩ C = 1 | `isSplitMetacyclic_metacyclicGroup`, `IsSplitMetacyclic.normal_zpowers_y` | `metacyclic-groups` |
+|  | 57 | The action is faithful iff ord_n(λ) = m | `IsSplitMetacyclic.faithful_iff` | `introduction-remarks` |
+|  | 59 | The sequence x^{[m−1]}y^{[kn−1]}, for `eq:intro-lower` | `IsSplitMetacyclic.not_hasDisjoint_dvd_card` | — |
+|  | 78 | Equivalent form of the conjecture of Babu et al. | `IsSplitMetacyclic.fInv_eq_iff` | `introduction-remarks` |
+|  | 101–105 | f(Hol(C_p)) = p | `fInv_holomorph` | `holomorph` |
+|  | 107 | The group G(6,14,3) | `nonempty_metacyclicGroup_six_fourteen_mulEquiv`, `fInv_metacyclicGroup_six_fourteen`, `smallDavenport_metacyclicGroup_six_fourteen` | `introduction-remarks` |
+|  | 111–115 | `thm:phase-lemma` in the form of the introduction | `insertionWeight_lt_iff` | `thm:phase-lemma` |
+|  | 119–123 | D_ord(C ⋉ A) = 𝖽(C ⋉ A) + 1 = \|C\| + 𝖽(A) | `orderedDavenport_eq_card_add_smallDavenport` | `pp:thm:ordinary` |
+|  | 124 | The case of split metacyclic groups | `IsSplitMetacyclic.orderedDavenport_eq_of_isPGroup` | `app:cor:primary-nonfaithful` |
+| 2 | 140 | 𝖽ₖ(G) + 1 is the least length forcing k disjoint product-one subsequences | `isLeast_smallDavenport_add_one` | — |
+|  | 158 | A-blocks and product-one sequences over G/A; π(B) ⊆ A if G/A is abelian; the case A = 1 | `isBlock_iff_isProductOne_map`, `IsBlock.prodSet_subset`, `isBlock_bot` | — |
+|  | 164 | 𝗌_{≤ℓ}(G) ≥ 𝖽(G) + 1, and 𝗌_{≤ℓ}(G) does not increase with ℓ | `smallDavenport_add_one_le_sLE`, `sLE_anti` | — |
+|  | 165 | f(G) as a minimum | `isLeast_fInv` | `unlabelled-remarks` |
+|  | 168 | 𝗌_{≤n}(C_n) = n | `sLE_natCard_of_isCyclic` | `eq:cyclic-multiwise` |
+|  | 170 | From blocks to product-one subsequences, with the bound ℓℓ′ | `isProductOne_sum_map`, `HasDisjoint.of_blocks_card_le` | — |
+|  | 193 | The bounds in terms of f | `smallDavenport_le_add_mul_fInv`, `sLE_fInv_mul_fInv_le`, `smallDavenport_le_fInv_mul_add`, `fInv_le_fInv_mul_fInv` | `unlabelled-remarks` |
+|  | 211–215 | Cauchy–Davenport for r subsets | `min_card_le_card_sum` | `cauchy-davenport` |
+|  | 234 | Kneser's theorem for t subsets | `kneser_prod_stabilizer` | `thm:Kneser` |
+|  | 249 | The sequence 0^{[sh−1]}g^{[h−1]}, for `thm:EGZ` | `sInv_singleton_mul` | `thm:EGZ` |
+|  | 335 | The partition of a Frobenius group | `FrobeniusData.existsUnique_mem_conj_smul`, `FrobeniusData.exists_colouring` | `frobenius-structure` |
+| 3 | 346 | Types and normality of AB, type of G/AB | `IsSplitMetacyclic.coordSubgroup_type`, `IsSplitMetacyclic.normal_coordSubgroup_iff`, `IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le`, `IsSplitMetacyclic.quotient_type` | `metacyclic-groups` |
+|  | 348 | L_p = N(C ∩ L_p) | `IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff`, `IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup` | `metacyclic-groups` |
+|  | 382 | LA_s(A,b) implies LA(A,b) | `FrobeniusData.LAs.LA` | `loc:def:alternative` |
+|  | 382 | (I_s) holds for b = 1 | `FrobeniusData.hasDisjoint_short` | `thm:prime-kernel-short-extraction-general`, `loc:lem:moves` |
+|  | 382 | The conclusions of LA and LA_s hold also for longer sequences | **not in the library**; test | — |
+|  | 382 | The length is the best possible; (I) may fail for b > 1 | `Tests/SemanticChecks.lean` | — |
+|  | 414 | The conditions on A in `tr:prop:local-input` are preserved when A increases | **not in the library**; test | — |
+| 4 | 433 | Q is determined by q and M | `FrobeniusData.nonempty_mulEquiv` | `frobenius-structure` |
+|  | 437 | Conjugates of C, centralizers, orders | `FrobeniusData.existsUnique_mem_conj_smul`, `FrobeniusData.conj_smul_eq_centralizer`, `FrobeniusData.orderOf_eq_addOrderOf_cl`, `FrobeniusData.centralizer_eq_N` | `frobenius-structure` |
+|  | 477 | A minimal N-block in E has length between 2 and M; if M, its terms have the same generating class | `FrobeniusData.two_le_card_of_isBlock`, `FrobeniusData.card_le_of_isMinimalBlock`, `FrobeniusData.LocalCore.exists_forall_cl_eq` | — |
+|  | 479 | Ω(V) consists of the multiplications by the elements of λ^{𝒫(V)} | **not in the library**; test `Omega_eq`. The consequence `eq:insertion-partial-sums` is | — |
+|  | 484 | c_M = c | **not in the library**; test | — |
+| 5 | 586 | The j-th summand of the weight is at least \|𝒫(W_j)\| | `card_partialSums_le_card_sub` | — |
+|  | 586 | \|𝒫(W_j)\| = \|W_j\| if W_j is minimal | `IsMinimalZeroSum.card_partialSums` | `lem:prefix-sets` |
+|  | 586 | \|𝒫(W_j)\| = ord(b) if W_j is homogeneous | `card_partialSums_replicate` | `unlabelled-remarks` |
+|  | 706 | The case of C_M ⋉ C_{q^e} | `one_faithful_prime_of_prime_pow` | `unlabelled-remarks` |
+|  | 706 | The kernel of Aut(C_{q^e}) → Aut(C_q) has order q^{e−1} | **not in the library**; test `card_ker_restriction` | — |
+| 6 | 748 | Total saving (b−1)(q−M) is enough | `FrobeniusData.hasDisjoint_short_of_saving` | `loc:lem:moves` |
+|  | 850 | For M = 2, Q is a dihedral group of order 2q | **not in the library**; test `nonempty_mulEquiv_dihedralGroup` | — |
+|  | 892 | (II) may fail, even for a reduced sequence | `Tests/SemanticChecks.lean`; that the sequence is reduced: test | — |
+| 7 | 923 | 𝖽(X) + 1 ≤ D_ord(X) | `smallDavenport_one_add_one_le_orderedDavenport` | — |
+|  | 1020 | The kernel of the action of ⟨x⟩ on A/Φ(A) is ⟨x^r⟩ | **not in the library**; test `comment_ordinary` | — |
+|  | 1020 | x^r induces on A an automorphism of p-power order | `pow_mem_centralizer_of_pow_eq_one` | — |
+|  | 1020 | ord(x) = rα iff the kernel on A is a p-group | `exists_orderOf_eq_mul_pow_iff` | `pp:thm:ordinary` |
+| 9 | 1308 | The case gcd(n,r) = 1 | `isLeast_dvd_card_of_coprime` | `cor:congruence` |
+|  | 1328 | f(G) ≤ e(G) ≤ 𝖽(G) + 1 | `fInv_le_eInv`, `eInv_le` | `holomorph` |
+|  | 1332–1336 | Hol(C_p) | `smallDavenport_holomorph`, `fInv_holomorph`, `fInv_lt_eInv_lt_holomorph` | `holomorph` |
+|  | 1373–1377 | The case \|N\| = exp(G) | `nonsplit_hypotheses_of_natCard_eq_exponent`, `smallDavenport_of_natCard_eq_exponent` | `app:prop:nonsplit` |
+|  | 1381 | D_ord(G) ≤ L(G) | `orderedDavenport_le_loewyLength` | `app:cor:dimitrov` |
+
+### Checks performed
+
+* `lake build Tests`: completed, without warnings in `Tests/SemanticChecksLabels.lean`, which has no `sorry`. The
+  file now imports `Tests.SemanticChecks`, for the dihedral group.
+* The ten statements and the six theorems added to the tests use only `propext`, `Classical.choice` and
+  `Quot.sound`.
+* All the names in the table exist, and the last column was computed from `Audit/graph.toml`.
