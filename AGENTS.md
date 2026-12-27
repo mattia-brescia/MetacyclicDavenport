@@ -10,7 +10,9 @@ masters and the other repositories of the author are **not** inputs.
 1. Change a frozen statement or a definition it depends on: everything in `Challenge/`, and every
    `Defs.lean` file, `Davenport/Sequences/PartialProducts.lean` and
    `Davenport/Additive/InsertionConfiguration.lean`. If one of them looks wrong or awkward, stop and
-   report it to the orchestrator with the paper's label and the reason.
+   report it to the orchestrator with the paper's label and the reason. The statement of a declaration
+   listed in `Audit/graph.toml` has been reviewed too: if it changes, the node loses its state and needs
+   a new review (`scripts/graph.py` finds out by itself).
 2. Weaken a statement you were assigned, or add hypotheses to it. If it is false or cannot be proved
    as written, report a precise counterexample or obstacle. A silent change is the worst outcome.
 3. Leave in `Davenport/` any of: `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`,
@@ -41,7 +43,8 @@ masters and the other repositories of the author are **not** inputs.
 
 Every file in `Davenport/` starts with the copyright header, `module`, `public import …`, a module
 docstring naming the labels of the paper it covers, and `@[expose] public section`, inside
-`namespace Davenport`. `public import Mathlib` is acceptable during development. A theorem which
+`namespace Davenport`. `public import Mathlib` is acceptable during development; before the merge
+`scripts/minimize_imports.py FILE` replaces it with what the file uses. A theorem which
 corresponds to a labelled statement of the paper carries the label in its docstring, e.g.
 "`lem:block-insertion`, part (1)".
 
@@ -62,7 +65,9 @@ The declarations proved, with file and full statement; the output of `#print axi
 one; anything left open, with the exact goal; any change of strategy with respect to the paper; any
 doubt about a statement. Report failures as failures.
 
-## Skeletons
+## Skeletons, for a new development
+
+The proofs of the paper were developed in parallel with this mechanism; there are no skeletons at present.
 
 `Skeleton/X.lean` contains the statements of one nucleus, with `sorry`, so that the nuclei which
 depend on it can be developed before it is proved. The names and the statements are fixed.
@@ -70,7 +75,7 @@ depend on it can be developed before it is proved. The names and the statements 
 * The agent who proves a skeleton module writes the proofs in `Davenport/…`, with the **same names
   and the same statements**, and never imports the module it is proving.
 * A file which uses statements not yet proved lives in `Wip/`, with the path it will have in
-  `Davenport/` (for instance `Wip/Frobenius/Moves.lean`), and imports the skeleton modules it needs.
-  When these are proved, the orchestrator moves the file to `Davenport/` and replaces the imports.
-  Such a file must itself contain no `sorry`: the only ones are in the skeletons it imports.
+  `Davenport/`, and imports the skeleton modules it needs. When these are proved, the orchestrator moves
+  the file to `Davenport/` with `scripts/promote_minimal.py`. Such a file must itself contain no `sorry`:
+  the only ones are in the skeletons it imports.
 * A skeleton statement which is false, or awkward to use, is reported at once with the reason.

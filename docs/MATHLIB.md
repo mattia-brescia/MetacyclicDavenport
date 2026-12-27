@@ -14,7 +14,7 @@ They do not use the definitions of this library, apart from the names of a few a
 | Over `𝔽_p`, a finite `p`-group acts trivially on every simple module; the Jacobson radical of `𝔽_p[P]` is the augmentation ideal, and it is nilpotent | `Primary/LoewyLength.lean` | not found |
 | `I ^ (1 + ∑ᵢ (p^{bᵢ} - 1)) = 0` for the augmentation ideal of an abelian `p`-group of type `(p^{b₁}, …, p^{b_s})` | `Primary/GroupAlgebraFiltration.lean` | not found; `RingTheory/Ideal/IsAugmentation.lean` has the notion of augmentation ideal |
 | An endomorphism of an abelian group of exponent `q ^ e` which is trivial modulo the `q`-th powers has order dividing `q ^ e` | `Primary/Olson.lean` | not found |
-| The two factors of a semidirect product are complements of each other | `Metacyclic/Introduction.lean` | not found |
+| The two factors of a semidirect product are complements of each other | `Metacyclic/Holomorph.lean` | not found |
 
 ## 2. Zero-sum sequences over abelian groups
 
@@ -34,9 +34,9 @@ The first is the most natural contribution: a classical theorem with a short sta
 
 ## 3. Sequences over non-abelian groups
 
-`Sequences/{Defs,Basic}.lean` and `Invariants/{Defs,Basic,Cyclic}.lean`: product sets of a multiset, blocks,
-disjoint subsequences, the constants `𝖽ₖ(G)` and `𝗌_L(G)`, their invariance, the general bounds and the
-case of cyclic groups. `Transfer/{ShortPacking,KernelReduction}.lean` treats extensions, and
+`Sequences/{Defs,Basic}.lean` and `Invariants/{Defs,Basic,Cyclic,MinimalProductOne}.lean`: product sets of a
+multiset, blocks, disjoint subsequences, the constants `𝖽ₖ(G)`, `𝗌_L(G)`, `f(G)`, `e(G)`, their invariance, the
+general bounds and the case of cyclic groups. `Transfer/{ShortPacking,KernelReduction}.lean` treats extensions, and
 `Transfer/BlockInsertion.lean` the insertion of blocks. They hold for every finite group, or for every group.
 
 The interface should be discussed with the maintainers first. The choices made here are in `DECISIONS.md`:

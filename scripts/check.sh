@@ -41,10 +41,12 @@ for f in Main Further; do
   [ -n "$approved" ] && [ "$approved" != "$current" ] && fail "Challenge/$f.lean is not the approved version"
 done
 
-# 5. Build, axioms and state of the nodes.
+# 5. Build, axioms, reviewed statements, state and dependencies of the nodes.
 if [ "${1:-}" != "--fast" ]; then
-  lake build Davenport 2>&1 | grep -E "error|Build completed" || fail "lake build"
-  scripts/graph.py --check > /dev/null || fail "scripts/graph.py --check (axioms or DEPENDENCIES.md)"
+  lake build Davenport Challenge Tests 2>&1 | grep -E "error|Build completed" || fail "lake build"
+  scripts/graph.py --check > /dev/null ||
+    fail "scripts/graph.py --check (axioms, reviewed statements or DEPENDENCIES.md)"
+  scripts/graph_deps.py || fail "scripts/graph_deps.py (dependencies declared in Audit/graph.toml)"
 fi
 [ $status = 0 ] && echo "All checks passed."
 exit $status

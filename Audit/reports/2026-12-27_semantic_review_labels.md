@@ -892,3 +892,84 @@ end FrobeniusData
 
 end Davenport
 ```
+
+## Second round (commit 07e11bd)
+
+The twelve INCOMPLETE labels are now complete and faithful. The statements judged in the first round
+are still there; two of them are stronger than before (`davenportFormula_prime_prime`, where `≤` has
+become `=`, and `FrobeniusData.exists_colouring`, without the hypothesis `0 < M`). The 135 declarations
+listed for the 53 labels exist and use only `propext`, `Classical.choice` and `Quot.sound`.
+
+| Label | Verdict | Reason |
+|---|---|---|
+| `metacyclic-groups` (345) | FAITHFUL | Both criteria of normality are equivalences, the types of AB and G/AB are given, and L_p = ⟨x^d, y⟩ = N(C ∩ L_p) |
+| `prop:kernel-reduction` (197) | FAITHFUL | `kernel_reduction` gives the extraction and the value of 𝖽ₖ for every k ≥ 1 |
+| `pre:lem:ranktwo` (308) | FAITHFUL | Both equalities for C_p ⊕ C_p |
+| `frobenius-structure` (433) | FAITHFUL | Any complement of N; unique conjugate, equal to the centralizer; C_Q(h) = N; `FrobeniusData Q M q` is the same as Q ≅ C_M ⋉ C_q with faithful action, and Q is unique up to isomorphism |
+| `lem:prefix-sets` (453) | FAITHFUL | All four assertions |
+| `loc:pre:completion` (486) | FAITHFUL | Both assertions; the first one also for ℓ = 1 |
+| `thm:prime-kernel-short-extraction-general` (550) | FAITHFUL | The bound for 𝗌_{≤q}, the extraction, and 𝖽ₖ(Q) = kq + M − 2 |
+| `def:insertion-configuration` (578) | FAITHFUL | Configuration, weight and length |
+| `loc:lem:moves` (717) | FAITHFUL | All four assertions; (2) is `hasDisjoint_short` with k = A, and (4) is the contrapositive of `hasDisjoint_isBlock_of_card_external_le` |
+| `eq:scalar-filtration` (1003) | FAITHFUL | `groupFiltration` is the V_t of the paper: I proved in Lean that it is the span of the P_j(x)T^𝐢 with 0 ≤ j < m, 0 ≤ i_ν < p^{b_ν} and j + \|𝐢\| ≥ t. The scalar is ξ^{−tu}, and V_{m+δ} = 0 |
+| `pp:thm:primary` (1022) | FAITHFUL | C_C(N) a p-group is the hypothesis, as in the paper; m = r p^a is `exists_eq_orderOf_mul_pow` |
+| `cl:lem:centralizer` (1079) | FAITHFUL | b < A and the three formulas, for L = C_G(N/N^p), D = C ∩ L and W = N^p D |
+
+One name to add: `one_mem_mixedFiltration` to `eq:scalar-filtration`, for "1 ∈ V_0".
+
+### `graph.toml`
+
+`deps`: nothing is wrong. Some definitions are used in a proof and not listed (`def:short-extraction`,
+`def:insertion-configuration` and `loc:def:reduced` are listed by no label), which changes no state.
+
+`latex`: two corrections.
+
+* `frobenius-structure`: "the q conjugates of C" is false for M = 1. Add "M ≥ 2", as in the paper.
+* `eq:insertion-partial-sums`: "ordered N-blocks" is narrower than the paper and than Lean, where the
+  formula holds for all ordered sequences over Q.
+
+`statement`: `DEPENDENCIES.md` prints these texts as the statements of the labels, and eight of them omit
+a hypothesis of the paper. The Lean statements have it. Either complete the texts or say at the head of
+the table that they are abbreviated.
+
+| Label | Omitted | The text as it stands |
+|---|---|---|
+| `tr:lem:normal` | C faithful on N | False: in G(2,9,1), ⟨x, y³⟩ ≅ C₆ has 𝖽 = 5, and the formula gives 3 |
+| `tr:prop:transfer` | C faithful on N, the inductive hypothesis; d ≥ 2 in (2) | (1) is false: for G(6,2,1) and p = 2, 𝖽₂ ≥ 11, and the formula gives 8 |
+| `cl:lem:centralizer` | C faithful on N, the inductive hypothesis, n not a prime power | b < A is false: for G(6,9,2) and p = 3, b = A = 3 |
+| `cl:lem:large-cofactor` | C faithful on N, the inductive hypothesis | False: G(6,143,−1), with p = 11 and d = 2, has 𝖽 ≥ 428, and the formula gives 147 |
+| `loc:pre:completion` | ℓ ≥ 2 | The last inequality is false for ℓ = 1 and q ≥ 5 |
+| `lem:block-insertion` | In (2), no w_j is 1; and "at least \|N\| − 1" | (2) is false: N = C₂, Z = (g), W₁ = (1) |
+| `loc:thm:main` | M ≥ 4 | Includes M = 3, q = 7, A = b − 1, b ≥ 4, which the paper does not state |
+| `tr:prop:local-input` | A ≥ b for (3,7); d ≥ 4 and A ≥ d − 2 for q = d + 1; d ≥ 4, A ≥ b − 1 and (A−b−d+2)q + b(d+1) − 2 ≥ 0 for q = 2d + 1, 3d + 1 | Claims more than the paper |
+
+The first six were checked in Lean. Less important: `thm:phase-lemma` and `prop:phase-three-factors` are
+about sequences over C_M ∖ {0}; `thm:Kneser` needs a finite abelian group; `pp:thm:ordinary` does not say
+what X, r, a and b_ν are; `thm:EGZ` does not mention 𝗌_{{kn}}(C_n) = (k+1)n − 1, and "inside a coset" is
+not in the theorem of the paper.
+
+### `Challenge/Further.lean`
+
+The file has 13 theorems, all of them in `Audit/comparator/further.json`. I covered the five of the
+introduction and of Sections 1–8, all FAITHFUL:
+
+| Theorem | Paper | Reason |
+|---|---|---|
+| `phase_lemma` | `thm:phase-lemma` (620) | Both directions, M ≥ 2 |
+| `FrobeniusData.local_input` | `tr:prop:local-input` (416) | The three cases; the last sentence, "if A ≥ b + d − 2", follows (tested) |
+| `orderedDavenport_eq_and_smallDavenport_eq_of_frattini` | `pp:thm:ordinary` (926) | Slightly more general: s = 0 and b_ν = 0 are allowed |
+| `orderedDavenport_eq_card_add_smallDavenport` | Introduction, 119–123 | Both equalities; it gives the statement for A ⋊[φ] C with ker φ a p-group (tested) |
+| `fInv_holomorph` | Introduction, 101–105 | Every group of prime order, p = 2 included |
+
+The other eight belong to Section 9 and are in `2026-12-27_semantic_review_section9.md`:
+`bass_multiwise_nonfaithful`, `bass_multiwise_prime_pow_iff`, `bass_multiwise_quotient_center`,
+`isLeast_dvd_card_of_faithful`, `short_constants_exponent`, `smallDavenport_of_nonsplit`,
+`sLE_le_of_nonsplit`, `orderedDavenport_eq_loewyLength`. None is left out. Elaborated on its own, the file
+gives the same statements and definitions as the library.
+
+### After 07e11bd
+
+At 41cf334 the statements above are the same, and all the tests of this round pass. Two names were added
+there to the 53 labels, both FAITHFUL: `insertionWeight_lt_iff` (`thm:phase-lemma` as in the introduction,
+lines 108–115) and `smallDavenport_one_of_primary` (Olson's formula for 𝖽(A)). The Lean files of these
+tests are not in the repository.

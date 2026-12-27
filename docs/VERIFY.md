@@ -24,13 +24,15 @@ listed at the end.
    checkers distributed with it. On macOS there is no sandbox: add `--inadvisably-no-sandbox`. The
    verdict must be `Your solution is okay!`.
 6. **Integrity.** `scripts/check.sh` verifies the hash of the paper, the frozen statements, the absence
-   of `sorry` and of anything that could bypass the kernel, and the axioms of every declaration listed
-   in `Audit/graph.toml`.
+   of `sorry` and of anything that could bypass the kernel, the axioms of every declaration listed in
+   `Audit/graph.toml`, that no statement has changed after its review (`Audit/reviewed.json`), and that the
+   dependencies declared in the graph are those of the proofs (`scripts/graph_deps.py`).
 7. **Tests of the definitions.** `Tests/` contains small computations with the definitions (not needed
-   for the proofs) which would fail if a definition did not mean what it should.
+   for the proofs) which would fail if a definition did not mean what it should. The three files
+   `SemanticChecks*.lean` were written by the reviewers of the statements.
 
 ## What has to be trusted
 
-The kernel of Lean (or one of the independent checkers); the definitions of Mathlib which occur in the
-Challenge (`Multiset`, `List`, `PresentedGroup`, `ZMod`, `orderOf`, `Nat.card`, `sSup`, `iInf`, …); and
+The kernel of Lean (or one of the independent checkers: the comparator runs `lean4lean`, `nanoda`, `con-leche`
+and `con-ron` besides the kernel of Lean); the definitions of Mathlib which occur in the Challenge (`Multiset`, `List`, `PresentedGroup`, `ZMod`, `orderOf`, `Nat.card`, `sSup`, `iInf`, …); and
 that the statements of the Challenge say what the paper says, which is a matter of reading.

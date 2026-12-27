@@ -70,7 +70,13 @@ does something else, with the reason. No step of the paper turned out to be wron
 * **`prop:general-identity-free-heavy-class`** (`Frobenius/HeavyClass.lean`). The inequality
   `|π(X)| ≥ min {|X|, r}` is proved for terms of one non-zero class which are not all equal, and the
   blocks of length `r` are added by induction.
-* **`cor:congruence`** (`Metacyclic/Congruence.lean`). For the lower bound the images over `G/N` and
+* **`pre:lem:divisible`, `tr:prop:transfer` (1), `app:prop:nonfaithful`** (`Metacyclic/Reductions.lean`,
+  `Metacyclic/NonFaithful.lean`). The passage from a normal coordinate subgroup and its quotient to the
+  whole group, repeated in the three proofs of the paper, is one lemma (`davenportFormula_of_normal`).
+* **`loc:pre:completion`** (`Frobenius/Insertion.lean`). That `|𝒫(F)| = |F|` for a minimal `N`-block `F` is
+  proved directly: two partial products of `F` in the same coset of `N` would give a smaller `N`-block.
+* **`cor:congruence`** (`Metacyclic/Congruence.lean`). The constants of `C_h²` come from
+  `app:prop:nonsplit` instead of `pre:lem:divisible`. For the lower bound the images over `G/N` and
   `G/(N^h C)` replace the quotient `X/⟨(y,z)⟩`. The faithfulness of `C` on `N^h` is proved as
   `ord_{n/h}(λ) = m`.
 * **`app:prop:nonsplit`** (`Metacyclic/NonSplit.lean`). In the induction `m` is any divisor of `n` with

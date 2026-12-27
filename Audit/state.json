@@ -38,8 +38,7 @@
    "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le": "Davenport.Metacyclic.Quotients",
    "Davenport.IsSplitMetacyclic.quotient_type": "Davenport.Metacyclic.Quotients",
    "Davenport.IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff": "Davenport.Metacyclic.Quotients",
-   "Davenport.IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup": "Davenport.Metacyclic.Quotients",
-   "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient": "Davenport.Metacyclic.Quotients"
+   "Davenport.IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup": "Davenport.Metacyclic.Quotients"
   }
  },
  "thm:main": {
@@ -54,13 +53,18 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.one_faithful_prime": "Davenport.Metacyclic.OneFaithfulPrime",
-   "Davenport.one_faithful_prime_internal": "Davenport.Metacyclic.OneFaithfulPrime"
+   "Davenport.one_faithful_prime_internal": "Davenport.Metacyclic.OneFaithfulPrime",
+   "Davenport.IsSplitMetacyclic.sLE_le_of_one_faithful_prime": "Davenport.Metacyclic.OneFaithfulPrime",
+   "Davenport.IsSplitMetacyclic.hasDisjoint_short_of_one_faithful_prime": "Davenport.Metacyclic.OneFaithfulPrime",
+   "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_one_faithful_prime": "Davenport.Metacyclic.OneFaithfulPrime"
   }
  },
  "cor:short-constants": {
   "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.short_constants": "Davenport.Metacyclic.OneFaithfulPrime"
+   "Davenport.short_constants": "Davenport.Metacyclic.OneFaithfulPrime",
+   "Davenport.IsSplitMetacyclic.sLE_eq_of_one_faithful_prime": "Davenport.Metacyclic.OneFaithfulPrime",
+   "Davenport.IsSplitMetacyclic.fInv_eq_of_one_faithful_prime": "Davenport.Metacyclic.OneFaithfulPrime"
   }
  },
  "eq:cyclic-multiwise": {
@@ -98,14 +102,16 @@
    "Davenport.IsSplitMetacyclic.kernel_reduction": "Davenport.Metacyclic.OneFaithfulPrime",
    "Davenport.sLE_le_of_isCyclic_of_quotient": "Davenport.Transfer.KernelReduction",
    "Davenport.hasDisjoint_short_of_sLE_le_add": "Davenport.Transfer.KernelReduction",
-   "Davenport.smallDavenport_le_of_sLE_le_add": "Davenport.Transfer.KernelReduction"
+   "Davenport.smallDavenport_le_of_sLE_le_add": "Davenport.Transfer.KernelReduction",
+   "Davenport.IsSplitMetacyclic.sLE_le_of_dvd_right": "Davenport.Metacyclic.OneFaithfulPrime"
   }
  },
  "cauchy-davenport": {
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.min_card_le_card_prod": "Davenport.Additive.CauchyDavenport",
-   "Davenport.min_card_le_card_sum": "Davenport.Additive.CauchyDavenport"
+   "Davenport.min_card_le_card_sum": "Davenport.Additive.CauchyDavenport",
+   "cauchy_davenport_minOrder_mul": "Mathlib.Combinatorics.Additive.CauchyDavenport"
   }
  },
  "scherk": {
@@ -119,7 +125,8 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.kneser_mul_stabilizer": "Davenport.Additive.Kneser",
-   "Davenport.kneser_prod_stabilizer": "Davenport.Additive.Kneser"
+   "Davenport.kneser_prod_stabilizer": "Davenport.Additive.Kneser",
+   "Finset.card_add_stabilizer_add_le": "PaperLib.Combinatorics.Additive.Kneser"
   }
  },
  "devos-goddyn-mohar": {
@@ -160,7 +167,9 @@
   "lean": {
    "Davenport.smallDavenport_rank_two": "Davenport.Metacyclic.Reductions",
    "Davenport.sLE_rank_two": "Davenport.Metacyclic.Reductions",
-   "Davenport.davenportFormula_prime_prime": "Davenport.Metacyclic.Reductions"
+   "Davenport.davenportFormula_prime_prime": "Davenport.Metacyclic.Reductions",
+   "Davenport.hasDisjoint_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian",
+   "Davenport.exists_short_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian"
   }
  },
  "pre:lem:divisible": {
@@ -223,7 +232,8 @@
    "Davenport.FrobeniusData.conj_smul_eq_centralizer": "Davenport.Frobenius.Structure",
    "Davenport.FrobeniusData.centralizer_eq_N": "Davenport.Frobenius.Structure",
    "Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl": "Davenport.Frobenius.Structure",
-   "Davenport.FrobeniusData.exists_colouring": "Davenport.Frobenius.Structure"
+   "Davenport.FrobeniusData.exists_colouring": "Davenport.Frobenius.Structure",
+   "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient": "Davenport.Metacyclic.Quotients"
   }
  },
  "metamn": {
@@ -304,7 +314,8 @@
  "prop:phase-three-factors": {
   "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.phase_three_factors": "Davenport.Additive.PhaseThreeFactors"
+   "Davenport.phase_three_factors": "Davenport.Additive.PhaseThreeFactors",
+   "Davenport.exists_insertionConfiguration_of_three_factors": "Davenport.Additive.PhaseThreeFactors"
   }
  },
  "thm:phase-lemma": {
@@ -369,7 +380,8 @@
    "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini": "Davenport.Primary.OrderedDavenport",
    "Davenport.exists_sublist_prod_eq_one_of_primary": "Davenport.Primary.GroupAlgebraFiltration",
    "Davenport.orderedDavenport_eq_card_add_smallDavenport": "Davenport.Primary.Olson",
-   "Davenport.smallDavenport_one_of_primary": "Davenport.Primary.Olson"
+   "Davenport.smallDavenport_one_of_primary": "Davenport.Primary.Olson",
+   "Davenport.exists_sublist_prod_eq_one_of_hom": "Davenport.Primary.GroupAlgebraFiltration"
   }
  },
  "eq:scalar-filtration": {
@@ -378,7 +390,8 @@
    "Davenport.groupFiltration": "Davenport.Primary.GroupAlgebraFiltration",
    "Davenport.mul_one_sub_single_mem_groupFiltration": "Davenport.Primary.GroupAlgebraFiltration",
    "Davenport.groupFiltration_eq_bot": "Davenport.Primary.GroupAlgebraFiltration",
-   "Davenport.exists_sublist_prod_eq_one_of_filtration": "Davenport.Primary.GroupAlgebraFiltration"
+   "Davenport.exists_sublist_prod_eq_one_of_filtration": "Davenport.Primary.GroupAlgebraFiltration",
+   "Davenport.one_mem_mixedFiltration": "Davenport.Primary.GroupAlgebraFiltration"
   }
  },
  "pp:thm:primary": {
@@ -415,7 +428,8 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.bass_multiwise_nonfaithful": "Davenport.Metacyclic.NonFaithful",
-   "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful": "Davenport.Metacyclic.NonFaithful"
+   "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful": "Davenport.Metacyclic.NonFaithful",
+   "Davenport.davenportFormula_of_nonfaithful": "Davenport.Metacyclic.NonFaithful"
   }
  },
  "app:cor:primary-nonfaithful": {
