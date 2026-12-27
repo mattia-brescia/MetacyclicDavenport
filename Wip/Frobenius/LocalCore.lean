@@ -18,17 +18,17 @@ deduces `loc:thm:main` from it.
 
 Let `S = E · R` be reduced for `(A, b)`, with `|R| ≥ (b-1)(q-1)`. The external terms contain `b - 1`
 disjoint `N`-blocks of length `M`, and at least `M + 1` terms are left: they form the sequence `U`.
-By `Davenport.FrobeniusData.LocalCore.reducesToOneClass` we may assume that the terms of the blocks have
-all the same class; there are then at most `c` blocks, by `loc:lem:multiplicity`. The `h` blocks left
-are completed by means of `s = ∑_{i=1}^h (c + 1 - i)` normal terms
-(`Davenport.FrobeniusData.LocalCore.hasSaving_of_class`), with total saving `h(q-M) - s`, and the loss `s`
-is balanced by completing blocks contained in `U`.
+By `LocalCore.reducesToOneClass` it is enough to consider `h` blocks whose terms have all the same
+class, and then `h ≤ c` by `loc:lem:multiplicity`. By `LocalCore.hasSaving_of_class` these blocks
+can be completed by means of `s = ∑_{i=1}^h (c + 1 - i)` normal terms, with total saving at least
+`h(q-M) - s`. The loss `s` is balanced by completing blocks contained in `U`.
 
 ## Main statements
 
-* `Davenport.FrobeniusData.LocalCore.hasSaving_compensation_one` and
-  `Davenport.FrobeniusData.LocalCore.hasSaving_compensation_two` : the savings obtained from `U`, used for
-  `h = 1` and for `h ≥ 2` respectively.
+* `Davenport.FrobeniusData.LocalCore.hasSaving_compensation_one`,
+  `Davenport.FrobeniusData.LocalCore.hasSaving_compensation_two` : the savings obtained from `U`,
+  used for `h = 1` and for `h ≥ 2` respectively.
+* `Davenport.FrobeniusData.LocalCore.hasSaving_of_class_add` : the last `h ≤ c` blocks.
 * `Davenport.FrobeniusData.hasDisjoint_short_of_isReduced` : `loc:prop:core`.
 * `Davenport.FrobeniusData.LAs_of_cofactor_two_or_three` : `loc:thm:main`.
 -/
@@ -43,22 +43,20 @@ variable {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M q)
 
 /-! ### Compensation of the loss -/
 
-/-- `loc:prop:core`, compensation for `h = 1`. A sequence `U` of at least `M` external terms contains
-a minimal `N`-block; this block can be completed by means of `(q-1)/2 ≤ q - 1 - c` normal terms, with
-saving at least `(q-1)/2 - 1 ≥ c`. -/
+/-- `loc:prop:core`, compensation for `h = 1`. A sequence `U` of at least `M` external terms
+contains a minimal `N`-block; this block can be completed by means of `(q-1)/2 ≤ q - 1 - c` normal
+terms, with saving at least `(q-1)/2 - 1 ≥ c`. -/
 theorem hasSaving_compensation_one (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc : c = 2 ∨ c = 3)
     (hqM : q = M * c + 1) {U R : Multiset Q} (hU : ∀ g ∈ U, g ∉ F.N) (hUc : M ≤ U.card)
     (hR : ∀ r ∈ R, r ∈ F.N ∧ r ≠ 1) (hRc : q - 1 ≤ R.card + c) : HasSaving q 1 c (U + R) := by
-  obtain ⟨v, hqv, hMv⟩ : ∃ v, q = 2 * v + 1 ∧ M ≤ v := by
-    refine ⟨(q - 1) / 2, ?_⟩
-    have hodd := hq.eq_two_or_odd
-    rcases hc with rfl | rfl <;> omega
+  obtain ⟨v, hqv, hMv⟩ := exists_eq_two_mul_add_one hq hc hqM
   obtain ⟨V, hVU, hV, -⟩ := exists_isBlock_N_le F (by omega) hUc
   obtain ⟨B, hBV, hB⟩ := hV.exists_isMinimalBlock_le
-  have hBc := card_mem_Icc_of_isMinimalBlock (by omega) hU (hBV.trans hVU) hB
-  exact (hasSaving_of_isMinimalBlock hq hqv hB hBc.1 (by omega) hR
-    (by rcases hc with rfl | rfl <;> omega)).mono le_rfl (by rcases hc with rfl | rfl <;> omega)
-    (add_le_add_left (hBV.trans hVU) R)
+  have hBc := card_mem_Icc_of_isMinimalBlock F (by omega) hU (hBV.trans hVU) hB
+  -- `v - 1 ≥ c`, since `Mc = 2v` and `M ≥ 4`
+  have hcv : c + 1 ≤ v := by rcases hc with rfl | rfl <;> omega
+  exact (hasSaving_of_isMinimalBlock hq hqv hB hBc.1 (by omega) hR (by omega)).mono le_rfl
+    (by omega) (add_le_add_left (hBV.trans hVU) R)
 
 /-- If `W` contains no `N`-block and `|W| = M - 1`, all the terms of `W` have the same class, which
 generates `C_M`: by adjoining a term whose class is the opposite of the class of `W` we obtain a
@@ -70,6 +68,7 @@ theorem exists_forall_cl_eq_of_forall_not_isBlock (hM : 2 ≤ M) {W : Multiset Q
   have hgW : IsBlock F.N (g ::ₘ W) := F.isBlock_N_iff.2 ⟨by simp, by simp [hg]⟩
   have hmin : IsMinimalBlock F.N (g ::ₘ W) := by
     by_contra h
+    -- one of two disjoint blocks contained in `g · W` is contained in `W`
     obtain ⟨B₁, B₂, hle, hB₁, hB₂⟩ := exists_two_isMinimalBlock F hgW h
     by_cases hgB : g ∈ B₁
     · obtain ⟨B₁, rfl⟩ := Multiset.exists_cons_of_mem hgB
@@ -83,9 +82,10 @@ theorem exists_forall_cl_eq_of_forall_not_isBlock (hM : 2 ≤ M) {W : Multiset Q
 /-- A sequence of at least `M + 1` external terms, with `M ≥ 4`, contains an `N`-block of length at
 least three.
 
-Remove a minimal `N`-block. If it has length two and the remaining terms do not contain `N`-blocks,
-then `M - 1` of these have the same generating class `u`. If the two terms removed have classes `ju`
-and `(M-j)u`, where `1 ≤ j ≤ M - 1`, we obtain blocks of length `M - j + 1` and `j + 1`. -/
+Remove an `N`-block of length at most `M`, and suppose that it has length two and that the remaining
+terms do not contain `N`-blocks. Then `M - 1` of these have the same generating class `u`. If the
+two terms removed have classes `ju` and `-ju`, where `1 ≤ j ≤ M - 1`, we obtain `N`-blocks of length
+`M - j + 1` and `j + 1`. -/
 theorem exists_isBlock_three_le (hM : 4 ≤ M) {U : Multiset Q} (hU : ∀ g ∈ U, g ∉ F.N)
     (hUc : M + 1 ≤ U.card) : ∃ B ≤ U, IsBlock F.N B ∧ 3 ≤ B.card := by
   obtain ⟨B, hBU, hB, -⟩ := exists_isBlock_N_le F (by omega) (by omega : M ≤ U.card)
@@ -130,24 +130,25 @@ theorem exists_isBlock_three_le (hM : 4 ≤ M) {U : Multiset Q} (hU : ∀ g ∈ 
     rw [← hj, ← add_nsmul, Nat.add_sub_cancel' hjM.le, hMu]
 
 /-- `loc:prop:core`, compensation for `h ≥ 2`. A sequence `U` of at least `M + 1` external terms
-contains a minimal `N`-block of length at least three or two disjoint minimal `N`-blocks. These can be
-completed by means of `q - 1` normal terms, with saving at least `q - M - c`. -/
+contains a minimal `N`-block of length at least three or two disjoint minimal `N`-blocks: this
+follows from `exists_isBlock_three_le`, because a non-minimal `N`-block contains two disjoint
+minimal ones. These blocks can be completed by means of `q - 1` normal terms, with total saving at
+least `q - M - c`. -/
 theorem hasSaving_compensation_two (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc : c = 2 ∨ c = 3)
     (hqM : q = M * c + 1) {U R : Multiset Q} (hU : ∀ g ∈ U, g ∉ F.N) (hUc : M + 1 ≤ U.card)
     (hR : ∀ r ∈ R, r ∈ F.N ∧ r ≠ 1) (hRc : q - 1 ≤ R.card) :
     HasSaving q 2 (q - (c + M)) (U + R) := by
-  obtain ⟨v, hqv, hMv⟩ : ∃ v, q = 2 * v + 1 ∧ M ≤ v := by
-    refine ⟨(q - 1) / 2, ?_⟩
-    have hodd := hq.eq_two_or_odd
-    rcases hc with rfl | rfl <;> omega
+  obtain ⟨v, hqv, hMv⟩ := exists_eq_two_mul_add_one hq hc hqM
   obtain ⟨B, hBU, hB, hB3⟩ := exists_isBlock_three_le F hM hU hUc
+  refine HasSaving.mono ?_ le_rfl le_rfl (add_le_add_left hBU R)
   by_cases hBm : IsMinimalBlock F.N B
-  · exact (hasSaving_of_isMinimalBlock hq (by rw [hqM, mul_comm]) hBm (by omega : c ≤ B.card)
-      (card_le_of_isMinimalBlock F (by omega) hBm) hR (by rcases hc with rfl | rfl <;> omega)).mono
-      (by omega) le_rfl (add_le_add_left hBU R)
-  · refine (hasSaving_of_not_isMinimalBlock (by omega) hq hqv hMv hB
-      (fun g hg => hU g (Multiset.mem_of_le hBU hg)) hBm hR hRc).mono le_rfl (by omega)
-      (add_le_add_left hBU R)
+  · have h1 : c + M ≤ q := by
+      rw [hqM, mul_comm]
+      exact add_le_mul_add_one (by omega) (by omega)
+    exact (hasSaving_of_isMinimalBlock hq (by rw [hqM, mul_comm]) hBm (by omega : c ≤ B.card)
+      (card_le_of_isMinimalBlock F (by omega) hBm) hR (by omega)).mono (by omega) le_rfl le_rfl
+  · exact (hasSaving_of_not_isMinimalBlock (by omega) hq hqv hMv hB
+      (fun g hg => hU g (Multiset.mem_of_le hBU hg)) hBm hR hRc).mono le_rfl (by omega) le_rfl
 
 /-! ### The last blocks -/
 
@@ -160,40 +161,33 @@ theorem hasSaving_of_class_add (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc : c =
     {T U R : Multiset Q} (hT : IsShortFree M T) (hTu : ∀ g ∈ T, F.cl g = u) (hTc : T.card = h * M)
     (hU : ∀ g ∈ U, g ∉ F.N) (hUc : M + 1 ≤ U.card) (hR : ∀ r ∈ R, r ∈ F.N ∧ r ≠ 1)
     (hRc : h * (q - 1) ≤ R.card) : HasSaving q (2 * h) (h * (q - M)) (T + U + R) := by
+  have hcq : c + M ≤ q := by
+    rw [hqM, mul_comm]
+    exact add_le_mul_add_one (by omega) (by omega)
+  rcases Nat.eq_zero_or_pos h with rfl | hh
+  · simp
   -- `s` normal terms are used for the blocks contained in `T`, the others for the compensation
-  set s := ∑ i ∈ Finset.range h, (c - i) with hs
-  have hsR : s ≤ R.card := by
-    refine le_trans ?_ hRc
-    rcases hc with rfl | rfl <;> interval_cases h <;> simp [hs, Finset.sum_range_succ] <;> omega
-  obtain ⟨R₁, R₂, rfl, hR₁⟩ := exists_add_eq_card_eq hsR
+  have hs := sum_saving_add_sum_loss (h := h) hcq
+  obtain ⟨R₁, R₂, rfl, hR₁⟩ := exists_add_eq_card_eq (S := R) (n := ∑ i ∈ Finset.range h, (c - i))
+    (by
+      have h1 := sum_loss_le hM hc hqM hhc
+      have h2 : 1 * (q - 1) ≤ h * (q - 1) := Nat.mul_le_mul_right _ hh
+      omega)
   have h1 := hasSaving_of_class F (by omega) hq hqM hu hhc hT hTu hTc
     (fun r hr => hR r (Multiset.mem_add.2 (Or.inl hr))) hR₁.ge
   have hR₂ : ∀ r ∈ R₂, r ∈ F.N ∧ r ≠ 1 := fun r hr => hR r (Multiset.mem_add.2 (Or.inr hr))
   rw [Multiset.card_add, hR₁] at hRc
   have e : T + R₁ + (U + R₂) = T + U + (R₁ + R₂) := by abel
-  rcases Nat.lt_or_ge h 2 with hh | hh
-  · obtain rfl | rfl : h = 0 ∨ h = 1 := by omega
-    · simp
-    · have hs1 : s = c := by simp [hs]
-      have h2 := hasSaving_compensation_one F hM hq hc hqM hU (by omega) hR₂ (by omega)
-      refine (h1.add h2).mono le_rfl ?_ e.le
-      rw [Finset.sum_range_one]
-      rcases hc with rfl | rfl <;> omega
+  rcases Nat.lt_or_ge h 2 with hh2 | hh2
+  · obtain rfl : h = 1 := by omega
+    have hs1 : ∑ i ∈ Finset.range 1, (c - i) = c := by simp
+    have h2 := hasSaving_compensation_one F hM hq hc hqM hU (by omega) hR₂ (by omega)
+    exact (h1.add h2).mono le_rfl (by omega) e.le
   · have h2 := hasSaving_compensation_two F hM hq hc hqM hU hUc hR₂ (by
-      rcases hc with rfl | rfl <;> interval_cases h <;>
-        simp [hs, Finset.sum_range_succ] at hRc <;> omega)
-    refine (h1.add h2).mono (by omega) ?_ e.le
-    rcases hc with rfl | rfl <;> interval_cases h <;> simp [Finset.sum_range_succ] <;> omega
-
-/-- The length of a concatenation of sequences of length `n`. -/
-theorem card_sum_of_forall_card_eq {α : Type*} {P : Multiset (Multiset α)} {n : ℕ}
-    (hP : ∀ B ∈ P, B.card = n) : P.sum.card = P.card * n := by
-  induction P using Multiset.induction_on with
-  | empty => simp
-  | cons B P ih =>
-    rw [Multiset.sum_cons, Multiset.card_add, hP B (Multiset.mem_cons_self B P),
-      ih fun B' hB' => hP B' (Multiset.mem_cons_of_mem hB'), Multiset.card_cons, add_mul, one_mul,
-      add_comm]
+      have := sum_loss_add_le hM hc hqM hhc hh2
+      omega)
+    have h3 := sum_loss_le hM hc hqM hhc
+    exact (h1.add h2).mono (by omega) (by omega) e.le
 
 /-- By `thm:EGZ`, a sequence of more than `bM` terms, where `b ≥ 1`, is the concatenation of `b - 1`
 `N`-blocks of length `M` and of a sequence `U` of at least `M + 1` terms. -/
@@ -222,9 +216,15 @@ open LocalCore
 
 variable {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M q)
 
+/-! ### The local alternative -/
+
 /-- `loc:prop:core`. Let `M ≥ 4`, `q = Mc + 1` with `c ∈ {2, 3}`, `b ≥ 2` and `A ≥ b - 1`. If `S` is
 reduced for `(A, b)` and contains at least `(b-1)(q-1)` normal terms, then `S` contains `A + b - 1`
-pairwise disjoint product-one subsequences of length at most `q`. -/
+pairwise disjoint product-one subsequences of length at most `q`.
+
+The proof is the one of the paper, except that minimal blocks are completed with a simpler choice of
+the number of normal terms (see `LocalCore.hasSaving_of_isMinimalBlock`) and that the lengths of the
+two minimal factors of a non-minimal block are not taken into account. -/
 theorem hasDisjoint_short_of_isReduced (hM : 4 ≤ M) (hq : q.Prime) {c A b : ℕ}
     (hc : c = 2 ∨ c = 3) (hqM : q = M * c + 1) (hb : 2 ≤ b) (hAb : b ≤ A + 1) {S : Multiset Q}
     (hS : F.IsReduced A b S) (hR : (b - 1) * (q - 1) ≤ (F.normal S).card) :
@@ -247,7 +247,7 @@ theorem hasDisjoint_short_of_isReduced (hM : 4 ≤ M) (hq : q.Prime) {c A b : �
   obtain ⟨P₀, P₁, R₀, R₁, rfl, hR₀₁, hR₀, ⟨u, hu, hP₀u⟩, h₁⟩ :=
     reducesToOneClass (F := F) hM hq hc hqM (fun B hB => ⟨(hP B hB).1, (hP B hB).2, hPE B hB⟩) hR1
       (by rwa [hPc])
-  -- the remaining blocks consist of `h M` terms of class `u`, with `h ≤ c`
+  -- the remaining blocks consist of `hM` terms of class `u`, and `h ≤ c`
   have hTc := card_sum_of_forall_card_eq fun B hB => (hP B (Multiset.mem_add.2 (Or.inl hB))).2
   have hTu : ∀ g ∈ P₀.sum, F.cl g = u := by
     intro g hg

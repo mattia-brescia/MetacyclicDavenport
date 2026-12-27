@@ -12,22 +12,54 @@ public import Mathlib
 
 Let `q = Mc + 1` with `M ≥ 4` and `c ∈ {2, 3}`, and consider disjoint `N`-blocks of length `M`
 consisting of external terms, together with sufficiently many normal terms. This file contains the
-first part of the proof of `loc:prop:core`. Starting with `j` blocks (`j = 1` or `2`), one obtains at
-most `2j` disjoint short product-one subsequences, by means of at most `j(q-1)` normal terms and with
-total saving at least `j(q-M)`, in the following cases:
+first part of the proof of `loc:prop:core`. Starting with `j` blocks (`j = 1` or `2`), one obtains
+at most `2j` disjoint short product-one subsequences, by means of at most `j(q-1)` normal terms and
+with total saving at least `j(q-M)`, in the following cases:
 
-* `Davenport.FrobeniusData.LocalCore.hasSaving_of_not_isMinimalBlock` : a non-minimal block;
-* `Davenport.FrobeniusData.LocalCore.hasSaving_of_opposite` : two minimal blocks of opposite classes;
-* `Davenport.FrobeniusData.LocalCore.hasSaving_of_not_opposite` : two minimal blocks of distinct classes which
-  are not opposite.
+* `hasSaving_of_not_isMinimalBlock` : a non-minimal block;
+* `hasSaving_of_opposite` : two minimal blocks of opposite classes;
+* `hasSaving_of_not_opposite` : two minimal blocks of distinct classes which are not opposite.
 
-These cases are applied as long as possible in `Davenport.FrobeniusData.LocalCore.reducesToOneClass`: what
-remains is a family of blocks whose terms have all the same generating class.
+These cases are applied as long as possible in `reducesToOneClass`: what remains is a family of
+blocks whose terms have all the same generating class.
 -/
 
 @[expose] public section
 
 namespace Davenport
+
+namespace FrobeniusData.LocalCore
+
+variable {Q : Type*} [Group Q] {M q : ℕ} {F : FrobeniusData Q M q}
+
+/-! ### Non-minimal blocks -/
+
+/-- `loc:prop:core`, non-minimal blocks: two minimal factors of a non-minimal `N`-block consisting
+of external terms can be completed by means of `q - 1` normal terms, with total saving at least
+`q - 3 ≥ q - M`. Here `v = (q - 1)/2`. -/
+theorem hasSaving_of_not_isMinimalBlock (hM : 3 ≤ M) (hq : q.Prime) {v : ℕ} (hqv : q = 2 * v + 1)
+    (hMv : M ≤ v) {B R : Multiset Q} (hB : IsBlock F.N B) (hBE : ∀ g ∈ B, g ∉ F.N)
+    (hBm : ¬ IsMinimalBlock F.N B) (hR : ∀ r ∈ R, r ∈ F.N ∧ r ≠ 1) (hcard : q - 1 ≤ R.card) :
+    HasSaving q 2 (q - M) (B + R) := by
+  obtain ⟨B₁, B₂, hle, hB₁, hB₂⟩ := exists_two_isMinimalBlock F hB hBm
+  have h₁ := card_mem_Icc_of_isMinimalBlock F (by omega) hBE
+    ((Multiset.le_add_right B₁ B₂).trans hle) hB₁
+  have h₂ := card_mem_Icc_of_isMinimalBlock F (by omega) hBE
+    ((Multiset.le_add_left B₂ B₁).trans hle) hB₂
+  have hP : ∀ B' ∈ ({B₁, B₂} : Multiset (Multiset Q)),
+      IsMinimalBlock F.N B' ∧ 2 ≤ B'.card ∧ B'.card ≤ v := by
+    intro B' hB'
+    rcases Multiset.mem_cons.1 hB' with rfl | hB'
+    · exact ⟨hB₁, h₁.1, h₁.2.trans hMv⟩
+    · rw [Multiset.mem_singleton.1 hB']
+      exact ⟨hB₂, h₂.1, h₂.2.trans hMv⟩
+  have hPc : ({B₁, B₂} : Multiset (Multiset Q)).card = 2 := Multiset.card_pair B₁ B₂
+  have h := hasSaving_sum_of_isMinimalBlock hq hqv hP hR (by rw [hPc]; omega)
+  rw [hPc] at h
+  refine h.mono le_rfl (by omega) ?_
+  simpa using add_le_add_left hle R
+
+/-! ### Two minimal blocks of opposite classes -/
 
 /-- From two sequences of length at least `n` one can form `n` disjoint pairs, each consisting of a
 term of the first sequence and of a term of the second one. -/
@@ -55,48 +87,9 @@ theorem exists_disjoint_pairs {α : Type*} {T₁ T₂ : Multiset α} {n : ℕ} (
       · obtain ⟨x, hx, y, hy, rfl⟩ := hP B hB
         exact ⟨x, Multiset.mem_cons_of_mem hx, y, Multiset.mem_cons_of_mem hy, rfl⟩
 
-namespace FrobeniusData.LocalCore
-
-variable {Q : Type*} [Group Q] {M q : ℕ} {F : FrobeniusData Q M q}
-
-/-- A minimal `N`-block contained in a sequence of external terms has length between `2` and `M`. -/
-theorem card_mem_Icc_of_isMinimalBlock (hM : 0 < M) {S B : Multiset Q} (hS : ∀ g ∈ S, g ∉ F.N)
-    (hBS : B ≤ S) (hB : IsMinimalBlock F.N B) : 2 ≤ B.card ∧ B.card ≤ M :=
-  ⟨two_le_card_of_isBlock F hB.1 fun g hg => hS g (Multiset.mem_of_le hBS hg),
-    card_le_of_isMinimalBlock F hM hB⟩
-
-/-! ### Non-minimal blocks -/
-
-/-- `loc:prop:core`, non-minimal blocks: two minimal factors of a non-minimal `N`-block of length `M`
-can be completed by means of `q - 1` normal terms, with saving at least `q - M`. Here
-`v = (q - 1)/2`. -/
-theorem hasSaving_of_not_isMinimalBlock (hM : 3 ≤ M) (hq : q.Prime) {v : ℕ} (hqv : q = 2 * v + 1)
-    (hMv : M ≤ v) {B R : Multiset Q} (hB : IsBlock F.N B) (hBE : ∀ g ∈ B, g ∉ F.N)
-    (hBm : ¬ IsMinimalBlock F.N B) (hR : ∀ r ∈ R, r ∈ F.N ∧ r ≠ 1) (hcard : q - 1 ≤ R.card) :
-    HasSaving q 2 (q - M) (B + R) := by
-  obtain ⟨B₁, B₂, hle, hB₁, hB₂⟩ := exists_two_isMinimalBlock F hB hBm
-  have h₁ := card_mem_Icc_of_isMinimalBlock (by omega) hBE
-    ((Multiset.le_add_right B₁ B₂).trans hle) hB₁
-  have h₂ := card_mem_Icc_of_isMinimalBlock (by omega) hBE
-    ((Multiset.le_add_left B₂ B₁).trans hle) hB₂
-  have hP : ∀ B' ∈ ({B₁, B₂} : Multiset (Multiset Q)),
-      IsMinimalBlock F.N B' ∧ 2 ≤ B'.card ∧ B'.card ≤ v := by
-    intro B' hB'
-    rcases Multiset.mem_cons.1 hB' with rfl | hB'
-    · exact ⟨hB₁, h₁.1, h₁.2.trans hMv⟩
-    · rw [Multiset.mem_singleton.1 hB']
-      exact ⟨hB₂, h₂.1, h₂.2.trans hMv⟩
-  have hPc : ({B₁, B₂} : Multiset (Multiset Q)).card = 2 := by simp
-  have h := hasSaving_sum_of_isMinimalBlock hq hqv hP hR (by rw [hPc]; omega)
-  rw [hPc] at h
-  refine h.mono le_rfl (by omega) ?_
-  simpa using add_le_add_left hle R
-
-/-! ### Two minimal blocks of opposite classes -/
-
-/-- `loc:prop:core`, two blocks of opposite classes: from four terms of class `u ≠ 0` and four terms
-of class `-u` we obtain four minimal `N`-blocks of length two, which can be completed by means of
-`2(q-1)` normal terms, with total saving at least `2(q-M)`. Here `v = (q - 1)/2`. -/
+/-- `loc:prop:core`, two blocks of opposite classes: from four terms of class `u₁ ≠ 0` and four
+terms of class `-u₁` we obtain four minimal `N`-blocks of length two, which can be completed by
+means of `2(q-1)` normal terms, with total saving at least `2(q-M)`. Here `v = (q - 1)/2`. -/
 theorem hasSaving_of_opposite (hM : 3 ≤ M) (hq : q.Prime) {v : ℕ} (hqv : q = 2 * v + 1)
     (hv : 2 ≤ v) {B₁ B₂ R : Multiset Q} {u₁ u₂ : ZMod M} (hu₁ : u₁ ≠ 0) (hu : u₁ + u₂ = 0)
     (hB₁ : ∀ g ∈ B₁, F.cl g = u₁) (hB₂ : ∀ g ∈ B₂, F.cl g = u₂) (hc₁ : 4 ≤ B₁.card)
@@ -161,10 +154,10 @@ theorem exists_nsmul_eq_of_not_opposite (hM : 4 ≤ M) {u₁ u₂ : ZMod M} (hu�
     rw [← hk, hk2, ← mul_nsmul, show 2 * 2 = M by omega, hMu])
   omega
 
-/-- `loc:prop:core`, two blocks of distinct classes which are not opposite. Let `B₁` and `B₂` consist
-of `M` terms of the generating classes `u₁` and `u₂`, with `u₂ ≠ ±u₁`. Then `B₁ · B₂` contains three
-disjoint minimal `N`-blocks. If `u₂ = ku₁`, with `2 ≤ k ≤ M - 2`, one of them is contained in the
-block consisting of `M - k` terms of `B₁` and of one term of `B₂`; the remaining terms form a block of
+/-- `loc:prop:core`, two blocks of distinct classes which are not opposite. Let `B₁` and `B₂`
+consist of `M` terms of the generating classes `u₁` and `u₂`, with `u₂ ≠ ±u₁`. Then `B₁ · B₂`
+contains three disjoint minimal `N`-blocks. Indeed, if `u₂ = ku₁` with `2 ≤ k ≤ M - 2`, then `M - k`
+terms of `B₁` and one term of `B₂` form an `N`-block, and the remaining terms form an `N`-block of
 length greater than `M`, which is therefore not minimal. -/
 theorem exists_three_isMinimalBlock (hM : 4 ≤ M) {B₁ B₂ : Multiset Q} {u₁ u₂ : ZMod M}
     (hu₁ : addOrderOf u₁ = M) (hu₂ : addOrderOf u₂ = M) (hne : u₁ ≠ u₂) (hopp : u₁ + u₂ ≠ 0)
@@ -174,7 +167,7 @@ theorem exists_three_isMinimalBlock (hM : 4 ≤ M) {B₁ B₂ : Multiset Q} {u�
   have hMu₁ : M • u₁ = 0 := by simpa only [hu₁] using addOrderOf_nsmul_eq_zero u₁
   have hMu₂ : M • u₂ = 0 := by simpa only [hu₂] using addOrderOf_nsmul_eq_zero u₂
   obtain ⟨-, k, hk2, hkM, hk⟩ := exists_nsmul_eq_of_not_opposite hM hu₁ hu₂ hne hopp
-  -- the block `V = T · g` consisting of `M - k` terms of `B₁` and of one term of `B₂`
+  -- the block `T · g` consisting of `M - k` terms of `B₁` and of one term of `B₂`
   obtain ⟨T, T', hT, hTc⟩ := exists_add_eq_card_eq (S := B₁) (n := M - k) (by omega)
   obtain ⟨g, hg⟩ := Multiset.card_pos_iff_exists_mem.1 (by omega : 0 < B₂.card)
   obtain ⟨T'', hT''⟩ := Multiset.exists_cons_of_mem hg
@@ -217,8 +210,8 @@ theorem exists_three_isMinimalBlock (hM : 4 ≤ M) {B₁ B₂ : Multiset Q} {u�
     rcases hB with rfl | rfl | rfl <;> assumption
 
 /-- `loc:prop:core`, two blocks of distinct classes which are not opposite: the three minimal blocks
-of `exists_three_isMinimalBlock` can be completed by means of `2(q-1)` normal terms, with total
-saving at least `3(q - M - c) ≥ 2(q - M)`. -/
+of `exists_three_isMinimalBlock` have length at least three, and can be completed by means of
+`2(q-1)` normal terms, with total saving at least `3(q - M - c) ≥ 2(q - M)`. -/
 theorem hasSaving_of_not_opposite (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc : c = 2 ∨ c = 3)
     (hqM : q = M * c + 1) {B₁ B₂ R : Multiset Q} {u₁ u₂ : ZMod M} (hu₁ : addOrderOf u₁ = M)
     (hu₂ : addOrderOf u₂ = M) (hne : u₁ ≠ u₂) (hopp : u₁ + u₂ ≠ 0)
@@ -276,20 +269,16 @@ theorem ReducesToOneClass.of_hasSaving {P' P'' : Multiset (Multiset Q)} {R : Mul
   · rw [Multiset.sum_add]
     abel
 
-/-- `loc:prop:core`, reduction to blocks of one class. Let `P` be a family of `N`-blocks of length `M`
-consisting of external terms, and let `R` be a sequence of at least `|P|(q-1)` non-identity normal
-terms. As long as `P` contains a non-minimal block or two minimal blocks of distinct classes, we
-complete some of their factors. -/
+/-- `loc:prop:core`, reduction to blocks of one class. Let `P` be a family of `N`-blocks of length
+`M` consisting of external terms, and let `R` be a sequence of at least `|P|(q-1)` non-identity
+normal terms. As long as `P` contains a non-minimal block or two minimal blocks of distinct classes,
+we complete some of their factors. -/
 theorem reducesToOneClass (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc : c = 2 ∨ c = 3)
     (hqM : q = M * c + 1) {P : Multiset (Multiset Q)}
     (hP : ∀ B ∈ P, IsBlock F.N B ∧ B.card = M ∧ ∀ g ∈ B, g ∉ F.N) {R : Multiset Q}
     (hR : ∀ r ∈ R, r ∈ F.N ∧ r ≠ 1) (hcard : P.card * (q - 1) ≤ R.card) :
     ReducesToOneClass F P R := by
-  -- `v = (q - 1) / 2`
-  obtain ⟨v, hqv, hMv⟩ : ∃ v, q = 2 * v + 1 ∧ M ≤ v := by
-    refine ⟨(q - 1) / 2, ?_⟩
-    have hodd := hq.eq_two_or_odd
-    rcases hc with rfl | rfl <;> omega
+  obtain ⟨v, hqv, hMv⟩ := exists_eq_two_mul_add_one hq hc hqM
   induction P using Multiset.strongInductionOn generalizing R with | ih P ih =>
   by_cases h1 : ∃ B ∈ P, ¬ IsMinimalBlock F.N B
   · -- a non-minimal block
@@ -325,13 +314,14 @@ theorem reducesToOneClass (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc : c = 2 �
   obtain ⟨P'', rfl⟩ := Multiset.exists_cons_of_mem ((Multiset.mem_cons.1 hB₂).resolve_left (by
     rintro rfl
     exact hgu (hBu₁ g hg)))
-  have hP' := fun R'' => ih P'' ((Multiset.lt_cons_self P'' B₂).trans (Multiset.lt_cons_self _ B₁))
-    (fun B' hB' => hP B' (Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem hB'))) (R := R'')
+  have hP' := fun R'' =>
+    ih P'' ((Multiset.lt_cons_self P'' B₂).trans (Multiset.lt_cons_self _ B₁))
+      (fun B' hB' => hP B' (Multiset.mem_cons_of_mem (Multiset.mem_cons_of_mem hB'))) (R := R'')
   have e : B₁ ::ₘ B₂ ::ₘ P'' = {B₁, B₂} + P'' := by simp
   rw [e] at hcard ⊢
   refine ReducesToOneClass.of_hasSaving hR hcard (fun R' hR' hc' => ?_) hP'
-  have h2c : ({B₁, B₂} : Multiset (Multiset Q)).card = 2 := by simp
-  have h2s : ({B₁, B₂} : Multiset (Multiset Q)).sum = B₁ + B₂ := by simp
+  have h2c : ({B₁, B₂} : Multiset (Multiset Q)).card = 2 := Multiset.card_pair B₁ B₂
+  have h2s : ({B₁, B₂} : Multiset (Multiset Q)).sum = B₁ + B₂ := Multiset.sum_pair B₁ B₂
   rw [h2c] at hc'
   rw [h2c, h2s]
   by_cases hopp : u₁ + u₂ = 0

@@ -17,14 +17,16 @@ contains at most `n` pairwise disjoint product-one subsequences of length at mos
 saving at least `σ`. Families contained in disjoint parts of a sequence are put together by
 `Davenport.HasSaving.add`.
 
-The file also contains the numerical inequality behind the choice of the number of normal terms used
-in the completion of a block.
+The file also contains the purely numerical inequalities used in the proof of `loc:prop:core`.
 
 ## Main statements
 
 * `Davenport.HasSaving.add`, `Davenport.HasSaving.mono` : union of families, monotonicity.
 * `Davenport.IsProductOne.hasSaving` : the family consisting of one subsequence.
-* `Davenport.mul_le_add_sub_mul` : `ab ≤ (a + b - ℓ)ℓ` for `a ≤ ℓ ≤ b`.
+* `Davenport.mul_le_add_sub_mul` : `ab ≤ (a + b - ℓ)ℓ` for `a ≤ ℓ ≤ b`, the inequality behind the
+  choice of the number of normal terms used in the completion of a block.
+* `Davenport.sum_loss_le` : the loss in the completion of the last `h ≤ c` blocks is at most
+  `q - M - c`.
 -/
 
 @[expose] public section
@@ -88,8 +90,22 @@ theorem exists_add_eq_card_eq {α : Type*} {S : Multiset α} {n : ℕ} (h : n �
   obtain ⟨U, rfl⟩ := Multiset.le_iff_exists_add.1 hTS
   exact ⟨T, U, rfl, hT⟩
 
-/-- If `a ≤ ℓ ≤ b`, then `ab ≤ (a + b - ℓ)ℓ`: indeed `(ℓ - a)(b - ℓ) ≥ 0`. A block of length `ℓ` in
-a Frobenius group with kernel of order `q = ab + 1` can therefore be completed with at most
+/-- The length of a concatenation of sequences of length `n`. -/
+theorem card_sum_of_forall_card_eq {α : Type*} {P : Multiset (Multiset α)} {n : ℕ}
+    (hP : ∀ B ∈ P, B.card = n) : P.sum.card = P.card * n := by
+  induction P using Multiset.induction_on with
+  | empty => simp
+  | cons B P ih =>
+    rw [Multiset.sum_cons, Multiset.card_add, hP B (Multiset.mem_cons_self B P),
+      ih fun B' hB' => hP B' (Multiset.mem_cons_of_mem hB'), Multiset.card_cons, add_mul, one_mul,
+      add_comm]
+
+/-! ### Numerical inequalities
+
+In this section `q = Mc + 1`, where `M ≥ 4` and `c ∈ {2, 3}`. -/
+
+/-- If `a ≤ ℓ ≤ b`, then `ab ≤ (a + b - ℓ)ℓ`: indeed `(ℓ - a)(b - ℓ) ≥ 0`. A block of length `ℓ`
+in a Frobenius group with kernel of order `q = ab + 1` can therefore be completed with at most
 `a + b - ℓ` terms of the kernel to a sequence of length at most `a + b`. -/
 theorem mul_le_add_sub_mul {a b ℓ : ℕ} (ha : a ≤ ℓ) (hb : ℓ ≤ b) :
     a * b ≤ (a + b - ℓ) * ℓ := by
@@ -98,5 +114,37 @@ theorem mul_le_add_sub_mul {a b ℓ : ℕ} (ha : a ≤ ℓ) (hb : ℓ ≤ b) :
   have h : a + (a + x + y) - (a + x) = a + y := by omega
   rw [h]
   nlinarith
+
+theorem add_le_mul_add_one {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) : a + b ≤ a * b + 1 := by
+  obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le' ha
+  obtain ⟨b, rfl⟩ := Nat.exists_eq_add_of_le' hb
+  nlinarith
+
+/-- The number `v = (q - 1)/2`. -/
+theorem exists_eq_two_mul_add_one {M c q : ℕ} (hq : q.Prime) (hc : c = 2 ∨ c = 3)
+    (hqM : q = M * c + 1) : ∃ v, q = 2 * v + 1 ∧ M ≤ v := by
+  refine ⟨(q - 1) / 2, ?_⟩
+  have hodd := hq.eq_two_or_odd
+  rcases hc with rfl | rfl <;> omega
+
+/-- The savings `q - M - (c - i)`, for `i < h`, and the losses `c - i` add up to `h(q - M)`. -/
+theorem sum_saving_add_sum_loss {M c q h : ℕ} (hcq : c + M ≤ q) :
+    ∑ i ∈ Finset.range h, (q - M - (c - i)) + ∑ i ∈ Finset.range h, (c - i) = h * (q - M) := by
+  rw [← Finset.sum_add_distrib, Finset.sum_congr rfl fun i _ => (by omega :
+    q - M - (c - i) + (c - i) = q - M), Finset.sum_const, Finset.card_range, smul_eq_mul]
+
+/-- The total loss `s = ∑_{i<h} (c - i)` is at most `c(c + 1)/2 ≤ 3(c - 1) ≤ (c - 1)(M - 1)`, which
+is the number `q - M - c`. -/
+theorem sum_loss_le {M c q h : ℕ} (hM : 4 ≤ M) (hc : c = 2 ∨ c = 3) (hqM : q = M * c + 1)
+    (hhc : h ≤ c) : ∑ i ∈ Finset.range h, (c - i) ≤ q - (c + M) := by
+  rcases hc with rfl | rfl <;> interval_cases h <;> simp [Finset.sum_range_succ] <;> omega
+
+/-- If `h ≥ 2`, at least `q - 1` of `h(q - 1)` normal terms are left after the use of
+`s = ∑_{i<h} (c - i)` of them. -/
+theorem sum_loss_add_le {M c q h : ℕ} (hM : 4 ≤ M) (hc : c = 2 ∨ c = 3) (hqM : q = M * c + 1)
+    (hhc : h ≤ c) (hh : 2 ≤ h) : ∑ i ∈ Finset.range h, (c - i) + (q - 1) ≤ h * (q - 1) := by
+  have h1 := sum_loss_le hM hc hqM hhc
+  have h2 : 2 * (q - 1) ≤ h * (q - 1) := Nat.mul_le_mul_right _ hh
+  omega
 
 end Davenport
