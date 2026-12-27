@@ -24,6 +24,8 @@ and `s ∣ j`, and everything else follows from this description.
 * `Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff` : it is normal in `G` if and only if
   `s ∣ λ^t - 1`.
 * `Davenport.IsSplitMetacyclic.quotient_type` : in this case the quotient has type `(t, s, λ)`.
+* `Davenport.IsSplitMetacyclic.quotient_subgroupOf_type` : if `t ∣ t' ∣ m` and `s ∣ s' ∣ n`, the
+  quotient of `⟨x^t, y^s⟩` by `⟨x^{t'}, y^{s'}⟩` has type `(t'/t, s'/s, λ^t)`.
 * `Davenport.IsSplitMetacyclic.centralizer_zpowers_pow` : the centralizer of the subgroup of order
   `r` of `N` is `⟨x^d, y⟩`, where `d = ord_r(λ)`.
 * `Davenport.IsSplitMetacyclic.exists_frobeniusData` and
@@ -35,13 +37,39 @@ and `s ∣ j`, and everything else follows from this description.
 
 namespace Davenport
 
-/-! ### Two general facts -/
+/-! ### General facts -/
 
 /-- The coordinate subgroup `⟨x^t, y^s⟩` is `⟨x^t⟩⟨y^s⟩`. -/
 theorem coordSubgroup_eq_sup {G : Type*} [Group G] (x y : G) (t s : ℕ) :
     coordSubgroup x y t s = Subgroup.zpowers (x ^ t) ⊔ Subgroup.zpowers (y ^ s) := by
   rw [coordSubgroup, Subgroup.zpowers_eq_closure, Subgroup.zpowers_eq_closure,
     ← Subgroup.closure_union, Set.singleton_union]
+
+/-- The image of a coordinate subgroup under a homomorphism. -/
+theorem map_coordSubgroup {G H : Type*} [Group G] [Group H] (f : G →* H) (x y : G) (t s : ℕ) :
+    (coordSubgroup x y t s).map f = coordSubgroup (f x) (f y) t s := by
+  rw [coordSubgroup, MonoidHom.map_closure, Set.image_pair, map_pow, map_pow, coordSubgroup]
+
+/-- Let `t ∣ t'` and `s ∣ s'`. Inside the group `H = ⟨x^t, y^s⟩`, the subgroup `⟨x^{t'}, y^{s'}⟩` is
+the coordinate subgroup with parameters `t'/t` and `s'/s` with respect to the generators `x^t` and
+`y^s` of `H`. -/
+theorem coordSubgroup_subgroupOf {G : Type*} [Group G] (x y : G) {t s t' s' : ℕ} (ht : t ∣ t')
+    (hs : s ∣ s') :
+    (coordSubgroup x y t' s').subgroupOf (coordSubgroup x y t s) =
+      coordSubgroup (⟨x ^ t, pow_left_mem_coordSubgroup x y t s⟩ : coordSubgroup x y t s)
+        ⟨y ^ s, pow_right_mem_coordSubgroup x y t s⟩ (t' / t) (s' / s) := by
+  have hle : coordSubgroup x y t' s' ≤ coordSubgroup x y t s := by
+    obtain ⟨a, rfl⟩ := ht
+    obtain ⟨b, rfl⟩ := hs
+    rw [coordSubgroup, Subgroup.closure_le, Set.insert_subset_iff, Set.singleton_subset_iff,
+      pow_mul, pow_mul]
+    exact ⟨pow_mem (pow_left_mem_coordSubgroup x y t s) a,
+      pow_mem (pow_right_mem_coordSubgroup x y t s) b⟩
+  refine Subgroup.map_injective (Subgroup.subtype_injective _) ?_
+  rw [Subgroup.map_subgroupOf_eq_of_le hle, map_coordSubgroup]
+  change Subgroup.closure {x ^ t', y ^ s'} =
+    Subgroup.closure {(x ^ t) ^ (t' / t), (y ^ s) ^ (s' / s)}
+  rw [← pow_mul, ← pow_mul, Nat.mul_div_cancel' ht, Nat.mul_div_cancel' hs]
 
 /-- An element centralizes the cyclic subgroup `⟨z⟩` if and only if it commutes with `z`. -/
 theorem mem_centralizer_zpowers_iff {G : Type*} [Group G] {g z : G} :
@@ -94,6 +122,15 @@ theorem zpow_y_mem_coordSubgroup_iff {j : ℤ} : y ^ j ∈ coordSubgroup x y t s
   simpa using h.zpow_mul_zpow_mem_coordSubgroup_iff ht hs (i := 0) (j := j)
 
 end Mem
+
+/-- `⟨x, y⟩ = G`. -/
+theorem coordSubgroup_one_one (h : IsSplitMetacyclic m n lam x y) : coordSubgroup x y 1 1 = ⊤ := by
+  rw [coordSubgroup, pow_one, pow_one, h.closure_eq_top]
+
+/-- `⟨x^m, y^s⟩ = ⟨y^s⟩`. -/
+theorem coordSubgroup_left (h : IsSplitMetacyclic m n lam x y) (s : ℕ) :
+    coordSubgroup x y m s = Subgroup.zpowers (y ^ s) := by
+  rw [coordSubgroup_eq_sup, h.pow_x, Subgroup.zpowers_one_eq_bot, bot_sup_eq]
 
 /-! ### The type of a coordinate subgroup -/
 
@@ -192,6 +229,27 @@ theorem quotient_type (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (ht : t �
   · have h1 := congrArg (Subgroup.map π) h.closure_eq_top
     rwa [MonoidHom.map_closure, Set.image_pair, Subgroup.map_top_of_surjective _
       (QuotientGroup.mk'_surjective _)] at h1
+
+/-- `quotient_type` for a normal subgroup `K` which is only known to be equal to `⟨x^t, y^s⟩`. -/
+theorem quotient_type_of_eq (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (ht : t ∣ m) (hs : s ∣ n)
+    {K : Subgroup G} [K.Normal] (hK : K = coordSubgroup x y t s) :
+    IsSplitMetacyclic t s lam (QuotientGroup.mk' K x) (QuotientGroup.mk' K y) := by
+  subst hK
+  exact h.quotient_type ht hs
+
+/-- The quotient of a coordinate subgroup by a smaller one: let `t ∣ t' ∣ m` and `s ∣ s' ∣ n`, and
+suppose that `K = ⟨x^{t'}, y^{s'}⟩` is normal in `H = ⟨x^t, y^s⟩`. Then `H/K` has type
+`(t'/t, s'/s, λ^t)`. -/
+theorem quotient_subgroupOf_type (h : IsSplitMetacyclic m n lam x y) {t s t' s' : ℕ} (ht : t ∣ t')
+    (ht' : t' ∣ m) (hs : s ∣ s') (hs' : s' ∣ n)
+    [((coordSubgroup x y t' s').subgroupOf (coordSubgroup x y t s)).Normal] :
+    IsSplitMetacyclic (t' / t) (s' / s) (lam ^ t)
+      (QuotientGroup.mk' ((coordSubgroup x y t' s').subgroupOf (coordSubgroup x y t s))
+        ⟨x ^ t, pow_left_mem_coordSubgroup x y t s⟩)
+      (QuotientGroup.mk' ((coordSubgroup x y t' s').subgroupOf (coordSubgroup x y t s))
+        ⟨y ^ s, pow_right_mem_coordSubgroup x y t s⟩) :=
+  (h.coordSubgroup_type (ht.trans ht') (hs.trans hs')).quotient_type_of_eq
+    (Nat.div_dvd_div ht ht') (Nat.div_dvd_div hs hs') (coordSubgroup_subgroupOf x y ht hs)
 
 /-! ### The centralizer of a subgroup of `⟨y⟩` -/
 

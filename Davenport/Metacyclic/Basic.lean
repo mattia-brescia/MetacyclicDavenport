@@ -30,6 +30,8 @@ paper uses freely from the introduction on. Every element of `G` can be written 
 * `Davenport.IsSplitMetacyclic.finite`, `Davenport.IsSplitMetacyclic.natCard_eq` : `|G| = mn`.
 * `Davenport.IsSplitMetacyclic.pow_modEq_one` : `λ^m ≡ 1 (mod n)`.
 * `Davenport.IsSplitMetacyclic.congr_lam` : only the class of `λ` modulo `n` matters.
+* `Davenport.IsSplitMetacyclic.eq_zpowers_pow_div_of_le` : the subgroups of `N` are the subgroups
+  `⟨y^{n/r}⟩`, with `r ∣ n`.
 * `Davenport.IsSplitMetacyclic.commute_pow_pow_div_iff` : for `r ∣ n`, the element `xⁱ` centralizes
   the subgroup `⟨y^{n/r}⟩` of order `r` if and only if `ord_r(λ) ∣ i`.
 * `Davenport.IsSplitMetacyclic.orderOf_eq_of_faithful` : if `C` acts faithfully on `⟨y^{n/r}⟩`, then
@@ -240,6 +242,32 @@ theorem normal_zpowers_zpow_y (k : ℤ) : (Subgroup.zpowers (y ^ k)).Normal := b
 theorem normal_zpowers_pow_y (s : ℕ) : (Subgroup.zpowers (y ^ s)).Normal := by
   have := h.normal_zpowers_zpow_y s
   rwa [zpow_natCast] at this
+
+/-- For `r ∣ n`, the subgroup `⟨y^{n/r}⟩` has order `r`. -/
+theorem natCard_zpowers_pow_div {r : ℕ} (hr : r ∣ n) :
+    Nat.card (Subgroup.zpowers (y ^ (n / r))) = r := by
+  have h1 := orderOf_pow_orderOf_div (x := y) (n := r) (h.orderOf_y.trans_ne h.pos_right.ne')
+    (h.orderOf_y.symm ▸ hr)
+  rwa [h.orderOf_y, ← Nat.card_zpowers] at h1
+
+/-- Every subgroup `P` of `N = ⟨y⟩` is of the form `⟨y^{n/r}⟩`, where `r = |P|`. -/
+theorem eq_zpowers_pow_div_of_le {P : Subgroup G} (hP : P ≤ Subgroup.zpowers y) :
+    Nat.card P ∣ n ∧ P = Subgroup.zpowers (y ^ (n / Nat.card P)) := by
+  have := h.finite
+  have hr : Nat.card P ∣ n := by
+    rw [← h.orderOf_y, ← Nat.card_zpowers]
+    exact Subgroup.card_dvd_of_le hP
+  refine ⟨hr, Subgroup.eq_of_le_of_card_ge (fun g hg => ?_) (h.natCard_zpowers_pow_div hr).le⟩
+  obtain ⟨j, rfl⟩ := hP hg
+  change y ^ j ∈ P at hg
+  have h1 : y ^ (j * Nat.card P) = 1 := by
+    rw [zpow_mul, zpow_natCast]
+    exact congrArg Subtype.val (pow_card_eq_one' (x := (⟨y ^ j, hg⟩ : P)))
+  have h2 : ((n / Nat.card P : ℕ) : ℤ) ∣ j := by
+    rw [h.zpow_y_eq_one_iff, ← Nat.div_mul_cancel hr, Nat.cast_mul] at h1
+    exact Int.dvd_of_mul_dvd_mul_right (Int.natCast_ne_zero.2 (Nat.card_pos (α := P)).ne') h1
+  obtain ⟨k, rfl⟩ := h2
+  exact ⟨k, by simp only [zpow_mul, zpow_natCast]⟩
 
 /-- `xⁱ` and `yʲ` commute if and only if `n ∣ j(λⁱ - 1)`. -/
 theorem commute_pow_zpow_iff {i : ℕ} {j : ℤ} :
