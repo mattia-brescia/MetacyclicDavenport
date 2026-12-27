@@ -1,0 +1,43 @@
+# DavenportLean
+
+Lean 4 formalization of M. Brescia, *Bass' conjecture and the multiwise Davenport constants of split
+metacyclic groups* (arXiv:2612.37532v1). The author's mandate is in `docs/MANDATE.md` and governs the
+project; the author writes and reads Italian, the repository is in English.
+
+Read in this order when a session starts:
+
+1. `STATUS.md`: where the work stands and what to do next;
+2. `AGENTS.md`: the rules, for you and for every agent;
+3. `DECISIONS.md`: what has been decided and why;
+4. `PLAN.md`: order of work and mathematical notes; `DEPENDENCIES.md`: state of every node (generated).
+
+## The orchestrator
+
+* Coordinates agents through worktrees: `scripts/new_worktree.sh NAME` creates `../worktrees/NAME` on
+  the branch `work/NAME`. One agent per worktree; two agents never write the same file.
+* Nobody modifies a frozen statement (`Challenge/`, the `Defs.lean` files) without the procedure of
+  `Challenge/README.md`.
+* Merges a branch only after compiling it and checking the axioms, then runs `scripts/graph.py`, which
+  recomputes the state of all the nodes, and `scripts/check.sh`.
+* At the end of a session: no process left running, everything committed, `STATUS.md` says exactly
+  where to resume.
+
+## Stop and ask the author only for
+
+a substantial mathematical error in the paper; a change of an approved statement or definition; a
+relevant change of the strategy of a proof; anything concerning publication or sharing. There is no
+remote: never push, publish or release without the author's explicit authorization.
+
+## Commands
+
+```
+lake build                       # the library (no `sorry` allowed)
+lake env lean Davenport/X/Y.lean # one file, about 3 s
+scripts/check.sh                 # forbidden words, frozen files, axioms, build
+scripts/graph.py                 # recompute DEPENDENCIES.md
+lake comparator --inadvisably-no-sandbox      # independent check of the final statements (macOS)
+```
+
+Lean and Mathlib are pinned (`lean-toolchain`, `lakefile.toml`); never run `lake update`.
+`.mcp.json` configures two Lean MCP servers; their remote search tools are disabled on purpose, because
+they send goals to outside services.

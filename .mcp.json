@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "lean-beam": {
+      "command": "bash",
+      "args": ["-c", "exec \"$(lean --print-prefix)/bin/lean-beam-mcp\" --toolset core"]
+    },
+    "lean-lsp": {
+      "command": "uvx",
+      "args": ["lean-lsp-mcp==0.33.0"],
+      "env": {
+        "LEAN_MCP_DISABLED_TOOLS": "lean_leansearch,lean_loogle,lean_leanfinder,lean_state_search,lean_hammer_premise"
+      }
+    }
+  }
+}

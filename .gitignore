@@ -6,3 +6,6 @@
 /blueprint/print/
 /blueprint/src/web.paux
 __pycache__/
+/.tools/
+/.claude/settings.local.json
+/Audit/tmp*.lean

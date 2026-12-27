@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.Main",
+  "solution_module": "Davenport",
+  "theorem_names": [
+    "Davenport.isGreatest_smallDavenport",
+    "Davenport.card_metacyclicGroup",
+    "Davenport.bass_multiwise",
+    "Davenport.bass_multiwise_internal",
+    "Davenport.one_faithful_prime",
+    "Davenport.one_faithful_prime_internal",
+    "Davenport.short_constants"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "external_kernels": {"nanoda": ["nanoda_bin"], "lean4lean": ["lean4lean"]}
+}

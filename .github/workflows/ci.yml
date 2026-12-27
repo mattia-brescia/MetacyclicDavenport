@@ -1,0 +1,23 @@
+# Runs only if the author publishes the repository on GitHub.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "Davenport Challenge Tests"
+      - name: Integrity checks and axioms
+        run: scripts/check.sh
+      - name: Sandbox for the comparator
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - name: Comparator, all the bundled kernels
+        run: lake comparator --paranoid

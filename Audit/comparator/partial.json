@@ -1,0 +1,7 @@
+{
+  "challenge_module": "Challenge.Main",
+  "solution_module": "Davenport",
+  "theorem_names": ["Davenport.isGreatest_smallDavenport"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
