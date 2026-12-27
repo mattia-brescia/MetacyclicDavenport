@@ -25,6 +25,8 @@ the orchestrator, open to revision.
 | D18 | 2026-12-27 | A semantic review is bound to what was reviewed. `scripts/graph.py` computes for every declaration of the graph a fingerprint of its type and of all the definitions of the library on which the type depends; `Audit/reviewed.json` keeps the fingerprint of the reviewed form and the commit. A node is SEMANTICALLY REVIEWED only if it has a verdict in `Audit/graph.toml` and all its declarations still have the recorded fingerprint. |
 | D19 | 2026-12-27 | The dependencies in `Audit/graph.toml` are those of the Lean proofs, and `scripts/graph_deps.py` compares them with the constants which occur in the terms. Labels which the paper quotes in a proof and the formalized proof does not use directly are in the field `paper_only`. The field `ref` is the number of the statement in the PDF. |
 | D20 | 2026-12-27 | The forms in which a statement is used in other proofs (for `IsSplitMetacyclic`, for one side only, …) are listed in the graph next to the main declaration, and are reviewed with it. |
+| D21 | 2026-12-27 | After the second round on Section 9, the claims made in the running text of Sections 2, 5 and 7 and the argument of the remark `metamn` were added to the library, from proofs written by the third reviewer; the second reviewer judged their statements. The rest of what the library does not state is listed at the end of `docs/DIFFERENCES.md`. |
+| D22 | 2026-12-27 | In the verification (`docs/VERIFY.md`, `scripts/verify.sh`, CI) the comparator runs before any other build, as its documentation requires. |
 
 Open for the author: licence of the library (Apache-2.0 would match Mathlib and the vendored files);
 nothing is published until then.

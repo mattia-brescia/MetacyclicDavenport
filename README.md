@@ -55,7 +55,8 @@ scripts/check.sh            # integrity of sources and statements, forbidden wor
 lake comparator --paranoid  # statements, axioms, kernels (Linux; see docs/VERIFY.md for macOS)
 ```
 
-The complete procedure from a clean checkout is in [docs/VERIFY.md](docs/VERIFY.md).
+The complete procedure is in [docs/VERIFY.md](docs/VERIFY.md); in a clean checkout, `scripts/verify.sh` performs all
+the steps which a machine can do.
 
 ## Provenance
 
