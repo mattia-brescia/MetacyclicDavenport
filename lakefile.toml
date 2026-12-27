@@ -1,5 +1,5 @@
 name = "DavenportLean"
-version = "0.1.0"
+version = "1.0.0"
 description = "Formalization of the Davenport constants of split metacyclic groups (arXiv:2612.37532)"
 keywords = ["math", "combinatorics", "group-theory", "davenport-constant"]
 defaultTargets = ["Davenport"]

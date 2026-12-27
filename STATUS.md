@@ -24,11 +24,10 @@ Updated 27 December 2026. The state of every node is computed by `scripts/graph.
 1. To read `Challenge/Main.lean` (140 lines, only Mathlib), with the help of `docs/READING.md`, which explains the
    notation. No machine can say whether a statement is that of the paper. For the other results there are the reviews,
    and the two other files of `Challenge/` for whoever wants to compare them with the paper.
-2. The licence (Apache-2.0 is proposed).
-3. Publication, if and when wanted: before it, remove the absolute paths and the name of the machine from the
-   records in `dati/`.
-4. The remarks on the paper in `docs/DIFFERENCES.md`: no error was found, some proofs can be shortened.
-5. If wanted, an audit by Codex or by another reviewer: `Audit/BRIEF.md` is ready to be handed over. The first
+2. Publication, if and when wanted. The repository is ready, with licence Apache-2.0; `docs/RELEASE.md` lists the steps,
+   and begins with a decision about the history.
+3. The remarks on the paper in `docs/DIFFERENCES.md`: no error was found, some proofs can be shortened.
+4. If wanted, an audit by Codex or by another reviewer: `Audit/BRIEF.md` is ready to be handed over. The first
    auditor was an instance of the model which wrote the library.
 
 ## How to resume

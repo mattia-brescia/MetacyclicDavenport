@@ -10,7 +10,7 @@ Read in this order when a session starts:
 2. `AGENTS.md`: the rules, for you and for every agent;
 3. `DECISIONS.md`: what has been decided and why;
 4. `PLAN.md`: what may come next and mathematical notes; `DEPENDENCIES.md`: state of every node (generated);
-5. `docs/REPORT.md`: what has been proved and how it was verified.
+5. `docs/REPORT.md`: what has been proved and how it was verified; `docs/RELEASE.md`: how to publish it.
 
 ## The orchestrator
 

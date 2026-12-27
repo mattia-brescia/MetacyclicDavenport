@@ -1,7 +1,7 @@
 {
  "id": "2026-12-27-sabotaggi",
  "descrizione": "Prova della procedura di verifica: venti alterazioni della libreria, del lakefile e delle liste, una alla volta (quelle del primo audit); per ciascuna, quali controlli la notano",
- "comando": "bash -c /worktrees/referee2/Audit/sabotage.py > sabotage.txt 2>&1",
+ "comando": "bash -c Audit/sabotage.py > sabotage.txt 2>&1",
  "cartella_di_lavoro": "dati/2026-12-27-sabotaggi",
  "programmi": [
   {
@@ -15,12 +15,12 @@
    "sha256": "33e649422aeacd5ae62d67b4704aaf0b2657ef8b36e1cfb7ef3dfa8c7c2578c1"
   }
  ],
- "chiave": "5185e342a534bac6bdea4998e0dad014341c618a5d404b847d001275ef85c06e",
+ "chiave": "6768839a5903501f98a59c71f2ac3658b9ac8fca73ff7cf2bab85366950e3831",
  "codice_di_uscita": 0,
  "cpu_s": 620.5,
  "tempo_s": 314.4,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "prova su copie, eseguita sul commit 0041fbf",
  "uscite": [
   {

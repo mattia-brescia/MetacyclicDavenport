@@ -4,67 +4,35 @@
  "comando": "python3 alter.py t01 ... t15; python3 on_new.py; python3 t16.py; python3 t17.py; ./collide; scripts/verify.sh sulla copia t12",
  "programmi": [
   {
-   "file": "/scratch/audit2/work/alter.py",
+   "file": "dati/2026-12-27-audit-indipendente-2/alter.py",
    "sha256": "ac04c96dbe29f0f5ae1f7fd94835728710482881eeaa8ae2778d703c59c58e1a"
   },
   {
-   "file": "/scratch/audit2/work/on_new.py",
+   "file": "dati/2026-12-27-audit-indipendente-2/on_new.py",
    "sha256": "b2e48f999089cb2ebb0c888a795fb32ea810ea2390924ee2f29ca6b966e787be"
   },
   {
-   "file": "/scratch/audit2/work/t16.py",
+   "file": "dati/2026-12-27-audit-indipendente-2/t16.py",
    "sha256": "8008df9a8aa0e4e9b66389bcde30dfab546633a62ef744bfdd70cd607d0d269a"
   },
   {
-   "file": "/scratch/audit2/work/t17.py",
+   "file": "dati/2026-12-27-audit-indipendente-2/t17.py",
    "sha256": "0be82d76748c660d7d070e5c63a448d3536a0eab33a378e2bfb7bfcdb7dc708f"
   },
   {
-   "file": "/scratch/audit2/work/collide.c",
+   "file": "dati/2026-12-27-audit-indipendente-2/collide.c",
    "sha256": "d3b3d94c3ad5053eb85e7d4d4f579314e7e979eb69f4bd056809e2e0d35b103a"
   },
   {
-   "file": "/scratch/audit2/work/fp.py",
+   "file": "dati/2026-12-27-audit-indipendente-2/fp.py",
    "sha256": "dac74cb0568e1ca2dc4b58138317dc1e95a61c8b49fdf41cda5bf0c8420fe4b5"
   }
  ],
  "ingressi": [],
  "cpu_s": null,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "prove su copie; rapporto in Audit/reports/2026-12-27_audit2.md",
- "provenienza": [
-  "/scratch/audit2/work/alter.py",
-  "/scratch/audit2/work/on_new.py",
-  "/scratch/audit2/work/t16.py",
-  "/scratch/audit2/work/t17.py",
-  "/scratch/audit2/work/collide.c",
-  "/scratch/audit2/work/fp.py",
-  "/scratch/audit2/work/collide.out",
-  "/scratch/audit2/work/targets.lean",
-  "/scratch/audit2/work/targets.out",
-  "/scratch/audit2/work/hash_probe.lean",
-  "/scratch/audit2/work/c2.lean",
-  "/scratch/audit2/work/writers.lean",
-  "/scratch/audit2/work/writers.out",
-  "/scratch/audit2/work/draft_notes.txt",
-  "/scratch/audit2/work/fast1.log",
-  "/scratch/audit2/work/fast2.log",
-  "/scratch/audit2/work/fast3.log",
-  "/scratch/audit2/work/fast4.log",
-  "/scratch/audit2/work/fast5.log",
-  "/scratch/audit2/work/new_full.log",
-  "/scratch/audit2/work/new_text.log",
-  "/scratch/audit2/work/t01.log",
-  "/scratch/audit2/work/t02.log",
-  "/scratch/audit2/work/t04.cmp",
-  "/scratch/audit2/work/t16.log",
-  "/scratch/audit2/work/t17.log",
-  "/scratch/audit2/work/text.log",
-  "/scratch/audit2/work/text2.log",
-  "/scratch/audit2/work/verify-t12.log",
-  "/scratch/audit2_piccole.tgz"
- ],
  "uscite": [
   {
    "file": "alter.py",

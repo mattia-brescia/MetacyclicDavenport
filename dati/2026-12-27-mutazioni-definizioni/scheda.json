@@ -4,8 +4,8 @@
  "comando": "python3 mutate.py > mutate.log; BASE=(definizioni di main a 8d28ec1) python3 mutate.py C1 C2 C3 C4 C5 C6 C7 > mutate_main.log",
  "programmi": [
   {
-   "file": "/scratch/ref/arch/mutate.py",
-   "sha256": "52f21ebd8b8b07c599daf7c079c03e6e4a1ae3f0b612fd4c1f6703f2ae0b1d96"
+   "file": "dati/2026-12-27-mutazioni-definizioni/mutate.py",
+   "sha256": "32c5c1cbf0084102818d43dd4129afe694be6e400f23d4ab55888dbee731240d"
   }
  ],
  "ingressi": [
@@ -40,13 +40,8 @@
  ],
  "cpu_s": 950.0,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "42 modifiche su 42 respinte",
- "provenienza": [
-  "/scratch/ref/arch/mutate.py",
-  "/scratch/ref/arch/mutate.log",
-  "/scratch/ref/arch/mutate_main.log"
- ],
  "uscite": [
   {
    "file": "mutate.log",
@@ -56,8 +51,8 @@
   },
   {
    "file": "mutate.py",
-   "sha256": "52f21ebd8b8b07c599daf7c079c03e6e4a1ae3f0b612fd4c1f6703f2ae0b1d96",
-   "byte": 8962,
+   "sha256": "32c5c1cbf0084102818d43dd4129afe694be6e400f23d4ab55888dbee731240d",
+   "byte": 8931,
    "righe": 114
   },
   {
@@ -67,6 +62,6 @@
    "righe": 10
   }
  ],
- "nota": "mutate.log: tutte le 42 modifiche, sulle definizioni di e5e0bd0, prima che al file di prova fosse aggiunto isInsertionConfiguration_iff e al programma l'opzione BASE. mutate_main.log: le sette modifiche di InsertionConfiguration.lean, con il file di prova definitivo e le definizioni di main a 8d28ec1. Tempo di CPU stimato per la prima parte (10 minuti e 27 secondi di tempo reale). Le cartelle W e B in testa al programma vanno adattate. Rapporto: Audit/reports/2026-12-27_semantic_review_definitions.md",
- "chiave": "584c7a87c2f997df74583965ce9655a6f6fd0f4dc144a3ceb657d54aaa0b8eae"
+ "nota": "mutate.log: tutte le 42 modifiche, sulle definizioni di e5e0bd0, prima che al file di prova fosse aggiunto isInsertionConfiguration_iff e al programma l'opzione BASE. mutate_main.log: le sette modifiche di InsertionConfiguration.lean, con il file di prova definitivo e le definizioni di main a 8d28ec1. Tempo di CPU stimato per la prima parte (10 minuti e 27 secondi di tempo reale). Dopo il calcolo, le cartelle W e B, prima scritte in testa al programma, sono diventate variabili d'ambiente. Rapporto: Audit/reports/2026-12-27_semantic_review_definitions.md",
+ "chiave": "887865fcf1cab3f6e44946bebb883f138127e5c00e77e5a13ccb130839e4bc78"
 }

@@ -54,4 +54,4 @@ orchestrator then changed imports, names and docstrings, and added what the revi
 | auditor, first round (commit `f226bcd`) | everything, following `Audit/BRIEF.md`: the Challenge, the graph, the procedure of verification, the documents; the proofs of the paper, read by hand | `Audit/reports/2026-12-27_audit.md`; its alterations of the library are in `Audit/sabotage.py` |
 | the same auditor, second round (commits `0e7e264` and `f71c0a4`) | the corrected procedure and documents | `Audit/reports/2026-12-27_audit2.md`; `Audit/sabotage.py` |
 
-Decisions of the author: the mandate. Those which are waiting for the author are in `STATUS.md`.
+Decisions of the author: the mandate, the verification on Linux, the licence. Those which are waiting for the author are in `STATUS.md`.

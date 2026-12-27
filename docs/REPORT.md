@@ -208,10 +208,8 @@ What was learnt:
 Decisions which only the author can take:
 
 1. to read and approve `Challenge/Main.lean` ([READING.md](READING.md) explains the notation);
-2. the licence (Apache-2.0 is proposed: it is that of Mathlib and of the files in `vendor/`);
-3. publication, and before it the removal of the absolute paths and of the name of the machine from the
-   records in `dati/`;
-4. whether to propose something for Mathlib, and what.
+2. publication ([RELEASE.md](RELEASE.md)); the licence, Apache-2.0, has been chosen;
+3. whether to propose something for Mathlib, and what.
 
 Remarks on the paper, none of which affects its correctness (details in [DIFFERENCES.md](DIFFERENCES.md)):
 

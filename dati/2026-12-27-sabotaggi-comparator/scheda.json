@@ -4,7 +4,7 @@
  "comando": "python3 -I labels_alt.py s02 s03 t01",
  "programmi": [
   {
-   "file": "/scratch/labels_alt.py",
+   "file": "dati/2026-12-27-sabotaggi-comparator/labels_alt.py",
    "sha256": "c6b743517b188c6c3c85def466ea601519f1e087808f8e2c8a8d4c7dd9809cbc"
   },
   {
@@ -20,12 +20,8 @@
  ],
  "cpu_s": 608.8,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "prova su copie, eseguita dopo il commit b29ba2c",
- "provenienza": [
-  "/scratch/labels_alt.txt",
-  "/scratch/labels_alt.py"
- ],
  "uscite": [
   {
    "file": "labels_alt.py",

@@ -73,4 +73,11 @@ The mathematics is that of the paper; where a proof has been changed the docstri
 as a system of agents under the author's mandate; see [docs/AI.md](docs/AI.md). Three theorems from the
 literature (Kneser, Kemperman, DeVos–Goddyn–Mohar) come from an Apache-2.0 library included in `vendor/`.
 
-The repository is private and has no licence yet.
+## Licence and citation
+
+The library, the scripts and the documentation are released under the [Apache License 2.0](LICENSE), the licence of
+Mathlib; so are the files of `vendor/`, by their own authors. The paper in `sources/`, and its text in
+`blueprint/src/content.tex`, adapted by adding links to the Lean declarations, notes and new entries, are distributed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the paper on arXiv.
+
+To cite the library see [CITATION.cff](CITATION.cff); please cite the paper too.

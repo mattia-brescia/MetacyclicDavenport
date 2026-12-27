@@ -16,12 +16,8 @@
  ],
  "cpu_s": null,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "riuscita: Everything is in order, stessi esiti della verifica su macOS (94 righe confrontate); 2636 s di orologio, CPU non misurata",
- "provenienza": [
-  "/scratch/linux/verification.txt",
-  "/scratch/linux/memory.txt"
- ],
  "uscite": [
   {
    "file": "memory.txt",

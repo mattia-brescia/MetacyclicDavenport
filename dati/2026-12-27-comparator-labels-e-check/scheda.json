@@ -11,12 +11,8 @@
  ],
  "cpu_s": 2023.7,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "accettate; labels sul commit 407cb14, check sul commit cd80b36 (stessa libreria)",
- "provenienza": [
-  "/scratch/arch/labels_second.log",
-  "/scratch/arch/check_paranoid.log"
- ],
  "uscite": [
   {
    "file": "check_paranoid.log",

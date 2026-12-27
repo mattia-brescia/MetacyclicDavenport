@@ -1,7 +1,7 @@
 {
  "id": "2026-12-27-sabotaggi-2",
  "descrizione": "Prova della procedura di verifica dopo il secondo audit: tutte le alterazioni di Audit/sabotage.py (primo audit, secondo audit, altre), una alla volta; per ciascuna, quali controlli la notano. Eseguita sul commit b29ba2c",
- "comando": "bash -c /worktrees/referee2/Audit/sabotage.py > sabotage.txt 2>&1",
+ "comando": "bash -c Audit/sabotage.py > sabotage.txt 2>&1",
  "cartella_di_lavoro": "dati/2026-12-27-sabotaggi-2",
  "programmi": [
   {
@@ -31,12 +31,12 @@
    "sha256": "33e649422aeacd5ae62d67b4704aaf0b2657ef8b36e1cfb7ef3dfa8c7c2578c1"
   }
  ],
- "chiave": "45b0500d83fde33c9e9787a0f3dee404ea5c8fbeff8adfff6b8d8bb05b3a50f8",
+ "chiave": "b5130e19bd6030c457aefe3bd27cbd802475d760e3739c154b0d7923e81a3146",
  "codice_di_uscita": 0,
  "cpu_s": 885.1,
  "tempo_s": 435.4,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "prova su copie, eseguita sul commit b29ba2c",
  "uscite": [
   {

@@ -11,11 +11,8 @@
  "ingressi": [],
  "cpu_s": null,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "prova su copie, eseguita sul commit f71c0a4",
- "provenienza": [
-  "/scratch/sab2/kernel.txt"
- ],
  "uscite": [
   {
    "file": "kernel.txt",

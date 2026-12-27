@@ -4,31 +4,23 @@
  "comando": "python3 brute.py > brute.txt; python3 dord.py > dord.txt; python3 lamut.py > lamut.txt",
  "programmi": [
   {
-   "file": "/scratch/ref/arch/brute.py",
+   "file": "dati/2026-12-27-costanti-gruppi-piccoli/brute.py",
    "sha256": "0c194667832f8bc6b4a997d79db9e74c118a024164a65c0a04308761398c4b7d"
   },
   {
-   "file": "/scratch/ref/arch/dord.py",
+   "file": "dati/2026-12-27-costanti-gruppi-piccoli/dord.py",
    "sha256": "0d620b1095d4cf4fd72d23fab79b6ee88ca2a887281e5e68b9625d7daebecb46"
   },
   {
-   "file": "/scratch/ref/arch/lamut.py",
+   "file": "dati/2026-12-27-costanti-gruppi-piccoli/lamut.py",
    "sha256": "c014b363181e71908f2562055047a4d0d0ec2c30097a95ebc6b413f7d9f73fba"
   }
  ],
  "ingressi": [],
  "cpu_s": 3.0,
  "data": "2026-12-27",
- "macchina": "local",
+ "macchina": "Mac con Apple silicon, 18 core",
  "status": "calcolo esatto (programma unico)",
- "provenienza": [
-  "/scratch/ref/arch/brute.py",
-  "/scratch/ref/arch/brute.txt",
-  "/scratch/ref/arch/dord.py",
-  "/scratch/ref/arch/dord.txt",
-  "/scratch/ref/arch/lamut.py",
-  "/scratch/ref/arch/lamut.txt"
- ],
  "uscite": [
   {
    "file": "brute.py",

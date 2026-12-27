@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Mattia Brescia. All rights reserved.
+Copyright (c) 2026 Mattia Brescia. Released under the Apache 2.0 license (see the file LICENSE).
 Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module

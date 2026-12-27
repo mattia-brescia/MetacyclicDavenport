@@ -14,9 +14,8 @@
 
 Each point waits for a decision of the author, or for a new session.
 
-1. **Reading of `Challenge/Main.lean` by the author**, and licence of the library.
-2. **Release**: records of `dati/` without absolute paths, continuous integration on GitHub
-   (`.github/workflows/ci.yml` is ready), web version of the blueprint, archive with DOI.
+1. **Reading of `Challenge/Main.lean` by the author**.
+2. **Release**: the steps are in `docs/RELEASE.md`.
 3. **General metacyclic groups**. The tools
    which are already general are listed in `docs/REPORT.md`, Section 5. Missing: a type for the metacyclic groups
    with `x^m = y^s`, to be modelled on `IsSplitMetacyclic` (elements `x`, `y` with their orders and relations, closed

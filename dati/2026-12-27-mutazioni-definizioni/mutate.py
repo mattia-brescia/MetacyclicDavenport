@@ -4,8 +4,8 @@ directory which comes first in LEAN_PATH, and the (unchanged) test file is compi
 One Lean process at a time.
 Use: mutate.py [NAME...]; with BASE=DIR the six definition files are taken from DIR instead of W."""
 import os, re, shutil, subprocess, sys, time, json
-W='/worktrees/referee'
-B='/scratch/ref/mut'
+W=os.environ['W']  # the repository
+B=os.environ['B']  # an empty directory for the copies
 BASE=os.environ.get('BASE',W)
 S='Davenport/Sequences/Defs.lean'; P='Davenport/Sequences/PartialProducts.lean'
 I='Davenport/Invariants/Defs.lean'; M='Davenport/Metacyclic/Defs.lean'
