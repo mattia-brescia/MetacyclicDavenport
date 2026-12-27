@@ -1,0 +1,8 @@
+/.lake/
+/build/
+.DS_Store
+*.olean
+/blueprint/web/
+/blueprint/print/
+/blueprint/src/web.paux
+__pycache__/

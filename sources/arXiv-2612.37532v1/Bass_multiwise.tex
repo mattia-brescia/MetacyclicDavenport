@@ -1,0 +1,1527 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2.4em,itemsep=0.2em,topsep=0.3em}
+\setlist[itemize]{leftmargin=2.2em,itemsep=0.2em,topsep=0.3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\subseq}{\mathrel{\mid}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\sd}{\mathsf{d}}
+\newcommand{\ssh}{\mathsf{s}}
+
+\title{Bass' conjecture and the multiwise Davenport constants of split metacyclic groups}
+\author{Mattia Brescia\thanks{Dipartimento di Matematica e Applicazioni ``Renato Caccioppoli'', Universit\`a degli Studi di Napoli Federico II, Naples, Italy. E-mail: \href{mailto:mattia.brescia@unina.it}{mattia.brescia@unina.it}. The author is a member of the non-profit association ``AGTA---Advances in Group Theory and Applications'' (\url{https://www.advgrouptheory.com}) and is supported by GNSAGA (INdAM). He was also supported by the FRA project FORMALG of the University of Naples Federico II (CUP E65F22000060001).}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G=C_m\ltimes C_n$ be a split metacyclic group in which $C_m$ acts faithfully on the normal subgroup $C_n$. We prove that the $k$-th small Davenport constant of $G$ is $kn+m-2$ for every positive integer $k$, thus settling the small Davenport constant part of a conjecture of Bass. If $C_m$ acts faithfully on a subgroup of prime order of $C_n$, we further show that every sequence over $G$ of length $kn+m-1$ contains $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $n$. This also settles, under the latter hypothesis, a conjecture of Babu et al. In the course of the proof we also obtain a characterization of zero-sum sequences of length $M$ over $C_M\setminus\{0\}$ in terms of the sets of proper partial sums of their zero-sum subsequences. The proof combines an alternative for sequences over Frobenius quotients, which allows us to use the Davenport constants of two normal subgroups, with a completion argument in cyclic normal subgroups based on conjugation. We also determine the ordered Davenport constant of certain split extensions of finite abelian $p$-groups by cyclic groups, and verify a conjecture of Dimitrov for a class of finite $p$-groups. As further consequences, we determine the multiwise Davenport constants of all central quotients of split metacyclic groups with faithful action and of certain non-split metacyclic groups, and compute several invariants concerning product-one subsequences subject to conditions on their lengths.
+
+\medskip\noindent\textit{2020 Mathematics Subject Classification:} 11B75, 20D60, 11P70.
+
+\noindent\textit{Keywords:} Small Davenport constant, multiwise Davenport constants, product-one sequences, zero-sum sequences, split metacyclic groups, Frobenius groups.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}\label{sec:introduction}
+
+A \emph{sequence} over a finite group is a finite multiset of group elements. A non-empty sequence is said to be \emph{product-one} if its terms can be ordered with product $1$. For a finite group $G$ and a positive integer $k$, the \emph{$k$-th small Davenport constant} $\sd_k(G)$ is the largest length of a sequence over $G$ without $k$ pairwise disjoint product-one subsequences. In particular, $\sd_1(G)=\sd(G)$ is the \emph{small Davenport constant} of $G$. When $G$ is abelian, $\sd(G)+1$ is the classical Davenport constant (see \cite{GaoGeroldinger,OlsonI,OlsonII}). The study of the multiwise Davenport constants goes back to Halter-Koch \cite{HalterKoch}, who introduced them in the abelian setting. For background on product-one sequences and the small Davenport constant of non-abelian groups, we refer to \cite{CziszterDomokosGeroldinger,OlsonWhite}. For recent results on the associated inverse problem in abelian groups of rank two, see \cite{ZhongMultiwise}.
+
+In this paper we deal with split metacyclic groups. For positive integers $m,n$ and an integer $\lambda$ such that $\lambda^m\equiv1\pmod n$, we write
+$$
+G(m,n,\lambda)=C_m\ltimes_\lambda C_n=\langle x,y\mid x^m=y^n=1,\ y^x=y^\lambda\rangle,
+$$
+where $y^x=x^{-1}yx$. Thus $G=NC$, where $N=\langle y\rangle\simeq C_n$ is normal in $G$, $C=\langle x\rangle\simeq C_m$ and $N\cap C=1$. The action of $C$ on $N$ is faithful precisely when the multiplicative order $\ord_n(\lambda)$ of $\lambda$ modulo $n$ is $m$.
+
+Denoting by $g^{[r]}$ the sequence consisting of $r$ copies of an element $g$, consider the sequence $x^{[m-1]}y^{[kn-1]}$. By passing to $G/N$, we see that any product-one subsequence consists only of copies of $y$ and hence has length at least $n$. Then the sequence cannot contain $k$ pairwise disjoint product-one subsequences. So, regardless of the action of $C$ on $N$, we have that
+\begin{equation}\label{eq:intro-lower}
+\sd_k(G)\ge kn+m-2
+\end{equation}
+for every positive integer $k$.
+
+In 2007, J. Bass \cite[Conjecture~17]{Bass} conjectured, in particular, that equality holds in \eqref{eq:intro-lower} for $k=1$ whenever the action of $C$ on $N$ is faithful. The conjecture also states that, in this case, $mn+m+n-2$ is the least integer $t$ such that every sequence over $G$ of length $t$ contains a product-one subsequence of length $|G|$. We do not consider this part here. That the faithfulness hypothesis cannot be dropped in general was shown in \cite{AvelarBrocheroRibas}. Bass himself proved the formula when both $m$ and $n$ are prime \cite[Lemma~14]{Bass}, and his proof also applies to arbitrary faithful actions when $n$ is prime (see also \cite{BrocheroRibas}). The case where $m=4$ and $n$ is prime was also dealt with by Grynkiewicz \cite[Theorem~6.1]{GrynkiewiczLargeII}. Bass further claimed that his proof holds when $m$ is prime and $n$ is arbitrary \cite[p.~235]{Bass}. However, since his argument for prime $n$ relies on the Cauchy--Davenport theorem and on the fact that non-identity elements of $C$ act without non-trivial fixed points on $N$, it does not immediately extend to composite $n$. The case where $m$ is a prime has recently been proved by Babu et al. \cite[Theorem~2]{BabuEtAl}, who also established the formula for all the multiwise Davenport constants \cite[Corollary~1]{BabuEtAl}.
+
+Other cases of the conjecture have been settled under different assumptions on the action or on the orders of the two cyclic factors. Han and Zhang \cite[Theorem~1.2]{HanZhang} proved the formula when $m\mid n$, even without assuming that the action is faithful, and the corresponding formula for every $k$ easily follows by induction from their results on short product-one subsequences \cite[Lemma~3.2(1)]{HanZhang}. When $m$ is the smallest prime divisor of $mn$, the formula for $k=1$ also follows from a general bound for the small Davenport constant of non-cyclic groups due to Qu, Li and Teeuwsen \cite{QuLiTeeuwsen} (see also \cite{QuLi} for related results on the Erd\H{o}s--Ginzburg--Ziv problem). More recently, Wang and Zhao \cite[Theorem~1.1]{WangZhaoBass} proved the conjecture for Frobenius groups, i.e. when $m\ge2$ and $\ord_p(\lambda)=m$ for every prime divisor $p$ of $n$. See \cite{BresciaMazumdar} for a different proof of this result.
+
+Our first main result settles the small Davenport constant part of Bass' conjecture and extends the formula to all the multiwise Davenport constants.
+
+\begin{theorem}\label{thm:main}
+If $\ord_n(\lambda)=m$, then for every positive integer $k$
+\begin{equation}\tag{$\diamond$}\label{eq:bass}
+\sd_k(G(m,n,\lambda))=kn+m-2.
+\end{equation}
+\end{theorem}
+
+A natural question concerning the small Davenport constant of a finite group is how short a product-one subsequence of a sequence of length $\sd(G)+1$ can always be found. To this end, Babu et al. \cite{BabuEtAl} introduced the invariant $f(G)$, defined as the least positive integer $t$ such that every sequence over $G$ of length $\sd(G)+1$ contains a product-one subsequence of length at most $t$. They conjectured that $f(G)=n$ for every split metacyclic group $G=C_m\ltimes_\lambda C_n$ in which the action is faithful, and proved this when $m$ is prime \cite[Theorem~2 and Conjecture~1]{BabuEtAl}. Notice that, in view of Theorem~\ref{thm:main}, this conjecture is equivalent to saying that, for every such $G$ and every positive integer $k$, every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint product-one subsequences, each of length at most $n$. We prove that this is actually the case whenever $C$ acts faithfully on some subgroup of prime order of $N$.
+
+\begin{theorem}\label{thm:one-faithful-prime}
+Let $G=G(m,n,\lambda)$ and suppose that $\ord_q(\lambda)=m$ for some prime divisor $q$ of $n$. Then, for every positive integer $k$, every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $n$.
+\end{theorem}
+
+Denote by $\ssh_{\le n}(G)$ the least positive integer $s$ such that every sequence over $G$ of length at least $s$ contains a non-empty product-one subsequence of length at most $n$.
+
+\begin{corollary}\label{cor:short-constants}
+Let $G=G(m,n,\lambda)$ and suppose that $\ord_q(\lambda)=m$ for some prime divisor $q$ of $n$. Then
+$$
+f(G)=n\qquad\text{and}\qquad \ssh_{\le n}(G)=n+m-1.
+$$
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:one-faithful-prime} with $k=1$ and Theorem~\ref{thm:main}, we have
+$$
+\sd(G)+1=n+m-1=\ssh_{\le n}(G).
+$$
+Hence $f(G)\le n$, and equality follows by considering the sequence $y^{[n+m-1]}$, where $y$ is a generator of $N$.
+\end{proof}
+
+In particular, Corollary~\ref{cor:short-constants} gives
+$$
+f(\Hol(C_p))=p
+$$
+for every prime $p$, where $\Hol(G)=\Aut(G)\ltimes G$ by its natural action. This is one of the cases singled out by Babu et al., who established the equality for $p=3,5$ and obtained the upper bound $(3p-3)/2$ for $p>5$ \cite[Section~5 and Theorem~3]{BabuEtAl}.
+
+Notice also that the class of groups considered in Theorem~\ref{thm:one-faithful-prime} is considerably larger than that of Frobenius groups with cyclic kernel and complement. For instance, the theorem applies to the group $G=G(6,14,3)\simeq C_2\times\Hol(C_7)$, since $\ord_7(3)=6$, and hence we have that $f(G)=14$ and $\sd_k(G)=14k+4$ for every positive integer $k$.
+
+\medskip
+
+In the proof of Theorem~\ref{thm:one-faithful-prime} we make use of an inverse result on zero-sum sequences over cyclic groups which is of independent interest. For an ordered zero-sum sequence $Z$, denote by $\mathcal{P}(Z)$ the set of its proper partial sums, including $0$. In Theorem~\ref{thm:phase-lemma} we prove that the zero-sum sequences $V$ of length $M$ over $C_M\setminus\{0\}$ for which
+$$
+\sum_{j=1}^\ell|\mathcal{P}(Z)-\mathcal{P}(W_j)|<M
+$$
+for every family of pairwise disjoint non-empty ordered zero-sum subsequences $Z,W_1,\ldots,W_\ell$ of $V$ are precisely those whose terms are all equal or which contain at least $M-2$ copies of a generator of $C_M$.
+
+\medskip
+
+Another result of independent interest concerns the ordered Davenport constant $D_{\mathrm{ord}}$, introduced by Olson and White \cite{OlsonWhite}. In Theorem~\ref{pp:thm:ordinary} we show that, if $A$ is a finite abelian $p$-group and $C$ is a cyclic group acting on $A$, with kernel of $p$-power order and inducing a group of scalar automorphisms on $A/\Phi(A)$, then
+$$
+D_{\mathrm{ord}}(C\ltimes A)=\sd(C\ltimes A)+1
+=|C|+\sd(A).
+$$
+In particular, this gives the ordered Davenport constant of split metacyclic groups with a normal cyclic subgroup of prime-power order whose action has kernel of $p$-power order. We also obtain a class of finite $p$-groups for which a conjecture of Dimitrov \cite{Dimitrov} holds.
+
+\medskip
+
+One of the main ingredients in the proof of Theorem~\ref{thm:main} is an alternative concerning sequences over Frobenius groups of the form $Q=C_M\ltimes C_q$, with $q$ prime. Let $A$ and $b$ be positive integers. Under suitable assumptions on $A,b,q$ and $M$, we prove that every sequence over $Q$ of length $Aq+bM-1$ contains either $A+b-1$ pairwise disjoint product-one subsequences or $Aq+b-1$ pairwise disjoint non-empty subsequences whose terms can be ordered with product in the normal subgroup of order $q$. We call this the \emph{local alternative}. Its interest lies in the fact that, when $Q\simeq G/H$ for some normal subgroup $H$ of a group $G$, the two assertions allow us to use the Davenport constants of two different normal subgroups of $G$, namely $H$ and the preimage of the Frobenius kernel. This gives an inductive method which may also be useful in the study of the Davenport constants of other classes of groups.
+
+In Sections~\ref{loc:sec:prelim} and~\ref{sec:coprime-split} we study short product-one subsequences over $Q$ and prove Theorem~\ref{thm:one-faithful-prime}. In Section~\ref{loc:sec:reduction} we establish a stronger form of the local alternative, in which the product-one subsequences have length at most $q$. In the proof of Theorem~\ref{thm:main} we proceed by induction on the order of $G$, using the structural reductions of Section~\ref{sec:transfer}. When the local alternative does not apply, we use the centralizer of the subgroup of order $p$ of $N$, where $p$ is the least prime divisor of $n$, and construct product-one subsequences by inserting blocks whose products lie in this subgroup. The proof also involves the determination of the Davenport constants of certain normal subgroups in which the action need not be faithful.
+
+Finally, in Section~\ref{sec:applications} we extend the formula for the multiwise Davenport constants to certain metacyclic groups with non-faithful actions and to a class of non-split metacyclic groups. We also study product-one subsequences subject to conditions on their lengths and verify a conjecture of Dimitrov for a class of finite $p$-groups.
+
+\section{Preliminaries}\label{sec:prelim}\label{sec:notation}
+
+All groups are finite. For standard group-theoretic terminology and notation, we refer to Robinson \cite{Robinson}. A sequence over a group $G$ is an element of the free abelian monoid $\mathcal F(G)$ on $G$, written $S=g_1\cdots g_\ell$ with $|S|=\ell$. We use a dot for multiplication in $\mathcal F(G)$ when it is necessary to distinguish it from multiplication in $G$. For $g\in G$, let $\mathsf v_g(S)$ denote the multiplicity of $g$ in $S$. We write $T\subseq S$ if $T$ is a subsequence of $S$; in this case $ST^{-1}$ is the sequence obtained by deleting $T$ from $S$. If $A\subseteq G$, we denote by $S(A)$ the subsequence of $S$ consisting of its terms in $A$. Subsequences are \emph{disjoint} if they use distinct occurrences of terms, and a family of subsequences is called disjoint if its members are pairwise disjoint. For $S=g_1\cdots g_\ell$ we put
+$$
+\pi(S)=\{g_{\sigma(1)}\cdots g_{\sigma(\ell)}:\sigma\in\operatorname{Sym}(\ell)\},
+$$
+the set of products of $S$ in all orders. A non-empty sequence $S$ is \emph{product-one} if $1\in\pi(S)$. Thus $\sd_k(G)+1$ is the least length forcing $k$ pairwise disjoint product-one subsequences. An \emph{ordered sequence} is a sequence together with a fixed order of its terms, and its product is then a single element. A sequence is product-one free if it has no non-empty product-one subsequence, and, if $u$ is a positive integer, we will call a sequence \emph{$u$-short-free} if it contains no non-empty product-one subsequence of length at most $u$.
+
+If $g\in G$ and $\alpha\in\Aut(G)$, we denote the image of $g$ under $\alpha$ by $g^\alpha$, and automorphisms act on the right, so that $g^{\alpha\beta}=(g^\alpha)^\beta$. We write $g^h=h^{-1}gh$ for conjugation by $h\in G$ and use the same notation for the induced automorphisms of normal subgroups and sections. For $H\le G$, put $g^H=\{g^h:h\in H\}$.
+
+Recall that for a cyclic group of order $n$ we have (see \cite[Proposition~3(iii)]{HalterKoch})
+\begin{equation}\label{eq:cyclic-multiwise}
+\sd_j(C_n)=jn-1\qquad(j\ge1).
+\end{equation}
+
+
+\subsection{Normal subgroups and short product-one subsequences}\label{sec:inductive-principles}
+
+We will frequently pass from a sequence in a quotient to a sequence of products in the corresponding normal subgroup. We first record the bounds obtained in this way, including those for short subsequences.
+
+\begin{definition}\label{def:H-blocks}
+Let $G$ be a finite group and let $A\le G$. A non-empty sequence $B$ over $G$ is an \emph{$A$-block} if $\pi(B)\cap A\ne\emptyset$. It is \emph{minimal} if no proper non-empty subsequence of $B$ is an $A$-block.
+\end{definition}
+
+If $A$ is normal, $B$ is an $A$-block if and only if its image in $G/A$ is product-one; if moreover $G/A$ is abelian, then $\pi(B)\subseteq A$ for every $A$-block $B$. For trivial $A$ the $A$-blocks are the product-one sequences.
+
+\begin{definition}\label{def:short-extraction}
+Let $L\subseteq\mathbb N$ be a set of positive integers. We denote by $\ssh_L(G)$ the least positive integer $s$ such that every sequence over $G$ of length at least $s$ contains a non-empty product-one subsequence of length in $L$, and put $\ssh_L(G)=\infty$ if there is no such integer. For $\ell\ge1$, we write $\ssh_{\le\ell}(G)$ for $\ssh_{\{1,\ldots,\ell\}}(G)$.
+\end{definition}
+
+For abelian groups these constants were introduced by Delorme, Ordaz and Quiroz \cite{DelormeOrdazQuiroz}; the notation $\ssh_{\le\ell}$ is that of Freeze and Schmid \cite{FreezeSchmid}. For arbitrary finite groups we use the notation $\ssh_L$ as in Zhao and Zhong \cite{ZhaoZhongCongruence}. Clearly $\ssh_{\le\ell}(G)\ge\sd(G)+1$, and $\ssh_{\le\ell}(G)$ does not increase with $\ell$. In terms of the invariant $f$ of \cite{BabuEtAl}, we have
+$$
+f(G)=\min\{\ell\ge1:\ssh_{\le\ell}(G)=\sd(G)+1\}.
+$$
+By \eqref{eq:cyclic-multiwise}, $\ssh_{\le n}(C_n)=n$.
+
+If $B_1,\ldots,B_t$ are pairwise disjoint $A$-blocks in a sequence over $G$, choose $a_i\in\pi(B_i)\cap A$ and an ordering of $B_i$ with product $a_i$. Any product-one subsequence of $a_1\cdots a_t$ gives, by concatenating the corresponding ordered blocks in an order in which their chosen products multiply to $1$, a product-one subsequence over $G$. If the blocks have length at most $\ell$ and the subsequence over $A$ has length at most $\ell'$, then the corresponding subsequence over $G$ has length at most $\ell\ell'$. The following lemma collects the resulting bounds. Here, parts (1) and (2) extend the arguments of Babu et al. \cite[Propositions~3 and~2, respectively]{BabuEtAl}.
+
+\begin{lemma}\label{lem:inductive-short-packing}
+Let $A\trianglelefteq G$ and $\ell\ge1$.
+\begin{enumerate}
+\item For every $r\ge1$, every sequence over $G$ of length at least $\ssh_{\le\ell}(G/A)+(r-1)\ell$ contains $r$ pairwise disjoint $A$-blocks, each of length at most $\ell$.
+\item For every $\ell'\ge1$,
+$$
+\ssh_{\le\ell\ell'}(G)\le\ell\bigl(\ssh_{\le\ell'}(A)-1\bigr)+\ssh_{\le\ell}(G/A).
+$$
+\item For every $k\ge1$,
+$$\sd_k(G)\le\sd_{\sd_k(A)+1}(G/A).$$
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) We may assume that $s=\ssh_{\le\ell}(G/A)$ is finite. By induction on $r$, we can find $r-1$ pairwise disjoint $A$-blocks of length at most $\ell$. Once these blocks are removed, at least $s$ terms remain, so that their image in $G/A$ contains a non-empty product-one subsequence of length at most $\ell$, providing a further $A$-block.
+
+(2) We may assume that the right-hand side is finite, and put $s'=\ssh_{\le\ell'}(A)$. By (1) with $r=s'$, every sequence of length at least $\ssh_{\le\ell}(G/A)+(s'-1)\ell$ contains $s'$ disjoint $A$-blocks of length at most $\ell$. By the definition of $s'$ and the preceding observation, their union contains a non-empty product-one subsequence of length at most $\ell\ell'$.
+
+(3) From any sequence of length $\sd_{\sd_k(A)+1}(G/A)+1$ we can extract $\sd_k(A)+1$ disjoint $A$-blocks. Their products, chosen in $A$, contain $k$ disjoint product-one subsequences, and concatenating the corresponding blocks gives $k$ disjoint product-one subsequences over $G$.
+\end{proof}
+
+Taking $A=1$, $\ell=f(G)$ and $r=k$ in part (1), we get $\sd_k(G)\le\sd(G)+(k-1)f(G)$. With $\ell=f(G/A)$ and $\ell'=f(A)$ in part (2), we get $\sd(G)+1\le\ssh_{\le f(A)f(G/A)}(G)\le f(G/A)\sd(A)+\sd(G/A)+1$. In particular, $\sd(G)\le f(G/A)\sd(A)+\sd(G/A)$, and equality implies $f(G)\le f(A)f(G/A)$. These are the bounds in \cite[Propositions~3 and~2]{BabuEtAl}, where the Davenport constant is defined as $\sd(G)+1$.
+
+The following proposition shows that, to obtain short product-one subsequences in a split metacyclic group, it is enough to establish a corresponding result in a quotient by a subgroup of the normal cyclic factor.
+
+\begin{proposition}\label{prop:kernel-reduction}
+Let $m,n\ge1$, let $\lambda^m\equiv1\pmod n$, and put $G=C_m\ltimes_\lambda C_n=\langle x\rangle\ltimes_\lambda\langle y\rangle$. Let $r$ be a divisor of $n$ such that $\overline G=C_m\ltimes_\lambda C_r$ satisfies $\ssh_{\le r}(\overline G)\le m+r-1$. Then $\sd(G)=n+m-2$, and for every $k\ge1$ every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $n$. In particular $\sd_k(G)=kn+m-2$ for every $k\ge1$.
+\end{proposition}
+
+\begin{proof}
+The subgroup $A=\langle y^r\rangle\simeq C_{n/r}$ is normal in $G$, and $G/A\simeq\overline G$. By \eqref{eq:cyclic-multiwise}, $\ssh_{\le n/r}(A)=n/r$. Lemma~\ref{lem:inductive-short-packing}(2), with $\ell=r$ and $\ell'=n/r$, gives
+$$
+\ssh_{\le n}(G)\le r\Bigl(\frac nr-1\Bigr)+\ssh_{\le r}(\overline G)\le n+m-1 .
+$$
+Since $\sd(G)+1\le\ssh_{\le n}(G)$, we get $\sd(G)\le n+m-2$. Conversely, $\sd_k(G)\ge kn+m-2$ for every $k$ by \eqref{eq:intro-lower}. Hence $\sd(G)=n+m-2$ and $\ssh_{\le n}(G)=n+m-1$. Now Lemma~\ref{lem:inductive-short-packing}(1), applied with trivial subgroup, $\ell=n$ and $r=k$, gives the extraction statement, and with it $\sd_k(G)\le kn+m-2$.
+\end{proof}
+
+\subsection{Additive tools}\label{sec:additive-tools}\label{sec:general-tools}
+
+If $q$ is prime and $A_1,\ldots,A_r$ are non-empty subsets of $C_q$, the Cauchy--Davenport theorem \cite{Cauchy,Davenport} gives
+$$
+|A_1+\cdots+A_r|\ge
+\min\Bigl\{q,\ \sum_{i=1}^r|A_i|-r+1\Bigr\}.
+$$
+For a subset $X$ of a finite abelian group $G$, written additively, $\Stab(X)=\{g\in G:g+X=X\}$ is its stabilizer, a subgroup of $G$. The other tools are valid in every finite abelian group.
+
+\begin{theorem}[Kemperman--Scherk]\label{scherk}
+Let $G$ be a finite abelian group, and let $A_1,\ldots,A_r$ be subsets of $G$ containing $0$. If the equation $a_1+\cdots+a_r=0$ with $a_i\in A_i$ has only the solution $a_1=\cdots=a_r=0$, then
+$$
+|A_1+\cdots+A_r|\ge\sum_{i=1}^r|A_i|-r+1 .
+$$
+\end{theorem}
+
+This is the case of \cite[Corollary~4.1.3(1)]{GeroldingerRuzsa} in which $0$ has exactly one representation as a sum. The abelian form of the result goes back to Scherk \cite{Scherk}, while the non-abelian form is due to Kemperman \cite{Kemperman}.
+
+\begin{theorem}[Kneser \cite{Kneser}]\label{thm:Kneser}
+Let $G$ be a finite abelian group, let $A,B\subseteq G$ be non-empty, and put $E=\Stab(A+B)$. Then
+$$
+|A+B|\ge|A+E|+|B+E|-|E|.
+$$
+\end{theorem}
+
+More generally, if $A_1,\ldots,A_t$ are non-empty subsets of $G$ and $H=\Stab(A_1+\cdots+A_t)$, then one shows by induction on $t$ that
+$$
+|A_1+\cdots+A_t|\ge\sum_{i=1}^t|A_i+H|-(t-1)|H|.
+$$
+
+
+We will also need the following, which is obtained by successive applications of the Erd\H{o}s--Ginzburg--Ziv theorem \cite{EGZ}.
+
+\begin{theorem}\label{thm:EGZ}
+For every $h,s\ge1$, every sequence over $C_h$ of length at least $(s+1)h-1$ contains $s$ pairwise disjoint zero-sum subsequences of length $h$. In particular,
+$$
+\ssh_{\{sh\}}(C_h)=(s+1)h-1.
+$$
+\end{theorem}
+
+For the lower bound in the last assertion, consider the sequence $0^{[sh-1]}g^{[h-1]}$, where $g$ generates $C_h$.
+
+\subsection{Blocks and cyclic permutations}
+
+The following arguments are based on the cyclic permutations used by Bass \cite[Lemma~14]{Bass} (see also \cite[Lemmas~3.3 and~3.5]{WangZhaoBass} and \cite[Section~3]{BresciaMazumdar}).
+
+\begin{lemma}\label{lem:minimal-normal-block-cyclic-width}
+Let $N\trianglelefteq G$ be such that $G/N$ is abelian and $C_G(h)\le N$ for every $1\ne h\in N$. If $B$ is a minimal $N$-block and $1\notin\pi(B)$, then $|\pi(B)|\ge|B|$.
+\end{lemma}
+
+\begin{proof}
+Since $B$ is an $N$-block and $G/N$ is abelian, we have that $\pi(B)\subseteq N$. Let $b_1,\ldots,b_\ell$ be an ordering of the terms of $B$ and put $z=b_1\cdots b_\ell$, so that $1\ne z\in N$ by hypothesis. For each $i=1,\ldots,\ell-1$, put $w_i=b_1\cdots b_i$ and let $w_0=1$. Then the minimality of $B$ gives that $w_0,\ldots,w_{\ell-1}$ belong to pairwise distinct cosets of $N$. Now, for each $i=0,\ldots,\ell-1$, consider the cyclic permutations
+$$
+b_{i+1}\cdots b_\ell b_1\cdots b_i=z^{w_i}.
+$$
+If $z^{w_i}=z^{w_j}$, then $w_jw_i^{-1}\in C_G(z)$. Since $C_G(z)\le N$ by hypothesis and $N$ is normal in $G$, it follows that $w_iN=w_jN$ and hence $i=j$. Thus the above cyclic permutations give $\ell$ distinct elements of $\pi(B)$, so that $|\pi(B)|\ge|B|$.
+\end{proof}
+
+\begin{lemma}\label{lem:strong-bass-normal-subgroup}
+Let $N\trianglelefteq G$ be abelian, with $G/N$ abelian and $C_G(h)\le N$ for every $1\ne h\in N$. If $W$ is an $N$-block over $G$ with $|W|\ge|N|$, then $W$ contains a non-empty product-one subsequence.
+\end{lemma}
+
+\begin{proof}
+Assume for a contradiction that $W$ contains no non-empty product-one subsequences and let $W=W_1\cdots W_r$ be a factorization of $W$ into minimal $N$-blocks. Then $\pi(W_i)\subseteq N$ and, by Lemma~\ref{lem:minimal-normal-block-cyclic-width}, we have that $|\pi(W_i)|\ge|W_i|$ for each $i$. Writing $N$ additively, put $A_i=\pi(W_i)\cup\{0\}$. Since $W$ contains no non-empty product-one subsequences, the equation $a_1+\cdots+a_r=0$, with $a_i\in A_i$, has only the solution $a_1=\cdots=a_r=0$. It follows from Theorem \ref{scherk} that
+$$
+|N|\ge|A_1+\cdots+A_r|\ge1+\sum_{i=1}^r|\pi(W_i)|\ge1+|W|,
+$$
+a contradiction.
+\end{proof}
+
+\subsection{Products of blocks in an abelian normal subgroup}\label{sec:phase-insertion}
+The same conjugation argument allows us to vary the products of several disjoint blocks independently. Let $N$ be an abelian normal subgroup of a finite group $G$ and write $N$ additively. For a sequence $V$ over $G$ with a fixed ordering $v_1\cdots v_\ell$, let $\Omega(V)$ be the set of automorphisms of $N$ induced by conjugation by the proper partial products of this ordering, including the empty product. If $A\subseteq\Aut(N)$ and $w\in N$, we put $w^A=\{w^\alpha:\alpha\in A\}$.
+
+\begin{lemma}\label{lem:block-insertion}
+Let $N$ be an abelian normal subgroup of $G$ and let $Z,W_1,\ldots,W_\ell$ be pairwise disjoint $N$-blocks over $G$. Choose orderings of their terms with respective products $u,w_1,\ldots,w_\ell$ in $N$.
+\begin{enumerate}
+\item The union of the product sets of $Z\prod_{j\in I}W_j$, as $I$ ranges over the subsets of $\{1,\ldots,\ell\}$, contains
+$$
+u+\sum_{j=1}^\ell\bigl(\{0\}\cup w_j^{\Omega(W_j)\Omega(Z)^{-1}}\bigr).
+$$
+\item If $|N|=q$ is prime, $w_j\ne0$ for every $j$ and $\sum_j|\Omega(W_j)\Omega(Z)^{-1}|\ge q-1$, then $Z\prod_{j\in I}W_j$ is product-one for some $I\subseteq\{1,\ldots,\ell\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $j\in I\subseteq\{1,\ldots,\ell\}$, let $b_j$ be a proper partial product of the chosen ordering of $W_j$ and let $a_j$ be a proper partial product of the chosen ordering of $Z$. Move the initial segment of $W_j$ with product $b_j$ to the end of $W_j$, so that its product becomes $w_j^{b_j}$, and insert the resulting ordered block after the initial segment of $Z$ with product $a_j$. The choices for the different blocks are independent, and blocks inserted at the same position may be taken in any order. Moving the products of the inserted blocks to the left of the product of $Z$ gives, in the multiplicative notation of $G$,
+$$
+\left(\prod_{j\in I}w_j^{b_ja_j^{-1}}\right)u.
+$$
+Indeed, each inserted product is moved past the preceding terms of $Z$ by conjugation by $a_j^{-1}$, and all the resulting elements lie in the abelian subgroup $N$. Writing $N$ additively again, this gives $u+\sum_{j\in I}w_j^{b_ja_j^{-1}}$, which proves (1).
+
+If $|N|=q$ is prime, $\Aut(N)$ acts regularly on $N\setminus\{0\}$. Thus, for $w_j\ne0$, the $j$-th summand in (1) has cardinality $1+|\Omega(W_j)\Omega(Z)^{-1}|$. Under the hypothesis of (2), the Cauchy--Davenport theorem gives all of $N$, and in particular $0$.
+\end{proof}
+
+
+\subsection{Two useful Davenport bounds}
+
+We recall the classical Davenport and short zero-sum bounds for abelian groups of rank two in the form needed here. The first follows from Theorems~5.8.3 and~6.1.5 in \cite{GeroldingerHalterKoch}.
+
+\begin{lemma}\label{pre:lem:ranktwo}
+For every prime $p$ and $j\ge1$,
+$$
+\sd_j(C_p^2)=jp+p-2
+\qquad\text{and}\qquad
+\ssh_{\le p}(C_p^2)=3p-2.
+$$
+\end{lemma}
+
+The following lemma extends the argument of \cite[Theorem~4.1]{BresciaMazumdar} to the higher constants, and can also be derived from Han and Zhang's results \cite[Theorem~1.2 and Lemma~3.2(1)]{HanZhang}.
+
+\begin{lemma}\label{pre:lem:divisible}
+If $m\mid n$, then, for every compatible action, $\sd_k(G(m,n,\lambda))=kn+m-2$ for all $k\ge1$, and $\ssh_{\le n}(G(m,n,\lambda))\le n+2m-2$.
+\end{lemma}
+\begin{proof}
+We use induction on $m$. We can assume that $m>1$, since otherwise $G$ is cyclic. Let $p$ be the least prime dividing $m$ and put $H=G^p$. Then $C$ centralizes $N/N^p$, since the order of $\Aut(N/N^p)$ is $p-1$. Thus $[N,C]\le N^p$ and the natural map onto $N/N^p\times C/C^p$ has kernel $H=N^pC^p$. In particular, $H$ is normal in $G$, $H\simeq G(m/p,n/p,\lambda^p)$, and $G/H\simeq C_p^2$. The induction hypothesis, Lemma~\ref{lem:inductive-short-packing}(3) and Lemma~\ref{pre:lem:ranktwo} give
+$$
+\sd_k(G)\le p(\sd_k(H)+1)+p-2=kn+m-2.
+$$
+The sequence $y^{[kn-1]}x^{[m-1]}$ gives the opposite inequality.
+
+Finally, by Lemma~\ref{lem:inductive-short-packing}(2), the induction hypothesis and Lemma~\ref{pre:lem:ranktwo}, we have
+$$
+\ssh_{\le n}(G)\le p\bigl(\ssh_{\le n/p}(H)-1\bigr)+\ssh_{\le p}(G/H)\le p(n/p+2m/p-3)+3p-2=n+2m-2.
+$$
+This completes the proof.
+\end{proof}
+The partition of a Frobenius group by its kernel and its conjugate complements gives a useful bound for the number of terms outside a normal subgroup in an extension.
+
+\begin{lemma}\label{pre:lem:colours}
+Let $K\trianglelefteq X$ and suppose that $X/K$ is a Frobenius group $C_d\ltimes C_q$, where $q$ is prime. Let $L$ be the preimage in $X$ of the normal subgroup $C_q$. Let $S$ be a $u$-short-free sequence over $X$. If $d(\sd(K)+1)\le u$, then $|S(X\setminus L)|\le d\sd(K)+q(d-1)$.
+\end{lemma}
+\begin{proof}
+The sets of non-identity elements of the $q$ conjugates of a complement of $L/K$ in $X/K$ give a partition of $(X/K)\setminus(L/K)$. Let $S_1,\ldots,S_q$ be the corresponding subsequences of $S(X\setminus L)$ and assume for a contradiction that $|S(X\setminus L)|>d\sd(K)+q(d-1)$. Extract from each $S_i$ pairwise disjoint $K$-blocks of length at most $d$ until at most $d-1$ terms remain. As the total number of remaining terms is at most $q(d-1)$, we have extracted at least $\sd(K)+1$ such blocks. Thus choosing a product in $K$ for each of these blocks, we obtain a sequence over $K$ of length at least $\sd(K)+1$, which therefore contains a non-empty product-one subsequence of length at most $\sd(K)+1$. The union of the corresponding blocks is a product-one subsequence of $S$ of length at most $d(\sd(K)+1)\le u$, contradicting the assumption that $S$ is $u$-short-free.
+\end{proof}
+
+\section{Structural reductions}\label{sec:transfer}
+
+We now return to the split metacyclic group $G=G(m,n,\lambda)=NC$. If $A\le N$ and $B\le C$, then the subgroup $AB$ is normal in $G$ if and only if $[N,B]\le A$, in which case $G/AB$ is the split extension of $N/A$ by $C/B$. Writing $A=N^s$ and $B=C^t$, where $s\mid n$ and $t\mid m$, we have $AB\simeq G(m/t,n/s,\lambda^t)$, and the normality of $AB$ is equivalent to $s\mid\lambda^t-1$.
+
+For each prime $p\mid n$ put $L_p=C_G(N/N^p)$. Clearly, $L_p=N(C\cap L_p)$.
+
+
+\begin{lemma}\label{tr:lem:normal}
+Suppose that $C$ acts faithfully on $N$ and that $\sd_j(G(m',n',\lambda'))=jn'+m'-2$ for every $j\ge1$ and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$. If $s\mid n$, $t\mid m$ and $\langle x^t,y^s\rangle$ is a proper normal subgroup of $G$, then
+$$
+\sd_k(\langle x^t,y^s\rangle)=k\,n/s+m/t-2
+\qquad(k\ge1).
+$$
+\end{lemma}
+\begin{proof}
+Proceed by induction on the order of the subgroup $H=AB$, where $A=N^s$ and $B=C^t$, and put $n'=|A|=n/s$, $m'=|B|=m/t$. If $B$ acts faithfully on $A$, the assertion follows from the hypothesis, since $H$ is a proper subgroup of $G$. Suppose now that $h=|C_B(A)|>1$. As $H$ is normal in $G$, we have $[N,B]\le A$, so $B$ acts trivially on $N/A$. Since $B$ acts faithfully on $N$, the map
+$$
+ b\in C_B(A)\longmapsto (aA\in N/A\longmapsto a^{b^{-1}}a^{-1}\in A)
+$$
+is an embedding of $C_B(A)$ into $\operatorname{Hom}(N/A,A)\simeq C_{\gcd(s,n')}$. Then $h\mid\gcd(s,n')$ and $h\mid m'$. Since $[A,B]=[N,B]^s\le A^s\le A^h$, the map from $H$ onto $A/A^h\times B/B^h\simeq C_h^2$ has kernel $A^hB^h=H^h$, which is characteristic in $H$ and has order $|H|/h^2$. Then we may apply the induction hypothesis to $H^h$. As $\sd_j(H/H^h)=jh+h-2$ by Lemma~\ref{pre:lem:divisible}, by Lemma \ref{lem:inductive-short-packing}(3) we have
+$$
+ \sd_k(H)\le h(\sd_k(H^h)+1)+h-2=kn'+m'-2.
+$$
+The usual sequence in the two generators gives equality.
+\end{proof}
+
+We now show how \eqref{eq:bass} can be deduced from suitable statements about Frobenius groups. Let $q$ be prime, let $M\ge2$ divide $q-1$, and let $Q=C_M\ltimes C_q$ with faithful action and normal subgroup $N\simeq C_q$. A sequence over $Q$ will be called \emph{short} if its length is at most $q$.
+
+\begin{definition}\label{loc:def:alternative}
+Let $A,b\ge1$ be integers, and let $S$ be a sequence over $Q$ of length $Aq+bM-1$. Consider the following conditions:
+\begin{enumerate}
+\item[\textup{(I)}] $S$ contains $A+b-1$ pairwise disjoint product-one subsequences;
+\item[\textup{(I$_{\mathsf s}$)}] $S$ contains $A+b-1$ pairwise disjoint short product-one subsequences;
+\item[\textup{(II)}] $S$ contains $Aq+b-1$ pairwise disjoint $N$-blocks.
+\end{enumerate}
+We say that the local alternative $\mathrm{LA}(A,b)$ holds in $Q$ if every such sequence satisfies \textup{(I)} or \textup{(II)}, and that its short form $\mathrm{LA}_{\mathsf s}(A,b)$ holds if every such sequence satisfies \textup{(I$_{\mathsf s}$)} or \textup{(II)}.
+\end{definition}
+
+Clearly, $\mathrm{LA}_{\mathsf s}(A,b)$ implies $\mathrm{LA}(A,b)$. The conclusions hold also for longer sequences, and the length in the definition is best possible, since, if $x$ and $y$ are generators of the complement and of $N$, respectively, then the sequence $x^{[bM-1]}y^{[Aq-1]}$ contains at most $A+b-2$ pairwise disjoint product-one subsequences and at most $Aq+b-2$ pairwise disjoint $N$-blocks. For $b=1$, condition \textup{(I$_{\mathsf s}$)} holds by Theorem~\ref{thm:prime-kernel-short-extraction-general}. For $b>1$, even condition \textup{(I)} need not hold, which motivates the introduction of \textup{(II)}.
+
+The local alternative allows us to use the argument of Lemma~\ref{lem:inductive-short-packing}(3) with either of two normal subgroups of $G$, depending on which of the two conditions holds.
+
+\begin{proposition}\label{loc:int:transfer}
+Let $A,b,k$ be positive integers. Let $H\le K$ be normal subgroups of a finite group $G$ and suppose that there is an isomorphism $G/H\simeq Q$ mapping $K/H$ onto the normal subgroup of order $q$ of $Q$. If $\sd_k(H)\le A+b-2$, $\sd_k(K)\le Aq+b-2$, and $\mathrm{LA}(A,b)$ holds in $Q$, then $\sd_k(G)\le Aq+bM-2$.
+\end{proposition}
+\begin{proof}
+Map a sequence of length $Aq+bM-1$ to $G/H$ and apply $\mathrm{LA}(A,b)$. In case (I) we obtain more than $\sd_k(H)$ pairwise disjoint $H$-blocks, while in case (II) we obtain more than $\sd_k(K)$ pairwise disjoint $K$-blocks. Choosing a product of each block in $H$ or $K$, respectively, we obtain a sequence containing $k$ pairwise disjoint product-one subsequences. Concatenate the corresponding ordered blocks, in the prescribed orders, to obtain $k$ disjoint product-one subsequences of the original sequence.
+\end{proof}
+
+When necessary, we write $\mathrm{LA}(Q;A,b)$ and $\mathrm{LA}_{\mathsf s}(Q;A,b)$ to specify the group $Q$.
+
+\begin{proposition}\label{tr:prop:transfer}
+Let $G=G(m,n,\lambda)=NC$ and suppose that $C$ acts faithfully on $N$ and that $\sd_j(G(m',n',\lambda'))=jn'+m'-2$ for every $j\ge1$
+and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$, and let $p\mid n$ be a prime. Then $\sd_k(G)=kn+m-2$ for every $k\ge1$ whenever at least one of the following conditions holds:
+\begin{enumerate}
+\item $p\mid m$ and $\lambda\equiv1\pmod p$;
+\item $d=\ord_p(\lambda)\ge2$ and
+$\mathrm{LA}(C_d\ltimes C_p;kn/p,m/d)$ holds for every $k\ge1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (1), $C$ centralizes $N/N^p$, so, as in the proof of Lemma~\ref{pre:lem:divisible}, $H=G^p=N^pC^p$ and $G/H\simeq C_p^2$. The result follows from Lemmas~\ref{tr:lem:normal}, \ref{pre:lem:ranktwo} and~\ref{lem:inductive-short-packing}(3).
+
+In (2), put $b=m/d$, $L_p=C_G(N/N^p)$ and $W=N^p(C\cap L_p)$. These are the proper normal subgroups $NC^d$ and $N^pC^d$, respectively, with
+$$
+\sd_k(L_p)=kn+b-2,\qquad \sd_k(W)=kn/p+b-2.
+$$
+We have $G/W\simeq C_d\ltimes C_p$, with faithful action and with normal cyclic subgroup $L_p/W$. Then we can apply Proposition~\ref{loc:int:transfer} with $A=kn/p$ and $b=m/d$ to obtain the result.
+\end{proof}
+
+The following cases of $\mathrm{LA}_{\mathsf s}$ suffice for the proof of Theorem~\ref{thm:main}. The conditions on $A$ in the statement are preserved when $A$ increases.
+
+\begin{proposition}\label{tr:prop:local-input}
+Let $q=dc+1$ be prime, where $d\ge2$, and let $A,b\ge1$. Then $\mathrm{LA}_{\mathsf s}(C_d\ltimes C_q;A,b)$ holds in each of the following cases:
+\begin{enumerate}
+\item $d=2$, or $(d,q)=(3,7)$ and $A\ge b$;
+\item $c=1$, $d\ge4$ and $A\ge d-2$;
+\item $d\ge4$, $c\in\{2,3\}$, $A\ge b-1$ and
+$$
+(A-b-d+2)q+b(d+1)-2\ge0.
+$$
+\end{enumerate}
+In particular, in (3) the inequality is satisfied if $A\ge b+d-2$.
+\end{proposition}
+
+We prove this proposition in Section~\ref{loc:sec:reduction}, after studying short product-one subsequences in $Q$.
+
+\section{Sequences in Frobenius groups}\label{loc:sec:prelim}
+
+Throughout this and the following two sections let $q$ be a prime, let $M\ge2$ divide $q-1$, put $c=(q-1)/M$ and write $Q=NC$, where $N=\langle y\rangle$ has order $q$ and $C=\langle x\rangle$ has order $M$ and acts faithfully on $N$. The group $Q$ is determined by $q$ and $M$ up to isomorphism, since $\Aut(N)$ is cyclic. We identify $N$ with the additive group of $\mathbb F_q$ and $Q/N$ with $C_M=\mathbb Z/M\mathbb Z$ by means of $y$ and $xN$, respectively. Let $\lambda\in\mathbb F_q^\times$ be determined by $y^x=y^\lambda$. We call the image of an element in $C_M$ its \emph{class}, and the class of a sequence is the sum of the classes of its terms.
+
+\medskip
+
+Recall that every element $g\in Q\setminus N$ belongs to a unique conjugate of $C$, which is also its centralizer, and that $\ord(g)=\ord(gN)$. Moreover, $C_Q(h)=N$ for every $1\ne h\in N$, so that Lemmas~\ref{lem:minimal-normal-block-cyclic-width} and \ref{lem:strong-bass-normal-subgroup} apply.
+
+For a sequence $S$ over $Q$, write $R=S(N)$ and $E=S(Q\setminus N)$, so that $S=E\cdot R$, and put $e=|E|$. We refer to the terms in $R$ and $E$ as \emph{normal} and \emph{external} terms, respectively.
+
+\begin{remark}\label{metamn}
+If $S$ is a sequence over $Q$ of length $q+M-1$ and $W$ is a maximal $N$-block of $S$, then $|SW^{-1}|\le M-1$, so that $|W|\ge q$. By Lemma~\ref{lem:strong-bass-normal-subgroup}, $W$ contains a non-empty product-one subsequence. Together with \eqref{eq:intro-lower}, this gives $\sd(Q)=q+M-2$, by the same argument as in \cite[Lemma~14]{Bass}.
+\end{remark}
+
+\subsection{Minimal blocks and insertions}\label{loc:pre:sec:insertion}
+
+We use the usual terminology for zero-sum sequences and their factorizations (see for instance \cite{GeroldingerHalterKoch,GeroldingerRuzsa}). We call a sequence \emph{homogeneous} if all its terms are equal. For a sequence $X=x_1\cdots x_\ell$ over an abelian group, we write $\langle X\rangle=\langle x_1,\ldots,x_\ell\rangle$ and put
+$$\mathcal{P}(X)=\{0,x_1,x_1+x_2,\ldots,x_1+\cdots+x_{\ell-1}\}.$$
+Whenever we use $\mathcal{P}(X)$, an ordering of $X$ is understood. If $X$ is a sequence over $Q$, then $\mathcal{P}(X)$ denotes the corresponding set of partial sums of the classes of its terms.
+
+For the reader's convenience, we record the following elementary observations.
+
+\begin{lemma}\label{lem:prefix-sets}
+Let $\Gamma$ be a finite abelian group, and let $X$ be a zero-sum sequence over $\Gamma$.
+\begin{enumerate}
+\item If $X$ is minimal, then $|\mathcal{P}(X)|=|X|$ for every ordering of $X$.
+\item One has $\langle\mathcal{P}(X)\rangle=\langle X\rangle$.
+\item If $X$ is minimal, then $|X|\le|\langle X\rangle|$, and equality holds if and only if $X$ is homogeneous.
+\item Let $A,B\subseteq\Gamma$. If $|A|+|B|>|\Gamma|$, then $A-B=\Gamma$. If $|A|+|B|=|\Gamma|$, then $A-B\ne\Gamma$ if and only if $B+g=\Gamma\setminus A$ for some $g\in\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix an ordering $x_1\cdots x_\ell$ of $X$ and write $s_0=0$ and $s_i=x_1+\cdots+x_i$ for $1\le i\le\ell$.
+
+(1) If $s_i=s_j$ with $0\le i<j<\ell$, then $x_{i+1}\cdots x_j$ is a proper zero-sum subsequence of $X$.
+
+(2) The assertion follows from $s_i-s_{i-1}=x_i$ for $1\le i<\ell$ and $x_\ell=-s_{\ell-1}$.
+
+Suppose now that $X$ is minimal. If $x_j\ne x_{j+1}$, swapping these two terms replaces $s_j$ by $s_j-x_j+x_{j+1}\ne s_j$ and leaves all the other partial sums unchanged. By (1), the corresponding sets $\mathcal{P}$ and $\mathcal{P}'$ satisfy $\mathcal{P}\setminus\mathcal{P}'=\{s_j\}$.
+
+(3) By (1) and (2), $|X|=|\mathcal{P}(X)|\le|\langle X\rangle|$. If equality holds, then $\mathcal{P}(X)=\langle X\rangle$ for every ordering of $X$, so the preceding argument shows that $X$ is homogeneous. The converse follows from minimality.
+
+(4) For $g\in\Gamma$, we have $g\notin A-B$ if and only if $B+g\subseteq\Gamma\setminus A$. This is impossible if $|A|+|B|>|\Gamma|$, and the inclusion becomes an equality if $|A|+|B|=|\Gamma|$.
+\end{proof}
+
+In particular, a minimal $N$-block contained in $E$ has length between $2$ and $M$, and one of length $M$ consists of terms of the same generating class.
+
+For $X\subseteq C_M$ we put $\lambda^X=\{\lambda^x:x\in X\}$. Thus $\Omega(V)$ consists of the multiplications by the elements of $\lambda^{\mathcal{P}(V)}$. In particular,
+\begin{equation}\label{eq:insertion-partial-sums}
+|\Omega(W)\Omega(Z)^{-1}|=|\mathcal{P}(W)-\mathcal{P}(Z)|.
+\end{equation}
+
+Put $c_\ell=\lceil(q-1)/\ell\rceil$ for $1\le\ell\le q-1$. In particular $c_M=c$.
+
+\begin{corollary}\label{loc:pre:completion}
+Let $F$ be a minimal $N$-block of length $\ell\ge2$ in a sequence $S$ over $Q$, and let $R'$ be a subsequence of $S$ disjoint from $F$, consisting of at least $c_\ell$ non-identity terms in $N$. Then there is $U\subseq R'$ with $|U|\le c_\ell$ such that $FU$ is product-one, of length at most $\ell+c_\ell$. If moreover $c\ge2$, then $\ell+c_\ell\le(q-1)/2+2\le q$.
+\end{corollary}
+
+\begin{proof}
+Choose $c_\ell$ terms $r_1,\ldots,r_{c_\ell}$ of $R'$. By Lemma~\ref{lem:prefix-sets}(1), $|\mathcal{P}(F)|=\ell$, while $\mathcal{P}(r_j)=\{0\}$ for every $j$. Hence
+$$\sum_{j=1}^{c_\ell}|\Omega(r_j)\Omega(F)^{-1}|=c_\ell\ell\ge q-1,$$
+and the first assertion follows from Lemma~\ref{lem:block-insertion}(2), applied to $F$ and the singletons $r_1,\ldots,r_{c_\ell}$. For $c\ge2$, one has $2\le\ell\le M\le(q-1)/2$, so $(\ell-2)((q-1)/2-\ell)\ge0$. It follows that $\ell+(q-1)/\ell\le(q-1)/2+2$ and, since the right-hand side is an integer, we get $\ell+c_\ell\le(q-1)/2+2\le q$.
+\end{proof}
+
+\subsection{Terms in a coset of the kernel}\label{loc:pre:sec:fixed}
+
+\begin{lemma}\label{loc:lem:fixed-points}
+Let $S$ be an $M$-short-free sequence over $Q$. Then $e\le q(M-1)$, and each element of non-zero class $i$ occurs fewer than $\ord(i)$ times in $S$.
+\end{lemma}
+
+\begin{proof}
+The terms of $S$ in each conjugate of $C$ form a product-one free sequence and hence number at most $M-1$. Since the non-identity elements of these conjugates partition $Q\setminus N$, we have $e\le q(M-1)$. The second assertion follows from the fact that every element of non-zero class $i$ has order $\ord(i)$.
+\end{proof}
+
+\begin{lemma}\label{loc:lem:multiplicity}
+Let $u$ generate $C_M$, and let $S$ be an $M$-short-free sequence over $Q$.
+\begin{enumerate}
+\item At most $q+M-2$ terms of $S$ have class $u$. In particular, if $S$ contains $i$ pairwise disjoint subsequences of length $M$ consisting of terms of class $u$, then $i\le c$.
+\item If $T\subseq S$ consists of $iM$ terms of class $u$, where $1\le i\le c$, then the set of products of all subsequences of $T$ of length $M$ is a union of at least $i$ non-trivial conjugacy classes of $Q$ contained in $N$. In particular, it has at least $Mi$ elements.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{loc:lem:fixed-points}, every element of class $u$ occurs at most $M-1$ times in $S$. Let $T\subseq S$ consist of $iM$ terms of class $u$ for some positive integer $i$. Order the terms of $T$ so that equal terms are consecutive and distribute them cyclically into $M$ subsequences of length $i$. As each run of equal terms has length at most $M-1$, each of these subsequences is squarefree. Let $t\in Q$ have class $u$, so that $\ord(t)=M$, and write the supports of the $M$ subsequences as $A_1t,\ldots,A_Mt$, with $A_j\subseteq N$ and $|A_j|=i$ for every $j$.
+
+The products obtained by choosing one term from each of the $M$ subsequences, in that order, form the set
+$$
+(A_1t)\cdots(A_Mt)=A_1A_2^{t^{-1}}\cdots A_M^{t^{-(M-1)}}.
+$$
+By the Cauchy--Davenport theorem in $N$, this set has at least $\min\{q,M(i-1)+1\}$ elements. Since each of these is a product of $M$ terms of $T$, the set cannot contain the identity. Thus $i\le c$, and the number of terms of class $u$ in $S$ is less than $M(c+1)=q+M-1$. This proves (1).
+
+Put $X=\bigcup_{B\subseq T,\ |B|=M}\pi(B)$. For each such subsequence $B$, the proper partial products of any ordering of $B$ represent all the cosets of $N$ in $Q$. By cyclically permuting an ordering with product $z\in\pi(B)$, we therefore obtain all conjugates of $z$ in $Q$, since $N$ centralizes $z$. Hence $X$ is a union of conjugacy classes contained in $N$. As the identity does not belong to $X$, each such class has cardinality $M$. By the above estimate, $|X|\ge M(i-1)+1$, and since $M$ divides $|X|$, we have $|X|\ge Mi$, which proves (2).
+\end{proof}
+
+For the proof of Theorem~\ref{thm:prime-kernel-short-extraction-general} we need a stronger bound on the number of terms in a class of a $q$-short-free sequence.
+
+\begin{proposition}\label{prop:general-identity-free-heavy-class}
+If a sequence over $Q$ contains $q+1$ terms in the same coset of $N$, then it contains a non-empty product-one subsequence of length at most $q$.
+\end{proposition}
+
+\begin{proof}
+Let $W$ consist of $q+1$ terms with class $a$, put $r=\ord(a)$, and suppose for a contradiction that $W$ is $q$-short-free. If $a=0$, any $q$ terms of $W$ lie in $N\simeq C_q$ and contain a non-empty product-one subsequence by \eqref{eq:cyclic-multiwise}. If $r=2$, the coset of $N$ in question has only $q$ elements, each of order $2$, so $W$ contains two equal terms, and they form a product-one subsequence. Hence $r\ge3$.
+
+Write $q=ru+1$ with $u\ge1$. Since every element of class $a$ has order $r$, each occurs at most $r-1$ times in $W$. In particular, at least two distinct elements occur in $W$. If only two distinct elements occur, then $ru+2\le2(r-1)$, so $u=1$. Thus $q=r+1$ and $r$ is even. By pairing equal terms of $W$, we obtain at least $r/2$ disjoint pairs, since at most two terms remain unpaired. Let $V$ be the sequence obtained by taking one term from each of $r/2$ such pairs, so that $|V|=r/2$ and $V^2\subseq W$. Every product of $V$ has class $(r/2)a$ and therefore has order $2$, so $V^2$ is product-one, a contradiction.
+
+Let $w_1,w_2,w_3$ be three pairwise distinct terms of $W$ and put $W'=W(w_1w_2w_3)^{-1}$. If all terms of $W'$ are equal to some $w$, then, since $|W'|=ru-1$ and $w$ occurs at most $r-1$ times in $W$, we have $u=1$ and $w\notin\{w_1,w_2,w_3\}$. In this case, after exchanging $w_1$ with an occurrence of $w$ in $W'$, we may assume that $W'$ contains at least two distinct terms. Choose a subsequence $X$ of $W'$ of length $r-1$ containing two distinct terms, and partition $W'X^{-1}$ into sequences $B_2,\ldots,B_u$ of length $r$.
+
+We claim that $|\pi(X)|\ge r-1$. Order the terms of $X$ so that the first two are distinct. These do not commute, so their product set has cardinality $2$. Let $P$ be the product set of an initial segment of this ordering and let $g$ be the next term. The new product set contains $Pg\cup gP$. If $2\le|P|<r$ and $Pg=gP$, then $P$ is invariant under conjugation by $g$. Since $C_Q(g^j)=C_Q(g)$ for $1\le j<r$, every orbit of $\langle g\rangle$ outside $C_Q(g)$ has length $r$. Hence $P\subseteq C_Q(g)$, which is impossible since $P$ lies in a single coset of $N$ and $|P|\ge2$. Therefore $|Pg\cup gP|>|P|$ whenever $2\le|P|<r$, and the assertion follows by induction.
+
+Put $A=\pi(X)w_1$ and $D=\{w_1^{-1}w_j:1\le j\le3\}$, both subsets of $N$, with $|A|\ge r-1$ and $|D|=3$. Each $B_i$ is a minimal $N$-block and is not product-one, so $|\pi(B_i)|\ge r$ by Lemma~\ref{lem:minimal-normal-block-cyclic-width}. Writing $N$ additively, put $A_i=\pi(B_i)\cup\{0\}$ for $2\le i\le u$. By Cauchy--Davenport,
+$$|A+D+A_2+\cdots+A_u|\ge\min\{q,(r-1)+3-1+(u-1)r\}=q.$$
+Since $A+D=\bigcup_{j=1}^3\pi(X)w_j$, every element of this sumset is a product of an ordering of $Xw_j$ together with some of the $B_i$. In particular, $W$ contains a product-one subsequence of length at most $ru=q-1$, a contradiction.
+\end{proof}
+
+\section{Short product-one subsequences}\label{sec:coprime-split}
+
+By Proposition~\ref{prop:kernel-reduction}, in order to prove Theorem~\ref{thm:one-faithful-prime} it suffices to show that every sequence over $Q$ of length $q+M-1$ contains a non-empty product-one subsequence of length at most $q$. We will thus prove the following.
+
+\begin{theorem}\label{thm:prime-kernel-short-extraction-general}
+Let $q$ be a prime, let $M\mid q-1$, and let $Q=C_M\ltimes C_q$ have faithful action. Then $\ssh_{\le q}(Q)\le q+M-1$. Consequently, for every $k\ge1$, every sequence over $Q$ of length at least $kq+M-1$ contains $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $q$, and $\sd_k(Q)=kq+M-2$.
+\end{theorem}
+
+The case of prime $M$ and that of $\Hol(C_5)$ were already proved by Babu, Bera, Ghosh and Sury \cite[Theorems~1(a), 2 and Proposition~6]{BabuEtAl}.
+
+\subsection{Concentration in one coset}\label{sec:prime-M}
+
+\begin{proposition}\label{prop:concentration}
+Let $S$ be a $q$-short-free sequence over $Q$ of length $q+M-1$ and let $T$ be the image of $S$ in $Q/N\simeq C_M$. Then $T$ has no zero-sum subsequence of length $q$, every element of $C_M$ occurs at most $q$ times in $T$, and there exist a non-trivial proper subgroup $J$ of $C_M$ and a coset $C_0$ of $J$ not containing $0$ such that all but at most $[C_M:J]-2$ terms of $T$ belong to $C_0$. In particular, if $M$ is prime, then $\ssh_{\le q}(Q)\le q+M-1$.
+\end{proposition}
+
+\begin{proof}
+If $T$ had a zero-sum subsequence of length $q$, the corresponding subsequence of $S$ would be an $N$-block of length $q=|N|$, and Lemma~\ref{lem:strong-bass-normal-subgroup} would give a non-empty product-one subsequence of length at most $q$. The bound on the multiplicities follows from Proposition~\ref{prop:general-identity-free-heavy-class}.
+
+Now denote by $\Sigma_q(T)$ the set of sums of the $q$-term subsequences of $T$. We apply \cite[Theorem~2.4]{GrynkiewiczMarchanOrdaz}, taking both sequences in its statement equal to $T$ and all $q$ weights equal to $1$. The hypothesis on multiplicities holds by the preceding paragraph, and $|T|\ge q\ge M-1=\mathsf d^*(C_M)$, with $\mathsf d^*$ as defined in \cite[p.~562]{GrynkiewiczMarchanOrdaz}. Since $|T|-q+1=M$ and $0\notin\Sigma_q(T)$, part (i) of the theorem is excluded. Thus, by part (ii), there exist a non-trivial proper subgroup $J$ of $C_M$, an element $b\in C_M$ and a partition of $T$ into $q$ squarefree subsequences with supports $A_1,\ldots,A_q$ such that all but at most $[C_M:J]-2$ terms of $T$ belong to $b+J$, each $A_i$ meets $b+J$ and, putting $h=|J|$,
+$$
+A_1+\cdots+A_{h-1}=(h-1)b+J.
+$$
+Choosing $a_i\in A_i\cap(b+J)$ for $h\le i\le q$, we obtain
+$$
+b+J=qb+J=(h-1)b+J+a_h+\cdots+a_q\subseteq A_1+\cdots+A_q\subseteq\Sigma_q(T),
+$$
+since $q\equiv1\pmod M$. As $0\notin\Sigma_q(T)$, the coset $C_0=b+J$ satisfies the required conditions. If $M$ is prime, no such subgroup $J$ exists.
+\end{proof}
+
+\subsection{Zero-sum sequences of length \texorpdfstring{$M$}{M}}\label{sec:phase-lemma}
+
+\begin{definition}\label{def:insertion-configuration}
+Let $V$ be a sequence over a finite cyclic group. An \emph{insertion configuration} in $V$ is a family $(Z;W_1,\ldots,W_\ell)$, with $\ell\ge0$, of pairwise disjoint non-empty ordered zero-sum subsequences of $V$. We define its \emph{weight} to be
+$$
+\sum_{j=1}^\ell|\mathcal{P}(Z)-\mathcal{P}(W_j)|,
+$$
+and its \emph{length} to be $|Z|+\sum_{j=1}^\ell|W_j|$.
+\end{definition}
+
+Since $0\in\mathcal{P}(Z)$, the $j$-th summand of the weight is at least $|\mathcal{P}(W_j)|$, which equals $|W_j|$ when $W_j$ is minimal and $\ord(b)$ when $W_j$ is homogeneous with all terms equal to $b$.
+
+We first consider zero-sum sequences which admit a factorization into at least three minimal zero-sum sequences.
+
+\begin{proposition}\label{prop:phase-three-factors}
+Let $V$ be a non-homogeneous zero-sum sequence over $C_M\setminus\{0\}$ of length $M$. If $V$ has a factorization into at least three minimal zero-sum sequences, then it contains an insertion configuration of weight at least $M$.
+\end{proposition}
+
+\begin{proof}
+Suppose for a contradiction that there is no such configuration and choose a factorization $V=F_1\cdots F_\nu$ into the largest possible number of minimal zero-sum sequences. Put $L=\langle V\rangle$ and $d=|L|$. Since each $F_i$ has length at most $d$, we have $\nu\ge M/d$. If equality holds, all factors have length $d$ and hence, by Lemma~\ref{lem:prefix-sets}(3), are of the form $g_i^{[d]}$ for some generator $g_i$ of $L$. As $V$ is not homogeneous, we may assume that $g_2=ug_1$ with $2\le u\le d-1$. Then $g_1^{[d-u]}g_2$ is a zero-sum subsequence of $F_1F_2$ whose complement is zero-sum and has length greater than $d$. Factoring these two subsequences contradicts the choice of $\nu$. Therefore $\nu\ge M/d+1$ and, by hypothesis, $\nu\ge3$.
+
+Fix orderings of the factors and assume that $Z=F_1$ has maximal length. Put $r=|Z|$, $A=\mathcal{P}(Z)$ and $B_i=\mathcal{P}(F_i)$ for $2\le i\le\nu$. By considering the insertion configuration $(Z;F_2,\ldots,F_\nu)$, we have $\sum_{i=2}^{\nu}|A-B_i|<M$ by our assumption, and hence
+$$
+\sum_{i=2}^{\nu}(|A-B_i|-|F_i|)<r.
+$$
+All summands are non-negative. We claim that $\langle Z\rangle=L$. Otherwise, by Lemma~\ref{lem:prefix-sets}(2), there is an element $b\in B_i\setminus\langle Z\rangle$ for some $i$. Since $A$ and $A-b$ are disjoint subsets of $A-B_i$, we have
+$$
+|A-B_i|-|F_i|\ge 2r-|F_i|\ge r,
+$$
+a contradiction.
+
+Now let $E_i=\Stab(A-B_i)$. If $A-B_i\ne L$, then $E_i<L$ and, since $A$ generates $L$ and contains $0$, the set $A+E_i$ contains $A$ and at least two distinct cosets of $E_i$, so $|A+E_i|\ge\max\{r,2|E_i|\}$. By Kneser's theorem (Theorem~\ref{thm:Kneser}) and since $|B_i+E_i|\ge|B_i|=|F_i|$, we get
+$$
+|A-B_i|-|F_i|\ge\max\{r-|E_i|,|E_i|\}\ge r/2.
+$$
+Hence $A-B_i=L$ for all but at most one $i$. If $A-B_i=L$ for every $i$, the weight of the configuration is $(\nu-1)d\ge M$, a contradiction. Thus there is exactly one exception, say $F_2$, and $\nu=M/d+1$, since otherwise $F_3,\ldots,F_\nu$ alone contribute at least $M$ to the weight. Moreover, $r<d$, as otherwise $A=L$. Since $Z$ has maximal length and $\nu\ge3$, we have
+$$
+r+|F_2|=M-\sum_{i=3}^{\nu}|F_i|>M-(\nu-2)d=d.
+$$
+By Lemma~\ref{lem:prefix-sets}(4), we obtain $A-B_2=L$, a contradiction.
+\end{proof}
+
+We can now prove the following inverse result on zero-sum sequences over $C_M$.
+
+\begin{theorem}\label{thm:phase-lemma}
+Let $M\ge2$ and let $V$ be a zero-sum sequence over $C_M\setminus\{0\}$ of length $M$. Then $V$ contains no insertion configuration of weight at least $M$ if and only if $V$ is homogeneous or
+$$
+V=g^{[M-2]}w_1w_2\qquad\text{with }\ord(g)=M\text{ and }w_1,w_2\ne g.
+$$
+\end{theorem}
+
+\begin{proof}
+If $V=b^{[M]}$, put $d=\ord(b)$. Every zero-sum subsequence of $V$ has length a multiple of $d$ and its set of proper partial sums is $\langle b\rangle$. Thus every insertion configuration $(Z;W_1,\ldots,W_\ell)$ has weight $\ell d\le M-d<M$.
+
+Suppose now that $V=g^{[M-2]}w_1w_2$ as in the statement. On identifying $C_M$ with $\mathbb Z/M\mathbb Z$ by means of $g$, we can write $V=1^{[M-2]}ab$ with $2\le a,b\le M-1$. Since $V$ is zero-sum, we have $a+b=M+2$, so its terms, regarded as positive integers, sum to $2M$. Thus every insertion configuration of positive weight consists of two blocks $Z,W$ with $V=ZW$, each containing exactly one of the occurrences $a,b$. For any orderings of $Z$ and $W$, their sets of proper partial sums are translates of $\{0,1,\ldots,|Z|-1\}$ and $\{0,1,\ldots,|W|-1\}$, respectively. Hence the weight is $|Z|+|W|-1=M-1$.
+
+\smallskip
+
+Conversely, suppose that $V$ contains no insertion configuration of weight at least $M$ and that it is not homogeneous. By Lemma~\ref{lem:prefix-sets}(3) and Proposition~\ref{prop:phase-three-factors}, every factorization of $V$ into minimal zero-sum sequences consists of exactly two factors. Let $V=ZW$ be such a factorization and put $r=|Z|$ and $s=|W|$, so that $r,s\ge2$ and $r+s=M$.
+
+If both factors were homogeneous, then $r,s\mid M$, so that $r=s=M/2$. As $V$ is not homogeneous, we could write $Z=b^{[r]}$ and $W=(ub)^{[r]}$ with $2\le u<r$. Removing the zero-sum subsequence $b^{[r-u]}(ub)$ would leave a zero-sum sequence of length greater than $r$ over $\langle b\rangle$, giving a factorization of $V$ into at least three factors. Thus we may assume that $Z$ is not homogeneous.
+
+Fix an ordering of $Z$ and put $X=\mathcal{P}(Z)$. Let $A$ and $B$ be the sets of proper partial sums of arbitrary orderings of $Z$ and $W$, respectively. Since $|X|+|B|=|A|+|B|=M$ and $X-B\ne C_M\ne A-B$, by Lemma~\ref{lem:prefix-sets}(4) there exist $\rho,\sigma\in C_M$ such that
+$$
+X=C_M\setminus(B+\rho),\qquad A=C_M\setminus(B+\sigma).
+$$
+Thus $A=X+(\sigma-\rho)$ and $B=(C_M\setminus X)-\rho$. In particular, the sets of proper partial sums of any two orderings of the same factor are translates of one another.
+
+Let $T$ be one of the two factors, with ordering $a_1\cdots a_v$, and put $Y=\mathcal{P}(T)$. If $a_j\ne a_{j+1}$, interchanging these two terms gives a translate $Y'$ of $Y$ such that $Y\setminus Y'=\{s_j\}$, where $s_j=a_1+\cdots+a_j$. The same holds for the pair $a_v,a_1$, with $s_v=0$, by first moving $a_v$ to the beginning, interchanging the first two terms and translating the resulting set by $-a_v$.
+
+Since $Z$ is not homogeneous, its fixed ordering contains at least two pairs of cyclically consecutive distinct terms. By the preceding argument, there are at least two distinct non-zero elements $\tau$ of $C_M$ such that $|X\setminus(X+\tau)|=1$. We may therefore choose such an element $\tau$ of order $d\ge3$ and put $H=\langle\tau\rangle$.
+
+Since $Y$ is a translate of $X$ or of its complement, we also have $|Y\setminus(Y+\tau)|=1$. Every coset of $H$ meeting $Y$ in a non-empty proper subset contains an element $z\in Y$ such that $z-\tau\notin Y$. Hence there is exactly one coset $C_T$ of $H$ such that $0<|C_T\cap Y|<d$. Putting $k_T=|C_T\cap Y|$ and denoting by $z$ the unique element of $Y\setminus(Y+\tau)$, we have
+$$
+C_T\cap Y=\{z,z+\tau,\ldots,z+(k_T-1)\tau\}.
+$$
+Every other coset of $H$ is either contained in $Y$ or disjoint from $Y$. Moreover, $k_T$ does not depend on the ordering of $T$, since all the corresponding sets of proper partial sums are translates of one another.
+
+Suppose that $k_T\le d-2$. If, for a contradiction, two cyclically consecutive terms of $T$ have different images modulo $H$, their exchange replaces a proper partial sum $s_j$ by an element of a different coset of $H$. Thus the cardinality of the intersection with the coset containing $s_j$ decreases by one. Since the only possible cardinalities before and after the exchange are $0,k_T,d$, this implies that $k_T=1$ and $C_T\cap Y=\{s_j\}$. As the proper partial sums are distinct, there can be at most one pair of cyclically consecutive terms with different images modulo $H$, which is impossible. It follows that all the terms of $T$ have the same image in $C_M/H$. If this image has order $\delta$, then $Y$ meets exactly $\delta$ cosets of $H$, each in $v/\delta$ elements (notice that $\delta\mid v$ since $T$ is zero-sum). By the uniqueness of $C_T$, we have $\delta=1$ and hence $v=k_T\ge2$.
+
+Since the sets of proper partial sums of $Z$ and $W$ are complements of one another up to translation, we have $k_Z+k_W=d$. As $d\ge3$, at least one of $k_Z,k_W$ is at most $d-2$ and hence, by the preceding argument, is at least $2$. Thus both $k_Z$ and $k_W$ are at most $d-2$. By the preceding paragraph, $r=k_Z$ and $s=k_W$, so that $M=r+s=k_Z+k_W=d$. Hence $H=C_M$.
+
+Consequently, for every ordering of $T$, the set $Y$ consists of $v$ consecutive elements with step $\tau$. In particular, $T$ is not homogeneous, since $Y$ cannot be a subgroup of $C_M$, otherwise it would contain $\tau$ and then $Y=C_M$. Moreover, for every $0\le j<M$ we have
+$$
+|Y\setminus(Y+j\tau)|=\min\{j,M-j,v,M-v\}.
+$$
+As $2\le v\le M-2$, this cardinality equals $1$ if and only if $j=1$ or $j=M-1$, and in both cases the unique element of $Y\setminus(Y+j\tau)$ is an endpoint of $Y$. Hence every ordering of $T$ contains at most two pairs of cyclically consecutive distinct terms. It follows that $T=\alpha^{[v-1]}\beta$ with $\alpha\ne\beta$, since otherwise an ordering with at least three such pairs could be chosen. Ordering the copies of $\alpha$ first gives the set $\{0,\alpha,\ldots,(v-1)\alpha\}$ of proper partial sums. As $v\alpha=\alpha-\beta\ne0$, translating this set by $\alpha$ changes exactly one element, so $\alpha=\pm\tau$.
+
+We have thus obtained
+$$
+Z=\alpha_Z^{[r-1]}\beta_Z,\qquad W=\alpha_W^{[s-1]}\beta_W,
+$$
+where $\alpha_Z,\alpha_W\in\{\tau,-\tau\}$, $\beta_Z\ne\alpha_Z$ and $\beta_W\ne\alpha_W$. If either factor has length two, its terms are $\tau,-\tau$, so we may choose $\alpha_Z=\alpha_W$. If both factors have length at least three and $\alpha_W=-\alpha_Z$, then $V$ contains two disjoint zero-sum pairs whose complement is non-empty and zero-sum, a contradiction. Hence $\alpha_Z=\alpha_W=g$, say, and $V=g^{[M-2]}\beta_Z\beta_W$ with $\ord(g)=M$, as required.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:prime-kernel-short-extraction-general}}\label{sec:proofs-prime-kernel}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prime-kernel-short-extraction-general}]
+By Proposition~\ref{prop:kernel-reduction} it is enough to show that $\ssh_{\le q}(Q)\le q+M-1$. The assertion follows from \eqref{eq:cyclic-multiwise} if $M=1$ and from Proposition~\ref{prop:concentration} if $M$ is prime.
+
+Let $M$ be composite and suppose for a contradiction that $S$ is a $q$-short-free sequence over $Q$ of length $q+M-1$. Let $T$ be the image of $S$ in $Q/N\simeq C_M$, let $J$ and $C_0$ be as in Proposition~\ref{prop:concentration}, and let $T_0$ be the subsequence of $T$ formed by the terms in $C_0$. Put $h=|J|$ and $t=[C_M:J]$, so that $M=ht$ and $h,t\ge2$. Recall that $q=cM+1$. By Proposition~\ref{prop:concentration}, every multiplicity in $T_0$ is at most $q$ and
+$$
+|T_0|\ge(c+1)M-t+2.
+$$
+
+Fix $z\in C_0$ and denote by $T_0-z$ the sequence over $J$ obtained by subtracting $z$ from each term of $T_0$. For every $k\ge1$, by Theorem~\ref{thm:EGZ} with $s=kt$, every subsequence of $T_0-z$ of length at least $kM+h-1$ contains a zero-sum subsequence of length $kM$. Since $kMz=0$, the same holds for $T_0$.
+
+Suppose that, for some $1\le j\le c$, there is an insertion configuration in $T_0$ of weight at least $jM$ and length at most $jM$. Since
+$$
+|T_0|-jM\ge(c-j)M+M-t+2\ge(c-j)M+h-1,
+$$
+if $j<c$ we can extend the configuration by adding the minimal factors of a disjoint zero-sum subsequence of length $(c-j)M$. Then, whether $j<c$ or $j=c$, we obtain a configuration of weight at least $cM=q-1$ and length at most $cM$. The corresponding $N$-blocks of $S$ have length less than $q$, so none of their products is the identity. By Lemma~\ref{lem:block-insertion}(2) and \eqref{eq:insertion-partial-sums}, their union contains a non-empty product-one subsequence of length at most $cM<q$, contrary to our assumption. In particular, by Theorem~\ref{thm:phase-lemma}, every zero-sum subsequence of $T_0$ of length $M$ is homogeneous or of the form $g^{[M-2]}w_1w_2$, with $\ord(g)=M$ and $w_1,w_2\ne g$.
+
+Suppose now that $M\ge6$. Choose a term $a$ of maximal multiplicity in $T_0$ and let $R$ be the sequence obtained from $T_0$ by reducing the multiplicity of $a$ to $M-3$ if necessary. Then
+$$
+|R|\ge|T_0|-q+M-3\ge2M-t-2\ge M+h-1,
+$$
+since $(h-1)(t-1)\ge2$. Hence $R$ contains a zero-sum subsequence of length $M$ and thus at least $M-2$ copies of some element $b\ne a$. By the choice of $a$, both $a$ and $b$ occur at least $M-2$ times in $T_0$. If $(M,h)=(6,2)$, both $a^{[4]}b^{[2]}$ and $a^{[2]}b^{[4]}$ are zero-sum, since $b-a$ has order $2$. Thus both $a$ and $b$ must generate $C_6$, which is impossible since the two generators of $C_6$ do not differ by an element of order $2$. If $(M,h)\ne(6,2)$, take $j=4$ if $h=2$ and $j=h$ otherwise, so $3\le j\le M-3$. Since $b-a\in J$, the subsequence $a^{[M-j]}b^{[j]}$ is zero-sum, but none of its terms occurs at least $M-2$ times, a contradiction.
+
+Finally, let $M=4$. Then $C_0=\{1,3\}$ and $h=t=2$, so that $|T_0|\ge4c+4$. Up to replacing $x$ with its inverse (and $\lambda$ with $\lambda^{-1}$), we may assume that $\mathsf v_1(T_0)\ge\mathsf v_3(T_0)$. Thus $\mathsf v_1(T_0)\ge2c+2$ and, since $\mathsf v_1(T_0)\le q=4c+1$, also $\mathsf v_3(T_0)\ge3$. If $c\ge2$, the configuration $(1^{[4]};1\,3,1\,3)$ has both weight and length equal to $8$, a contradiction. The remaining case, where $c=1$, namely $Q\simeq\Hol(C_5)$, was settled in \cite[Proposition~6]{BabuEtAl}. We include a short proof. Let $u,v\in\mathbb F_5^\times$ be the products of two disjoint pairs of terms of $S$, each ordered with the term of class $1$ first and that of class $3$ second. Reversing the pairs gives products $\lambda u$ and $\lambda v$, respectively. Since
+$$
+\{-1,-\lambda,-\lambda^{-1}\}=\mathbb F_5^\times\setminus\{1\},
+$$
+if $u\ne v$ the four terms can be ordered to have product $1$. Thus any two such disjoint pairs have the same product. Given two occurrences $g,g'$ of class $1$, choose a further occurrence $g''$ of class $1$ and two distinct occurrences $z,z'$ of class $3$. Then $gz=g''z'=g'z$, so $g=g'$. Hence all terms of class $1$ are equal to the same element $g$ of order $4$. Since $\mathsf v_1(T_0)\ge4$, we have $g^{[4]}\subseq S$, contrary to the assumption that $S$ is $q$-short-free. This completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one-faithful-prime}]
+Let $q$ be a prime divisor of $n$ with $\ord_q(\lambda)=m$. By Theorem~\ref{thm:prime-kernel-short-extraction-general}, we have $\ssh_{\le q}(C_m\ltimes_\lambda C_q)\le q+m-1$, so Proposition~\ref{prop:kernel-reduction} applies with $r=q$.
+\end{proof}
+
+In particular, if $q$ is prime, $e\ge1$, $M\mid q-1$ and $\ord_{q^e}(\lambda)=M$, then every sequence over $G=C_M\ltimes_\lambda C_{q^e}$ of length $kq^e+M-1$ contains $k$ disjoint non-empty product-one subsequences of length at most $q^e$, and $\sd_k(G)=kq^e+M-2$. Since the kernel of the restriction $\Aut(C_{q^e})\to\Aut(C_q)$ has order $q^{e-1}$, the action of $C_M$ is also faithful on the subgroup of order $q$, and Theorem~\ref{thm:one-faithful-prime} applies.
+
+
+\section{The local alternative}\label{loc:sec:reduction}
+
+The aim of this section is to prove Proposition~\ref{tr:prop:local-input}. We keep the notation of Section~\ref{loc:sec:prelim}.
+
+\subsection{Reduction to short subsequences}\label{loc:pre:sec:alternative}
+
+We first give some reductions which allow us to prove $\mathrm{LA}_{\mathsf s}$ by induction on the parameters $A$ and $b$, and by extracting suitably short product-one subsequences.
+
+\begin{lemma}\label{loc:lem:moves}
+Let $A,b\ge1$ and let $S=E\cdot R$ be a sequence over $Q$ of length $Aq+bM-1$.
+\begin{enumerate}
+\item If $S$ contains $r\le A+b-1$ pairwise disjoint short product-one subsequences $P_1,\ldots,P_r$ with
+$$
+\sum_{j=1}^r(q-|P_j|)\ge(b-1)(q-M),
+$$
+then $S$ satisfies \textup{(I$_{\mathsf s}$)}. Here $r=0$ is allowed.
+\item If $b=1$, then $S$ satisfies \textup{(I$_{\mathsf s}$)}.
+\item If $b\ge2$, $\mathrm{LA}_{\mathsf s}(A,b-1)$ holds and $S$ contains a product-one subsequence of length at most $M$, then $S$ satisfies \textup{(I$_{\mathsf s}$)} or \textup{(II)}.
+\item If $S$ does not satisfy \textup{(II)}, then $e\ge bM+1$ and $|R|\le Aq-2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) If $r<A+b-1$, put $k=A+b-1-r$. Removing the $P_j$ leaves a sequence of length
+$$
+Aq+bM-1-rq+\sum_{j=1}^r(q-|P_j|)\ge kq+M-1.
+$$
+Apply Theorem~\ref{thm:prime-kernel-short-extraction-general}. Part (2) follows from (1) by taking $r=0$.
+
+(3) Remove a product-one subsequence $Z$ of length at most $M$ and apply $\mathrm{LA}_{\mathsf s}(A,b-1)$ to $Aq+(b-1)M-1$ of the remaining terms. Adjoining $Z$ to the family obtained in either case gives the required family for $(A,b)$.
+
+(4) In $Q/N$, we can extract at least $\lfloor e/M\rfloor$ pairwise disjoint $N$-blocks from $E$. Together with the singletons of $R$ this gives at least $Aq+bM-1-e+\lfloor e/M\rfloor$ disjoint $N$-blocks. If $e\le bM$, this number is at least $Aq+b-1$, since $e-\lfloor e/M\rfloor\le b(M-1)$. Thus $e\ge bM+1$, so $|R|\le Aq-2$.
+\end{proof}
+
+By parts (3) and (4) of the preceding lemma, in proving the local alternative by induction on $b$ we may restrict ourselves to sequences of the following type.
+
+\begin{definition}\label{loc:def:reduced}
+Let $A,b\ge1$. A sequence $S$ over $Q$ is said to be \emph{reduced for $(A,b)$} if $|S|=Aq+bM-1$, $S$ is $M$-short-free and more than $bM$ terms of $S$ lie outside $N$.
+\end{definition}
+
+We call $q-|P|$ the \emph{saving} of a short product-one subsequence $P$. By part (1) of the above lemma, it is enough to find in a reduced sequence at most $A+b-1$ pairwise disjoint short product-one subsequences with total saving at least $(b-1)(q-M)$.
+
+\subsection{Completion of \texorpdfstring{$N$}{N}-blocks}\label{loc:sec:homogeneous}
+
+We say that an $N$-block is \emph{completed} if it is extended to a product-one sequence by adjoining further terms. We now show that sufficiently many normal terms allow us to complete $N$-blocks with the required total saving.
+
+\begin{proposition}\label{loc:prop:core}
+Let $M\ge4$, $c\in\{2,3\}$, $b\ge2$ and $A\ge b-1$. If a sequence $S=E\cdot R$ is reduced for $(A,b)$ and $|R|\ge(b-1)(q-1)$, then it satisfies \textup{(I$_{\mathsf s}$)}.
+\end{proposition}
+
+\begin{proof}
+Put $v=(q-1)/2$. By Theorem~\ref{thm:EGZ}, we can partition $bM+1$ external terms into $b-1$ $N$-blocks of length $M$ and a remaining sequence $U$ of length $M+1$. Our aim is to obtain at most $A+b-1$ pairwise disjoint short product-one subsequences with total saving at least $(b-1)(q-M)$, so that we can apply Lemma~\ref{loc:lem:moves}(1). We first consider the non-minimal blocks individually and then the minimal blocks in pairs of distinct classes. In either case, starting with $j$ blocks ($j=1$ or $2$), we shall obtain at most $2j$ pairwise disjoint short product-one subsequences, using at most $j(q-1)$ normal terms and with total saving at least $j(q-M)$.
+
+For each non-minimal block, complete two of its minimal factors by Corollary~\ref{loc:pre:completion}. This uses at most $2v=q-1$ normal terms and gives a saving of at least $2q-M-2v\ge q-M$.
+
+The remaining blocks are minimal and have length $M$, so the terms of each have the same class, which generates $Q/N$. Consider two such blocks of distinct classes $u,u'$. If $u'=-u$, complete four pairs of opposite classes (which can be found because $M\ge4$), using at most $4v=2(q-1)$ normal terms, with saving at least $4(v-1)\ge2(q-M)$. Otherwise, identifying $u$ with $1$, write $u'=w$ with $2\le w\le M-2$. Notice that in this case $M\ge5$. Removing the minimal zero-sum subsequence $1^{[M-w]}w$ leaves a zero-sum sequence of length greater than $M$. Hence the two blocks factor into at least three minimal $N$-blocks, each of length at least three. Since $x\mapsto x+Mc/x$ is convex on $[3,M]$ and $c\le3$, its maximum on this interval is attained at $x=M$. As $M+c$ is an integer, we have
+$$
+\ell+c_\ell\le M+c\qquad(3\le\ell\le M).
+$$
+Completing three such factors uses at most $3c_3\le2(q-1)$ normal terms and, since $M\ge5$, gives a saving of at least $3(q-M-c)\ge2(q-M)$.
+
+Continue until only $h$ blocks of the same generating class remain, where $h\le c$ by Lemma~\ref{loc:lem:multiplicity}(1). At least $h(q-1)$ normal terms remain unused. At this point we have obtained at most $2(b-1-h)$ pairwise disjoint short product-one subsequences with total saving at least $(b-1-h)(q-M)$. If $h=0$, we have obtained at most $2(b-1)\le A+b-1$ pairwise disjoint short product-one subsequences with total saving at least $(b-1)(q-M)$. Hence Lemma~\ref{loc:lem:moves}(1) gives the result.
+
+Suppose $h\ge1$. It is then enough to obtain at most $2h$ further pairwise disjoint short product-one subsequences with total saving at least $h(q-M)$. We successively extract and complete $h$ blocks of length $M$ from the remaining $hM$ external terms. Suppose that $iM$ of these terms are still not used, where $1\le i\le h$, and let $X$ be the union of the product sets of their subsequences of length $M$. By Lemma~\ref{loc:lem:multiplicity}(2), $|X|\ge Mi$. Choose $t=c+1-i$ unused normal terms $z_1,\ldots,z_t$ and, as usual, denote by $z_j^Q$ the conjugacy class of $z_j$ in $Q$. Each $z_j$ is non-zero, so $|z_j^Q|=M$ for every $j$. Hence, by the Cauchy--Davenport theorem and using $1+Mt=q+M-Mi>q-Mi\ge q-|X|$,
+$$
+\left|\sum_{j=1}^t(\{0\}\cup z_j^Q)\right|
+\ge\min\{q,1+Mt\}>q-|X|.
+$$
+Since $|N|=q$, there exists an element $\beta\in X$ such that
+$$
+-\beta\in\sum_{j=1}^t(\{0\}\cup z_j^Q).
+$$
+By the definition of $X$, we can choose a subsequence $B$ of length $M$ of the remaining external terms and an ordering of its terms with product $\beta$. Since all terms of $B$ have the same generating class in $Q/N$, the proper partial products of this ordering represent all the cosets of $N$ in $Q$. Hence $\Omega(B)$ is the group of all automorphisms of $N$ induced by conjugation by elements of $Q$. On the other hand, regarding each $z_j$ as an $N$-block of length one, we have $\Omega(z_j)=\{\mathrm{id}_N\}$, so that $z_j^{\Omega(z_j)\Omega(B)^{-1}}=z_j^Q$. It follows from Lemma~\ref{lem:block-insertion}(1) that the union of the product sets of the sequences $B\prod_{j\in I}z_j$, as $I$ ranges over the subsets of $\{1,\ldots,t\}$, contains
+$$
+\beta+\sum_{j=1}^t(\{0\}\cup z_j^Q).
+$$
+Thus we obtain a product-one subsequence consisting of the $M$ terms of $B$ and at most $t$ normal terms. Removing this subsequence and repeating the argument for $i=h,\ldots,1$, we complete $h$ blocks using at most
+$$
+s=\sum_{i=1}^h(c+1-i)=\frac{h(2c+1-h)}2
+$$
+normal terms, with total saving at least $h(q-M)-s$.
+
+To balance the possible loss of $s$ in the saving, we now use the sequence $U$, whose terms are all still available, together with the remaining normal terms. We need to obtain at most $h$ additional short product-one subsequences with total saving at least $s$.
+
+If $h=1$, then $s=c$ and the number of unused normal terms is at least
+$$
+q-1-c=c(M-1)\ge\frac{cM}{2}=v.
+$$
+Hence, by Corollary~\ref{loc:pre:completion}, completing any minimal $N$-block in $U$ gives an additional saving of at least $v-1=Mc/2-1\ge c=s$.
+
+If $h\ge2$, at least $q-1$ normal terms remain, since $s\le c(c+1)/2\le6$ and hence $h(q-1)-s\ge q-1$. We claim that $U$ contains a minimal $N$-block of length at least three or two disjoint $N$-blocks of length two. Assume this is not the case and remove a zero-sum pair $a\,(-a)$ from the sequence of classes of $U$, leaving a zero-sum free sequence $W$ of length $M-1$. Adjoining the opposite of its sum gives a minimal zero-sum sequence of length $M$, so by Lemma~\ref{lem:prefix-sets}(3) we have $W=u^{[M-1]}$ for a generator $u$. Writing $a=ju$ with $1\le j\le M-1$, we obtain two minimal zero-sum subsequences $u^{[M-j]}a$ and $u^{[j]}(-a)$, one of which has length at least three, a contradiction.
+
+Completing the block of length at least three or both pairs gives an additional saving of at least $q-M-c$ or $q-3$, respectively. Both bounds are at least $s$, since
+$$
+q-3\ge q-M-c=(c-1)(M-1)
+\ge3(c-1)\ge\frac{c(c+1)}2\ge s.
+$$
+As $h\ge2$, the number of additional short product-one subsequences does not exceed $h$ in either case.
+
+In either case we have obtained at most $2h$ further short product-one subsequences with total saving at least $h(q-M)$. Altogether there are at most $2b-2\le A+b-1$ such subsequences, with total saving at least $(b-1)(q-M)$. The result follows from Lemma~\ref{loc:lem:moves}(1).
+\end{proof}
+
+\begin{corollary}\label{loc:thm:main}
+Let $M\ge4$, $c\in\{2,3\}$ and $A,b\ge1$, with $A\ge b-1$. If
+\begin{equation}\label{eq:cost}
+(A-b-M+2)q+b(M+1)-2\ge0,
+\end{equation}
+then $\mathrm{LA}_{\mathsf s}(A,b)$ holds.
+\end{corollary}
+\begin{proof}
+We proceed by induction on $b$, the case $b=1$ being Lemma~\ref{loc:lem:moves}(2). Since $q>M+1$, we have
+$$
+(A-(b-1)-M+2)q+(b-1)(M+1)-2
+>(A-b-M+2)q+b(M+1)-2\ge0.
+$$
+Hence, by the induction hypothesis, $\mathrm{LA}_{\mathsf s}(A,b-1)$ holds.
+
+If a sequence $S=E\cdot R$ of length $Aq+bM-1$ satisfies neither \textup{(I$_{\mathsf s}$)} nor \textup{(II)}, then it is reduced by the induction hypothesis and Lemma~\ref{loc:lem:moves}(3),(4). By Lemma~\ref{loc:lem:fixed-points} and by \eqref{eq:cost},
+$$
+|R|\ge Aq+bM-1-(M-1)q\ge(b-1)(q-1),
+$$
+so Proposition~\ref{loc:prop:core} applies, a contradiction.
+\end{proof}
+
+\subsection{The case \texorpdfstring{$q=M+1$}{q=M+1}}\label{loc:core:sec:cofactor-one}
+
+\begin{proposition}\label{loc:cor:cofactor-one}
+Let $q=M+1$ be prime, $M\ge4$ and $A\ge M-2$. Then $\mathrm{LA}_{\mathsf s}(A,b)$ holds for every $b\ge1$.
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $b$, where the case $b=1$ follows from Lemma~\ref{loc:lem:moves}(2). Suppose that $b\ge2$ and that a sequence $S=E\cdot R$ of length $Aq+bM-1$ satisfies neither \textup{(I$_{\mathsf s}$)} nor \textup{(II)}. By the induction hypothesis and Lemma~\ref{loc:lem:moves}(3),(4), $S$ is reduced. By Lemma~\ref{loc:lem:fixed-points}, we have
+$$
+|R|\ge Aq+bM-1-(M-1)q\ge M-2\ge M/2.
+$$
+Moreover, $e\ge bM+1>q+M-1$, so by Theorem~\ref{thm:prime-kernel-short-extraction-general}, $E$ contains a product-one subsequence $B$ of length at most $q$. Since $S$ is $M$-short-free, we have $|B|=M+1$, and so $B$ factors into at least two minimal $N$-blocks. Since $M$ is even, one of these has length $\ell$ with $2\le\ell\le M/2$. Thus $c_\ell=\lceil M/\ell\rceil\le M/2$, and by Corollary~\ref{loc:pre:completion} this block can be completed to a product-one subsequence of length at most $\ell+c_\ell\le M$, a contradiction.
+\end{proof}
+
+\subsection{Complements of orders two and three}\label{loc:sec:dihedral}
+
+It remains to prove part (1) of Proposition~\ref{tr:prop:local-input}, that is, to deal with the cases $M=2$ and $(M,q)=(3,7)$, with $A\ge b$ in the latter case.
+
+Suppose first that $M=2$. Then $Q$ is a dihedral group of order $2q$. We shall complete disjoint pairs of reflections by constructing a tree whose vertices lie in $Q\setminus N$ and whose edges are labelled by terms of $R$.
+
+\begin{theorem}\label{loc:thm:dihedral}
+Let $M=2$. Then $\mathrm{LA}_{\mathsf s}(A,b)$ holds for all $A,b\ge1$. Moreover, the $N$-blocks in \textup{(II)} may be chosen to be single terms of $N$ or pairs of reflections.
+\end{theorem}
+
+\begin{proof}
+Let $S=E\cdot R$ be a sequence of length $Aq+2b-1$. Since every $N$-block contains a term of $N$ or a pair of reflections, the maximum number of pairwise disjoint $N$-blocks in $S$ is
+$$
+|R|+\lfloor e/2\rfloor
+=\left\lfloor\frac{|R|+Aq+2b-1}{2}\right\rfloor.
+$$
+Thus \textup{(II)} holds if and only if $|R|\ge Aq-1$.
+
+Assume now that $|R|\le Aq-2$ and write $|R|=kq+r_0$, where $0\le r_0\le q-1$. Choose $k$ pairwise disjoint subsequences of $R$ of length $q$ and extract a non-empty product-one subsequence from each of them. It remains to find $t_0=A+b-1-k$ pairwise disjoint short product-one subsequences. Setting aside these $kq$ terms leaves a sequence of length
+$$
+(A-k)q+2b-1=q+2t_0-1+(A-k-1)(q-2).
+$$
+Since $k\le A-1$, this length is at least $q+2t_0-1$. Moreover, if $r_0=q-1$, then $k\le A-2$, so the length is at least $q+2t_0$ and we discard one further normal term. Denote by $S'$ the sequence so obtained. Then $|S'|\ge q+2t_0-1$ and $S'$ contains at most $q-2$ normal terms.
+
+Successively extract from $S'$ product-one subsequences consisting of an identity or two equal reflections, until either $t_0$ such subsequences have been extracted, in which case we are done, or no further extraction of this kind is possible. In the latter case, let $\ell<t_0$ be the number of subsequences extracted this way, put $t=t_0-\ell$ and denote by $S_0=E_0\cdot R_0$ the remaining sequence. Since each extraction uses at most two terms, we have
+$$
+|S_0|\ge |S'|-2\ell\ge q+2t-1.
+$$
+The reflections of $E_0$ are pairwise distinct and every term of $R_0$ is non-trivial. Putting $r=|R_0|$, we also have $r\le q-2$. We have thus obtained $k+\ell=A+b-1-t$ pairwise disjoint short product-one subsequences, and it remains to find $t$ further such subsequences in $S_0$.
+
+
+Write $R_0=z_1\cdots z_r$. Starting with an arbitrary element of $Q\setminus N$, we construct a tree $\mathcal T$ with $r+1$ distinct vertices in $Q\setminus N$ as follows. At the $i$-th step, let $P_i$ be the set of the $i$ vertices already chosen. Since $z_i$ generates $N$, right multiplication by $z_i$ acts transitively on $Q\setminus N$. As $1\le |P_i|=i\le r<q$, there is $g\in P_i$ such that $gz_i\notin P_i$. Adjoin the vertex $gz_i$ and the edge from $g$ to $gz_i$, oriented in this direction and labelled by $z_i$.
+
+Since the terms of $E_0$ are pairwise distinct and $|Q\setminus N|=q$, at least
+$$
+|E_0|+r+1-q=|S_0|+1-q\ge2t
+$$
+vertices of $\mathcal T$ occur in $E_0$. Let $X$ be a set of $2t$ such vertices and pair its elements so that the sum of the lengths of the paths joining the pairs is minimal. If two of these paths shared an edge, deleting that edge would separate $\mathcal T$ into two components, each containing one end of each path. Pairing the two ends in each component would then decrease the total length by at least two, a contradiction. Hence the paths joining our pairs are pairwise edge-disjoint.
+
+For each such path from $g$ to $g'$, let $W_+$ and $W_-$ be the subsequences of $R_0$ formed by the labels of the edges traversed in the positive and negative directions, respectively, and let $a$ and $a'$ be their products in $N$. By construction, $g'=gaa'^{-1}$, so $ga=g'a'$. As $g'a'$ is a reflection, we have
+$$
+gag'a'=(g'a')^2=1.
+$$
+Thus $gg'W_+W_-$ is product-one. Since the pairs are disjoint and their paths are edge-disjoint, we obtain $t$ pairwise disjoint product-one subsequences, each of length at most $2+r\le q$. Together with the $k+\ell=A+b-1-t$ subsequences extracted earlier, these give \textup{(I$_{\mathsf s}$)}.
+\end{proof}
+
+Note that condition \textup{(II)} need not hold even for a reduced sequence: when $q=5$ and $(A,b)=(1,2)$, take all five distinct reflections and three copies of a generator of $N$. This sequence is $2$-short-free and contains at most $3+2=5<6$ pairwise disjoint $N$-blocks.
+
+\medskip
+
+We are left with the case $(M,q)=(3,7)$, where the bounds on the number of external terms allow us to apply Corollary~\ref{loc:pre:completion} directly.
+
+\begin{theorem}\label{loc:thm:three}
+If $(M,q)=(3,7)$, then $\mathrm{LA}_{\mathsf s}(A,b)$ holds whenever $A\ge b\ge1$.
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $b$, the case $b=1$ following from Lemma~\ref{loc:lem:moves}(2). Suppose that $b\ge2$ and that a sequence $S=E\cdot R$ of length $7A+3b-1$ satisfies neither \textup{(I$_{\mathsf s}$)} nor \textup{(II)}. By the induction hypothesis and Lemma~\ref{loc:lem:moves}(3),(4), $S$ is reduced. Let $s\ge t$ be the numbers of terms in the two non-zero classes. By Lemma~\ref{loc:lem:multiplicity}(1), we have $s,t\le8$, while Lemma~\ref{loc:lem:moves}(4) and Lemma~\ref{loc:lem:fixed-points} give $3b+1\le e=s+t\le14$.
+Forming $t$ pairs of opposite classes and then triples of the remaining class, we obtain at least
+$$
+t+\left\lfloor\frac{s-t}{3}\right\rfloor
+=\left\lfloor\frac{2e-s}{3}\right\rfloor
+\ge2b-2
+$$
+pairwise disjoint minimal $N$-blocks in $E$. By Corollary~\ref{loc:pre:completion}, each of these blocks can be completed to a product-one subsequence of length at most five using at most three normal terms. Moreover,
+$$
+|R|=7A+3b-1-e\ge10b-15.
+$$
+Hence, if $|R|\ge6$, there are at least $6(b-1)$ normal terms and we can complete $2b-2$ of these blocks. Otherwise $b=2$, $|R|=5$ and $e=14$, so one of the two classes contains at least seven terms. We can then complete two disjoint triples of this class using at most four normal terms. In both cases we obtain $2b-2\le A+b-1$ pairwise disjoint product-one subsequences of length at most five, with total saving at least $4(b-1)=(b-1)(q-M)$. Lemma~\ref{loc:lem:moves}(1) gives a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{tr:prop:local-input}]
+Part (1) follows from Theorems~\ref{loc:thm:dihedral} and~\ref{loc:thm:three}, part (2) from Proposition~\ref{loc:cor:cofactor-one}, and part (3) from Corollary~\ref{loc:thm:main}.
+\end{proof}
+
+\section{Primary normal subgroups}\label{sec:primary-two}\label{sec:primary}
+
+We first consider the ordered Davenport constant $D_{\mathrm{ord}}(X)$ of a finite group $X$, namely the least positive integer $\ell$ such that, for every ordered sequence $g_1\cdots g_\ell$ over $X$, there are indices $i_1<\cdots<i_s$ with $s\ge1$ and $g_{i_1}\cdots g_{i_s}=1$. Clearly $\sd(X)+1\le D_{\mathrm{ord}}(X)$. The invariant goes back to Olson and White \cite{OlsonWhite}. Dimitrov \cite{Dimitrov} bounded it for finite $p$-groups by the Loewy length of the group algebra over $\mathbb F_p$. Godara, Joshi and Mazumdar computed it for a class of split metacyclic $p$-groups with $p$ odd \cite[Theorem~1.5(ii) and Corollary~1.6]{GodaraJoshiMazumdar} and for generalized dihedral groups \cite[Theorem~1.1]{GodaraJoshiMazumdarII}. For split metacyclic $p$-groups the formula for the small Davenport constant is already known \cite[Theorem~1.2]{BresciaMazumdar}. By considering a suitable filtration of the group algebra, we can determine both invariants for certain split extensions of abelian $p$-groups of arbitrary rank by cyclic groups.
+
+
+\begin{theorem}\label{pp:thm:ordinary}
+Let $p$ be a prime, $r\mid p-1$ and $\alpha=p^a$, where $a\ge0$. Let
+$$
+A=\langle y_1\rangle\times\cdots\times\langle y_s\rangle,
+\qquad \ord(y_\nu)=p^{b_\nu},
+$$
+where $s\ge1$ and $b_\nu\ge1$ for every $\nu$, and let $X$ be the semidirect product of $A$ by a cyclic group $\langle x\rangle$ of order $r\alpha$, with $A\trianglelefteq X$. Suppose that $x$ acts on $A/\Phi(A)$ as multiplication by an element $\xi$ of order $r$ of $\mathbb F_p^\times$.
+Then
+$$
+D_{\mathrm{ord}}(X)=\sd(X)+1
+=r\alpha+\sum_{\nu=1}^s(p^{b_\nu}-1).
+$$
+\end{theorem}
+
+\begin{proof}
+Put $m=r\alpha$. We will work in the group algebra $R=\mathbb F_p[X]$. Let $I$ be the augmentation ideal of $\mathbb F_p[A]$, set $T_\nu=y_\nu-1$ for $1\le\nu\le s$ and put $\delta=\sum_{\nu=1}^s(p^{b_\nu}-1)$.
+Let $Z$ be an indeterminate and, for $0\le j\le m$, put
+$$
+P_j(Z)=\prod_{h=0}^{j-1}(Z-\xi^h),
+$$
+where $P_0(Z)=1$. Since $\xi$ has order $r$ and $\alpha$ is a power of $p$, we have
+$$
+P_m(Z)=\prod_{h=0}^{m-1}(Z-\xi^h)
+=\left(\prod_{h=0}^{r-1}(Z-\xi^h)\right)^\alpha
+=(Z^r-1)^\alpha=Z^{r\alpha}-1=Z^m-1,
+$$
+so that $P_m(x)=0$. Since $P_j(Z)$ is monic of degree $j$, the elements $P_0(x),\ldots,P_{m-1}(x)$ form a basis of $\mathbb F_p[\langle x\rangle]$.
+
+Moreover, since $y_\nu=1+T_\nu$ and
+$$
+T_\nu^{p^{b_\nu}}=(y_\nu-1)^{p^{b_\nu}}
+=y_\nu^{p^{b_\nu}}-1=0,
+$$
+the monomials
+$$
+T^{\mathbf i}=T_1^{i_1}\cdots T_s^{i_s},
+\qquad \mathbf i=(i_1,\ldots,i_s),\quad
+0\le i_\nu<p^{b_\nu},
+$$
+span $\mathbb F_p[A]$ and, by comparing dimensions, form a basis of this algebra. Writing $|\mathbf i|=i_1+\cdots+i_s$ and observing that $I$ is generated by $T_1,\ldots,T_s$, we see that $I^k$ is spanned by the monomials $T^{\mathbf i}$ with $|\mathbf i|\ge k$. In particular, $I^{\delta+1}=0$.
+Since every element of $X$ can be written uniquely in the form
+$x^uv$, with $0\le u<m$ and $v\in A$,
+the elements
+$P_j(x)T^{\mathbf i}$, with $0\le j<m$ and $0\le i_\nu<p^{b_\nu}$,
+form a basis of $R$. For each integer $t\ge0$, let $V_t$ be the subspace of $R$ spanned by the elements of this basis with
+$|\mathbf i|+j\ge t$.
+Thus $V_0=R$ and $V_{m+\delta}=0$.
+
+Let $g=x^uv\in X$, where $0\le u<m$ and $v\in A$.
+The map $w\mapsto(w-1)+I^2$ is a homomorphism from $A$ to the additive group of $I/I^2$ whose kernel is $\Phi(A)=A^p$. Since this map commutes with the action of $x$, we have
+$$
+T_\nu^{x^u}\equiv\xi^uT_\nu\pmod{I^2}
+$$
+for every $\nu$. Since also $v-1\in I$, we obtain
+$$
+(T^{\mathbf i})^{x^u}v
+\equiv\xi^{u|\mathbf i|}T^{\mathbf i}
+\pmod{I^{|\mathbf i|+1}}.
+$$
+On the other hand, since $P_m(x)=0$ and
+$$
+P_j(x)x=P_{j+1}(x)+\xi^jP_j(x)
+$$
+for $0\le j<m$, by iterating this relation we see that $P_j(x)x^u-\xi^{ju}P_j(x)$ is a linear combination of the elements $P_h(x)$ with $h>j$. Hence
+$$
+\begin{aligned}
+P_j(x)T^{\mathbf i}g
+&=P_j(x)x^u(T^{\mathbf i})^{x^u}v\\
+&\equiv\xi^{u(j+|\mathbf i|)}P_j(x)T^{\mathbf i}
+\pmod{V_{j+|\mathbf i|+1}}.
+\end{aligned}
+$$
+It follows that $V_tg\subseteq V_t$ for every $t\ge0$ and every $g\in X$, so that each $V_t$ is a right ideal of $R$. Moreover, for $j+|\mathbf i|=t$, the above congruence gives
+$$
+P_j(x)T^{\mathbf i}(1-\xi^{-tu}g)\in V_{t+1}.
+$$
+Since $V_{t+1}$ is a right ideal, we thus have
+\begin{equation}\label{eq:scalar-filtration}
+V_t(1-\xi^{-tu}g)\subseteq V_{t+1}.
+\end{equation}
+
+Finally, let $g_1,\ldots,g_\ell\in X$, where $\ell=m+\delta$, and write $g_h=x^{u_h}v_h$ for $1\le h\le\ell$, where $v_h\in A$. Applying \eqref{eq:scalar-filtration} successively, starting with $1\in V_0$, we obtain
+$$
+\prod_{h=1}^{\ell}(1-\xi^{-(h-1)u_h}g_h)
+\in V_\ell=0.
+$$
+When expanding the above product, each summand other than the constant term $1$ is a scalar multiple of the product of a non-empty subsequence of $g_1\cdots g_\ell$ in the given order. If none of these subsequences had product $1$, the coefficient of the identity element in the expansion would be $1$, contradicting the fact that the product is zero in $R$. Thus $D_{\mathrm{ord}}(X)\le m+\delta$. On the other hand, consider the sequence
+$$
+x^{[m-1]}y_1^{[p^{b_1}-1]}\cdots y_s^{[p^{b_s}-1]}.
+$$
+By passing to $X/A$, we see that any product-one subsequence consists only of terms in $A$. As $A$ is the direct product of the $\langle y_\nu\rangle$, the above sequence is product-one free, so that $\sd(X)\ge m+\delta-1$.
+Since $\sd(X)+1\le D_{\mathrm{ord}}(X)$, the result follows.
+\end{proof}
+
+Notice that, in Theorem~\ref{pp:thm:ordinary}, the kernel of the action of $\langle x\rangle$ on $A/\Phi(A)$ is $\langle x^r\rangle$, and $x^r$ induces on $A$ an automorphism of $p$-power order. Hence the order of $x$ is of the form $r\alpha$, with $\alpha$ a power of $p$, if and only if the kernel of the action of $\langle x\rangle$ on $A$ is a $p$-group. We now apply the theorem to split metacyclic groups with a normal cyclic subgroup of prime-power order.
+
+\begin{theorem}\label{pp:thm:primary}
+Let $G=G(m,p^b,\lambda)$, where $p$ is a prime and $b\ge1$. If $m\le p^b$ and $C_C(N)$ is a $p$-group, then $\sd_k(G)=kp^b+m-2$ for every $k\ge1$.
+\end{theorem}
+
+\begin{proof}
+Put $B=p^b$ and $r=\ord_p(\lambda)$. Since $C_C(N)$ is a $p$-group, we have $m=r\alpha$, where $\alpha$ is a power of $p$. If $r=1$, then $m\mid B$ and the result follows from Lemma~\ref{pre:lem:divisible}, while if $\alpha=1$, then $\ord_p(\lambda)=m$ and we can apply Theorem~\ref{thm:one-faithful-prime}. We may therefore assume that $r\ge2$ and $\alpha\ge p$. Since $r\alpha\le B$, we have $\alpha\mid B/p$.
+
+Consider the normal subgroups $L_p=\langle x^r,y\rangle$ and $W_p=\langle x^r,y^p\rangle$ of $G$. Then $G/W_p\simeq C_r\ltimes C_p$, with faithful action and with normal cyclic subgroup $L_p/W_p$. Since $\alpha\mid B/p$, by Lemma~\ref{pre:lem:divisible}, for every $j\ge1$ we have
+$$
+\sd_j(W_p)=jB/p+\alpha-2,\qquad
+\sd_j(L_p)=jB+\alpha-2,
+$$
+and $\ssh_{\le B}(L_p)\le B+2\alpha-2$.
+
+Suppose first that $r=p-1$. Put $A=kB/p$, so that $A\ge\alpha\ge p>r-2$. By Proposition~\ref{tr:prop:local-input}(1) if $p=3$, and by part (2) of the same proposition if $p\ge5$, we have
+$$
+\mathrm{LA}_{\mathsf s}(C_r\ltimes C_p;A,\alpha).
+$$
+Since $\sd_k(W_p)=A+\alpha-2$ and $\sd_k(L_p)=Ap+\alpha-2$, Proposition~\ref{loc:int:transfer} gives
+$$
+\sd_k(G)\le Ap+\alpha r-2=kB+m-2.
+$$
+
+Suppose now that $r<p-1$, so that $2r\le p-1$, and let $S$ be a $B$-short-free sequence over $G$. Since
+$$
+r(\sd(W_p)+1)=r(B/p+\alpha-1)
+\le 2rB/p-r<B,
+$$
+by Lemma~\ref{pre:lem:colours}, we have
+$$
+|S(G\setminus L_p)|\le r(B/p+\alpha-2)+p(r-1).
+$$
+Moreover, since $S(L_p)$ is $B$-short-free and $\ssh_{\le B}(L_p)\le B+2\alpha-2$, we have $|S(L_p)|\le B+2\alpha-3$. Hence
+$$
+|S|\le r(B/p+\alpha-2)+p(r-1)+B+2\alpha-3.
+$$
+As $p\le\alpha\le B/p$ and $2r+1\le p$, we have
+$$
+rB/p+p(r-1)+2\alpha\le(2r+1)B/p\le B.
+$$
+Consequently,
+$$
+|S|\le2B+m-2r-3<2B+m-1.
+$$
+Thus we have shown that $\ssh_{\le B}(G)<2B+m-1$.
+
+We are now ready to prove $\sd_k(G)\le kB+m-2$ by induction on $k$, the case $k=1$ being Theorem~\ref{pp:thm:ordinary}. If $k\ge2$, by the preceding inequality, from any sequence of length $kB+m-1$ we can extract a non-empty product-one subsequence of length at most $B$, leaving at least $(k-1)B+m-1$ terms. By the induction hypothesis, the remaining sequence contains $k-1$ pairwise disjoint non-empty product-one subsequences, as required. The reverse inequality follows from \eqref{eq:intro-lower}.
+\end{proof}
+
+\section{The remaining faithful actions}\label{sec:remaining}
+
+By Theorem~\ref{pp:thm:primary}, it remains to consider the case where $n$ is not a prime power. For every prime $p\mid n$, let $U_p$ be the unique subgroup of $N$ of order $p$. In the next two results we consider a group $G=G(m,n,\lambda)=NC$ such that $C$ acts faithfully on $N$ and the following inductive hypothesis is satisfied:
+\begin{equation}\label{eq:inductive-hypothesis}
+\sd_j(G(m',n',\lambda'))=jn'+m'-2
+\end{equation}
+for every $j\ge1$ and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$.
+
+\begin{lemma}\label{cl:lem:centralizer}
+Suppose that $n$ is not a prime power and that \eqref{eq:inductive-hypothesis} holds. Let $p$ be a prime divisor of $n$ such that $d=\ord_p(\lambda)>1$, and put $A=n/p$ and $b=m/d$. Let $L=C_G(N/N^p)$, $D=C\cap L$ and $W=N^pD$. Then $b<A$ and, for every $j\ge1$, we have
+$$
+\begin{aligned}
+\sd_j(W)&=jA+b-2,\\
+\sd_j(L)&=jn+b-2,\\
+\sd_j(L/U_p)&=jA+b-2.
+\end{aligned}
+$$
+\end{lemma}
+
+\begin{proof}
+Notice first that $L=C_G(U_p)=ND$ and that $|D|=b$. The formula for $W$ follows from Lemma~\ref{tr:lem:normal}, while that for $L$ follows directly from \eqref{eq:inductive-hypothesis}, since $D$ acts faithfully on $N$.
+
+Write $N=N_p\times R$, where $N_p$ is the Sylow $p$-subgroup of $N$, and put $|N_p|=p^e$. Put $p^s=|D:C_D(N_p)|$ and $u=|D:C_D(R)|$. Since $D$ centralizes $N_p/\Phi(N_p)$, we have $s\le e-1$. By faithfulness, $b=\operatorname{lcm}(p^s,u)$, and since $R\ne1$, as $n$ is not a prime power, we have
+$$
+b\le p^su\le p^{e-1}\varphi(|R|)
+<p^{e-1}|R|=A.
+$$
+
+Put $J=L/U_p$ and denote by $\overline N$, $\overline D$ and $\overline R$ the images of $N$, $D$ and $R$ in $J$, respectively. Since $D\cap U_p=1$, we have $|\overline D|=b$. For $0\le i\le s$, let $J_i=\overline N^{p^i}\overline D^{p^i}$. For $i<s$, both cyclic factors of $J_i$ have orders divisible by $p$. Moreover, since $D\le L$, we have $[\overline N^{p^i},\overline D^{p^i}]
+\le\overline N^{p^{i+1}}$. It follows that $J_{i+1}$ is normal in $J_i$ and that $J_i/J_{i+1}\simeq C_p^2$. In particular, $J_{i+1}=J_i^p$.
+
+Now the complement $\overline D^{p^s}$ of $J_s$ has order $b/p^s$, and since $\overline R\le\overline N^{p^s}$, we have
+$$
+|\overline D^{p^s}:C_{\overline D^{p^s}}(\overline R)|
+=\frac{u}{\gcd(u,p^s)}=\frac{b}{p^s}.
+$$
+Hence $\overline D^{p^s}$ acts faithfully on $\overline N^{p^s}$, and by \eqref{eq:inductive-hypothesis} we have
+$$
+\sd_j(J_s)=jA/p^s+b/p^s-2.
+$$
+Applying Lemma~\ref{lem:inductive-short-packing}(3) and Lemma~\ref{pre:lem:ranktwo} at each step, we obtain
+$$
+\sd_j(J_i)\le p(\sd_j(J_{i+1})+1)+p-2=jA/p^i+b/p^i-2
+\qquad(0\le i<s).
+$$
+In particular, we have that $\sd_j(J)\le jA+b-2$, and the reverse inequality follows from \eqref{eq:intro-lower}.
+\end{proof}
+
+We next show that, if $p\ge4d+1$, we can construct a short product-one subsequence by completing a block whose products lie in $U_p$.
+
+\begin{proposition}\label{cl:lem:large-cofactor}
+Suppose that $n$ is not a prime power and that \eqref{eq:inductive-hypothesis} holds. Let $p$ be the least prime divisor of $n$ and suppose that $d=\ord_p(\lambda)>1$. If $p\ge4d+1$, then $\sd_k(G)=kn+m-2$ for every $k\ge1$.
+\end{proposition}
+
+\begin{proof}
+Put $A=n/p$, $b=m/d$, $L=C_G(N/N^p)$, $D=C\cap L$ and $W=N^pD$. Moreover, let $Z=U_p$, $J=L/Z$, $t=(p-1)/2$ and $h=tA+b-1$. By Lemma~\ref{cl:lem:centralizer}, we have $b<A$. Notice also that $t\ge2d$ and that $A>p$, since $p$ is the least prime divisor of $n$ and $n$ is not a prime power.
+
+Suppose for a contradiction that the statement is false, let $k$ be the least positive integer for which it fails and take a sequence $S$ of length $kn+m-1$ without $k$ pairwise disjoint product-one subsequences. Then $S$ is $n$-short-free, by the choice of $k$.
+
+Put $e=|S(G\setminus L)|$. Suppose first that $e\le m$. Since $G/L$ is cyclic of order $d$, we can extract $\lfloor e/d\rfloor$ pairwise disjoint $L$-blocks from $S(G\setminus L)$. Choosing a product in $L$ for each of these blocks and adjoining the terms of $S(L)$, we obtain a sequence over $L$ of length
+$$
+kn+m-1-e+\lfloor e/d\rfloor\ge kn+b-1.
+$$
+Since $\sd_k(L)=kn+b-2$ by Lemma~\ref{cl:lem:centralizer}, this sequence contains $k$ pairwise disjoint product-one subsequences, and hence so does $S$, a contradiction. We may therefore assume that $e>m$.
+
+Our aim is to construct a $Z$-block containing a term outside $L$ and then complete it to a product-one subsequence of length at most $n$ by using terms of $S(L)$. We first estimate the number of terms available in $S(L)$. We have $G/W\simeq C_d\ltimes C_p$, with faithful action and with normal cyclic subgroup $L/W$. By Lemma~\ref{cl:lem:centralizer}, we have
+$$
+d(\sd(W)+1)=d(A+b-1)<2dA<n.
+$$
+Lemma~\ref{pre:lem:colours} gives
+$$
+e\le d(A+b-2)+p(d-1).
+$$
+As $p<A$, $m=db$ and $t\ge2d$, it follows that
+$$
+\begin{aligned}
+|S(L)|
+&\ge kpA-dA-p(d-1)+2d-1\\
+&\ge(p-2d+1)A+2d-1\\
+&\ge(t+2)A>h+A-1.
+\end{aligned}
+$$
+
+Choose $u=\min\{\lfloor e/d\rfloor,A+b-1\}$ pairwise disjoint $L$-blocks from $S(G\setminus L)$, each of length at most $d$, and put $v=A+b-1-u$. Since $e>m=db$, we have $u\ge b$ and hence $0\le v\le A-1$.
+
+We claim that there is a subsequence of $S(L)$ of length $v$ whose image in $J$ is product-one free. This is clear if $v=0$. Otherwise, suppose that every subsequence of $S(L)$ of length $v$ contains a $Z$-block. Since $v>0$, we have $u=\lfloor e/d\rfloor$, so
+$$
+e\le d(u+1)-1=d(A+b-v)-1,
+$$
+and hence
+$$
+|S(L)|\ge kn-d(A-v)>kpv\ge pv.
+$$
+We can thus extract $p$ pairwise disjoint $Z$-blocks from $S(L)$, each of length at most $v$. Choosing a product in $Z$ for each of these blocks, we get a sequence of length $p$ over $Z\simeq C_p$. This gives a non-empty product-one subsequence of $S$ of length at most $pv\le n$, a contradiction.
+
+Choose now a subsequence $V$ of $S(L)$ of length $v$ with product-one free image in $J$, and choose a product in $L$ for each of the $u$ chosen $L$-blocks. The images of these products together with the image of $V$ form a sequence of length $u+v=A+b-1$ over $J$. Since $\sd(J)=A+b-2$ by Lemma~\ref{cl:lem:centralizer}, this sequence contains a non-empty product-one subsequence. As the image of $V$ is product-one free, this subsequence contains at least one of the images of the $u$ block products. In this way we obtain a $Z$-block $T$ of $S$ containing a term outside $L$ and of length at most
+$$
+du+v\le d(A+b-1).
+$$
+
+It remains to complete $T$. Since $T$ contains at most $v\le A-1$ terms of $S(L)$ and $|S(L)|>h+A-1$, at least $h$ terms of $S(L)$ remain unused. By Lemma~\ref{cl:lem:centralizer}, we have $\sd_t(J)=tA+b-2=h-1$, so we can extract from $h$ of these terms $t$ pairwise disjoint $Z$-blocks $W_1,\ldots,W_t$, whose total length is at most $h$. Now notice that, using $b<A$ and the hypothesis $p\ge4d+1$, we get
+$$
+\begin{aligned}
+|T|+\sum_{i=1}^t|W_i|
+&\le d(A+b-1)+h\\
+&=(d+t)A+(d+1)(b-1)\\
+&\le(2d+t+1)A\le pA=n.
+\end{aligned}
+$$
+In particular, none of the $W_i$ is product-one, since $S$ is $n$-short-free.
+
+Finally, choose an ordering of $T$ with product in $Z$. Since $Z$ is normal in $G$, by a cyclic permutation we may assume that the ordering starts with a term outside $L$. As $L=C_G(Z)$, this term induces a non-identity automorphism of $Z$, so $|\Omega(T)|\ge2$. Moreover, since all the terms of each $W_i$ lie in $L$, we have $\Omega(W_i)=\{\mathrm{id}_Z\}$ for every ordering of $W_i$ with product in $Z$. Hence
+$$
+\sum_{i=1}^t|\Omega(W_i)\Omega(T)^{-1}|
+=t|\Omega(T)|\ge2t=p-1.
+$$
+By Lemma~\ref{lem:block-insertion}(2), we can complete $T$ with some of the blocks $W_i$ to obtain a product-one subsequence of length at most $n$, a contradiction.
+\end{proof}
+
+We are now in a position to complete the proof of our main theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound follows from \eqref{eq:intro-lower}. For the upper bound, we proceed by induction on $mn$, proving \eqref{eq:bass} for all $k\ge1$ simultaneously. If $m=1$, the group is cyclic and we are done, and if $n$ is a prime power, the result follows from Theorem~\ref{pp:thm:primary}. We may therefore assume that $m>1$ and that $n$ is not a power of a prime. Thus we may assume that \eqref{eq:inductive-hypothesis} holds.
+
+Let $p$ be the least prime divisor of $n$ and put $d=\ord_p(\lambda)$. Suppose first that $d=1$. If $p\mid m$, Proposition~\ref{tr:prop:transfer}(1) applies. Otherwise, since the kernel of the natural homomorphism from $\Aut(N_p)$ onto $\Aut(N_p/\Phi(N_p))$ is a $p$-group, where $N_p$ is the Sylow $p$-subgroup of $N$, we have that $C$ centralizes $N_p$, so that $C$ acts faithfully on $N/U_p$. By induction and Lemma~\ref{lem:inductive-short-packing}(3), we have
+$$
+\sd_k(G)\le\sd_{kp}(G/U_p)=kn+m-2.
+$$
+
+Suppose now that $d\ge2$ and put $A=n/p$, $b=m/d$ and $c=(p-1)/d$. By Lemma~\ref{cl:lem:centralizer}, we have $b<A$. Moreover, $A>p$. If $c\ge4$, the result follows from Proposition~\ref{cl:lem:large-cofactor}. Thus we may assume that $c\le3$. By Proposition~\ref{tr:prop:transfer}(2), it is enough to show that
+$$
+\mathrm{LA}_{\mathsf s}(C_d\ltimes C_p;kA,b)
+$$
+holds for every $k\ge1$. Since the conditions of Proposition~\ref{tr:prop:local-input} are preserved when $A$ increases, it suffices to verify them for $k=1$.
+
+If $d=2$, or if $d=3$ (in which case $p=7$), part (1) of Proposition~\ref{tr:prop:local-input} applies. If $d\ge4$ and $c=1$, then $A>p>d-2$, so part (2) applies.
+
+Finally, assume that $d\ge4$ and $c\in\{2,3\}$. Since $b\le A-1$, $p>d+1$ and $A-1\ge p$, we have
+$$
+\begin{aligned}
+(A-b-d+2)p+b(d+1)-2
+&=(A-d+2)p-b(p-d-1)-2\\
+&\ge(3-d)p+(A-1)(d+1)-2\\
+&\ge4p-2>0.
+\end{aligned}
+$$
+Thus part (3) of Proposition~\ref{tr:prop:local-input} applies, completing the proof.
+\end{proof}
+
+\section{Further consequences}\label{sec:applications}
+
+Although the faithfulness hypothesis in Bass' conjecture cannot be dropped in general (see for instance \cite{AvelarBrocheroRibas}), Theorem~\ref{thm:main} allows us to replace it by suitable conditions on the centralizer $C_C(N)$. For a prime $p$ and a positive integer $t$, we denote by $v_p(t)$ the exponent of $p$ in the prime factorization of $t$.
+
+\begin{proposition}\label{app:prop:nonfaithful}
+Let $G=G(m,n,\lambda)$ and put $K=C_C(N)$. Suppose that, for every prime divisor $p$ of $|K|$, we have $v_p(m)\le v_p(n)$ and $\lambda\equiv1\pmod p$. Then $\sd_k(G)=kn+m-2$ for every $k\ge1$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be the product of the orders of the Sylow subgroups of $C$ corresponding to the prime divisors of $|K|$. By hypothesis, $M\mid n$ and, for every prime divisor $p$ of $M$, the action of $C$ on $N/N^p$ is trivial. Write $M=p_1\cdots p_r$, where the $p_i$ are primes, not necessarily distinct, and put $M_0=1$ and $M_i=p_1\cdots p_i$ for $1\le i\le r$. Setting $G_i=N^{M_i}C^{M_i}$, we obtain a characteristic series
+$$
+G=G_0\ge G_1\ge\cdots\ge G_r=H=N^MC^M
+$$
+with $G_i=G_{i-1}^{p_i}$ and $G_{i-1}/G_i\simeq C_{p_i}^2$ for every $1\le i\le r$.
+
+Since $C^M\cap K=1$, the action of $C^M$ on $N$ is faithful. Moreover, for every prime divisor $p$ of $M$, denoting by $N_p$ the Sylow $p$-subgroup of $N$, we have that $|C:C_C(N_p)|$ is a power of $p$, as $\lambda\equiv1\pmod p$. Hence $C^M$ centralizes $N_p$. On the other hand, $N^M$ contains every Sylow subgroup of $N$ corresponding to a prime not dividing $M$. It follows that $C^M$ acts faithfully on $N^M$, and so, by Theorem~\ref{thm:main},
+$$
+\sd_k(H)=kn/M+m/M-2.
+$$
+Applying Lemma~\ref{lem:inductive-short-packing}(3) and Lemma~\ref{pre:lem:ranktwo} at each step of the above series, we get $\sd_k(G)\le kn+m-2$. The reverse inequality follows from \eqref{eq:intro-lower}.
+\end{proof}
+
+When $n$ is a prime power, the results of Section~\ref{sec:primary} allow us to characterize the actions for which \eqref{eq:bass} holds.
+
+\begin{corollary}\label{app:cor:primary-nonfaithful}
+Let $G=G(m,p^b,\lambda)$, where $p$ is a prime and $b\ge1$. Then the following conditions are equivalent:
+\begin{enumerate}
+\item $\sd_k(G)=kp^b+m-2$ for every $k\ge1$;
+\item $m\le p^b$ and $C_C(N)$ is a $p$-group.
+\end{enumerate}
+Moreover, if these conditions are satisfied, then $D_{\mathrm{ord}}(G)=p^b+m-1$.
+\end{corollary}
+
+\begin{proof}
+Put $B=p^b$ and suppose first that (1) holds. The sequence $x^{[km-1]}y^{[B-1]}$ shows that $\sd_k(G)\ge km+B-2$ for every $k\ge1$, so that $m\le B$ (take $k=2$). If, for a contradiction, $C_C(N)$ contains a subgroup $H$ of prime order $q\ne p$, then $NH$ is a normal cyclic subgroup of order $qB$ and $G/NH$ is cyclic of order $m/q$. Taking $qB-1$ copies of a generator of $NH$ and $m/q-1$ copies of an element generating $G/NH$ modulo $NH$, we get
+$$
+\sd(G)\ge qB+m/q-2>B+m-2,
+$$
+where the last inequality follows from $m<qB$. This is a contradiction.
+
+Conversely, if (2) holds, then (1) follows from Theorem~\ref{pp:thm:primary}, while the assertion on $D_{\mathrm{ord}}(G)$ follows from Theorem~\ref{pp:thm:ordinary} applied with $A=N$.
+\end{proof}
+
+Another consequence of Proposition~\ref{app:prop:nonfaithful} is that we can determine the multiwise Davenport constants of all central quotients of split metacyclic groups with faithful action.
+
+\begin{corollary}\label{app:cor:central-quotients}
+Let $G=G(m,n,\lambda)=NC$, where $C$ acts faithfully on $N$, and let $Z$ be a subgroup of $Z(G)$. Then
+$$
+\sd_k(G/Z)=kn/|Z|+m-2
+$$
+for every $k\ge1$.
+\end{corollary}
+
+\begin{proof}
+By faithfulness, $Z(G)\le N$, so that $G/Z$ is split metacyclic, with normal cyclic subgroup $N/Z$ of order $n'=n/|Z|$ and complement $CZ/Z\simeq C$. Put $K=C_C(N/Z)$ and let $p$ be a prime divisor of $|K|$. Let $H$ be the subgroup of order $p$ of $K$.
+
+For every prime divisor $q$ of $n$, denote by $N_q$ the Sylow $q$-subgroup of $N$ and put $Z_q=Z\cap N_q$. Since $H$ centralizes both $Z_q$ and $N_q/Z_q$, the index $|H:C_H(N_q)|$ is a power of $q$. Hence $H$ centralizes $N_q$ whenever $q\ne p$. As $C$ acts faithfully on $N$, it follows that $p\mid n$ and $H$ acts non-trivially on $N_p$. In particular, $1<Z_p<N_p$, and since $C$ centralizes $Z_p$, we have $\lambda\equiv1\pmod p$. Moreover, the Sylow $p$-subgroup $P$ of $C$ acts faithfully on $N_p$, as otherwise $H$ would centralize $N_p$. Write $|N_p|=p^e$ and $|Z_p|=p^a$. Since $|C_{\Aut(N_p)}(Z_p)|=|N_p:Z_p|=p^{e-a}$ and $P$ acts trivially on $Z_p$, we have $v_p(m)\le e-a=v_p(n')$. Thus Proposition~\ref{app:prop:nonfaithful} applies to $G/Z$, proving the result.
+\end{proof}
+
+Geroldinger, Grynkiewicz and Schmid \cite{GeroldingerGrynkiewiczSchmid} determined $\ssh_{r\mathbb N}(G)$ for all finite abelian groups of rank at most two. The study of these constants was extended to non-abelian groups by Zhao and Zhong \cite{ZhaoZhongCongruence}, who dealt mainly with dihedral groups and metacyclic groups of order the product of two primes. We obtain the following multiwise extension.
+
+\begin{corollary}\label{cor:congruence}
+Let $G=G(m,n,\lambda)=NC$, where $C$ acts faithfully on $N$, let $r$ be a positive integer and put $h=\gcd(n,r)$ and $\ell=\operatorname{lcm}(n,r)$. If $\gcd(m,h)=1$ and $\lambda\equiv1\pmod h$, then, for every $k\ge1$, the least length of a sequence over $G$ which guarantees $k$ pairwise disjoint non-empty product-one subsequences, each of length divisible by $r$, is $k\ell+mh-1$. In particular,
+$$
+\ssh_{r\mathbb N}(G)=\operatorname{lcm}(n,r)+m\gcd(n,r)-1.
+$$
+\end{corollary}
+
+\begin{proof}
+Put $X=G\times C_r$ and let $z$ generate $C_r$. If $p$ is a prime divisor of $h$, then $p\nmid m$ and $\lambda\equiv1\pmod p$, so $C$ centralizes the Sylow $p$-subgroup of $N$. It follows that $C$ acts faithfully on $N^h$. Put $H=N^hC\times\langle z^h\rangle$. Since $n/h$ and $r/h$ are coprime, $H=C\ltimes(N^h\times\langle z^h\rangle)$ is a split metacyclic group in which $C$, of order $m$, acts faithfully on a normal cyclic subgroup of order $\ell/h$. Hence, by Theorem~\ref{thm:main}, we have
+$$
+\sd_k(H)=k\ell/h+m-2.
+$$
+Moreover, since $\lambda\equiv1\pmod h$, we have $H\trianglelefteq X$ and $X/H\simeq C_h^2$. By Lemma~\ref{lem:inductive-short-packing}(3) and Lemma~\ref{pre:lem:divisible}, we obtain
+$$
+\sd_k(X)\le h(\sd_k(H)+1)+h-2
+=k\ell+mh-2.
+$$
+
+Let $S$ be a sequence over $G$ of length $k\ell+mh-1$ and replace each of its terms $g$ by $(g,z)$. A non-empty subsequence of the resulting sequence is product-one if and only if the corresponding subsequence of $S$ is product-one and its length is divisible by $r$. The $k$ pairwise disjoint product-one subsequences over $X$ therefore give the required $k$ pairwise disjoint subsequences of $S$.
+
+For the opposite inequality, consider the subgroup $B=\langle(y,z)\rangle$ of $X=G\times C_r$. Then $B$ has order $\ell$ and is normal in $X$, because $\lambda\equiv1\pmod h$. Take now the sequence $x^{[mh-1]}y^{[k\ell-1]}$ over $G$. In $X/B$, the image of $(1,z)$ has order $h$, while that of $(x,1)$ has order $m$. Since the image of $(x,z)$ has order $mh$, any product-one subsequence of the sequence
+$$
+(x,z)^{[mh-1]}(y,z)^{[k\ell-1]}
+$$
+consists only of copies of $(y,z)$ and has length divisible by $\ell$. However, there cannot be $k$ such pairwise disjoint non-empty subsequences, so the result follows.
+\end{proof}
+
+In particular, when $\gcd(n,r)=1$, the hypotheses of Corollary~\ref{cor:congruence} are always satisfied and the least length in its statement is $krn+m-1$.
+
+\medskip
+
+Recall that $\eta(G)=\ssh_{\le\exp(G)}(G)$, where $\exp(G)$ is the exponent of $G$. In \cite{BresciaMazumdar} this invariant was computed for the Frobenius case. We obtain the following more general result.
+
+\begin{corollary}\label{cor:eta}
+Let $G=G(m,n,\lambda)$ and suppose that, for every prime divisor $p$ of $|C_C(N)|$, we have $v_p(m)\le v_p(n)$ and $\lambda\equiv1\pmod p$. If $m\nmid n$ or $\ord_q(\lambda)=m$ for some prime divisor $q$ of $n$, then, for every $k\ge1$, the least length of a sequence over $G$ which guarantees $k$ pairwise disjoint non-empty product-one subsequences, each of length at most $\exp(G)$, is $kn+m-1$. In particular, $\eta(G)=n+m-1$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{app:prop:nonfaithful}, we have $\sd_k(G)=kn+m-2$, which gives the lower bound. On the other hand, the sequence $x^{[km-1]}y^{[n-1]}$ shows that $\sd_k(G)\ge km+n-2$ for every $k\ge1$, so that $m\le n$ (take $k=2$).
+
+If $m\nmid n$, then
+$$
+\exp(G)\ge\operatorname{lcm}(m,n)\ge2n>n+m-1=\sd(G)+1.
+$$
+Hence, by Proposition~\ref{app:prop:nonfaithful}, every sequence of length $kn+m-1$ contains $k$ disjoint product-one subsequences, each of which can be replaced by a non-empty product-one subsequence of length at most $\exp(G)$. If, on the other hand, $\ord_q(\lambda)=m$ for some prime divisor $q$ of $n$, then Theorem~\ref{thm:one-faithful-prime} gives the result, since $n\le\exp(G)$.
+\end{proof}
+
+Besides the invariant $f(G)$, Babu et al. \cite{BabuEtAl} introduced the invariant $e(G)$, namely the largest length of a product-one sequence containing no proper non-empty product-one subsequence. Clearly, $f(G)\le e(G)\le\sd(G)+1$. They showed that these three invariants are pairwise distinct for $\Hol(C_5)$ and proved that
+$$
+p+1\le e(\Hol(C_p))\le\frac{3p-3}{2}
+$$
+for every prime $p>5$ \cite[Theorem~3 and Proposition~1]{BabuEtAl}. Since, by Theorem~\ref{thm:main} and Corollary~\ref{cor:short-constants}, we have $\sd(\Hol(C_p))+1=2p-2$ and $f(\Hol(C_p))=p$, it follows that
+$$
+f(\Hol(C_p))<e(\Hol(C_p))<\sd(\Hol(C_p))+1
+$$
+for every prime $p\ge5$.
+
+\medskip
+
+Several product-one invariants of metacyclic groups with a cyclic subgroup of index two have been determined (see for instance \cite{BabuEtAl,OhRibasZhaoZhong,RibasNonsplit,YangZhangFeng}). The argument used in Lemma~\ref{pre:lem:divisible} also applies to metacyclic groups which need not be split.
+
+\begin{proposition}\label{app:prop:nonsplit}
+Let $G$ be a finite metacyclic group with a normal cyclic subgroup $N$ of order $n$ such that $G/N$ is cyclic of order $m$. Suppose that $m\mid n$ and that there is an element $x$ of $G$ such that $G=N\langle x\rangle$ and $x^m\in N^m$. Then, for every $k\ge1$,
+$$
+\sd_k(G)=kn+m-2\qquad\text{and}\qquad \ssh_{\le n}(G)\le n+2m-2.$$
+\end{proposition}
+
+\begin{proof}
+Let $y$ generate $N$. We proceed by induction on $m$. The case $m=1$ is clear. Let $p$ be the least prime divisor of $m$. Since the order of the automorphism induced by $x$ on $N$ divides $m$, it follows that $x$ acts trivially on $N/N^p$. Moreover, $x^m\in N^m\le N^p$. Hence the natural map from $G$ onto $C_p^2$ sending $x$ and $y$ to two independent generators has kernel $H=\langle x^p,y^p\rangle$.
+
+The group $H$ has a normal cyclic subgroup $N^p$ of order $n/p$ and $H/N^p$ is cyclic of order $m/p$, generated by $x^pN^p$. Furthermore,
+$$
+(x^p)^{m/p}=x^m\in N^m=(N^p)^{m/p}.
+$$
+Thus the hypotheses are inherited by $H$. By induction, Lemma~\ref{lem:inductive-short-packing}(3) and Lemma~\ref{pre:lem:ranktwo}, we have
+$$
+\sd_k(G)\le p(\sd_k(H)+1)+p-2=kn+m-2.
+$$
+The sequence $x^{[m-1]}y^{[kn-1]}$ shows that equality holds, since any of its product-one subsequences consists only of copies of $y$.
+
+Similarly, by induction, Lemma~\ref{lem:inductive-short-packing}(2) and Lemma~\ref{pre:lem:ranktwo}, we get
+$$
+\begin{aligned}
+\ssh_{\le n}(G)
+&\le p(\ssh_{\le n/p}(H)-1)+\ssh_{\le p}(G/H)\\
+&\le p(n/p+2m/p-3)+3p-2\\
+&=n+2m-2.
+\end{aligned}
+$$
+This completes the proof.
+\end{proof}
+
+In particular, the hypotheses of Proposition~\ref{app:prop:nonsplit} are satisfied whenever $|N|=\exp(G)$, because in this case $m\mid n$ and, since $(x^m)^{n/m}=1$, we have $x^m\in N^m$. Thus, for every finite metacyclic group $G$ having a normal cyclic subgroup $N$ of order $\exp(G)$ with $G/N$ cyclic, we have
+$$
+\sd_k(G)=k\exp(G)+|G:N|-2
+$$
+for every $k\ge1$.
+
+\medskip
+
+For a finite $p$-group $G$, denote by $L(G)$ the Loewy length of $\mathbb F_p[G]$, namely the least positive integer $\ell$ such that the $\ell$-th power of its Jacobson radical is zero. Dimitrov \cite{Dimitrov} proved that $D_{\mathrm{ord}}(G)\le L(G)$ and conjectured that equality holds for every finite $p$-group. This conjecture has been verified for several classes of $p$-groups (see \cite{GodaraJoshiMazumdar,GodaraJoshiMazumdarII}). The filtration constructed in the proof of Theorem~\ref{pp:thm:ordinary} allows us to verify it for the following class of groups.
+
+\begin{corollary}\label{app:cor:dimitrov}
+Let $G$ be a finite $p$-group which is the semidirect product of an abelian normal subgroup $A$ by a cyclic subgroup $C$. If $C$ acts trivially on $A/\Phi(A)$, then
+$$
+D_{\mathrm{ord}}(G)=\sd(G)+1=L(G).
+$$
+\end{corollary}
+
+\begin{proof}
+We may assume that $A\ne1$, for otherwise $G$ is cyclic. Let $m=|C|$ and use the notation of the proof of Theorem~\ref{pp:thm:ordinary}, with $\xi=1$. By \eqref{eq:scalar-filtration}, we have $V_t(1-g)\subseteq V_{t+1}$ for every $g\in G$. Since the Jacobson radical $J$ of $\mathbb F_p[G]$ coincides with its augmentation ideal, we have $V_tJ\subseteq V_{t+1}$ and hence $J^t\subseteq V_t$ for every $t\ge0$. In particular, $J^{m+\delta}=0$, so that $L(G)\le m+\delta$. On the other hand, by Theorem~\ref{pp:thm:ordinary} and the result of Dimitrov quoted above, we have
+$$
+m+\delta=\sd(G)+1=D_{\mathrm{ord}}(G)\le L(G).
+$$
+The result follows.
+\end{proof}
+
+\subsection*{Acknowledgments}
+
+I am grateful to Alfred Geroldinger for introducing me to the subject in 2022, during a doctoral course in Graz. My special thanks go to Eshita Mazumdar, whose enthusiasm and persistence brought me back to the subject at a time when other commitments had led me to set it aside. It was largely through our many mathematical discussions that I developed a genuine interest in this area of research.
+
+\subsection*{AI assistance in the development of this work}
+
+The present paper grew out of my own research on product-one sequences over metacyclic groups. In particular, the arguments based on the extraction and insertion of blocks, the formulation of the local alternative and its use to pass to two different normal subgroups of a group, as well as the inductive use of the invariants $\ssh$ and $\sd_k$, originated in my own work. These ideas provided the framework within which the proof of Bass' conjecture was developed.
+
+Throughout the development of the paper, I made extensive use of Anthropic's Claude (in particular, Opus 5.5) and of several versions of OpenAI's ChatGPT, up to GPT-6.3, to examine my arguments critically, simplify proofs and explore possible generalizations. Their contributions also included new mathematical ideas. Two particularly significant examples are the argument involving trees in the proof of Theorem~\ref{loc:thm:dihedral}, which substantially simplified my original proof, and the suggestion to make use of the ordered Davenport constant. The latter allowed me to replace several of my original computations by a more general algebraic argument, which eventually led to Theorem~\ref{pp:thm:ordinary}.
+
+I have personally checked all the proofs in the final manuscript and take full responsibility for its mathematical content.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{AvelarBrocheroRibas}
+D.~V.~Avelar, F.~E.~Brochero Mart\'inez and S.~Ribas, A note on Bass' conjecture, \emph{J. Number Theory} \textbf{249} (2023), 462--469, doi:10.1016/j.jnt.2023.02.014.
+
+\bibitem{BabuEtAl}
+C.~G.~Karthick Babu, R.~Bera, M.~Ghosh and B.~Sury, Davenport constant and its variants for some non-abelian groups, \emph{J. Number Theory} \textbf{290} (2027), 400--425, doi:10.1016/j.jnt.2026.03.012; arXiv:2406.09210.
+
+\bibitem{Bass}
+J.~Bass, Improving the Erd\H{o}s--Ginzburg--Ziv theorem for some non-abelian groups, \emph{J. Number Theory} \textbf{126} (2007), 217--236, doi:10.1016/j.jnt.2006.10.020.
+
+\bibitem{BresciaMazumdar}
+M.~Brescia and E.~Mazumdar, Combinatorial invariants for metacyclic groups, preprint (2026), arXiv:2611.11628v2.
+
+\bibitem{BrocheroRibas}
+F.~E.~Brochero Mart\'inez and S.~Ribas, Extremal product-one free sequences in $C_q\rtimes_s C_m$, \emph{J. Number Theory} \textbf{204} (2019), 334--353, doi:10.1016/j.jnt.2019.04.008.
+
+\bibitem{Cauchy}
+A.-L.~Cauchy, Recherches sur les nombres, \emph{J. \'Ecole Polytech.} \textbf{9} (1813), 99--123; \emph{\OE uvres compl\`etes} (2) \textbf{1}, 39--63.
+
+\bibitem{CziszterDomokosGeroldinger}
+K.~Cziszter, M.~Domokos and A.~Geroldinger, The interplay of invariant theory with multiplicative ideal theory and with arithmetic combinatorics, in: S.~T.~Chapman, M.~Fontana, A.~Geroldinger and B.~Olberding (eds.), \emph{Multiplicative Ideal Theory and Factorization Theory}, Springer Proc. Math. Stat. 170, Springer, Cham, 2016, 43--95, doi:10.1007/978-3-319-38855-7\_3.
+
+\bibitem{Davenport}
+H.~Davenport, On the addition of residue classes, \emph{J. London Math. Soc.} \textbf{10} (1935), 30--32, doi:10.1112/jlms/s1-10.37.30.
+
+\bibitem{DelormeOrdazQuiroz}
+C.~Delorme, O.~Ordaz and D.~Quiroz, Some remarks on Davenport constant, \emph{Discrete Math.} \textbf{237} (2001), 119--128, doi:10.1016/S0012-365X(00)00365-4.
+
+\bibitem{Dimitrov}
+V.~Dimitrov, On the strong Davenport constant of nonabelian finite $p$-groups, \emph{Math. Balkanica (N.S.)} \textbf{18} (2004), 129--140.
+
+\bibitem{EGZ}
+P.~Erd\H{o}s, A.~Ginzburg and A.~Ziv, Theorem in the additive number theory, \emph{Bull. Res. Council Israel Sect. F} \textbf{10F} (1961), 41--43.
+
+\bibitem{FreezeSchmid}
+M.~Freeze and W.~A.~Schmid, Remarks on a generalization of the Davenport constant, \emph{Discrete Math.} \textbf{310} (2010), 3373--3389, doi:10.1016/j.disc.2010.07.028.
+
+\bibitem{GaoGeroldinger}
+W.~Gao and A.~Geroldinger, Zero-sum problems in finite abelian groups: a survey, \emph{Expo. Math.} \textbf{24} (2006), 337--369, doi:10.1016/j.exmath.2006.07.002.
+
+\bibitem{GeroldingerGrynkiewiczSchmid}
+A.~Geroldinger, D.~J.~Grynkiewicz and W.~A.~Schmid, Zero-sum problems with congruence conditions, \emph{Acta Math. Hungar.} \textbf{131} (2011), 323--345, doi:10.1007/s10474-011-0073-7.
+
+\bibitem{GeroldingerHalterKoch}
+A.~Geroldinger and F.~Halter-Koch, \emph{Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory}, Pure and Applied Mathematics 278, Chapman \& Hall/CRC, Boca Raton, 2006.
+
+\bibitem{GeroldingerRuzsa}
+A.~Geroldinger and I.~Z.~Ruzsa, \emph{Combinatorial Number Theory and Additive Group Theory}, Advanced Courses in Mathematics CRM Barcelona, Birkh\"auser, Basel, 2009, doi:10.1007/978-3-7643-8962-8.
+
+\bibitem{GodaraJoshiMazumdar}
+N.~K.~Godara, R.~Joshi and E.~Mazumdar, An algebraic approach towards a conjecture on the Davenport constant, preprint (2025), arXiv:2407.01148v2.
+
+\bibitem{GodaraJoshiMazumdarII}
+N.~K.~Godara, R.~Joshi and E.~Mazumdar, Combinatorial invariants for certain classes of non-abelian groups, \emph{J. Number Theory} \textbf{283} (2026), 44--63, doi:10.1016/j.jnt.2025.11.011.
+
+\bibitem{GrynkiewiczLargeII}
+D.~J.~Grynkiewicz, The large Davenport constant II: general upper bounds, \emph{J. Pure Appl. Algebra} \textbf{217} (2013), 2221--2246, doi:10.1016/j.jpaa.2013.03.002.
+
+\bibitem{GrynkiewiczMarchanOrdaz}
+D.~J.~Grynkiewicz, L.~E.~Marchan and O.~Ordaz, Representation of finite abelian group elements by subsequence sums, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{21} (2009), 559--587, doi:10.5802/jtnb.689.
+
+\bibitem{HalterKoch}
+F.~Halter-Koch, A generalization of Davenport's constant and its arithmetical applications, \emph{Colloq. Math.} \textbf{63} (1992), 203--210, doi:10.4064/cm-63-2-203-210.
+
+\bibitem{HanZhang}
+D.~Han and H.~Zhang, Erd\H{o}s--Ginzburg--Ziv theorem and Noether number for $C_m\ltimes_\varphi C_{mn}$, \emph{J. Number Theory} \textbf{198} (2019), 159--175, doi:10.1016/j.jnt.2018.10.007.
+
+\bibitem{Kemperman}
+J.~H.~B.~Kemperman, On complexes in a semigroup, \emph{Indag. Math. (Proc.)} \textbf{59} (1956), 247--254, doi:10.1016/S1385-7258(56)50032-7.
+
+\bibitem{Kneser}
+M.~Kneser, Absch\"atzung der asymptotischen Dichte von Summenmengen, \emph{Math. Z.} \textbf{58} (1953), 459--484, doi:10.1007/BF01174162.
+
+\bibitem{Scherk}
+L.~Moser and P.~Scherk, Problem~4466 (proposed by Moser, solved by Scherk), \emph{Amer. Math. Monthly} \textbf{62} (1955), 46--47, doi:10.2307/2308028.
+
+\bibitem{OhRibasZhaoZhong}
+J.~S.~Oh, S.~Ribas, K.~Zhao and Q.~Zhong, On zero-sum problems over metacyclic groups $C_n\rtimes_s C_2$, \emph{J. Combin. Theory Ser. A} \textbf{223} (2026), Article 106214, doi:10.1016/j.jcta.2026.106214.
+
+\bibitem{OlsonI}
+J.~E.~Olson, A combinatorial problem on finite Abelian groups. I, \emph{J. Number Theory} \textbf{1} (1969), 8--10, doi:10.1016/0022-314X(69)90021-3.
+
+\bibitem{OlsonII}
+J.~E.~Olson, A combinatorial problem on finite Abelian groups. II, \emph{J. Number Theory} \textbf{1} (1969), 195--199, doi:10.1016/0022-314X(69)90037-7.
+
+\bibitem{OlsonWhite}
+J.~E.~Olson and E.~T.~White, Sums from a sequence of group elements, in: \emph{Number Theory and Algebra} (H.~Zassenhaus, ed.), Academic Press, New York, 1977, 215--222.
+
+\bibitem{QuLi}
+Y.~Qu and Y.~Li, On a conjecture of Zhuang and Gao, \emph{Colloq. Math.} \textbf{171} (2023), 113--126, doi:10.4064/cm8685-2-2022.
+
+\bibitem{QuLiTeeuwsen}
+Y.~Qu, Y.~Li and D.~Teeuwsen, On a conjecture of the small Davenport constant for finite groups, \emph{J. Combin. Theory Ser. A} \textbf{189} (2022), Article 105617, doi:10.1016/j.jcta.2022.105617.
+
+\bibitem{RibasNonsplit}
+S.~Ribas, Some zero-sum problems over $\langle x,y\mid x^2=y^{n/2},\,y^n=1,\,yx=xy^s\rangle$, \emph{Bull. Braz. Math. Soc. (N.S.)} \textbf{56} (2025), Article 12, doi:10.1007/s00574-024-00434-3.
+
+\bibitem{Robinson}
+D.~J.~S.~Robinson, \emph{A Course in the Theory of Groups}, 2nd ed., Graduate Texts in Mathematics 80, Springer, New York, 1996.
+
+\bibitem{WangZhaoBass}
+G.~Wang and Y.~Zhao, On Bass' conjecture of the small Davenport constant, \emph{J. Number Theory} \textbf{279} (2026), 512--526, doi:10.1016/j.jnt.2025.06.009; arXiv:2502.13409.
+
+\bibitem{YangZhangFeng}
+J.~Yang, X.~Zhang and L.~Feng, On the direct and inverse zero-sum problems over non-split metacyclic group, \emph{Discrete Math.} \textbf{347} (2024), Article 114213, doi:10.1016/j.disc.2024.114213.
+
+\bibitem{ZhaoZhongCongruence}
+K.~Zhao and Q.~Zhong, On product-one sequences with congruence conditions over non-abelian groups, \emph{J. Number Theory} \textbf{238} (2022), 253--268, doi:10.1016/j.jnt.2021.08.011.
+
+\bibitem{ZhongMultiwise}
+Q.~Zhong, On the inverse problem of the $k$-th Davenport constants for groups of rank $2$, \emph{Combinatorica} \textbf{45} (2025), Article 31, doi:10.1007/s00493-025-00153-3.
+
+\end{thebibliography}
+
+\end{document}
