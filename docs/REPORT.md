@@ -21,8 +21,10 @@ modulo no prime divisor of `n`, and the trivial cases `m = 1`, `n = 1`.
 
 All the 50 numbered statements of the paper are in the library: Sections 2–8, on which the two theorems
 depend, and Section 9. The claims which the paper makes in the text without a number are proved too, in the
-library or, for a few minor ones, in the tests; the end of [DIFFERENCES.md](DIFFERENCES.md) lists the latter and
-what has been left out. [DEPENDENCIES.md](../DEPENDENCIES.md) gives the Lean names for each label.
+library or, for a few minor ones, in the tests. The end of [DIFFERENCES.md](DIFFERENCES.md) lists these, and what
+has been left out: besides the results quoted only as history, above all the upper bound
+`e(Hol(C_p)) ≤ (3p - 3)/2` of Babu, Bera, Ghosh and Sury, which the formalized proof does not need.
+[DEPENDENCIES.md](../DEPENDENCIES.md) gives the Lean names for each label.
 
 ## 2. Do the statements say what the paper says?
 
@@ -42,7 +44,9 @@ The kernel cannot answer this question. What has been done about it:
   theorems, and Section 9 with the introduction. No statement was found to be weaker than the one of the
   paper or different from it. Twelve labels were found incomplete, because a secondary assertion had been
   left out, and some claims without a number were missing; all of them have been added, and reviewed
-  again. The reports are in [Audit/reports](../Audit/reports).
+  again. Finally an auditor, who had seen neither the library nor these reviews, wrote down from the paper what
+  the statements should say, and then compared with them the 20 theorems of the Challenge and the 64 nodes of the
+  graph: it found no difference. The reports are in [Audit/reports](../Audit/reports).
 * **Tests.** `Tests/` contains the statements of the paper written again by the reviewers in its own words and
   deduced from the library, small cases computed by hand, and counterexamples showing that some hypotheses
   cannot be omitted. The definitions were altered in 42 ways, one at a time: the tests detected every
@@ -50,8 +54,8 @@ The kernel cannot answer this question. What has been done about it:
 * **Changes after the review.** `scripts/graph.py` keeps a fingerprint of each reviewed statement and of the
   definitions on which it depends. If one of them changes, the state FULLY VERIFIED is lost.
 
-The reviewers are instances of the model which wrote the statements. Reading `Challenge/Main.lean` is the
-part of the verification which only a mathematician can do.
+The reviewers and the auditor are instances of the model which wrote the statements. Reading
+`Challenge/Main.lean` is the part of the verification which only a mathematician can do.
 
 ## 3. The proofs
 
@@ -60,7 +64,9 @@ The structure is that of the paper. Theorem 1.2 follows from the short extractio
 `mn` through the primary case (Theorem 7.2), the transfer to a Frobenius quotient (Proposition 3.4) with the
 cases of the local alternative (Proposition 3.5), and the case of a large prime (Proposition 8.2).
 
-**No step of the paper turned out to be wrong.** The points at which the formalized proof takes another way are
+**No statement of the paper turned out to be false, and no step which the formalized proofs follow turned out to be
+wrong.** Where the formalized proof takes another way, Lean verifies the statement and not the step of the paper;
+these steps have been read by the agents who replaced them and by the auditor, who found no error. The points are
 listed in [DIFFERENCES.md](DIFFERENCES.md). The main ones:
 
 * Proposition 5.2 quotes a theorem of Grynkiewicz, Marchan and Ordaz which is not available in Lean. It is
@@ -85,33 +91,48 @@ External results:
 | DeVos–Goddyn–Mohar | `google-deepmind/formal-papers` |
 | Chevalley–Warning | not used by the paper, nor here: Section 7 works in the group algebra |
 
-The six files taken from that library are in `vendor/`, byte-identical to the originals. They are checked by the
-same kernels as the rest.
+The six files taken from that library are in `vendor/`, byte-identical to the originals. `lake check` replays all
+their proofs in the kernel, together with those of the library.
 
 ## 4. Verification
 
 The procedure of [VERIFY.md](VERIFY.md) was followed on a clean clone of commit `@@COMMIT@@` (macOS, Apple
 silicon), with `scripts/verify.sh`. The output is in
-[Audit/reports/2026-12-27_final_verification.txt](../Audit/reports/2026-12-27_final_verification.txt).
+[Audit/reports/2026-12-27_final_verification.txt](../Audit/reports/2026-12-27_final_verification.txt). Each run
+starts from its own copy of the repository, in which nothing of the project has been compiled.
 
-* **Build.** The library, the Challenge and the tests compile. The only `sorry` are in `Challenge/`, which
-  states the theorems without proving them.
-* **Integrity** (`scripts/check.sh`). The source of the paper and the Challenge are the approved versions;
-  nothing in the library can bypass the kernel; the 193 declarations listed in the graph use only the axioms
-  `propext`, `Classical.choice`, `Quot.sound`; no reviewed statement has changed; the dependencies in the
-  graph are those of the proofs.
-* **Comparator**, option `--paranoid`, for the two files of the Challenge. The statements and the definitions
-  coincide with those of the library. The proofs, with everything they use in Mathlib (23 782 declarations
-  for the first file), are checked again from their exported form by the kernel of Lean and by four other
-  programs, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. All of them accept.
+* **The Challenge** (`lake comparator --paranoid`, once for each of the two files). The statements and the
+  definitions coincide with those of the library. The proofs, with everything they use in Mathlib (@@MAIN@@
+  declarations for the first file, @@FURTHER@@ for the second), are checked again from their exported form by the
+  kernel of Lean and by four other programs, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. All of them accept.
+* **The whole library** (`lake check@@PARANOID@@`). All the declarations of the library, of the vendored files and of the
+  part of Mathlib which they import are accepted when they are replayed @@KERNELS@@. The only axioms are `propext`,
+  `Classical.choice`, `Quot.sound`.
+* **Integrity** (`scripts/check.sh`). The source of the paper and the vendored files are the original ones, the
+  Challenge is the approved version. The 193 declarations listed in the graph have been reviewed, and no statement
+  has changed since; the dependencies in the graph are those of the proofs. The library contains no `sorry`, no
+  code which is run during the compilation, no notation of its own.
+* **Tests.** The library, the Challenge and the tests compile. The only `sorry` are in `Challenge/`, which states
+  the theorems without proving them.
 
-So the correctness of the proofs does not depend on trust in whoever wrote them. On macOS the comparator
-runs without a sandbox; this matters only for code written to deceive, but before a publication the run
-should be repeated on Linux, as `.github/workflows/ci.yml` does.
+So the correctness of the proofs does not depend on trust in whoever wrote them, with one reservation. On macOS
+these programs work without a sandbox, and a library written to deceive could interfere with them while it is
+compiled. This one contains nothing which could do it, as both `scripts/check_text.py` and the auditor, with a
+program of its own, have verified; but before a publication the runs should be repeated on Linux, where the
+sandbox excludes it. `.github/workflows/ci.yml` does it; it has never been run.
+
+**The audit.** An agent with no part in the work followed [Audit/BRIEF.md](../Audit/BRIEF.md) and tried to
+refute the claims of the project. It could not refute those about the theorems. It showed instead, by altering
+copies of the repository, that the procedure of verification had holes: in the order then prescribed, a library
+could replace the compiled Challenge and get a weaker theorem accepted; for the labelled theorems which are not in
+the Challenge, a false statement would not have been noticed by anything; and some sentences of the documents
+claimed more than had been verified. The procedure and the documents have been corrected. `Audit/sabotage.py`
+repeats the twenty alterations of the sources, and each of them is now noticed. The report of the auditor, with the
+answers, is in [Audit/reports/2026-12-27_audit.md](../Audit/reports/2026-12-27_audit.md).
 
 ## 5. The library
 
-`Davenport/` has 70 files, about 18 600 lines, 852 theorems and 55 definitions. It is ordered by subject, not
+`Davenport/` has 70 files, about 18 600 lines, 852 theorems and 54 definitions. It is ordered by subject, not
 by the pages of the paper:
 
 | Directory | Files | Lines | Theorems |
@@ -146,11 +167,11 @@ Two things are missing for general metacyclic groups: a type for the groups give
 
 ## 6. How the work was done
 
-One orchestrator and sixteen branches, thirteen of formalization and three of review; every branch in its own
+One orchestrator, thirteen branches of formalization, three of review and an audit; every branch in its own
 worktree, at most one Lean process for each. The statements of all the nuclei were fixed first, as skeletons
 with `sorry` in a separate directory, so that each nucleus could be developed before those on which it
 depends. This is why the time was short: first commit at 14:16, Theorem 1.2 at 15:02, Theorem 1.1 at 15:03,
-the last result of Section 9 at 15:20; reviews and corrections took the rest of the afternoon.
+the last result of Section 9 at 15:20; reviews, audit and corrections took the rest of the day.
 
 What was learnt:
 
@@ -165,6 +186,8 @@ What was learnt:
   independently while proving it, with a counterexample.
 * The comparator found nothing wrong in the proofs, but forced the Challenge and the library to elaborate the
   same terms: one import has to stay for this reason (decision D12).
+* A procedure of verification has to be tested as a program is, by giving it something false to accept. The first
+  version of ours passed all its own checks and failed this test.
 
 ## 7. For the author
 
@@ -188,7 +211,7 @@ Remarks on the paper, none of which affects its correctness (details in [DIFFERE
 
 ## 8. For an independent audit
 
-[Audit/BRIEF.md](../Audit/BRIEF.md) can be handed as it is to an independent reviewer, Codex for example. The
-proofs need no audit beyond the kernel. An error can only be in what the kernel does not see: the definitions
-and the statements of the Challenge, the correspondence between the other labels and the Lean declarations,
-the procedure of verification, the claims of the documents.
+[Audit/BRIEF.md](../Audit/BRIEF.md) can be handed as it is to an independent reviewer, Codex for example; it has
+been corrected after its first use. The proofs need no audit beyond the kernel. An error can only be in what the
+kernel does not see: the definitions and the statements of the Challenge, the correspondence between the other
+labels and the Lean declarations, the procedure of verification, the claims of the documents.

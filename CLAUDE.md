@@ -34,10 +34,11 @@ remote: never push, publish or release without the author's explicit authorizati
 ```
 lake build                       # the library (no `sorry` allowed)
 lake env lean Davenport/X/Y.lean # one file, about 3 s
-scripts/check.sh                 # forbidden words, frozen files, build, axioms, reviewed statements, graph
+scripts/check.sh                 # text, frozen files, build, axioms, reviewed statements, graph (10 s)
+scripts/check.sh --draft         # the same, when there are new nodes without a review
 scripts/graph.py                 # recompute DEPENDENCIES.md
 scripts/graph_deps.py            # compare the declared dependencies with those of the proofs
-lake comparator --inadvisably-no-sandbox      # independent check of the final statements (macOS)
+scripts/verify.sh                # complete verification, only in a clean clone (docs/VERIFY.md)
 ```
 
 Lean and Mathlib are pinned (`lean-toolchain`, `lakefile.toml`); never run `lake update`.

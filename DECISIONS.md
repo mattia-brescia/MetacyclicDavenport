@@ -27,6 +27,8 @@ the orchestrator, open to revision.
 | D20 | 2026-12-27 | The forms in which a statement is used in other proofs (for `IsSplitMetacyclic`, for one side only, …) are listed in the graph next to the main declaration, and are reviewed with it. |
 | D21 | 2026-12-27 | After the second round on Section 9, the claims made in the running text of Sections 2, 5 and 7 and the argument of the remark `metamn` were added to the library, from proofs written by the third reviewer; the second reviewer judged their statements. The rest of what the library does not state is listed at the end of `docs/DIFFERENCES.md`. |
 | D22 | 2026-12-27 | In the verification (`docs/VERIFY.md`, `scripts/verify.sh`, CI) the comparator runs before any other build, as its documentation requires. |
+| D23 | 2026-12-27 | After the audit: every run of `lake comparator` and of `lake check` has its own copy of the repository, in which nothing has been compiled; `lake check` is part of the procedure, because the comparator sees only the 20 theorems of the Challenge; a missing review, an unapproved version of the Challenge or a list which is not complete is an error for `scripts/check.sh` (option `--draft` for work in progress); the library contains no code run during the compilation, no notation, macro or instance of its own, and `scripts/check_text.py` forbids them: to introduce one is a decision. |
+| D24 | 2026-12-27 | The statements are frozen: `Challenge/README.md` (hashes), `Audit/reviewed.json` (fingerprints of the 193 declarations of the graph, reviewed at `f226bcd`). |
 
 Open for the author: licence of the library (Apache-2.0 would match Mathlib and the vendored files);
 nothing is published until then.

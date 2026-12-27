@@ -15,9 +15,11 @@ masters and the other repositories of the author are **not** inputs.
    a new review (`scripts/graph.py` finds out by itself).
 2. Weaken a statement you were assigned, or add hypotheses to it. If it is false or cannot be proved
    as written, report a precise counterexample or obstacle. A silent change is the worst outcome.
-3. Leave in `Davenport/` any of: `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`,
-   `implemented_by`, `opaque` used to hide something, `Lean.ofReduceBool`, `debug.skipKernelTC`, or
-   an import of `Skeleton`, `Wip` or `Challenge`.
+3. Leave in `Davenport/` anything by which a proof avoids the kernel or assumes something (`sorry`, `axiom`,
+   `native_decide`, `opaque`, `unsafe`, `implemented_by`, …), code run during the compilation (`run_cmd`, `macro`,
+   `elab`, `initialize`, …), anything which changes the meaning of the usual notation (`notation`, `instance`,
+   `local`, `attribute`), or an import of `Skeleton`, `Wip`, `Tests` or `Challenge`. The complete list is in
+   `scripts/check_text.py`.
 4. Edit files outside your assignment, `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, or
    anything in `vendor/`, `sources/` and `.lake/packages`. Never run `lake update`, `lake clean`,
    `lake exe cache`.

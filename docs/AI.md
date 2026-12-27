@@ -6,21 +6,21 @@
   they were writing the Lean proof.
 * **Lean code.** Definitions, statements, proofs, scripts and documentation were written by Claude
   (Anthropic), model Opus 5.6, run in Claude Code as one orchestrator and several agents: thirteen branches of
-  formalization, each on a separate nucleus of the paper, and three of review. The history of the
+  formalization, each on a separate nucleus of the paper, three of review, and an auditor. The history of the
   repository records who did what: every nucleus was developed on a branch `work/NAME`, and the commits
   carry the line `Co-Authored-By: Claude`.
 * **Author.** The author of the paper gave the mandate (`docs/MANDATE.md`), which fixes the aim, the
   standards of correctness and what may not be changed, and takes the decisions listed under "Author" in
   `DECISIONS.md`. No line of Lean was written by the author.
 * **Checks of the proofs.** The correctness of the proofs does not depend on the AI: it is established by the
-  kernel of Lean and by independent checkers (`docs/VERIFY.md`).
+  kernel of Lean and by independent checkers (`docs/VERIFY.md`, which says also what remains to be trusted).
 * **Checks of the statements.** The correspondence between the Lean statements and the paper was reviewed by
-  three agents who had not written them (`Audit/reports/`). They are instances of the same model which wrote
-  the statements: this review is not a substitute for reading `Challenge/Main.lean`, which is short and
-  self-contained. As long as the author, or another mathematician, has not read it, the faithfulness of the
-  statements rests on these reviews.
+  three agents who had not written them, and again by the auditor (`Audit/reports/`). They are instances of the
+  same model which wrote the statements: this review is not a substitute for reading `Challenge/Main.lean`, which is
+  short and self-contained. As long as the author, or another mathematician, has not read it, the faithfulness of
+  the statements rests on these reviews.
 * **External code.** See `vendor/README.md`. It was written by others, with their own use of AI; its proofs are
-  checked by the same kernels.
+  checked by the kernel with those of the library (`lake check`).
 
 ## Chronology
 
@@ -49,5 +49,6 @@ orchestrator then changed imports, names and docstrings, and added what the revi
 | `referee` | the definitions and `Challenge/Main.lean` | `Audit/reports/2026-12-27_semantic_review_definitions.md`, `Tests/SemanticChecks.lean` |
 | `referee2` | the 53 labels of Sections 1–8, in three rounds; in a fourth one, the statements proposed by the third reviewer | `Audit/reports/2026-12-27_semantic_review_labels.md`, `Tests/SemanticChecksLabels.lean` |
 | `referee3` | Section 9 and the introduction, in two rounds | `Audit/reports/2026-12-27_semantic_review_section9.md`, `Tests/SemanticChecksSection9.lean` |
+| auditor (commit `f226bcd`) | everything, following `Audit/BRIEF.md`: the Challenge, the graph, the procedure of verification, the documents; the proofs of the paper, read by hand | `Audit/reports/2026-12-27_audit.md`; its alterations of the library are in `Audit/sabotage.py` |
 
 Decisions of the author: the mandate. Those which are waiting for the author are in `STATUS.md`.
