@@ -20,12 +20,15 @@ This file covers `loc:lem:fixed-points` and `loc:lem:multiplicity` (Section 4.2 
 
 ## Main statements
 
+* `Davenport.FrobeniusData.ncard_setOf_cl_eq` : each class consists of `q` elements.
 * `Davenport.FrobeniusData.min_le_ncard_mul` : the Cauchy–Davenport theorem for subsets of two
   cosets of `N`.
 * `Davenport.FrobeniusData.card_external_le`, `Davenport.FrobeniusData.count_lt_addOrderOf_cl` :
   `loc:lem:fixed-points`.
 * `Davenport.FrobeniusData.min_le_ncard_products` : the lower bound for the number of the products
   of `m` terms of the same class.
+* `Davenport.FrobeniusData.conj_mem_prodSet` : the set of the products of `M` terms of the same
+  generating class is invariant under conjugation.
 * `Davenport.FrobeniusData.dvd_ncard_of_forall_conj_mem` : a normal subset of `N ∖ {1}` has
   cardinality divisible by `M`.
 * `Davenport.FrobeniusData.multiplicity_products`, `Davenport.FrobeniusData.card_filter_cl_eq_le` :
@@ -210,7 +213,9 @@ theorem min_le_ncard_mul (hq : q.Prime) {A B : Set Q} {a b : ZMod M} (hA0 : A.No
 
 /-! ### Terms outside the kernel -/
 
-/-- `loc:lem:fixed-points`, first assertion. -/
+/-- `loc:lem:fixed-points`, first assertion: an `M`-short-free sequence has at most `q(M-1)`
+external terms, because at most `M - 1` of them lie in each of the `q` conjugates of a
+complement. -/
 theorem card_external_le (hM : 0 < M) (hq : q.Prime) {S : Multiset Q} (hS : IsShortFree M S) :
     (F.external S).card ≤ q * (M - 1) := by
   classical
@@ -231,7 +236,8 @@ theorem card_external_le (hM : 0 < M) (hq : q.Prime) {S : Multiset Q} (hS : IsSh
     _ ≤ ∑ _j : Fin q, (M - 1) := Finset.sum_le_sum fun j _ => h1 j
     _ = q * (M - 1) := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
 
-/-- `loc:lem:fixed-points`, second assertion. -/
+/-- `loc:lem:fixed-points`, second assertion: each element of non-zero class `i` occurs less than
+`ord(i)` times in an `M`-short-free sequence. -/
 theorem count_lt_addOrderOf_cl [DecidableEq Q] (hM : 0 < M) {S : Multiset Q}
     (hS : IsShortFree M S) {g : Q} (hg : g ∉ F.N) : S.count g < addOrderOf (F.cl g) := by
   have : NeZero M := ⟨hM.ne'⟩

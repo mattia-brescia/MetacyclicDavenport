@@ -15,17 +15,20 @@ of a sequence over `Q = C_M ⋉ C_q` which lie in the same coset of the kernel `
 product-one subsequence of length at most `q`.
 
 Let `W` consist of `q + 1` terms of class `a`, let `r = ord(a)` and `q = ru + 1`, and suppose that
-`W` has no such subsequence. The proof follows the paper.
+`W` has no such subsequence. For `a = 0` this is impossible because `|N| = q`; for `a ≠ 0` every
+element occurs less than `r` times in `W`. The proof follows the paper.
 
-* If `W` has at most two distinct terms, then `u = 1` and `r` is even, and a square `V²` with
-  `|V| = r/2` is product-one (`Davenport.FrobeniusData.exists_isProductOne_of_toFinset_card_le`).
-* Otherwise `W` contains three distinct terms `w₁, w₂, w₃` and, among the others, two distinct
-  terms (`Davenport.exists_three_add_two`). A sequence `X` of `r - 1` of the other terms, not all
-  equal, has at least `r - 1` products (`Davenport.FrobeniusData.min_le_ncard_prodSet`), so that the
-  products of `X w₁`, `X w₂` and `X w₃` are at least `r + 1` elements of `N`. The remaining terms
-  are divided into minimal `N`-blocks of length `r`, each of which has at least `r` products, and
-  the Cauchy–Davenport theorem gives all the elements of `N`
-  (`Davenport.FrobeniusData.exists_isProductOne_of_blocks`).
+* If `r = 2`, the terms of `W` are distinct, but the class `a` has only `q` elements.
+* If `r ≥ 3` and `W` has at most two distinct terms, then `u = 1` and `r` is even, and a square
+  `V²` with `|V| = r/2` is product-one
+  (`Davenport.FrobeniusData.exists_isProductOne_of_toFinset_card_le`).
+* If `r ≥ 3` and `W` has at least three distinct terms, then `W` contains three distinct terms
+  `w₁, w₂, w₃` and, among the others, two distinct terms (`Davenport.exists_three_add_two`). A
+  sequence `X` of `r - 1` of the other terms, not all equal, has at least `r - 1` products
+  (`Davenport.FrobeniusData.min_le_ncard_prodSet`), so that the products of `X w₁`, `X w₂` and
+  `X w₃` are at least `r + 1` elements of `N`. The remaining terms are divided into minimal
+  `N`-blocks of length `r`, each of which has at least `r` products, and the Cauchy–Davenport
+  theorem gives all the elements of `N` (`Davenport.FrobeniusData.exists_isProductOne_of_blocks`).
 
 ## Main statement
 
@@ -244,7 +247,8 @@ theorem min_le_ncard_prodSet {a : ZMod M} (ha : a ≠ 0) {x y : Q} (hxy : x ≠ 
       · exact ⟨[y, x], Quotient.sound (List.Perm.swap x y []), by simp⟩
     have h3 := Set.ncard_le_ncard h1 (finite_prodSet _)
     rw [Set.ncard_pair fun h => hxy (F.eq_of_commute_of_cl_eq hxN h (hx.trans hy.symm))] at h3
-    rw [add_zero, h2] at *
+    rw [add_zero] at h3 ⊢
+    rw [h2]
     exact (min_le_left _ _).trans h3
   | cons g R ih =>
     rw [Multiset.add_cons] at hX ⊢
