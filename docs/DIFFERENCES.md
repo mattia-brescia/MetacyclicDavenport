@@ -1,0 +1,86 @@
+# Differences between the proofs of the paper and the formalized proofs
+
+The statements are those of arXiv:2612.37532v1. This file lists the points where the formalized proof
+does something else, with the reason. No step of the paper turned out to be wrong. Labels are those of
+`Bass_multiwise.tex`; the details are in the docstrings of the files quoted.
+
+## Simplifications which could be useful in the paper
+
+* **`loc:thm:dihedral`** (`Frobenius/Dihedral.lean`). No tree is needed. The paper builds a tree on
+  `|R₀| + 1` external elements, with edges labelled by the normal terms, and pairs `2t` vertices by
+  edge-disjoint paths, minimizing the total length. The existence of the pairing can be made part of
+  the inductive statement by which the vertices are constructed: when the vertex `gz` and the label `z`
+  are added, a set `X` of vertices with an even number of elements which contains `gz` is treated by
+  pairing `g` and `gz` if `g ∈ X`, and otherwise by replacing `gz` with `g`.
+* **`cl:lem:centralizer`** (`Metacyclic/Final.lean`). The groups `L/U_p` and `W` have the same type
+  `(m/d, n/p, λ^d)`, hence they are isomorphic. The constants of `L/U_p` are therefore given by
+  `tr:lem:normal`, as those of `W`, and the separate argument is not needed.
+* **`loc:prop:core`** (`Frobenius/CoreBlocks.lean`, `Frobenius/LocalCore.lean`). A minimal `N`-block of
+  length `ℓ` is completed with `a + b - ℓ` normal terms, where `q - 1 = ab` and `a ≤ ℓ ≤ b`, instead of
+  `⌈(q-1)/ℓ⌉`. The bounds `(q-1)/2 + 2` and `M + c` for the length of the completed block follow at once,
+  without the convexity argument. For `h ≥ 2` it is enough to know that `U` contains an `N`-block of
+  length at least three; if this block is not minimal, its two factors are completed instead. The
+  minimality of `u^[M-j] a` and `u^[j] (-a)` is not used.
+* **`thm:phase-lemma`** and **`prop:phase-three-factors`** (`Additive/PhaseLemma.lean`,
+  `Additive/PhaseThreeFactors.lean`). The classification of the zero-sum sequences of length `|Γ|`
+  without insertion configurations of weight at least `|Γ|` holds for every finite abelian group `Γ`
+  with at least two elements, with the same answer. The changes needed are small: `⟨b⟩ = ⟨c⟩` comes
+  from the invariance of `𝒫(Z)` and `𝒫(W)`, not from divisibilities in a cyclic group, and two
+  translations of order two are treated through the subgroup of order four which they generate.
+* **`app:prop:nonfaithful`** (`Metacyclic/NonFaithful.lean`). The series from `G` to `N^M C^M` can be
+  followed one prime at a time: `⟨x^p, y^p⟩` inherits the hypotheses, and the induction stops as soon as
+  the action is faithful. The faithfulness of `C^M` on `N^M` is not needed.
+* **`app:cor:central-quotients`** (`Metacyclic/CentralQuotients.lean`). The argument on the Sylow
+  subgroups of `N` becomes a remark on congruences: if `n = sr` and `λ^{m/p} ≡ 1` modulo `s` and modulo
+  `r`, while `λ^{m/p} ≢ 1 (mod n)`, then `p ∣ gcd(s,r)`.
+* **`loc:lem:multiplicity`** (`Frobenius/Cosets.lean`). Part (1) follows from part (2): with
+  `q - 1 = Mc`, more than the allowed number of terms in a class would give more than `q - 1` elements
+  of `N ∖ {1}`.
+* **`cor:short-constants`** does not depend on Theorem 1.1: the lower bound `eq:intro-lower` is enough.
+
+## Other changes
+
+* **`prop:concentration`** (`Additive/Concentration.lean`). The paper quotes Theorem 2.4 of
+  Grynkiewicz, Marchan and Ordaz, which is not available in Lean. The proposition is deduced instead
+  from the theorem of DeVos, Goddyn and Mohar for sequences, which is. The derivation is in the
+  docstring of the file.
+* **`pre:lem:ranktwo`** (`Primary/ElementaryAbelian.lean`). The paper quotes the constants of `C_p²`. They
+  are proved here, by means of the case `x = 1` of `pp:thm:ordinary`, which is Olson's theorem.
+* **`app:cor:dimitrov`** (`Primary/LoewyLength.lean`). Dimitrov's inequality `D_ord(G) ≤ L(G)`, quoted in
+  the paper, is proved for every finite `p`-group.
+* **`pp:thm:ordinary`** (`Primary/GroupAlgebraFiltration.lean`). The filtration `V_t` is defined as a span.
+  Only three facts are used (`1 ∈ V_0`, the action on `V_t/V_{t+1}`, `V_{m+δ} = 0`), so that no basis of
+  the group algebra is needed.
+* **`eq:intro-lower`** (`Metacyclic/LowerBound.lean`). It is a case of the general inequality
+  `𝖽ₖ(A) + 𝖽(G/A) ≤ 𝖽ₖ(G)` for a normal subgroup `A`.
+* **`lem:inductive-short-packing`** (`Transfer/ShortPacking.lean`). The invariants `𝗌_{≤ℓ}` have values in
+  `ℕ∞`, so that parts (1) and (2) need no finiteness.
+* **`tr:lem:normal`, `tr:prop:transfer`, Sections 3 and 8**. The coordinate subgroups are handled through
+  their types: `⟨x^t, y^s⟩` has type `(m/t, n/s, λ^t)`. Statements on subgroups become congruences.
+* **`cl:lem:large-cofactor`** (`Transfer/LargeCofactor.lean`) is stated for a finite group `G` with two
+  normal subgroups `Z` and `W` such that `G/W` is a Frobenius group with kernel `C_G(Z)/W`. The estimate
+  `|Ω(Wᵢ)Ω(T)⁻¹| ≥ 2` is proved directly; it uses `|T| ≥ 2`, which the paper leaves implicit and which
+  holds because a term outside `L` is not in `Z`.
+* **`thm:prime-kernel-short-extraction-general`** (`Frobenius/ShortExtraction.lean`). The case of `M` prime
+  is not separated, since `M = |J| [C_M : J]` with both factors at least two gives `M = 4` or `M ≥ 6`. For
+  `M = 4` the class `u ∈ {1,3}` which occurs most often is used, instead of replacing `x` with its
+  inverse.
+* **`prop:general-identity-free-heavy-class`** (`Frobenius/HeavyClass.lean`). The inequality
+  `|π(X)| ≥ min {|X|, r}` is proved for terms of one non-zero class which are not all equal, and the
+  blocks of length `r` are added by induction.
+* **`cor:congruence`** (`Metacyclic/Congruence.lean`). For the lower bound the images over `G/N` and
+  `G/(N^h C)` replace the quotient `X/⟨(y,z)⟩`. The faithfulness of `C` on `N^h` is proved as
+  `ord_{n/h}(λ) = m`.
+* **`app:prop:nonsplit`** (`Metacyclic/NonSplit.lean`). In the induction `m` is any divisor of `n` with
+  `x^m ∈ N^m`, so that neither the index of `N^p` in `H` nor the order of `G/H` has to be computed.
+
+## Redundant hypotheses
+
+They are kept in the final statements, where they are part of the definition of `G(m,n,λ)`:
+`λ^m ≡ 1 (mod n)` follows from `ord_n(λ) = m`. In `tr:prop:transfer`, `cl:lem:large-cofactor` and
+`thm:one-faithful-prime` the hypothesis `k ≥ 1` can be dropped.
+
+## What is not formalized
+
+The remarks without a label which only quote the literature: the historical part of the introduction, and
+in Section 9 the inequalities for `e(Hol(C_p))`, which depend on the results of Babu, Bera, Ghosh and Sury.

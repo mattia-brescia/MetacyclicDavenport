@@ -64,3 +64,4 @@ public import Davenport.Metacyclic.CentralQuotients
 public import Davenport.Metacyclic.Exponent
 public import Davenport.Metacyclic.NonSplit
 public import Davenport.Metacyclic.Congruence
+public import Davenport.Metacyclic.Introduction
