@@ -6,6 +6,7 @@ module
 
 public import Davenport.Frobenius.Reduced
 public import Skeleton.FrobeniusTools
+public import Wip.Frobenius.CofactorOne
 public import Wip.Frobenius.Moves
 public import Mathlib
 
@@ -108,21 +109,6 @@ theorem hasDisjoint_short_of_hasDisjoint (F : FrobeniusData Q M q) (hM : 2 ≤ M
     obtain ⟨T, hT, rfl⟩ := Multiset.mem_map.1 hx
     exact Nat.sub_le_sub_left (hP T hT).2 q)
   rwa [Multiset.card_map, smul_eq_mul] at h1
-
-/-- An `N`-block consisting of external terms has at least two terms. -/
-theorem two_le_card_of_isBlock {B : Multiset Q} (hB : IsBlock F.N B) (hE : ∀ g ∈ B, g ∉ F.N) :
-    2 ≤ B.card := by
-  by_contra! hlt
-  obtain ⟨g, rfl⟩ := Multiset.card_eq_one.1 (le_antisymm (Nat.lt_succ_iff.1 hlt) hB.card_pos)
-  exact hE g (Multiset.mem_singleton_self g) (F.isBlock_N_singleton.1 hB)
-
-/-- If an `N`-block `T + U` contains the `N`-block `T` properly, then `U` is an `N`-block. -/
-theorem isBlock_of_isBlock_add {T U : Multiset Q} (h : IsBlock F.N (T + U)) (hT : IsBlock F.N T)
-    (hU : U ≠ 0) : IsBlock F.N U := by
-  rw [isBlock_N_iff] at h hT ⊢
-  refine ⟨hU, ?_⟩
-  have h1 := h.2
-  rwa [Multiset.map_add, Multiset.sum_add, hT.2, zero_add] at h1
 
 /-- An `N`-block consisting of at most three external terms is minimal. -/
 theorem isMinimalBlock_of_card_le_three {B : Multiset Q} (hB : IsBlock F.N B)
@@ -228,12 +214,7 @@ theorem FrobeniusData.hasDisjoint_short_of_three {Q : Type*} [Group Q] (F : Frob
   have h4 := hS.lt_card_external
   have h5 := F.card_external_add_card_normal S
   have h6 := hS.card_eq
-  have hR : ∀ r ∈ F.normal S, r ∈ F.N ∧ r ≠ 1 := by
-    intro r hr
-    refine ⟨(F.mem_normal.1 hr).2, ?_⟩
-    rintro rfl
-    exact hS.isShortFree ⟨{1}, Multiset.singleton_le.2 (F.mem_normal.1 hr).1, by simp [IsProductOne],
-      by simp⟩
+  have hR := F.mem_N_and_ne_one_of_mem_normal (by norm_num) hS.isShortFree
   set X := S.filter fun g => F.cl g = u
   set Y := S.filter fun g => F.cl g = -u
   rw [← h2, Multiset.card_add] at h3 h4 h5
