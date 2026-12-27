@@ -16,8 +16,8 @@ public import Mathlib
 This file covers `cor:eta` (Section 9 of arXiv:2612.37532v1). Recall that `η(G)` is the constant
 `𝗌_{≤exp(G)}(G)`, which in Lean is `sLE (Monoid.exponent G) G`.
 
-Let `G = G(m,n,λ) = NC` satisfy the hypotheses of `app:prop:nonfaithful`, and suppose that `m ∤ n` or
-that `ord_q(λ) = m` for some prime divisor `q` of `n`. Then `kn + m - 1` is the least length of a
+Let `G = G(m,n,λ) = NC` satisfy the hypotheses of `app:prop:nonfaithful`, and suppose that `m ∤ n`
+or that `ord_q(λ) = m` for some prime divisor `q` of `n`. Then `kn + m - 1` is the least length of a
 sequence over `G` which guarantees `k` pairwise disjoint product-one subsequences, each of length at
 most `exp(G)`. In particular, `η(G) = n + m - 1`.
 
@@ -110,9 +110,9 @@ theorem two_mul_le_exponent (h : IsSplitMetacyclic m n lam x y) (hmn : ¬ m ∣ 
   exact Nat.mul_le_mul_left n (by omega)
 
 /-- The upper bound in `cor:eta`. Suppose that `v_p(m) ≤ v_p(n)` and `λ ≡ 1 (mod p)` for every prime
-divisor `p` of `|C_C(N)|`, and that `m ∤ n` or `ord_q(λ) = m` for some prime divisor `q` of `n`. Then
-every sequence over `G` of length at least `kn + m - 1` contains `k` pairwise disjoint product-one
-subsequences, each of length at most `exp(G)`. -/
+divisor `p` of `|C_C(N)|`, and that `m ∤ n` or `ord_q(λ) = m` for some prime divisor `q` of `n`.
+Then every sequence over `G` of length at least `kn + m - 1` contains `k` pairwise disjoint
+product-one subsequences, each of length at most `exp(G)`. -/
 theorem hasDisjoint_short_exponent (h : IsSplitMetacyclic m n lam x y)
     (hK : ∀ p : ℕ, p.Prime →
       p ∣ Nat.card (Subgroup.zpowers x ⊓ Subgroup.centralizer (Subgroup.zpowers y : Set G) :
@@ -142,9 +142,9 @@ theorem hasDisjoint_short_exponent (h : IsSplitMetacyclic m n lam x y)
 
 /-- **`cor:eta`**, for every group `G = NC` of type `(m, n, λ)`. Suppose that `v_p(m) ≤ v_p(n)` and
 `λ ≡ 1 (mod p)` for every prime divisor `p` of `|C_C(N)|`, and that `m ∤ n` or `ord_q(λ) = m` for
-some prime divisor `q` of `n`. Then, for every `k ≥ 1`, the least length of a sequence over `G` which
-guarantees `k` pairwise disjoint non-empty product-one subsequences, each of length at most `exp(G)`,
-is `kn + m - 1`. -/
+some prime divisor `q` of `n`. Then, for every `k ≥ 1`, the least length of a sequence over `G`
+which guarantees `k` pairwise disjoint non-empty product-one subsequences, each of length at most
+`exp(G)`, is `kn + m - 1`. -/
 theorem isLeast_length_short_exponent (h : IsSplitMetacyclic m n lam x y)
     (hK : ∀ p : ℕ, p.Prime →
       p ∣ Nat.card (Subgroup.zpowers x ⊓ Subgroup.centralizer (Subgroup.zpowers y : Set G) :
@@ -184,9 +184,9 @@ theorem sLE_exponent_eq (h : IsSplitMetacyclic m n lam x y)
 
 end IsSplitMetacyclic
 
-/-- **`cor:eta`**. Let `G = G(m,n,λ)` and suppose that, for every prime divisor `p` of `|C_C(N)|`, we
-have `v_p(m) ≤ v_p(n)` and `λ ≡ 1 (mod p)`. If `m ∤ n` or `ord_q(λ) = m` for some prime divisor `q`
-of `n`, then, for every `k ≥ 1`, the least length of a sequence over `G` which guarantees `k`
+/-- **`cor:eta`**. Let `G = G(m,n,λ)` and suppose that, for every prime divisor `p` of `|C_C(N)|`,
+we have `v_p(m) ≤ v_p(n)` and `λ ≡ 1 (mod p)`. If `m ∤ n` or `ord_q(λ) = m` for some prime divisor
+`q` of `n`, then, for every `k ≥ 1`, the least length of a sequence over `G` which guarantees `k`
 pairwise disjoint non-empty product-one subsequences, each of length at most `exp(G)`, is
 `kn + m - 1`. In particular, `η(G) = 𝗌_{≤exp(G)}(G) = n + m - 1`. -/
 theorem short_constants_exponent {m n : ℕ} {lam : ℤ} (hm : 0 < m) (hn : 0 < n)
