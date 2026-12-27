@@ -22,6 +22,7 @@ Updated 27 December 2026. The state of every node is computed by `scripts/graph.
 3. Publication, if and when wanted: before it, remove the absolute paths and the name of the machine from the
    records in `dati/`.
 4. The remarks on the paper in `docs/DIFFERENCES.md`: no error was found, some proofs can be shortened.
+5. If wanted, an audit by Codex or by another reviewer: `Audit/BRIEF.md` is ready to be handed over.
 
 ## How to resume
 

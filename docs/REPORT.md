@@ -139,7 +139,7 @@ paper. What can be used for other groups:
 | Corollary 9.2: the actions for which the formula holds | `n = p^b` |
 | Proposition 9.6 | `G = N⟨x⟩` not necessarily split, with `N` normal cyclic of order `n` and index `m`, `m ∣ n` and `x^m ∈ N^m` |
 | `D_ord` and `𝖽` from a filtration of the group algebra (`Primary/GroupAlgebraFiltration.lean`) | an abelian `p`-group extended by a cyclic group |
-| Zero-sum sequences of length `|Γ|` without heavy insertion configurations (`Additive/PhaseLemma.lean`) | every finite abelian group `Γ ≠ 1` |
+| Zero-sum sequences of length `\|Γ\|` without heavy insertion configurations (`Additive/PhaseLemma.lean`) | every finite abelian group `Γ ≠ 1` |
 
 Two things are missing for general metacyclic groups: a type for the groups given by a presentation with `x^m = y^s`, and the large Davenport constant.
 [MATHLIB.md](MATHLIB.md) lists the results which could be proposed for Mathlib.
@@ -188,16 +188,7 @@ Remarks on the paper, none of which affects its correctness (details in [DIFFERE
 
 ## 8. For an independent audit
 
-The proofs need no audit beyond the kernel. An error can only be in what the kernel does not see:
-
-1. **The definitions and the statements of the Challenge.** For each of the nine definitions of
-   `Challenge/Main.lean`: does it say what the paper says for every group and for all the values of the
-   parameters allowed by the theorems? Is a theorem empty for some value?
-2. **The correspondence for the other labels.** Take labels at random from `DEPENDENCIES.md` and compare the
-   Lean statement with the paper. The reports in `Audit/reports/` say how each one was judged, and can be
-   contested.
-3. **The trusted base.** `lean-toolchain`, `lake-manifest.json`, the absence of local changes to
-   `.lake/packages`, the six files of `vendor/` compared with the originals, `scripts/check.sh`.
-4. **The claims of the documents**, in particular `docs/DIFFERENCES.md` and this report.
-
-The commands are in [VERIFY.md](VERIFY.md).
+[Audit/BRIEF.md](../Audit/BRIEF.md) can be handed as it is to an independent reviewer, Codex for example. The
+proofs need no audit beyond the kernel. An error can only be in what the kernel does not see: the definitions
+and the statements of the Challenge, the correspondence between the other labels and the Lean declarations,
+the procedure of verification, the claims of the documents.
