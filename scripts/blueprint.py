@@ -4,7 +4,7 @@
 The blueprint is the text of the paper itself, in which every formalized statement carries the names of
 its Lean declarations, its state and its dependencies. Nodes of the graph which are not labelled
 environments of the paper (definitions given in the text, equations, external theorems) are stated in
-a preliminary section. Run scripts/graph.py first; then
+an additional section at the end. Run scripts/graph.py first; then
 
     cd blueprint/src && ../../.tools/blueprint/bin/plastex -c plastex.cfg web.tex
 """
@@ -65,7 +65,7 @@ out.append(body[pos:])
 pre = ["\\section{Definitions, structural facts and external results}\n",
        "This section collects the nodes of the dependency graph which in the paper are not labelled ",
        "environments: definitions given in the text, displayed formulas and theorems quoted from the ",
-       "literature. The rest of the blueprint is the text of the paper.\n"]
+       "literature. The preceding sections are the text of the paper, with the same numbers.\n"]
 for label, n in nodes.items():
     if label in inside or n["role"] == "accessory":
         continue
@@ -78,6 +78,7 @@ for label, n in nodes.items():
         src = n.get("source")
         pre.append(f"\\begin{{proof}}{notes(label, True)}\n"
                    + (f"{src}." if src else "See the text of the paper.") + "\n\\end{proof}\n")
-(ROOT / "blueprint/src/content.tex").write_text("".join(pre) + "\n" + "".join(out))
+# The additional section goes last, so that the numbers are those of the paper.
+(ROOT / "blueprint/src/content.tex").write_text("".join(out) + "\n" + "".join(pre))
 print(f"{len(inside & set(nodes))} statements of the paper and "
       f"{sum(1 for x in nodes if x not in inside)} other nodes")

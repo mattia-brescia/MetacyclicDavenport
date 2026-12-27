@@ -1,77 +1,3 @@
-\section{Definitions, structural facts and external results}
-This section collects the nodes of the dependency graph which in the paper are not labelled environments: definitions given in the text, displayed formulas and theorems quoted from the literature. The rest of the blueprint is the text of the paper.
-
-\begin{definition}[Sequences, product sets, disjoint subsequences]\label{bp:def:sequences}\lean{Davenport.prodSet, Davenport.IsProductOne, Davenport.HasDisjoint}\leanok 
-A sequence over a group $G$ is a finite sequence of elements of $G$, taken up to the order of its terms. For a sequence $S$, $\pi(S)$ is the set of the products of the terms of $S$ in all possible orders. A sequence is \emph{product-one} if it is non-empty and $1\in\pi(S)$. Two subsequences are \emph{disjoint} if they consist of different occurrences of the terms of $S$.
-\end{definition}
-
-\begin{definition}[The constants 𝖽ₖ(G), 𝗌_L(G), 𝗌_{≤ℓ}(G), f(G)]\label{bp:def:constants}\lean{Davenport.smallDavenport, Davenport.sInv, Davenport.sLE, Davenport.fInv, Davenport.isGreatest_smallDavenport}\leanok \uses{bp:def:sequences}
-For $k\ge1$, $\sd_k(G)$ is the largest length of a sequence over the finite group $G$ which does not contain $k$ pairwise disjoint product-one subsequences, and $\sd(G)=\sd_1(G)$. For a set $L$ of positive integers, $\ssh_L(G)$ is the least $s$ such that every sequence of length at least $s$ has a product-one subsequence whose length is in $L$; $\ssh_{\le\ell}(G)$ is the case $L=\{1,\ldots,\ell\}$. The invariant $f(G)$ is the least $t$ such that every sequence of length $\sd(G)+1$ has a product-one subsequence of length at most $t$.
-\end{definition}
-
-\begin{lemma}[Lower bound]\label{bp:eq:intro-lower}\lean{Davenport.smallDavenport_add_smallDavenport_quotient_le, Davenport.IsSplitMetacyclic.le_smallDavenport}\leanok \uses{bp:def:constants}
-If $A$ is a normal subgroup of the finite group $G$, then $\sd_k(A)+\sd(G/A)\le\sd_k(G)$. In particular, $\sd_k(C_m\ltimes C_n)\ge kn+m-2$, for every action.
-\end{lemma}
-\begin{proof}\uses{bp:eq:cyclic-multiwise, bp:metacyclic-groups}
-See the text of the paper.
-\end{proof}
-
-\begin{lemma}[The groups]\label{bp:metacyclic-groups}\lean{Davenport.MetacyclicGroup, Davenport.IsSplitMetacyclic, Davenport.card_metacyclicGroup, Davenport.IsSplitMetacyclic.nonempty_mulEquiv, Davenport.IsSplitMetacyclic.coordSubgroup_type, Davenport.IsSplitMetacyclic.normal_coordSubgroup, Davenport.IsSplitMetacyclic.quotient_type, Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient}\leanok 
-Let $\lambda^m\equiv1\pmod n$. The group $G(m,n,\lambda)=\langle x,y\mid x^m=y^n=1,\ y^x=y^\lambda\rangle$ has order $mn$. For $t\mid m$ and $s\mid n$, the subgroup $\langle x^t,y^s\rangle$ is isomorphic to $G(m/t,n/s,\lambda^t)$; it is normal if and only if $s\mid\lambda^t-1$, and then the quotient is isomorphic to $G(t,s,\lambda)$.
-\end{lemma}
-\begin{proof}
-See the text of the paper.
-\end{proof}
-
-\begin{lemma}[Cyclic groups]\label{bp:eq:cyclic-multiwise}\lean{Davenport.smallDavenport_of_isCyclic, Davenport.sLE_natCard_of_isCyclic}\leanok \uses{bp:def:constants}
-For the cyclic group $C_n$ we have $\sd_k(C_n)=kn-1$ for every $k\ge1$, and $\ssh_{\le n}(C_n)=n$.
-\end{lemma}
-\begin{proof}\leanok 
-See the text of the paper.
-\end{proof}
-
-\begin{theorem}[Cauchy–Davenport, t sets]\label{bp:cauchy-davenport}\lean{Davenport.min_card_le_card_prod, Davenport.min_card_le_card_sum}\leanok 
-If $A_1,\ldots,A_t$ are non-empty subsets of a group of prime order $p$, then $|A_1\cdots A_t|\ge\min\{p,\sum|A_i|-t+1\}$.
-\end{theorem}
-\begin{proof}\leanok 
-Mathlib (two sets), induction.
-\end{proof}
-
-\begin{theorem}[DeVos–Goddyn–Mohar]\label{bp:devos-goddyn-mohar}\lean{Multiset.card_subsumSet_ge_add_stabilizer}\leanok 
-Let $T$ be a sequence over a finite abelian group $A$, let $1\le\ell\le|T|$, let $X$ be the set of the sums of the subsequences of $T$ of length $\ell$, and let $H$ be the stabilizer of $X$. Then $|X|\ge|H|\bigl(1-\ell+\sum_{Q\in A/H}\min\{\ell,\mathsf v_Q(T)\}\bigr)$, where $\mathsf v_Q(T)$ is the number of the terms of $T$ in $Q$.
-\end{theorem}
-\begin{proof}\leanok \uses{thm:Kneser}
-google-deepmind/formal-papers (vendored).
-\end{proof}
-
-\begin{lemma}[The groups C_M ⋉ C_q]\label{bp:frobenius-structure}\lean{Davenport.FrobeniusData, Davenport.FrobeniusData.natCard_eq, Davenport.FrobeniusData.dvd_sub_one, Davenport.FrobeniusData.commutator_le_N, Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl, Davenport.FrobeniusData.exists_colouring}\leanok 
-Let $q$ be a prime and let $Q=C_M\ltimes C_q$ with faithful action, $M\mid q-1$. Then the normal subgroup $N$ of order $q$ contains the centralizers of its non-identity elements, the set $Q\setminus N$ is partitioned by the non-identity elements of the $q$ conjugates of $C_M$, and each element of $Q\setminus N$ has the same order as its image in $Q/N$.
-\end{lemma}
-\begin{proof}
-See the text of the paper.
-\end{proof}
-
-\begin{lemma}[Weights of insertions and partial sums]\label{bp:eq:insertion-partial-sums}\lean{Davenport.FrobeniusData.ncard_inv_Omega_mul_Omega, Davenport.FrobeniusData.exists_isProductOne_of_insertionConfiguration}\leanok 
-Let $Z$ and $W$ be ordered $N$-blocks over $Q$. Then $|\Omega(Z)^{-1}\Omega(W)|=|\mathcal P(W)-\mathcal P(Z)|$, where $\mathcal P$ denotes the set of the proper partial sums of the sequence of the classes modulo $N$.
-\end{lemma}
-\begin{proof}\uses{lem:block-insertion, bp:frobenius-structure}
-See the text of the paper.
-\end{proof}
-
-\begin{lemma}[Weighted filtration of the group algebra]\label{bp:eq:scalar-filtration}\lean{Davenport.exists_sublist_prod_eq_one_of_filtration, Davenport.ActsAsScalar.mul_one_sub_single_mem}\leanok 
-Let $V_t=\sum_jP_j(x)I^{\max(t-j,0)}$, where $I$ is generated by the augmentation ideal of $\mathbb F_p[A]$. Then $V_t(1-g)\subseteq V_{t+1}$ after rescaling each term $g$ by the appropriate power of $\xi$, and $V_{m+\delta}=0$.
-\end{lemma}
-\begin{proof}\leanok 
-See the text of the paper.
-\end{proof}
-
-\begin{lemma}[Inductive hypothesis]\label{bp:eq:inductive-hypothesis}\lean{Davenport.DavenportFormula, Davenport.InductiveHypothesis}\leanok 
-The formula $\sd_j(G(m',n',\lambda'))=jn'+m'-2$ holds for every $j\ge1$ and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$.
-\end{lemma}
-\begin{proof}\leanok 
-See the text of the paper.
-\end{proof}
-
 \section{Introduction}\label{sec:intro}\label{sec:introduction}
 
 A \emph{sequence} over a finite group is a finite multiset of group elements. A non-empty sequence is said to be \emph{product-one} if its terms can be ordered with product $1$. For a finite group $G$ and a positive integer $k$, the \emph{$k$-th small Davenport constant} $\sd_k(G)$ is the largest length of a sequence over $G$ without $k$ pairwise disjoint product-one subsequences. In particular, $\sd_1(G)=\sd(G)$ is the \emph{small Davenport constant} of $G$. When $G$ is abelian, $\sd(G)+1$ is the classical Davenport constant (see \cite{GaoGeroldinger,OlsonI,OlsonII}). The study of the multiwise Davenport constants goes back to Halter-Koch \cite{HalterKoch}, who introduced them in the abelian setting. For background on product-one sequences and the small Davenport constant of non-abelian groups, we refer to \cite{CziszterDomokosGeroldinger,OlsonWhite}. For recent results on the associated inverse problem in abelian groups of rank two, see \cite{ZhongMultiwise}.
@@ -1639,3 +1565,77 @@ Q.~Zhong, On the inverse problem of the $k$-th Davenport constants for groups of
 
 \end{thebibliography}
 
+
+\section{Definitions, structural facts and external results}
+This section collects the nodes of the dependency graph which in the paper are not labelled environments: definitions given in the text, displayed formulas and theorems quoted from the literature. The preceding sections are the text of the paper, with the same numbers.
+
+\begin{definition}[Sequences, product sets, disjoint subsequences]\label{bp:def:sequences}\lean{Davenport.prodSet, Davenport.IsProductOne, Davenport.HasDisjoint}\leanok 
+A sequence over a group $G$ is a finite sequence of elements of $G$, taken up to the order of its terms. For a sequence $S$, $\pi(S)$ is the set of the products of the terms of $S$ in all possible orders. A sequence is \emph{product-one} if it is non-empty and $1\in\pi(S)$. Two subsequences are \emph{disjoint} if they consist of different occurrences of the terms of $S$.
+\end{definition}
+
+\begin{definition}[The constants 𝖽ₖ(G), 𝗌_L(G), 𝗌_{≤ℓ}(G), f(G)]\label{bp:def:constants}\lean{Davenport.smallDavenport, Davenport.sInv, Davenport.sLE, Davenport.fInv, Davenport.isGreatest_smallDavenport}\leanok \uses{bp:def:sequences}
+For $k\ge1$, $\sd_k(G)$ is the largest length of a sequence over the finite group $G$ which does not contain $k$ pairwise disjoint product-one subsequences, and $\sd(G)=\sd_1(G)$. For a set $L$ of positive integers, $\ssh_L(G)$ is the least $s$ such that every sequence of length at least $s$ has a product-one subsequence whose length is in $L$; $\ssh_{\le\ell}(G)$ is the case $L=\{1,\ldots,\ell\}$. The invariant $f(G)$ is the least $t$ such that every sequence of length $\sd(G)+1$ has a product-one subsequence of length at most $t$.
+\end{definition}
+
+\begin{lemma}[Lower bound]\label{bp:eq:intro-lower}\lean{Davenport.smallDavenport_add_smallDavenport_quotient_le, Davenport.IsSplitMetacyclic.le_smallDavenport}\leanok \uses{bp:def:constants}
+If $A$ is a normal subgroup of the finite group $G$, then $\sd_k(A)+\sd(G/A)\le\sd_k(G)$. In particular, $\sd_k(C_m\ltimes C_n)\ge kn+m-2$, for every action.
+\end{lemma}
+\begin{proof}\uses{bp:eq:cyclic-multiwise, bp:metacyclic-groups}
+See the text of the paper.
+\end{proof}
+
+\begin{lemma}[The groups]\label{bp:metacyclic-groups}\lean{Davenport.MetacyclicGroup, Davenport.IsSplitMetacyclic, Davenport.card_metacyclicGroup, Davenport.IsSplitMetacyclic.nonempty_mulEquiv, Davenport.IsSplitMetacyclic.coordSubgroup_type, Davenport.IsSplitMetacyclic.normal_coordSubgroup, Davenport.IsSplitMetacyclic.quotient_type, Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient}\leanok 
+Let $\lambda^m\equiv1\pmod n$. The group $G(m,n,\lambda)=\langle x,y\mid x^m=y^n=1,\ y^x=y^\lambda\rangle$ has order $mn$. For $t\mid m$ and $s\mid n$, the subgroup $\langle x^t,y^s\rangle$ is isomorphic to $G(m/t,n/s,\lambda^t)$; it is normal if and only if $s\mid\lambda^t-1$, and then the quotient is isomorphic to $G(t,s,\lambda)$.
+\end{lemma}
+\begin{proof}
+See the text of the paper.
+\end{proof}
+
+\begin{lemma}[Cyclic groups]\label{bp:eq:cyclic-multiwise}\lean{Davenport.smallDavenport_of_isCyclic, Davenport.sLE_natCard_of_isCyclic}\leanok \uses{bp:def:constants}
+For the cyclic group $C_n$ we have $\sd_k(C_n)=kn-1$ for every $k\ge1$, and $\ssh_{\le n}(C_n)=n$.
+\end{lemma}
+\begin{proof}\leanok 
+See the text of the paper.
+\end{proof}
+
+\begin{theorem}[Cauchy–Davenport, t sets]\label{bp:cauchy-davenport}\lean{Davenport.min_card_le_card_prod, Davenport.min_card_le_card_sum}\leanok 
+If $A_1,\ldots,A_t$ are non-empty subsets of a group of prime order $p$, then $|A_1\cdots A_t|\ge\min\{p,\sum|A_i|-t+1\}$.
+\end{theorem}
+\begin{proof}\leanok 
+Mathlib (two sets), induction.
+\end{proof}
+
+\begin{theorem}[DeVos–Goddyn–Mohar]\label{bp:devos-goddyn-mohar}\lean{Multiset.card_subsumSet_ge_add_stabilizer}\leanok 
+Let $T$ be a sequence over a finite abelian group $A$, let $1\le\ell\le|T|$, let $X$ be the set of the sums of the subsequences of $T$ of length $\ell$, and let $H$ be the stabilizer of $X$. Then $|X|\ge|H|\bigl(1-\ell+\sum_{Q\in A/H}\min\{\ell,\mathsf v_Q(T)\}\bigr)$, where $\mathsf v_Q(T)$ is the number of the terms of $T$ in $Q$.
+\end{theorem}
+\begin{proof}\leanok \uses{thm:Kneser}
+google-deepmind/formal-papers (vendored).
+\end{proof}
+
+\begin{lemma}[The groups C_M ⋉ C_q]\label{bp:frobenius-structure}\lean{Davenport.FrobeniusData, Davenport.FrobeniusData.natCard_eq, Davenport.FrobeniusData.dvd_sub_one, Davenport.FrobeniusData.commutator_le_N, Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl, Davenport.FrobeniusData.exists_colouring}\leanok 
+Let $q$ be a prime and let $Q=C_M\ltimes C_q$ with faithful action, $M\mid q-1$. Then the normal subgroup $N$ of order $q$ contains the centralizers of its non-identity elements, the set $Q\setminus N$ is partitioned by the non-identity elements of the $q$ conjugates of $C_M$, and each element of $Q\setminus N$ has the same order as its image in $Q/N$.
+\end{lemma}
+\begin{proof}
+See the text of the paper.
+\end{proof}
+
+\begin{lemma}[Weights of insertions and partial sums]\label{bp:eq:insertion-partial-sums}\lean{Davenport.FrobeniusData.ncard_inv_Omega_mul_Omega, Davenport.FrobeniusData.exists_isProductOne_of_insertionConfiguration}\leanok 
+Let $Z$ and $W$ be ordered $N$-blocks over $Q$. Then $|\Omega(Z)^{-1}\Omega(W)|=|\mathcal P(W)-\mathcal P(Z)|$, where $\mathcal P$ denotes the set of the proper partial sums of the sequence of the classes modulo $N$.
+\end{lemma}
+\begin{proof}\uses{lem:block-insertion, bp:frobenius-structure}
+See the text of the paper.
+\end{proof}
+
+\begin{lemma}[Weighted filtration of the group algebra]\label{bp:eq:scalar-filtration}\lean{Davenport.exists_sublist_prod_eq_one_of_filtration, Davenport.ActsAsScalar.mul_one_sub_single_mem}\leanok 
+Let $V_t=\sum_jP_j(x)I^{\max(t-j,0)}$, where $I$ is generated by the augmentation ideal of $\mathbb F_p[A]$. Then $V_t(1-g)\subseteq V_{t+1}$ after rescaling each term $g$ by the appropriate power of $\xi$, and $V_{m+\delta}=0$.
+\end{lemma}
+\begin{proof}\leanok 
+See the text of the paper.
+\end{proof}
+
+\begin{lemma}[Inductive hypothesis]\label{bp:eq:inductive-hypothesis}\lean{Davenport.DavenportFormula, Davenport.InductiveHypothesis}\leanok 
+The formula $\sd_j(G(m',n',\lambda'))=jn'+m'-2$ holds for every $j\ge1$ and every $G(m',n',\lambda')$ with faithful action, $n'\mid n$ and $m'n'<mn$.
+\end{lemma}
+\begin{proof}\leanok 
+See the text of the paper.
+\end{proof}

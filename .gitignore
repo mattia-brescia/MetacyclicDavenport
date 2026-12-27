@@ -9,3 +9,4 @@ __pycache__/
 /.tools/
 /.claude/settings.local.json
 /Audit/tmp*.lean
+/blueprint/plastex.log

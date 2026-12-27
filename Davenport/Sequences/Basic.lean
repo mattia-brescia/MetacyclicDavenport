@@ -151,7 +151,7 @@ theorem prodSet_map_subset_prodSet_sum {F : Multiset α} {a : α → G} {B : α 
   | cons i s ih =>
     have h1 : a i ∈ prodSet (B i) := h i (by simp)
     have h2 : (s.map a).prod ∈ prodSet ((s : Multiset α).map B).sum :=
-      ih fun j hj => h j (by simp at hj ⊢; exact Or.inr hj)
+      ih fun j hj => h j (Multiset.mem_coe.2 (List.mem_cons_of_mem i (Multiset.mem_coe.1 hj)))
     rw [← Multiset.cons_coe, Multiset.map_cons, Multiset.sum_cons, List.map_cons, List.prod_cons]
     exact mul_mem_prodSet_add h1 h2
 
@@ -481,7 +481,8 @@ theorem hasDisjoint_iff_indexed {ι : Type*} [Fintype ι] (s : ι → α) :
   constructor
   · rintro ⟨T, hT, hsum⟩
     have hnodup : (∑ i, T i).Nodup := Multiset.nodup_of_le hsum Finset.univ.nodup
-    have hle : ∀ i, T i ≤ ∑ i, T i := fun i => Finset.single_le_sum_of_canonicallyOrdered (f := T) (Finset.mem_univ i)
+    have hle : ∀ i, T i ≤ ∑ i, T i := fun i =>
+      Finset.single_le_sum_of_canonicallyOrdered (f := T) (Finset.mem_univ i)
     refine ⟨fun i => ⟨T i, Multiset.nodup_of_le (hle i) hnodup⟩, ?_, hT⟩
     intro i j hij
     have h2 : T i + T j ≤ ∑ i, T i := by

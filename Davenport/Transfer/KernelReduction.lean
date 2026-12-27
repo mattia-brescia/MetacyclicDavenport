@@ -30,8 +30,8 @@ namespace Davenport
 
 variable {G : Type*} [Group G]
 
-/-- If `𝗌_{≤ℓ}(G) ≤ s`, every sequence of length at least `s + (k-1)ℓ` contains `k` pairwise disjoint
-product-one subsequences, each of length at most `ℓ`. -/
+/-- If `𝗌_{≤ℓ}(G) ≤ s`, every sequence of length at least `s + (k-1)ℓ` contains `k` pairwise
+disjoint product-one subsequences, each of length at most `ℓ`. -/
 theorem hasDisjoint_short_of_sLE_le {ℓ s k : ℕ} (h : sLE ℓ G ≤ s) {S : Multiset G}
     (hS : s + (k - 1) * ℓ ≤ S.card) : HasDisjoint (fun T => IsProductOne T ∧ T.card ≤ ℓ) k S :=
   hasDisjoint_of_forall_exists (fun U hU => sLE_le_natCast_iff.1 h U hU) k hS
