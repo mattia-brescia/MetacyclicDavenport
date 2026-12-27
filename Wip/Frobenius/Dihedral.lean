@@ -34,12 +34,27 @@ replaced by the relation `F.Linked g g' W`, where `W` is the sequence of the lab
 
 * `Davenport.FrobeniusData.exists_vertices` : the vertices of the tree and the disjoint paths.
 * `Davenport.FrobeniusData.hasDisjoint_short_of_nodup` : the main step, for the sequence `S₀`.
-* `Davenport.FrobeniusData.LAs_of_two` : `loc:thm:dihedral`.
+* `Davenport.FrobeniusData.LAs_of_two` : `loc:thm:dihedral`, first assertion.
+* `Davenport.FrobeniusData.LAs_of_two_blocks` : `loc:thm:dihedral`, with the second assertion on the
+  form of the `N`-blocks.
 -/
 
 @[expose] public section
 
 namespace Davenport
+
+/-- If every subsequence of `S` which satisfies `P` contains a subsequence which satisfies `P'`,
+then `k` disjoint subsequences of `S` satisfying `P` give `k` disjoint ones satisfying `P'`. -/
+theorem HasDisjoint.mono_of_exists_le {α : Type*} {P P' : Multiset α → Prop} {k : ℕ}
+    {S : Multiset α} (h : HasDisjoint P k S) (hP : ∀ T ≤ S, P T → ∃ U ≤ T, P' U) :
+    HasDisjoint P' k S := by
+  induction k generalizing S with
+  | zero => exact hasDisjoint_zero
+  | succ k ih =>
+    obtain ⟨T, V, rfl, hT, hV⟩ := hasDisjoint_succ.1 h
+    obtain ⟨U, hUT, hU⟩ := hP T (Multiset.le_add_right T V) hT
+    have h1 := ih hV fun W hW => hP W (hW.trans (Multiset.le_add_left V T))
+    exact ((hasDisjoint_one.2 ⟨U, hUT, hU⟩).add h1).mono_num (by omega)
 
 namespace FrobeniusData
 
@@ -107,6 +122,22 @@ theorem normal_add (S T : Multiset Q) : F.normal (S + T) = F.normal S + F.normal
 theorem normal_eq_self {S : Multiset Q} (h : ∀ g ∈ S, g ∈ F.N) : F.normal S = S := by
   classical
   exact Multiset.filter_eq_self.2 h
+
+/-- Every `N`-block contains a term of `N` or two terms outside `N`. -/
+theorem exists_le_of_isBlock {B : Multiset Q} (hB : IsBlock F.N B) :
+    ∃ U ≤ B, (∃ g ∈ F.N, U = {g}) ∨ (∃ g h, g ∉ F.N ∧ h ∉ F.N ∧ U = {g, h}) := by
+  by_cases h : ∃ g ∈ B, g ∈ F.N
+  · obtain ⟨g, hgB, hg⟩ := h
+    exact ⟨{g}, Multiset.singleton_le.2 hgB, Or.inl ⟨g, hg, rfl⟩⟩
+  · push Not at h
+    obtain ⟨g, hg⟩ := Multiset.exists_mem_of_ne_zero hB.ne_zero
+    obtain ⟨B', rfl⟩ := Multiset.exists_cons_of_mem hg
+    have hB' : B' ≠ 0 := by
+      rintro rfl
+      exact h g hg (F.isBlock_N_singleton.1 hB)
+    obtain ⟨g', hg'⟩ := Multiset.exists_mem_of_ne_zero hB'
+    exact ⟨{g, g'}, Multiset.cons_le_cons g (Multiset.singleton_le.2 hg'),
+      Or.inr ⟨g, g', h g hg, h g' (Multiset.mem_cons_of_mem hg'), rfl⟩⟩
 
 end Kernel
 
@@ -446,8 +477,8 @@ theorem hasDisjoint_short_of_card_normal_le_mul (hq : q.Prime) (a : ℕ) {b : �
         exact (F.hasDisjoint_short_of_card_normal_le hq (S := U) (by omega) (by omega)).mono_seq
           (Multiset.le_cons_self U z)
 
-/-- `loc:thm:dihedral`: if `M = 2`, then `LA_s(A,b)` holds for all `A, b ≥ 1`. The tree used in the
-paper is replaced by an induction on the normal terms, see `exists_vertices`. -/
+/-- `loc:thm:dihedral`, first assertion: if `M = 2`, then `LA_s(A,b)` holds for all `A, b ≥ 1`. The
+tree used in the paper is replaced by an induction on the normal terms, see `exists_vertices`. -/
 theorem LAs_of_two (F : FrobeniusData Q 2 q) (hq : q.Prime) {A b : ℕ} (hA : 1 ≤ A) (hb : 1 ≤ b) :
     F.LAs A b := by
   intro S hS
@@ -460,6 +491,17 @@ theorem LAs_of_two (F : FrobeniusData Q 2 q) (hq : q.Prime) {A b : ℕ} (hA : 1 
   · right
     have h3 := F.card_external_add_card_normal S
     exact (F.hasDisjoint_isBlock_N two_pos S).mono_num (by omega)
+
+/-- `loc:thm:dihedral`, second assertion: if `M = 2`, the `N`-blocks in the second case of
+`LA_s(A,b)` may be chosen to be single terms of `N` or pairs of reflections, since every `N`-block
+contains a subsequence of one of these two forms. -/
+theorem LAs_of_two_blocks (F : FrobeniusData Q 2 q) (hq : q.Prime) {A b : ℕ} (hA : 1 ≤ A)
+    (hb : 1 ≤ b) {S : Multiset Q} (hS : S.card = A * q + b * 2 - 1) :
+    HasDisjoint (fun T => IsProductOne T ∧ T.card ≤ q) (A + b - 1) S ∨
+      HasDisjoint (fun B => (∃ g ∈ F.N, B = {g}) ∨ (∃ g h, g ∉ F.N ∧ h ∉ F.N ∧ B = {g, h}))
+        (A * q + b - 1) S :=
+  (F.LAs_of_two hq hA hb S hS).imp_right fun h =>
+    h.mono_of_exists_le fun _ _ hB => F.exists_le_of_isBlock hB
 
 end FrobeniusData
 
