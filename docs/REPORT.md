@@ -97,7 +97,7 @@ silicon), with `scripts/verify.sh`. The output is in
 * **Build.** The library, the Challenge and the tests compile. The only `sorry` are in `Challenge/`, which
   states the theorems without proving them.
 * **Integrity** (`scripts/check.sh`). The source of the paper and the Challenge are the approved versions;
-  nothing in the library can bypass the kernel; the 184 declarations listed in the graph use only the axioms
+  nothing in the library can bypass the kernel; the 193 declarations listed in the graph use only the axioms
   `propext`, `Classical.choice`, `Quot.sound`; no reviewed statement has changed; the dependencies in the
   graph are those of the proofs.
 * **Comparator**, option `--paranoid`, for the two files of the Challenge. The statements and the definitions
@@ -111,18 +111,18 @@ should be repeated on Linux, as `.github/workflows/ci.yml` does.
 
 ## 5. The library
 
-`Davenport/` has 70 files, about 18 400 lines, 841 theorems and 55 definitions. It is ordered by subject, not
+`Davenport/` has 70 files, about 18 600 lines, 852 theorems and 55 definitions. It is ordered by subject, not
 by the pages of the paper:
 
 | Directory | Files | Lines | Theorems |
 |---|---|---|---|
 | `Sequences/` | 4 | 1010 | 71 |
-| `Invariants/` | 4 | 620 | 46 |
-| `Additive/` | 9 | 3298 | 121 |
-| `Transfer/` | 6 | 1221 | 46 |
-| `Frobenius/` | 20 | 5322 | 221 |
-| `Primary/` | 5 | 1982 | 87 |
-| `Metacyclic/` | 22 | 4964 | 249 |
+| `Invariants/` | 4 | 638 | 49 |
+| `Additive/` | 9 | 3324 | 122 |
+| `Transfer/` | 6 | 1256 | 50 |
+| `Frobenius/` | 20 | 5356 | 222 |
+| `Primary/` | 5 | 2015 | 88 |
+| `Metacyclic/` | 22 | 4993 | 250 |
 
 The definitions are about arbitrary groups or monoids, and a good part of the library does not depend on the
 paper. What can be used for other groups:
