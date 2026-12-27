@@ -28,7 +28,7 @@ KERNEL VERIFIED means: compiled in `Davenport/`, no `sorry`, `#print axioms` giv
 | Worktree | Nucleus | Proves |
 |---|---|---|
 | `referee` | semantic review of definitions and `Challenge/Main.lean` | report in `Audit/reports/` |
-| `phase` | `lem:prefix-sets`, `prop:phase-three-factors` (both committed), `thm:phase-lemma` | `Davenport/Additive/Phase*` |
+| `phase` | done and merged | `Davenport/Additive/{PrefixSets,Phase*}` |
 | `frobenius` | Sections 2.3 and 4 | `Skeleton/FrobeniusTools` |
 | `local` | Section 6 without its core | `Skeleton/Moves`, `Skeleton/LocalInput` |
 | `core` | `loc:prop:core`, `loc:thm:main` | `Skeleton/LocalCore` |
@@ -36,13 +36,10 @@ KERNEL VERIFIED means: compiled in `Davenport/`, no `sorry`, `#print axioms` giv
 | `metacyclic` | types, coordinate subgroups, presentation, `eq:intro-lower` | `Skeleton/Metacyclic` |
 | `reductions` | Section 3 in numbers, Section 8, `thm:main` | `Skeleton/Reductions`, `Skeleton/Final` |
 | `primary` | `thm:one-faithful-prime`, `cor:short-constants`, `pp:thm:primary` | `Skeleton/Primary` |
-
-Not assigned yet: `prop:concentration` for sequences over `Q` and
-`thm:prime-kernel-short-extraction-general` (`Skeleton/Extraction`); it needs `phase` and
-`frobenius`.
+| `extraction` | `prop:concentration`, `thm:prime-kernel-short-extraction-general` | `Skeleton/Extraction` |
 
 ## How to merge a finished branch
 
-`git merge work/NAME`; move `Wip/P.lean` to `Davenport/P.lean` once the skeletons it imports are
-proved, replacing `Skeleton.X` by the real modules; add the module to `Davenport.lean`; delete the
-skeleton module when nothing imports it; `lake build`; `#print axioms`.
+`git merge work/NAME`; `scripts/promote.py P ...` moves `Wip/P.lean` to `Davenport/P.lean` and replaces
+the imports, once the skeletons it uses are proved; delete a skeleton module when nothing imports it;
+`lake build Davenport`; `scripts/graph.py`; `scripts/check.sh`; commit.
