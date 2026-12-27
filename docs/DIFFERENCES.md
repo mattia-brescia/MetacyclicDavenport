@@ -104,17 +104,28 @@ They are kept in the final statements, where they are part of the definition of 
 * **`app:cor:primary-nonfaithful`**, last assertion. The equality `D_ord(G) = p^b + m - 1` holds
   whenever `C_C(N)` is a `p`-group, also if `m > p^b`.
 
-## What is not formalized
+## What the library does not contain
 
-* The history of the conjecture and the cases known before, and the references to other invariants in Section 9.
+* The history of the conjecture and the cases known before, and the references to other invariants in Sections 7
+  and 9.
 * The upper bound in `p + 1 ≤ e(Hol(C_p)) ≤ (3p - 3)/2` of Babu, Bera, Ghosh and Sury, which the paper uses for
-  `f(Hol(C_p)) < e(Hol(C_p)) < 𝖽(Hol(C_p)) + 1`. The lower bound and the two inequalities are proved here.
-* The notion of a Frobenius group. For the sentence "`G(6,14,3)` is not a Frobenius group" the library proves that the
-  centre is not trivial; the sentence itself, with the usual definition, is in `Tests/SemanticChecksSection9.lean`.
+  `f(Hol(C_p)) < e(Hol(C_p)) < 𝖽(Hol(C_p)) + 1`. The lower bound and the two inequalities are proved in the
+  library.
+* The notion of a Frobenius group. Line 107 of the source implies that `G(6,14,3)` is not a Frobenius group: the
+  library proves that the centre is not trivial; the statement itself, with the usual definition, is in
+  `Tests/SemanticChecksSection9.lean`.
 * The comments which follow the definition of the local alternative and `loc:thm:dihedral` (the length in the
   definition is the best possible, (I) and (II) may fail): they are in `Tests/SemanticChecks.lean`.
 
-The other claims which the paper makes without a label are in the library. Those of the introduction and of
-Section 9 are in `Metacyclic/Introduction.lean`, `Metacyclic/Holomorph.lean` and
-`Invariants/MinimalProductOne.lean`, those of Sections 2, 5 and 7 in the files of the corresponding results; the
-nodes `introduction-remarks`, `holomorph` and `unlabelled-remarks` of the graph list them.
+The other claims which the paper makes without a label are in the library, except for those below. The table in the
+fourth round of `Audit/reports/2026-12-27_semantic_review_labels.md` gives the declaration for each of them, and the
+node of the graph which lists it, if there is one. The exceptions are proved in `Tests/SemanticChecksLabels.lean`:
+
+* the conclusions of the local alternative hold also for longer sequences (line 382), the conditions on `A` in
+  `tr:prop:local-input` are preserved when `A` increases (line 414), and `c_M = c` (line 484);
+* `Ω(V)` consists of the multiplications by the elements of `λ^{𝒫(V)}` (line 479); the library has the consequence
+  `eq:insertion-partial-sums`;
+* the kernel of the restriction `Aut(C_{q^e}) → Aut(C_q)` has order `q^{e-1}` (line 706); the library uses only that
+  `ord_{q^e}(λ) / ord_q(λ)` is a power of `q`;
+* for `M = 2` the group `Q` is a dihedral group of order `2q` (line 850);
+* in `pp:thm:ordinary` the kernel of the action of `⟨x⟩` on `A/Φ(A)` is `⟨x^r⟩` (line 1020).

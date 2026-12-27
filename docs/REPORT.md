@@ -20,9 +20,9 @@ include the cases in which `m` and `n` are not coprime, those in which the actio
 modulo no prime divisor of `n`, and the trivial cases `m = 1`, `n = 1`.
 
 All the 50 numbered statements of the paper are in the library: Sections 2–8, on which the two theorems
-depend, and Section 9. So are the claims which the paper makes in the text without a number, with few exceptions
-which are listed at the end of [DIFFERENCES.md](DIFFERENCES.md). [DEPENDENCIES.md](../DEPENDENCIES.md) gives the
-Lean names for each label.
+depend, and Section 9. The claims which the paper makes in the text without a number are proved too, in the
+library or, for a few minor ones, in the tests; the end of [DIFFERENCES.md](DIFFERENCES.md) lists the latter and
+what has been left out. [DEPENDENCIES.md](../DEPENDENCIES.md) gives the Lean names for each label.
 
 ## 2. Do the statements say what the paper says?
 
@@ -41,7 +41,7 @@ The kernel cannot answer this question. What has been done about it:
   the paper: the definitions and the final statements, the 53 labels of Sections 1–8 with the external
   theorems, and Section 9 with the introduction. No statement was found to be weaker than the one of the
   paper or different from it. Twelve labels were found incomplete, because a secondary assertion had been
-  left out, and nine claims without a number were missing; all of them have been added and reviewed
+  left out, and some claims without a number were missing; all of them have been added, and reviewed
   again. The reports are in [Audit/reports](../Audit/reports).
 * **Tests.** `Tests/` contains the statements of the paper written again by the reviewers in its own words and
   deduced from the library, small cases computed by hand, and counterexamples showing that some hypotheses
