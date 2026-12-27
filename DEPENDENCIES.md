@@ -76,11 +76,11 @@ the dependencies are FULLY VERIFIED.
 
 ## Accessory results
 
-7 of 8 closed.
+8 of 8 closed.
 
 | Label (line) | Statement | Lean | Direct dependencies | State | Review |
 |---|---|---|---|---|---|
-| `metamn` (441) | **Remark on metacyclic groups of the form C_m ⋉ C_n.** Not used |  |  | NOT STARTED |  |
+| `metamn` (441) | **The small Davenport constant of a Frobenius group.** 𝖽(C_M ⋉ C_q) = q + M − 2; a remark, not used by the paper (here the case k = 1 of a more general formula) | `FrobeniusData.smallDavenport_eq` (Frobenius.ShortExtraction) | `thm:prime-kernel-short-extraction-general`, `eq:intro-lower` | KERNEL VERIFIED |  |
 | `app:prop:nonfaithful` (1224) | **Non-faithful actions.** If v_p(m) ≤ v_p(n) and λ ≡ 1 mod p for every prime p dividing \|C_C(N)\|, then 𝖽ₖ(G) = kn + m − 2 | `bass_multiwise_nonfaithful` (Metacyclic.NonFaithful)<br>`IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful` (Metacyclic.NonFaithful) | `thm:main`, `lem:inductive-short-packing`, `pre:lem:ranktwo`, `eq:intro-lower`, `metacyclic-groups` | KERNEL VERIFIED |  |
 | `app:cor:primary-nonfaithful` (1244) | **Non-faithful actions, n a prime power.** For n = p^b: 𝖽ₖ(G) = kn + m − 2 for every k iff m ≤ n and C_C(N) is a p-group; then D_ord(G) = n + m − 1 | `bass_multiwise_prime_pow_iff` (Metacyclic.NonFaithfulPrimary)<br>`IsSplitMetacyclic.forall_smallDavenport_eq_iff_of_prime_pow` (Metacyclic.NonFaithfulPrimary)<br>`IsSplitMetacyclic.orderedDavenport_eq_of_isPGroup` (Metacyclic.NonFaithfulPrimary) | `pp:thm:primary`, `pp:thm:ordinary`, `eq:intro-lower`, `metacyclic-groups` | KERNEL VERIFIED |  |
 | `app:cor:central-quotients` (1265) | **Central quotients.** If the action is faithful and Z ≤ Z(G), then 𝖽ₖ(G/Z) = kn/\|Z\| + m − 2 | `bass_multiwise_quotient_center` (Metacyclic.CentralQuotients)<br>`bass_multiwise_quotient_center_internal` (Metacyclic.CentralQuotients) | `app:prop:nonfaithful`, `metacyclic-groups` | KERNEL VERIFIED |  |

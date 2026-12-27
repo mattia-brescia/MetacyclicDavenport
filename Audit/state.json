@@ -214,8 +214,10 @@
   }
  },
  "metamn": {
-  "state": "NOT STARTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.FrobeniusData.smallDavenport_eq": "Davenport.Frobenius.ShortExtraction"
+  }
  },
  "lem:prefix-sets": {
   "state": "KERNEL VERIFIED",

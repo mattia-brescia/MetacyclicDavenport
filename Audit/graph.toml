@@ -316,13 +316,13 @@ deps = []
 
 [[node]]
 label = "metamn"
-title = "Remark on metacyclic groups of the form C_m ⋉ C_n"
+title = "The small Davenport constant of a Frobenius group"
 line = 441
 role = "accessory"
 kind = "remark"
-statement = "Not used"
-lean = []
-deps = []
+statement = "𝖽(C_M ⋉ C_q) = q + M − 2; a remark, not used by the paper (here the case k = 1 of a more general formula)"
+lean = ["Davenport.FrobeniusData.smallDavenport_eq"]
+deps = ["thm:prime-kernel-short-extraction-general", "eq:intro-lower"]
 
 [[node]]
 label = "lem:prefix-sets"
