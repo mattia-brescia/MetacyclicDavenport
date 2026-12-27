@@ -282,8 +282,8 @@ theorem card_le_card_closure [Finite A] (hX : IsMinimalZeroSum X) :
   exact partialSums_subset_closure hs
     (fun y hy => AddSubgroup.subset_closure (by simpa using hy)) x (Finset.mem_coe.1 hx)
 
-/-- `lem:prefix-sets`, part (3), second half: a minimal zero-sum sequence over a finite abelian group
-has as many terms as the order of the subgroup which they generate if and only if it is
+/-- `lem:prefix-sets`, part (3), second half: a minimal zero-sum sequence over a finite abelian
+group has as many terms as the order of the subgroup which they generate if and only if it is
 homogeneous. -/
 theorem card_eq_card_closure_iff [Finite A] (hX : IsMinimalZeroSum X) :
     X.card = Nat.card (AddSubgroup.closure {x | x ∈ X}) ↔ ∀ x ∈ X, ∀ y ∈ X, x = y := by
