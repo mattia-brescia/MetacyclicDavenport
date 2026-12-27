@@ -27,3 +27,4 @@ public import Davenport.Primary.ElementaryAbelian
 public import Davenport.Additive.PrefixSets
 public import Davenport.Additive.PhaseThreeFactors
 public import Davenport.Additive.PhaseLemma
+public import Davenport.Transfer.LocalAlternative
