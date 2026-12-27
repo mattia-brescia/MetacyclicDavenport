@@ -7,7 +7,63 @@ module
 public import Davenport.Additive.PhaseThreeFactors
 
 /-!
-# Zero-sum sequences of length `M` over `C_M`
+# The inverse theorem on zero-sum sequences of length `M` over `C_M`
+
+This file proves `thm:phase-lemma` of the paper (Section 5.2): a zero-sum sequence `V` of length `M`
+over `C_M ∖ {0}` contains no insertion configuration of weight at least `M` if and only if `V` is
+homogeneous or `V = g^[M-2] w₁ w₂` with `ord g = M` and `w₁, w₂ ≠ g`.
+
+## Main results
+
+* `Davenport.phase_lemma` : `thm:phase-lemma`.
+* `Davenport.not_exists_insertionConfiguration_iff` : the same statement for sequences of length
+  `|Γ|` over an arbitrary finite abelian group `Γ`. The paper considers cyclic groups only.
+
+## The proof
+
+Suppose that `V` is not homogeneous and contains no configuration of weight at least `|Γ| = |V|`.
+The steps are those of the paper.
+
+1. By `prop:phase-three-factors`, `V = Z W` with `Z` and `W` minimal zero-sum sequences with at
+   least two terms (`Davenport.PhaseLemma.exists_eq_add`), which are not both homogeneous
+   (`Davenport.PhaseLemma.not_forall_eq_and_forall_eq`).
+2. For all the orderings of `Z` and `W`, the set `𝒫(W)` is a translate of the complement of `𝒫(Z)`
+   (`Davenport.PhaseLemma.isComplementaryPair_of_eq_add`). Hence the sets of partial sums of two
+   orderings of the same factor are translates of one another
+   (`Davenport.IsComplementaryPair.partialSumsTranslate`).
+3. The exchange of two cyclically consecutive distinct terms moves exactly one partial sum
+   (`Davenport.IsMinimalZeroSum.isEndpoint_of_ne`), so that there are at least two different `τ`
+   with `|𝒫(Z) ∖ (𝒫(Z) + τ)| = 1` (`Davenport.IsMinimalZeroSum.exists_two_isEndpoint`), and one of
+   them has order at least three (`Davenport.IsComplementaryPair.exists_two_nsmul_ne_zero`).
+4. Let `H = ⟨τ⟩`. If, for every ordering of `T`, the set `𝒫(T)` is a union of cosets of `H`, except
+   for one coset from which at least two elements are missing, then the terms of `T` belong to `H`
+   (`Davenport.IsMinimalZeroSum.forall_mem_of_isNearlyPeriodic`). Hence `τ` generates the group
+   (`Davenport.IsComplementaryPair.forall_mem_zmultiples`).
+5. Now `𝒫(Z)` and `𝒫(W)` are progressions with difference `τ`, and each factor `T` has the form
+   `a^[|T|-1] b` with `a = ± τ` (`Davenport.IsMinimalZeroSum.exists_eq_replicate_add_singleton`,
+   `Davenport.IsMinimalZeroSum.ne_and_eq_or_eq_neg`).
+6. The two factors are compared in `Davenport.PhaseLemma.exists_eq_replicate_of_neg`.
+
+## Differences from the paper
+
+* If both factors are homogeneous, with terms `b` and `c`, the paper obtains `|Z| = |W| = M/2` and
+  therefore `⟨b⟩ = ⟨c⟩` from the divisibilities `|Z|, |W| ∣ M`, since the group is cyclic. Here
+  `⟨b⟩ = ⟨c⟩` follows from step 2, since `𝒫(Z)` and `𝒫(W)` are both invariant under the
+  translations by `b` and by `c` (`Davenport.IsComplementaryPair.mem_zmultiples`).
+* In step 3 the paper uses that a cyclic group has at most one element of order two. In general, if
+  two translations of order two move one element of `𝒫(Z)` each, then step 4 can be applied to the
+  subgroup of order four which they generate (`Davenport.IsEndpoint.of_two_involutions`).
+* In step 4 we do not use the number `k_T` of the elements of `𝒫(T)` in the exceptional coset. The
+  hypothesis `k_T ≤ d - 2`, where `d` is the order of `τ`, becomes "at least two elements of the
+  exceptional coset are missing" (`Davenport.IsNearlyPeriodic`), and the conclusion `|T| = k_T ≥ 2`
+  is replaced by the remark that the exceptional coset is `H` itself and contains `𝒫(T)`, which has
+  at least two elements.
+* Again in step 4, in order to exclude that the terms of `T` belong to a coset of `H` different from
+  `H`, the paper counts the partial sums in each coset. Here this follows once more from the
+  exchange of two distinct terms, or from the invariance of `𝒫(T)` under a translation if `T` is
+  homogeneous.
+* In step 5 the formula `|Y ∖ (Y + jτ)| = min {j, M - j, v, M - v}` for a progression `Y` with `v`
+  elements is replaced by `Davenport.IsEndpoint.eq_or_eq_neg`, which has a direct proof.
 -/
 
 @[expose] public section
@@ -43,10 +99,11 @@ theorem exists_two_changes (f : α → β) {T : Multiset α} {a b : α} (ha : a 
 /-- If a sequence `T` with at least two terms is not of the form `a^[|T|-1] b`, then it has an
 ordering `u v w t ⋯` in which `u ≠ v`, `v ≠ w` and `w ≠ t`; if `T` has only three terms `u, v, w`,
 then `t = u` is the term which follows `w` in the cyclic order. -/
-theorem exists_three_changes [DecidableEq α] {T : Multiset α} (h2 : 2 ≤ T.card)
+theorem exists_three_changes {T : Multiset α} (h2 : 2 ≤ T.card)
     (hT : ∀ a b, T ≠ Multiset.replicate (T.card - 1) a + {b}) :
     ∃ (u v w t : α) (m m' : List α), ((u :: v :: w :: m : List α) : Multiset α) = T ∧
       m ++ [u] ++ [v] = t :: m' ∧ u ≠ v ∧ v ≠ w ∧ w ≠ t := by
+  let _ : DecidableEq α := Classical.decEq α
   by_cases hnd : T.Nodup
   · -- the terms are pairwise distinct
     obtain ⟨l, rfl⟩ : ∃ l : List α, (l : Multiset α) = T := ⟨T.toList, Multiset.coe_toList T⟩
@@ -141,42 +198,38 @@ theorem vadd [DecidableEq Γ] (ha : IsEndpoint τ X a) (t : Γ) :
     rw [vadd_eq_add, add_sub_assoc, ← vadd_eq_add, Finset.vadd_mem_vadd_finset_iff]
     exact ha.sub_mem y hy fun h => hne (by rw [h, vadd_eq_add])
 
-/-- If `X ∖ (X + τ) = {a}`, then `X + τ` differs from `X` in the element `a` only. -/
-theorem of_sdiff [DecidableEq Γ] (h : X \ (τ +ᵥ X) = {a}) : IsEndpoint τ X a := by
+theorem _root_.Davenport.isEndpoint_iff [DecidableEq Γ] :
+    IsEndpoint τ X a ↔ X \ (τ +ᵥ X) = {a} := by
   have key : ∀ x, x ∈ τ +ᵥ X ↔ x - τ ∈ X := by
     intro x
     rw [← Finset.neg_vadd_mem_iff, vadd_eq_add, neg_add_eq_sub]
-  have ha : a ∈ X \ (τ +ᵥ X) := by rw [h]; exact Finset.mem_singleton_self a
-  rw [Finset.mem_sdiff, key] at ha
-  refine ⟨ha.1, ha.2, fun x hx hne => ?_⟩
-  by_contra hx'
-  have : x ∈ X \ (τ +ᵥ X) := Finset.mem_sdiff.2 ⟨hx, by rwa [key]⟩
-  rw [h] at this
-  exact hne (Finset.mem_singleton.1 this)
-
-/-- Since `X` and `X + τ` have the same number of elements, also `X ∖ (X - τ)` has exactly one
-element, the last element of the progression. -/
-theorem exists_neg [DecidableEq Γ] (ha : IsEndpoint τ X a) : ∃ b, IsEndpoint (-τ) X b := by
-  have key : ∀ x, x ∈ τ +ᵥ X ↔ x - τ ∈ X := by
-    intro x
-    rw [← Finset.neg_vadd_mem_iff, vadd_eq_add, neg_add_eq_sub]
-  have h₁ : X \ (τ +ᵥ X) = {a} := by
+  constructor
+  · intro ha
     ext x
     rw [Finset.mem_sdiff, key, Finset.mem_singleton]
     exact ⟨fun h => by_contra fun hne => h.2 (ha.sub_mem x h.1 hne),
       fun h => h ▸ ⟨ha.mem, ha.sub_notMem⟩⟩
-  have h₂ : ((τ +ᵥ X) \ X).card = 1 := by
-    rw [Finset.card_sdiff_comm (Finset.card_vadd_finset τ X), h₁, Finset.card_singleton]
-  obtain ⟨b, hb⟩ := Finset.card_eq_one.1 h₂
-  have hb' : b ∈ (τ +ᵥ X) \ X := by rw [hb]; exact Finset.mem_singleton_self b
-  rw [Finset.mem_sdiff, key] at hb'
-  refine ⟨b - τ, hb'.1, by simpa using hb'.2, fun x hx hne => ?_⟩
-  by_contra hx'
-  rw [sub_neg_eq_add] at hx'
-  have : x + τ ∈ (τ +ᵥ X) \ X := Finset.mem_sdiff.2 ⟨by rw [key]; simpa using hx, hx'⟩
-  rw [hb, Finset.mem_singleton] at this
-  exact hne (by rw [← this, add_sub_cancel_right])
+  · intro h
+    have ha : a ∈ X \ (τ +ᵥ X) := by rw [h]; exact Finset.mem_singleton_self a
+    rw [Finset.mem_sdiff, key] at ha
+    refine ⟨ha.1, ha.2, fun x hx hne => ?_⟩
+    by_contra hx'
+    have : x ∈ X \ (τ +ᵥ X) := Finset.mem_sdiff.2 ⟨hx, by rwa [key]⟩
+    rw [h] at this
+    exact hne (Finset.mem_singleton.1 this)
 
+/-- Since `X` and `X + τ` have the same number of elements, also `X ∖ (X - τ)` has exactly one
+element, the last element of the progression. -/
+theorem exists_neg (ha : IsEndpoint τ X a) : ∃ b, IsEndpoint (-τ) X b := by
+  classical
+  have h₁ : (X \ (-τ +ᵥ X)).card = 1 := by
+    rw [← Finset.card_vadd_finset τ, Finset.vadd_finset_sdiff, vadd_neg_vadd,
+      Finset.card_sdiff_comm (Finset.card_vadd_finset τ X), isEndpoint_iff.1 ha,
+      Finset.card_singleton]
+  obtain ⟨b, hb⟩ := Finset.card_eq_one.1 h₁
+  exact ⟨b, isEndpoint_iff.2 hb⟩
+
+/-- The complement of `X` ends where `X` begins. -/
 theorem compl [Fintype Γ] [DecidableEq Γ] (ha : IsEndpoint τ X a) :
     IsEndpoint (-τ) Xᶜ (a - τ) where
   mem := Finset.mem_compl.2 ha.sub_notMem
@@ -209,8 +262,8 @@ theorem add_mem [Finite Γ] (ha : IsEndpoint τ X a) {x : Γ} (hx : x ∈ X)
   simp only at hn
   rwa [hn, sub_neg_eq_add] at this
 
-/-- If `τ` generates the group and `X` has at least two elements, then the first and the last element
-of the progression `X` are different. -/
+/-- If `τ` generates the group and `X` has at least two elements, then the first and the last
+element of the progression `X` are different. -/
 theorem ne_of_two_le_card [Finite Γ] (hτ : ∀ x : Γ, x ∈ AddSubgroup.zmultiples τ)
     (h2 : 2 ≤ X.card) (ha : IsEndpoint τ X a) (hb : IsEndpoint (-τ) X b) : a ≠ b := by
   rintro rfl
@@ -236,10 +289,10 @@ suppose that `X ∖ (X + τ) = {a}`, `X ∖ (X - τ) = {b}` and `X ∖ (X + σ) 
 In the paper this is deduced from the formula `|Y ∖ (Y + jτ)| = min {j, M - j, v, M - v}` for a
 progression `Y` with difference `τ` and `v` elements. Here we argue directly: if for instance
 `c = a`, then `a + τ - σ ∈ X` and `a - σ ∉ X`, so that `a + τ - σ` is the first element of `X`. -/
-theorem eq_or_eq_neg [Fintype Γ] [DecidableEq Γ] (hτ : ∀ x : Γ, x ∈ AddSubgroup.zmultiples τ)
-    (h2 : 2 ≤ X.card) (h2' : X.card + 2 ≤ Fintype.card Γ) (ha : IsEndpoint τ X a)
-    (hb : IsEndpoint (-τ) X b) (hc : IsEndpoint σ X c) :
-    (σ = τ ∧ c = a) ∨ (σ = -τ ∧ c = b) := by
+theorem eq_or_eq_neg [Fintype Γ] (hτ : ∀ x : Γ, x ∈ AddSubgroup.zmultiples τ) (h2 : 2 ≤ X.card)
+    (h2' : X.card + 2 ≤ Fintype.card Γ) (ha : IsEndpoint τ X a) (hb : IsEndpoint (-τ) X b)
+    (hc : IsEndpoint σ X c) : (σ = τ ∧ c = a) ∨ (σ = -τ ∧ c = b) := by
+  classical
   have hab : a ≠ b := ha.ne_of_two_le_card hτ h2 hb
   have hτ0 : τ ≠ 0 := ha.ne_zero
   -- the element of `X` following `c`, if any, and the element preceding it
@@ -279,6 +332,69 @@ theorem eq_or_eq_neg [Fintype Γ] [DecidableEq Γ] (hτ : ∀ x : Γ, x ∈ AddS
     refine hb.compl_neg.ne_of_two_le_card hτ hcard ha.compl ?_
     rw [← h₁, ← h₂]
     abel
+
+/-- The elements of the subgroup generated by two elements `τ₁, τ₂` with `2 τ₁ = 2 τ₂ = 0`. -/
+theorem _root_.Davenport.eq_of_mem_closure_pair {τ₁ τ₂ h : Γ} (hτ₁ : 2 • τ₁ = 0) (hτ₂ : 2 • τ₂ = 0)
+    (hh : h ∈ AddSubgroup.closure {τ₁, τ₂}) : h = 0 ∨ h = τ₁ ∨ h = τ₂ ∨ h = τ₁ + τ₂ := by
+  have key : ∀ (m : ℤ) (τ : Γ), 2 • τ = 0 → m • τ = 0 ∨ m • τ = τ := by
+    intro m τ hτ
+    have h2 : (2 : ℤ) • τ = 0 := by exact_mod_cast hτ
+    rcases Int.even_or_odd' m with ⟨k, rfl | rfl⟩
+    · exact Or.inl (by rw [mul_comm, mul_smul, h2, smul_zero])
+    · exact Or.inr (by rw [add_smul, mul_comm, mul_smul, h2, smul_zero, zero_add, one_smul])
+  obtain ⟨m, n, rfl⟩ := AddSubgroup.mem_closure_pair.1 hh
+  rcases key m τ₁ hτ₁ with h | h <;> rcases key n τ₂ hτ₂ with h' | h' <;> simp [h, h']
+
+/-- Suppose that two translations `τ₁, τ₂` of order two remove from `X` two different elements `p`
+and `q`. Then `X` is a union of cosets of the subgroup `{0, τ₁, τ₂, τ₁ + τ₂}`, except for the coset
+of `p`, from which only the element `p + τ₁` is missing. -/
+theorem of_two_involutions {τ₁ τ₂ p q : Γ} (hpq : p ≠ q) (h₁ : IsEndpoint τ₁ X p)
+    (h₂ : IsEndpoint τ₂ X q) (hτ₁ : 2 • τ₁ = 0) (hτ₂ : 2 • τ₂ = 0) :
+    (∀ x ∉ X, x - p ∈ AddSubgroup.closure {τ₁, τ₂} → x = p + τ₁) ∧
+      ∀ x ∈ X, x - p ∉ AddSubgroup.closure {τ₁, τ₂} → ∀ h ∈ AddSubgroup.closure {τ₁, τ₂},
+        x + h ∈ X := by
+  have hn₁ : -τ₁ = τ₁ := neg_eq_of_add_eq_zero_right (by rwa [two_nsmul] at hτ₁)
+  have hn₂ : -τ₂ = τ₂ := neg_eq_of_add_eq_zero_right (by rwa [two_nsmul] at hτ₂)
+  have hs₁ : ∀ x ∈ X, x ≠ p → x + τ₁ ∈ X := fun x hx hne => by
+    have := h₁.sub_mem x hx hne
+    rwa [sub_eq_add_neg, hn₁] at this
+  have hs₂ : ∀ x ∈ X, x ≠ q → x + τ₂ ∈ X := fun x hx hne => by
+    have := h₂.sub_mem x hx hne
+    rwa [sub_eq_add_neg, hn₂] at this
+  have hp₂ : p + τ₂ ∈ X := hs₂ p h₁.mem hpq
+  have hp₂₁ : p + τ₂ + τ₁ ∈ X := hs₁ _ hp₂ (by simpa using h₂.ne_zero)
+  have hq : q = p + τ₂ + τ₁ := by
+    by_contra hne
+    have := hs₂ _ hp₂₁ (Ne.symm hne)
+    rw [show p + τ₂ + τ₁ + τ₂ = p + τ₁ + 2 • τ₂ by rw [two_nsmul]; abel, hτ₂, add_zero] at this
+    exact h₁.sub_notMem (by rwa [sub_eq_add_neg, hn₁])
+  constructor
+  · intro x hx hxp
+    rcases eq_of_mem_closure_pair hτ₁ hτ₂ hxp with h | h | h | h
+    · exact absurd h₁.mem (by rwa [sub_eq_zero.1 h] at hx)
+    · rw [← h]; abel
+    · exact absurd hp₂ (by rwa [← h, add_sub_cancel])
+    · exact absurd hp₂₁ (by rwa [add_assoc, add_comm τ₂, ← h, add_sub_cancel])
+  · intro x hx hxp h hh
+    have hτ₁L : τ₁ ∈ AddSubgroup.closure {τ₁, τ₂} := AddSubgroup.subset_closure (by simp)
+    have hτ₂L : τ₂ ∈ AddSubgroup.closure {τ₁, τ₂} := AddSubgroup.subset_closure (by simp)
+    have hxp' : ∀ y ∈ AddSubgroup.closure {τ₁, τ₂}, x + y ≠ p := by
+      rintro y hy rfl
+      exact hxp (by simpa using neg_mem hy)
+    have hxq' : ∀ y ∈ AddSubgroup.closure {τ₁, τ₂}, x + y ≠ q := by
+      intro y hy h
+      refine hxp' (y - τ₂ - τ₁)
+        (AddSubgroup.sub_mem _ (AddSubgroup.sub_mem _ hy hτ₂L) hτ₁L) ?_
+      rw [show x + (y - τ₂ - τ₁) = x + y - τ₂ - τ₁ by abel, h, hq]
+      abel
+    have hx0 : x ≠ p := by simpa using hxp' 0 (zero_mem _)
+    have hxq0 : x ≠ q := by simpa using hxq' 0 (zero_mem _)
+    rcases eq_of_mem_closure_pair hτ₁ hτ₂ hh with rfl | rfl | rfl | rfl
+    · simpa using hx
+    · exact hs₁ x hx hx0
+    · exact hs₂ x hx hxq0
+    · rw [← add_assoc]
+      exact hs₂ _ (hs₁ x hx hx0) (hxq' _ hτ₁L)
 
 end IsEndpoint
 
@@ -321,9 +437,9 @@ end IsNearlyPeriodic
 /-! ### Zero-sum sequences whose sets of partial sums are periodic outside one coset
 
 Let `T` be a minimal zero-sum sequence with at least two terms such that, for every ordering of `T`,
-the set `𝒫(T)` is a union of cosets of the subgroup `H`, except for one coset which meets it and from
-which at least two elements are missing. We prove that the terms of `T` belong to `H`. In the paper
-this is the assertion on the factors `T` with `k_T ≤ d - 2`. -/
+the set `𝒫(T)` is a union of cosets of the subgroup `H`, except for one coset which meets it and
+from which at least two elements are missing. We prove that the terms of `T` belong to `H`. In the
+paper this is the assertion on the factors `T` with `k_T ≤ d - 2`. -/
 
 section NearlyPeriodic
 
@@ -592,6 +708,24 @@ theorem forall_mem_zmultiples (h : IsComplementaryPair Z W) (hZ : IsMinimalZeroS
     have : a + τ - (a - τ) = 0 := by rw [h', sub_self]
     rwa [show a + τ - (a - τ) = τ + τ by abel] at this
 
+/-- If `Z` and `W` are homogeneous with terms `b` and `c`, and `(Z, W)` is a complementary pair,
+then `c ∈ ⟨b⟩`: indeed `𝒫(W)`, and therefore `𝒫(Z)`, is invariant under the translation by `c`. -/
+theorem mem_zmultiples (h : IsComplementaryPair Z W) (hZ : IsMinimalZeroSum Z)
+    (hW : IsMinimalZeroSum W) {b c : Γ} (hb : ∀ x ∈ Z, x = b) (hc : ∀ x ∈ W, x = c) :
+    c ∈ AddSubgroup.zmultiples b := by
+  obtain ⟨g, hg⟩ := h _ _ (Multiset.coe_toList Z) (Multiset.coe_toList W)
+  have hY := hW.vadd_partialSums_of_forall_eq hc (Multiset.coe_toList W)
+  have hX : c +ᵥ partialSums Z.toList = partialSums Z.toList := by
+    refine compl_injective ?_
+    rw [← vadd_finset_compl, hg, vadd_comm, hY]
+  have hmem : c ∈ partialSums Z.toList := by
+    rw [← hX]
+    exact Finset.mem_vadd_finset.2 ⟨0, zero_mem_partialSums _, by simp⟩
+  refine partialSums_subset_closure (hZ.sum_list_eq_zero (Multiset.coe_toList Z)) ?_ c hmem
+  intro x hx
+  rw [hb x (Multiset.mem_toList.1 hx)]
+  exact AddSubgroup.mem_zmultiples b
+
 end IsComplementaryPair
 
 end Complementary
@@ -610,7 +744,7 @@ theorem isEndpoint_of_ne (hT : IsMinimalZeroSum T) {u v : Γ} {m : List Γ}
     (hl : ((u :: v :: m : List Γ) : Multiset Γ) = T) (huv : u ≠ v) {σ : Γ}
     (hσ : partialSums (v :: u :: m) = σ +ᵥ partialSums (u :: v :: m)) :
     IsEndpoint σ (partialSums (u :: v :: m)) u :=
-  IsEndpoint.of_sdiff (by rw [← hσ]; exact partialSums_swap_sdiff (hl ▸ hT) huv)
+  isEndpoint_iff.2 (by rw [← hσ]; exact partialSums_swap_sdiff (hl ▸ hT) huv)
 
 /-- Suppose that `T` is not homogeneous and that the sets of partial sums of its orderings are
 translates of one another. Since there is an ordering with two pairs of cyclically consecutive
@@ -638,34 +772,60 @@ theorem exists_two_isEndpoint (hT : IsMinimalZeroSum T) (h2 : 2 ≤ T.card)
   · rw [hrot]
     exact (hT.isEndpoint_of_ne hl₃ hvz h₂).vadd u
 
-/-- In a cyclic group there is at most one element of order two, and therefore one of the
-translations of `Davenport.IsMinimalZeroSum.exists_two_isEndpoint` has order at least three. -/
-theorem exists_isEndpoint_two_nsmul_ne_zero [Fintype Γ] [IsAddCyclic Γ] (hT : IsMinimalZeroSum T)
-    (h2 : 2 ≤ T.card)
-    (htr : PartialSumsTranslate T)
-    (hne : ∃ x ∈ T, ∃ y ∈ T, x ≠ y) :
-    ∃ (l : List Γ) (τ a : Γ), (l : Multiset Γ) = T ∧ IsEndpoint τ (partialSums l) a ∧
-      2 • τ ≠ 0 := by
-  obtain ⟨l, τ₁, τ₂, a₁, a₂, hl, ha, h₁, h₂⟩ := hT.exists_two_isEndpoint h2 htr hne
-  by_cases hτ₁ : 2 • τ₁ = 0
-  · by_cases hτ₂ : 2 • τ₂ = 0
-    · exfalso
-      have hcard := IsAddCyclic.card_nsmul_eq_zero_le (α := Γ) two_pos
-      have hne : τ₁ ≠ τ₂ := by
-        rintro rfl
-        exact ha (h₁.unique h₂)
-      have hsub : ({0, τ₁, τ₂} : Finset Γ) ⊆ Finset.univ.filter fun x => 2 • x = 0 := by
-        intro x hx
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-        rcases hx with rfl | rfl | rfl <;> simp [*]
-      have h3 : ({0, τ₁, τ₂} : Finset Γ).card = 3 :=
-        Finset.card_eq_three.2 ⟨0, τ₁, τ₂, h₁.ne_zero.symm, h₂.ne_zero.symm, hne, rfl⟩
-      have := Finset.card_le_card hsub
-      omega
-    · exact ⟨l, τ₂, a₂, hl, h₂, hτ₂⟩
-  · exact ⟨l, τ₁, a₁, hl, h₁, hτ₁⟩
-
 end IsMinimalZeroSum
+
+/-- Let `(Z, W)` be a complementary pair of minimal zero-sum sequences with at least two terms, and
+suppose that `Z` is not homogeneous. Then there is `τ` of order at least three such that
+`|𝒫(Z) ∖ (𝒫(Z) + τ)| = 1`.
+
+In a cyclic group this follows at once from `Davenport.IsMinimalZeroSum.exists_two_isEndpoint`, as
+there is at most one element of order two. In general, suppose that the two translations have order
+two, and let `L` be the subgroup of order four which they generate. By
+`Davenport.IsEndpoint.of_two_involutions` the complement of `𝒫(Z)`, which is a translate of `𝒫(W)`,
+is a union of cosets of `L`, except for one coset which contains only one of its elements. By
+`Davenport.IsComplementaryPair.forall_mem_of_isNearlyPeriodic`, `L` is the entire group, and
+therefore `|W| = 1`. -/
+theorem IsComplementaryPair.exists_two_nsmul_ne_zero [Fintype Γ] {Z W : Multiset Γ}
+    (h : IsComplementaryPair Z W) (hZ : IsMinimalZeroSum Z) (hW : IsMinimalZeroSum W)
+    (hZ2 : 2 ≤ Z.card) (hW2 : 2 ≤ W.card) (hne : ∃ x ∈ Z, ∃ y ∈ Z, x ≠ y) :
+    ∃ (l : List Γ) (τ a : Γ), (l : Multiset Γ) = Z ∧ IsEndpoint τ (partialSums l) a ∧
+      2 • τ ≠ 0 := by
+  obtain ⟨l, τ₁, τ₂, p, q, hl, hpq, h₁, h₂⟩ :=
+    hZ.exists_two_isEndpoint hZ2 h.partialSumsTranslate hne
+  by_cases hτ₁ : 2 • τ₁ = 0
+  swap
+  · exact ⟨l, τ₁, p, hl, h₁, hτ₁⟩
+  by_cases hτ₂ : 2 • τ₂ = 0
+  swap
+  · exact ⟨l, τ₂, q, hl, h₂, hτ₂⟩
+  exfalso
+  obtain ⟨hmiss, hper⟩ := IsEndpoint.of_two_involutions hpq h₁ h₂ hτ₁ hτ₂
+  set L := AddSubgroup.closure {τ₁, τ₂} with hL
+  have hτ₁L : τ₁ ∈ L := AddSubgroup.subset_closure (by simp)
+  have hτ₂L : τ₂ ∈ L := AddSubgroup.subset_closure (by simp)
+  have hp₂ : p - τ₂ ∈ partialSums l := h₂.sub_mem p h₁.mem hpq
+  -- at least two elements of `p + L` are missing from the complement of `𝒫(Z)`
+  have hXc : IsNearlyPeriodic L (partialSums l)ᶜ (p - τ₁) := by
+    refine ⟨h₁.compl.mem, ⟨p, p - τ₂, fun h' => h₂.ne_zero (by simpa using h'.symm),
+      by simpa using h₁.mem, by simpa using hp₂, by simpa using hτ₁L, ?_⟩,
+      fun x hx hxa h hh => ?_⟩
+    · rw [show p - τ₂ - (p - τ₁) = τ₁ - τ₂ by abel]
+      exact sub_mem hτ₁L hτ₂L
+    · refine Finset.mem_compl.2 fun hxh => Finset.mem_compl.1 hx ?_
+      have := hper _ hxh (fun h' => hxa ?_) (-h) (neg_mem hh)
+      · simpa using this
+      · have := add_mem (sub_mem h' hh) hτ₁L
+        rwa [show x + h - p - h + τ₁ = x - (p - τ₁) by abel] at this
+  obtain ⟨g, hg⟩ := h l W.toList hl (Multiset.coe_toList W)
+  have hY := hXc.vadd (-g)
+  rw [hg, neg_vadd_vadd] at hY
+  have hall := h.symm.forall_mem_of_isNearlyPeriodic hW hZ hW2 hZ2 (Multiset.coe_toList W) hY
+  -- hence the complement of `𝒫(Z)` has only one element
+  have hcard : (partialSums l)ᶜ.card ≤ 1 := Finset.card_le_one.2 fun x hx y hy =>
+    (hmiss x (Finset.mem_compl.1 hx) (hall _)).trans
+      (hmiss y (Finset.mem_compl.1 hy) (hall _)).symm
+  rw [hg, Finset.card_vadd_finset, hW.card_partialSums (Multiset.coe_toList W)] at hcard
+  omega
 
 end Exchange
 
@@ -797,6 +957,8 @@ section Inverse
 
 variable [Fintype Γ] [DecidableEq Γ] {V Z W : Multiset Γ}
 
+namespace PhaseLemma
+
 /-- By `Davenport.exists_insertionConfiguration_of_three_factors`, if `V` is not homogeneous and
 contains no insertion configuration of weight at least `|Γ|`, then every factorization of `V` into
 minimal zero-sum sequences has at most two factors. -/
@@ -903,39 +1065,6 @@ theorem isComplementaryPair_of_eq_add (hcard : V.card = Fintype.card Γ)
   obtain ⟨g, hg⟩ := (sub_ne_univ_iff_of_card_eq hc).1 hsub
   exact ⟨g, hg.symm⟩
 
-omit [DecidableEq Γ] in
-/-- If all the terms of the minimal zero-sum sequence `T` are equal to `b`, then
-`T = b^[ord b]`. -/
-theorem IsMinimalZeroSum.eq_replicate_addOrderOf (hT : IsMinimalZeroSum Z) {b : Γ}
-    (hb : ∀ x ∈ Z, x = b) : Z = Multiset.replicate (addOrderOf b) b := by
-  have hset : {x | x ∈ Z} = {b} := by
-    ext x
-    refine ⟨hb x, fun hx => ?_⟩
-    obtain ⟨y, hy⟩ := Multiset.exists_mem_of_ne_zero hT.ne_zero
-    rw [Set.mem_singleton_iff.1 hx, ← hb y hy]
-    exact hy
-  refine Multiset.eq_replicate.2 ⟨?_, hb⟩
-  rw [hT.card_eq_card_closure_iff.2 fun x hx y hy => (hb x hx).trans (hb y hy).symm, hset,
-    ← Nat.card_zmultiples, AddSubgroup.zmultiples_eq_closure]
-
-/-- If `Z` and `W` are homogeneous with terms `b` and `c`, and `(Z, W)` is a complementary pair, then
-`c ∈ ⟨b⟩`: indeed `𝒫(W)`, and therefore `𝒫(Z)`, is invariant under the translation by `c`. -/
-theorem IsComplementaryPair.mem_zmultiples (h : IsComplementaryPair Z W) (hZ : IsMinimalZeroSum Z)
-    (hW : IsMinimalZeroSum W) {b c : Γ} (hb : ∀ x ∈ Z, x = b) (hc : ∀ x ∈ W, x = c) :
-    c ∈ AddSubgroup.zmultiples b := by
-  obtain ⟨g, hg⟩ := h _ _ (Multiset.coe_toList Z) (Multiset.coe_toList W)
-  have hY := hW.vadd_partialSums_of_forall_eq hc (Multiset.coe_toList W)
-  have hX : c +ᵥ partialSums Z.toList = partialSums Z.toList := by
-    refine compl_injective ?_
-    rw [← vadd_finset_compl, hg, vadd_comm, hY]
-  have hmem : c ∈ partialSums Z.toList := by
-    rw [← hX]
-    exact Finset.mem_vadd_finset.2 ⟨0, zero_mem_partialSums _, by simp⟩
-  refine partialSums_subset_closure (hZ.sum_list_eq_zero (Multiset.coe_toList Z)) ?_ c hmem
-  intro x hx
-  rw [hb x (Multiset.mem_toList.1 hx)]
-  exact AddSubgroup.mem_zmultiples b
-
 /-- If `V = Z W` is not homogeneous and contains no insertion configuration of weight at least
 `|Γ| = |V|`, then the factors `Z` and `W` are not both homogeneous. -/
 theorem not_forall_eq_and_forall_eq (h0 : (0 : Γ) ∉ V) (hcard : V.card = Fintype.card Γ)
@@ -1022,7 +1151,7 @@ theorem exists_eq_replicate_of_neg (h0 : (0 : Γ) ∉ V) (hcard : V.card = Finty
 
 /-- The implication (⇒) of `thm:phase-lemma` for a sequence `V = Z W`, where `Z` and `W` are minimal
 zero-sum sequences and `Z` is not homogeneous. -/
-theorem exists_eq_replicate_of_eq_add [IsAddCyclic Γ] (h0 : (0 : Γ) ∉ V)
+theorem exists_eq_replicate_of_eq_add (h0 : (0 : Γ) ∉ V)
     (hcard : V.card = Fintype.card Γ)
     (hno : ¬ ∃ Z W, IsInsertionConfiguration V Z W ∧ Fintype.card Γ ≤ insertionWeight Z W)
     (hV : V = Z + W) (hZ : IsMinimalZeroSum Z) (hW : IsMinimalZeroSum W) (hZ2 : 2 ≤ Z.card)
@@ -1032,8 +1161,7 @@ theorem exists_eq_replicate_of_eq_add [IsAddCyclic Γ] (h0 : (0 : Γ) ∉ V)
   have h := isComplementaryPair_of_eq_add hcard hno hV hZ hW
   have hcards : Z.card + W.card = Fintype.card Γ := by rw [← Multiset.card_add, ← hV, hcard]
   -- a generator `τ` of the group for which `𝒫(Z)` and `𝒫(W)` are progressions with difference `τ`
-  obtain ⟨l, τ, a, hl, ha, hτ2⟩ :=
-    hZ.exists_isEndpoint_two_nsmul_ne_zero hZ2 h.partialSumsTranslate hZne
+  obtain ⟨l, τ, a, hl, ha, hτ2⟩ := h.exists_two_nsmul_ne_zero hZ hW hZ2 hW2 hZne
   have hτ := h.forall_mem_zmultiples hZ hW hZ2 hW2 hl ha hτ2
   have hEZ : ∀ l₂ : List Γ, (l₂ : Multiset Γ) = Z → ∃ a, IsEndpoint τ (partialSums l₂) a := by
     intro l₂ hl₂
@@ -1088,11 +1216,14 @@ theorem exists_eq_replicate_of_eq_add [IsAddCyclic Γ] (h0 : (0 : Γ) ∉ V)
     · exact ha₁
     · exact ha₂
 
-/-- The implication (⇒) of `thm:phase-lemma`, for a finite cyclic group `Γ`: let `V` be a zero-sum
+end PhaseLemma
+
+open PhaseLemma in
+/-- The implication (⇒) of `thm:phase-lemma`, for a finite abelian group `Γ`: let `V` be a zero-sum
 sequence over `Γ ∖ {0}` of length `|Γ|`. If `V` contains no insertion configuration of weight at
 least `|Γ|`, then `V` is homogeneous or `V = g^[|Γ|-2] w₁ w₂`, where `g` has order `|Γ|` and
 `w₁, w₂ ≠ g`. -/
-theorem forall_eq_or_exists_eq_replicate [IsAddCyclic Γ] (h0 : (0 : Γ) ∉ V) (hsum : V.sum = 0)
+theorem forall_eq_or_exists_eq_replicate (h0 : (0 : Γ) ∉ V) (hsum : V.sum = 0)
     (hcard : V.card = Fintype.card Γ)
     (hno : ¬ ∃ Z W, IsInsertionConfiguration V Z W ∧ Fintype.card Γ ≤ insertionWeight Z W) :
     (∀ x ∈ V, ∀ y ∈ V, x = y) ∨
@@ -1119,30 +1250,6 @@ end Inverse
 section Converse
 
 variable [DecidableEq Γ]
-
-omit [DecidableEq Γ] in
-/-- The length of an insertion configuration in `V` is at most `|V|`. -/
-theorem IsInsertionConfiguration.length_le {V : Multiset Γ} {Z : List Γ} {W : List (List Γ)}
-    (h : IsInsertionConfiguration V Z W) : Z.length + (W.map List.length).sum ≤ V.card := by
-  have h₁ := Multiset.card_le_card (isInsertionConfiguration_iff.1 h).2.2.2.2
-  have h₂ : ∀ W : List (List Γ),
-      (W.map fun w : List Γ => (w : Multiset Γ)).sum.card = (W.map List.length).sum := by
-    intro W
-    induction W with
-    | nil => simp
-    | cons w W ih => simp [ih]
-  rwa [Multiset.card_add, h₂, Multiset.coe_card] at h₁
-
-omit [DecidableEq Γ] in
-theorem IsInsertionConfiguration.head_le {V : Multiset Γ} {Z : List Γ} {W : List (List Γ)}
-    (h : IsInsertionConfiguration V Z W) : (Z : Multiset Γ) ≤ V :=
-  (Multiset.le_add_right _ _).trans (isInsertionConfiguration_iff.1 h).2.2.2.2
-
-omit [DecidableEq Γ] in
-theorem IsInsertionConfiguration.mem_le {V : Multiset Γ} {Z : List Γ} {W : List (List Γ)}
-    (h : IsInsertionConfiguration V Z W) {w : List Γ} (hw : w ∈ W) : (w : Multiset Γ) ≤ V := by
-  refine le_trans ?_ ((Multiset.le_add_left _ _).trans (isInsertionConfiguration_iff.1 h).2.2.2.2)
-  exact List.single_le_sum (fun _ _ => Multiset.zero_le _) _ (List.mem_map.2 ⟨w, hw, rfl⟩)
 
 /-- The implication (⇐) of `thm:phase-lemma` for homogeneous sequences: if all the terms of `V` are
 equal to `b`, then every zero-sum subsequence has a multiple of `ord b` terms, and its partial sums
@@ -1306,9 +1413,33 @@ theorem insertionWeight_lt_of_eq_replicate_add {M : ℕ} {g w₁ w₂ : Γ} (hM 
 
 end Converse
 
-/-- `thm:phase-lemma`: let `M ≥ 2` and let `V` be a zero-sum sequence over `C_M ∖ {0}` of length `M`.
-Then `V` contains no insertion configuration of weight at least `M` if and only if `V` is homogeneous
-or `V = g^[M-2] w₁ w₂` with `ord g = M` and `w₁, w₂ ≠ g`. -/
+/-- `thm:phase-lemma` for an arbitrary finite abelian group `Γ` with at least two elements: a
+zero-sum sequence `V` over `Γ ∖ {0}` of length `|Γ|` contains no insertion configuration of weight
+at least `|Γ|` if and only if `V` is homogeneous or `V = g^[|Γ|-2] w₁ w₂`, where `g` has order `|Γ|`
+and `w₁, w₂ ≠ g`. The second case is possible only if `Γ` is cyclic, which is the case considered in
+the paper. -/
+theorem not_exists_insertionConfiguration_iff [Fintype Γ] [DecidableEq Γ]
+    (hΓ : 2 ≤ Fintype.card Γ) {V : Multiset Γ} (h0 : (0 : Γ) ∉ V) (hsum : V.sum = 0)
+    (hcard : V.card = Fintype.card Γ) :
+    (¬ ∃ Z W, IsInsertionConfiguration V Z W ∧ Fintype.card Γ ≤ insertionWeight Z W) ↔
+      (∃ b, V = Multiset.replicate (Fintype.card Γ) b) ∨
+      (∃ g w₁ w₂, addOrderOf g = Fintype.card Γ ∧ w₁ ≠ g ∧ w₂ ≠ g ∧
+        V = Multiset.replicate (Fintype.card Γ - 2) g + {w₁, w₂}) := by
+  constructor
+  · intro hno
+    refine (forall_eq_or_exists_eq_replicate h0 hsum hcard hno).imp_left fun h => ?_
+    obtain ⟨b, hb⟩ := Multiset.exists_mem_of_ne_zero (Multiset.card_pos.1 (by omega) : V ≠ 0)
+    exact ⟨b, Multiset.eq_replicate.2 ⟨hcard, fun x hx => h x hx b hb⟩⟩
+  · rintro (⟨b, hV⟩ | ⟨g, w₁, w₂, hg, h₁, h₂, hV⟩) ⟨Z, W, hconf, hle⟩
+    · have := insertionWeight_lt_card_of_forall_eq (b := b)
+        (fun x hx => Multiset.eq_of_mem_replicate (hV ▸ hx)) hconf
+      omega
+    · have := insertionWeight_lt_of_eq_replicate_add hΓ hg h₁ h₂ (hV ▸ hconf)
+      omega
+
+/-- `thm:phase-lemma`: let `M ≥ 2` and let `V` be a zero-sum sequence over `C_M ∖ {0}` of length
+`M`. Then `V` contains no insertion configuration of weight at least `M` if and only if `V` is
+homogeneous or `V = g^[M-2] w₁ w₂` with `ord g = M` and `w₁, w₂ ≠ g`. -/
 theorem phase_lemma {M : ℕ} (hM : 2 ≤ M) (V : Multiset (ZMod M)) (h0 : (0 : ZMod M) ∉ V)
     (hsum : V.sum = 0) (hcard : V.card = M) :
     (¬ ∃ Z W, IsInsertionConfiguration V Z W ∧ M ≤ insertionWeight Z W) ↔
@@ -1316,19 +1447,8 @@ theorem phase_lemma {M : ℕ} (hM : 2 ≤ M) (V : Multiset (ZMod M)) (h0 : (0 : 
       (∃ g w₁ w₂, addOrderOf g = M ∧ w₁ ≠ g ∧ w₂ ≠ g ∧
         V = Multiset.replicate (M - 2) g + {w₁, w₂}) := by
   have : NeZero M := ⟨by omega⟩
-  constructor
-  · intro hno
-    have hcard' : V.card = Fintype.card (ZMod M) := by rw [hcard, ZMod.card]
-    rcases forall_eq_or_exists_eq_replicate h0 hsum hcard' (by rwa [ZMod.card]) with h | h
-    · obtain ⟨b, hb⟩ := Multiset.exists_mem_of_ne_zero (Multiset.card_pos.1 (by omega) : V ≠ 0)
-      exact Or.inl ⟨b, Multiset.eq_replicate.2 ⟨hcard, fun x hx => h x hx b hb⟩⟩
-    · rw [ZMod.card] at h
-      exact Or.inr h
-  · rintro (⟨b, hV⟩ | ⟨g, w₁, w₂, hg, h₁, h₂, hV⟩) ⟨Z, W, hconf, hle⟩
-    · have := insertionWeight_lt_card_of_forall_eq (b := b)
-        (fun x hx => Multiset.eq_of_mem_replicate (hV ▸ hx)) hconf
-      omega
-    · have := insertionWeight_lt_of_eq_replicate_add hM hg h₁ h₂ (hV ▸ hconf)
-      omega
+  have h := not_exists_insertionConfiguration_iff (Γ := ZMod M) (by rwa [ZMod.card]) h0 hsum
+    (by rw [hcard, ZMod.card])
+  rwa [ZMod.card] at h
 
 end Davenport

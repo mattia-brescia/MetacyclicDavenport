@@ -331,6 +331,40 @@ theorem card_eq_card_closure_iff [Finite A] (hX : IsMinimalZeroSum X) :
     have := hX.sum_eq_zero
     rwa [hrep, Multiset.sum_replicate] at this
 
+/-- If all the terms of the minimal zero-sum sequence `X` are equal to `b`, then
+`X = b^[ord b]`. -/
+theorem eq_replicate_addOrderOf (hX : IsMinimalZeroSum X) {b : A} (hb : ∀ x ∈ X, x = b) :
+    X = Multiset.replicate (addOrderOf b) b := by
+  have hrep : X = Multiset.replicate X.card b := Multiset.eq_replicate_card.2 hb
+  have hs : X.card • b = 0 := by rw [← Multiset.sum_replicate, ← hrep, hX.sum_eq_zero]
+  have hpos : 0 < addOrderOf b :=
+    addOrderOf_pos_iff.2 (isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨_, hX.card_pos, hs⟩)
+  refine (hX.eq_of_le ?_ ?_ ?_).symm
+  · rw [hrep]
+    exact Multiset.replicate_le_replicate b |>.2 (addOrderOf_le_of_nsmul_eq_zero hX.card_pos hs)
+  · rw [← Multiset.card_pos, Multiset.card_replicate]
+    exact hpos
+  · rw [Multiset.sum_replicate, addOrderOf_nsmul_eq_zero]
+
+/-- If the terms of the minimal zero-sum sequence `X` belong to the subgroup `L` and `|X| = |L|`,
+then `X = g^[|L|]` for a generator `g` of `L`. -/
+theorem exists_eq_replicate_of_card_eq [Finite A] (hX : IsMinimalZeroSum X) {L : AddSubgroup A}
+    (hXL : ∀ x ∈ X, x ∈ L) (hcard : X.card = Nat.card L) :
+    ∃ g, X = Multiset.replicate (Nat.card L) g ∧ addOrderOf g = Nat.card L ∧
+      AddSubgroup.zmultiples g = L := by
+  have hle : AddSubgroup.closure {x | x ∈ X} ≤ L := (AddSubgroup.closure_le L).2 hXL
+  have h₁ : X.card = Nat.card (AddSubgroup.closure {x | x ∈ X}) :=
+    le_antisymm hX.card_le_card_closure (hcard ▸ AddSubgroup.card_le_of_le hle)
+  have h₂ := hX.card_eq_card_closure_iff.1 h₁
+  obtain ⟨g, hg⟩ := Multiset.exists_mem_of_ne_zero hX.ne_zero
+  have h₃ := hX.eq_replicate_addOrderOf fun x hx => h₂ x hx g hg
+  have h₄ : addOrderOf g = Nat.card L := by
+    rw [← hcard]
+    conv_rhs => rw [h₃, Multiset.card_replicate]
+  refine ⟨g, h₄ ▸ h₃, h₄, ?_⟩
+  refine AddSubgroup.eq_of_le_of_card_ge (AddSubgroup.zmultiples_le_of_mem (hXL g hg)) ?_
+  rw [Nat.card_zmultiples, h₄]
+
 end IsMinimalZeroSum
 
 /-- Every non-empty zero-sum sequence contains a minimal zero-sum subsequence. -/
