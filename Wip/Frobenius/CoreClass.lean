@@ -25,8 +25,8 @@ second one.
 
 ## Main statements
 
-* `Davenport.FrobeniusData.Core.exists_completion_of_class` : completion of one block.
-* `Davenport.FrobeniusData.Core.hasSaving_of_class` : completion of `h` blocks.
+* `Davenport.FrobeniusData.LocalCore.exists_completion_of_class` : completion of one block.
+* `Davenport.FrobeniusData.LocalCore.hasSaving_of_class` : completion of `h` blocks.
 -/
 
 @[expose] public section
@@ -35,7 +35,7 @@ open scoped Pointwise IsMulCommutative
 
 namespace Davenport
 
-namespace FrobeniusData.Core
+namespace FrobeniusData.LocalCore
 
 variable {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M q)
 
@@ -243,6 +243,6 @@ theorem hasSaving_of_class (hM : 2 ≤ M) (hq : q.Prime) {c : ℕ} (hqM : q = M 
     refine (h1.add h2).mono le_rfl le_rfl (le_of_eq ?_)
     abel
 
-end FrobeniusData.Core
+end FrobeniusData.LocalCore
 
 end Davenport

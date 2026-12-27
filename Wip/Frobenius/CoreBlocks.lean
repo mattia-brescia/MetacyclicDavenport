@@ -21,18 +21,18 @@ terms (`loc:pre:completion`), in terms of the total saving.
 
 ## Main statements
 
-* `Davenport.FrobeniusData.Core.exists_isBlock_N_le` : a sequence of length `M` contains an `N`-block.
-* `Davenport.FrobeniusData.Core.card_le_of_isMinimalBlock` : a minimal `N`-block has length at most `M`.
-* `Davenport.FrobeniusData.Core.exists_forall_cl_eq` : in a minimal `N`-block of length `M` all the terms
+* `Davenport.FrobeniusData.LocalCore.exists_isBlock_N_le` : a sequence of length `M` contains an `N`-block.
+* `Davenport.FrobeniusData.LocalCore.card_le_of_isMinimalBlock` : a minimal `N`-block has length at most `M`.
+* `Davenport.FrobeniusData.LocalCore.exists_forall_cl_eq` : in a minimal `N`-block of length `M` all the terms
   have the same class, and this class generates `C_M`.
-* `Davenport.FrobeniusData.Core.hasSaving_sum_of_isMinimalBlock` : completion of disjoint minimal blocks.
+* `Davenport.FrobeniusData.LocalCore.hasSaving_sum_of_isMinimalBlock` : completion of disjoint minimal blocks.
 -/
 
 @[expose] public section
 
 namespace Davenport
 
-namespace FrobeniusData.Core
+namespace FrobeniusData.LocalCore
 
 variable {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M q)
 
@@ -275,6 +275,6 @@ theorem hasSaving_sum_of_isMinimalBlock (hq : q.Prime) {a b : ℕ} (hqab : q = a
     · rw [Multiset.sum_cons]
       abel
 
-end FrobeniusData.Core
+end FrobeniusData.LocalCore
 
 end Davenport

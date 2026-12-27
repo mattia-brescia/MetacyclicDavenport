@@ -16,12 +16,12 @@ first part of the proof of `loc:prop:core`. Starting with `j` blocks (`j = 1` or
 most `2j` disjoint short product-one subsequences, by means of at most `j(q-1)` normal terms and with
 total saving at least `j(q-M)`, in the following cases:
 
-* `Davenport.FrobeniusData.Core.hasSaving_of_not_isMinimalBlock` : a non-minimal block;
-* `Davenport.FrobeniusData.Core.hasSaving_of_opposite` : two minimal blocks of opposite classes;
-* `Davenport.FrobeniusData.Core.hasSaving_of_not_opposite` : two minimal blocks of distinct classes which
+* `Davenport.FrobeniusData.LocalCore.hasSaving_of_not_isMinimalBlock` : a non-minimal block;
+* `Davenport.FrobeniusData.LocalCore.hasSaving_of_opposite` : two minimal blocks of opposite classes;
+* `Davenport.FrobeniusData.LocalCore.hasSaving_of_not_opposite` : two minimal blocks of distinct classes which
   are not opposite.
 
-These cases are applied as long as possible in `Davenport.FrobeniusData.Core.reducesToOneClass`: what
+These cases are applied as long as possible in `Davenport.FrobeniusData.LocalCore.reducesToOneClass`: what
 remains is a family of blocks whose terms have all the same generating class.
 -/
 
@@ -55,7 +55,7 @@ theorem exists_disjoint_pairs {α : Type*} {T₁ T₂ : Multiset α} {n : ℕ} (
       · obtain ⟨x, hx, y, hy, rfl⟩ := hP B hB
         exact ⟨x, Multiset.mem_cons_of_mem hx, y, Multiset.mem_cons_of_mem hy, rfl⟩
 
-namespace FrobeniusData.Core
+namespace FrobeniusData.LocalCore
 
 variable {Q : Type*} [Group Q] {M q : ℕ} {F : FrobeniusData Q M q}
 
@@ -341,6 +341,6 @@ theorem reducesToOneClass (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc : c = 2 �
   · exact (hasSaving_of_not_opposite hM hq hc hqM hu₁ hu₂ hne hopp hBu₁ hBu₂ hc₁ hc₂ hR' hc').mono
       (by omega) le_rfl le_rfl
 
-end FrobeniusData.Core
+end FrobeniusData.LocalCore
 
 end Davenport
