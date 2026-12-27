@@ -6,7 +6,11 @@ module
 
 public import Davenport.Frobenius.Reduced
 public import Davenport.Invariants.Basic
-public import Skeleton.FrobeniusTools
+public import Davenport.Sequences.CyclicPermutations
+public import Davenport.Frobenius.Structure
+public import Davenport.Frobenius.Insertion
+public import Davenport.Frobenius.Cosets
+public import Davenport.Frobenius.HeavyClass
 public import Wip.Frobenius.CoreSaving
 public import Mathlib
 

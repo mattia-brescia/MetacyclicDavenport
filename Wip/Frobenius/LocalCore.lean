@@ -5,7 +5,7 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Additive.ErdosGinzburgZiv
-public import Skeleton.Moves
+public import Davenport.Frobenius.Moves
 public import Wip.Frobenius.CoreClass
 public import Wip.Frobenius.CorePairs
 public import Mathlib

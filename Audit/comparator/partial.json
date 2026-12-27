@@ -1,7 +1,7 @@
 {
   "challenge_module": "Challenge.Main",
   "solution_module": "Davenport",
-  "theorem_names": ["Davenport.isGreatest_smallDavenport"],
+  "theorem_names": ["Davenport.isGreatest_smallDavenport", "Davenport.card_metacyclicGroup", "Davenport.one_faithful_prime", "Davenport.one_faithful_prime_internal", "Davenport.short_constants"],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }
