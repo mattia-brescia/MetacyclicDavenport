@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -I
 """Move finished modules from Wip/ to Davenport/.
 
 Usage: scripts/promote.py Frobenius/Moves Frobenius/Three ...

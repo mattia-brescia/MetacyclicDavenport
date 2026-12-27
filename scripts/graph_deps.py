@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -I
 """Compare the dependencies declared in Audit/graph.toml with those of the Lean proofs.
 
     lake build Davenport && scripts/graph_deps.py [-v] [GRAPH]

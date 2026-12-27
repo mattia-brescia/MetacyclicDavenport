@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -I
 """Give files just promoted to `Davenport/` their minimal imports.
 
     scripts/promote_minimal.py Metacyclic/NonFaithful Metacyclic/CentralQuotients ...

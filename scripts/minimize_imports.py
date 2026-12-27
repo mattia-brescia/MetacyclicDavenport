@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -I
 """Reduce the imports of files of the library.
 
     lake build Davenport && scripts/minimize_imports.py Davenport/X/Y.lean ...

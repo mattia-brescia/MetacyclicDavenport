@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -I
 """Are the packages in `.lake/packages` those of `lake-manifest.json`, without local changes?
 
 To be run after `lake exe cache get`. Exit code 0 if everything is in order. Mathlib has to be at the commit required

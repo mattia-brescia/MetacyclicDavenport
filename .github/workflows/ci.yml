@@ -30,6 +30,7 @@ jobs:
         command:
           - lake comparator --paranoid
           - lake comparator --paranoid --config=Audit/comparator/further.json
+          - lake comparator --paranoid --config=Audit/comparator/labels.json
           - lake check --paranoid
     steps:
       - uses: actions/checkout@v4

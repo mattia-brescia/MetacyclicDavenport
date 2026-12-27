@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -I
 """Generate blueprint/src/content.tex from the source of the paper and from the dependency graph.
 
 The blueprint is the text of the paper itself, in which every formalized statement carries the names of

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -I
 """Lean source of the library as web pages, linked from the blueprint.
 
 Usage: scripts/source_pages.py, after `lake build Davenport Challenge` and `scripts/blueprint.py` + plastex

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -I
 """Compute the state of every node of Audit/graph.toml; write DEPENDENCIES.md, Audit/state.json.
 
 Usage: scripts/graph.py [--check [--draft] | --fingerprints | --reviewed COMMIT LABEL...]
