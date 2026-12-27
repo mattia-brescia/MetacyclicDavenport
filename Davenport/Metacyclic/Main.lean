@@ -6,7 +6,7 @@ module
 
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Quotients
-public import Wip.Metacyclic.Final
+public import Davenport.Metacyclic.Final
 public import Mathlib
 
 /-!

@@ -47,3 +47,13 @@ public import Davenport.Frobenius.Three
 public import Davenport.Transfer.Colours
 public import Davenport.Transfer.LargeCofactor
 public import Davenport.Metacyclic.OneFaithfulPrime
+public import Davenport.Frobenius.CoreSaving
+public import Davenport.Frobenius.CoreBlocks
+public import Davenport.Frobenius.CoreClass
+public import Davenport.Frobenius.CorePairs
+public import Davenport.Frobenius.LocalCore
+public import Davenport.Frobenius.LocalInput
+public import Davenport.Metacyclic.Transfer
+public import Davenport.Metacyclic.Primary
+public import Davenport.Metacyclic.Final
+public import Davenport.Metacyclic.Main

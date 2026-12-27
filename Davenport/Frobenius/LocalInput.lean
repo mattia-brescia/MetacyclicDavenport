@@ -5,7 +5,7 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Reduced
-public import Skeleton.LocalCore
+public import Davenport.Frobenius.LocalCore
 public import Davenport.Frobenius.CofactorOne
 public import Davenport.Frobenius.Dihedral
 public import Davenport.Frobenius.Three

@@ -5,15 +5,15 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Reduced
-public import Skeleton.LocalInput
+public import Davenport.Frobenius.LocalInput
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Quotients
-public import Skeleton.Primary
+public import Davenport.Metacyclic.Primary
 public import Davenport.Transfer.LocalAlternative
 public import Davenport.Transfer.Colours
 public import Davenport.Transfer.LargeCofactor
 public import Davenport.Metacyclic.Reductions
-public import Wip.Metacyclic.Transfer
+public import Davenport.Metacyclic.Transfer
 public import Mathlib
 
 /-!

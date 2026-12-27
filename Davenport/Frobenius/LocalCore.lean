@@ -6,8 +6,8 @@ module
 
 public import Davenport.Additive.ErdosGinzburgZiv
 public import Davenport.Frobenius.Moves
-public import Wip.Frobenius.CoreClass
-public import Wip.Frobenius.CorePairs
+public import Davenport.Frobenius.CoreClass
+public import Davenport.Frobenius.CorePairs
 public import Mathlib
 
 /-!

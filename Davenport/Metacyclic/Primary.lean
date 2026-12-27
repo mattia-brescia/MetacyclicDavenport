@@ -6,7 +6,7 @@ module
 
 public import Davenport.Metacyclic.Formula
 public import Davenport.Primary.OrderedDavenport
-public import Skeleton.LocalInput
+public import Davenport.Frobenius.LocalInput
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Quotients
 public import Davenport.Metacyclic.Reductions

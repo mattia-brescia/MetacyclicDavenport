@@ -4,7 +4,7 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
 module
 
-public import Wip.Frobenius.CoreBlocks
+public import Davenport.Frobenius.CoreBlocks
 public import Mathlib
 
 /-!

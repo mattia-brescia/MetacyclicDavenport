@@ -11,7 +11,7 @@ public import Davenport.Frobenius.Structure
 public import Davenport.Frobenius.Insertion
 public import Davenport.Frobenius.Cosets
 public import Davenport.Frobenius.HeavyClass
-public import Wip.Frobenius.CoreSaving
+public import Davenport.Frobenius.CoreSaving
 public import Mathlib
 
 /-!
