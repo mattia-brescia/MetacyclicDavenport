@@ -1,0 +1,262 @@
+/-
+Copyright (c) 2026 Mattia Brescia. All rights reserved.
+Authors: Mattia Brescia, with the assistance of Claude (see README.md)
+-/
+module
+
+public import Davenport.Frobenius.Defs
+public import Davenport.Metacyclic.Coordinate
+public import Davenport.Metacyclic.Presentation
+
+/-!
+# Coordinate subgroups and their quotients
+
+This file covers the first two paragraphs of Section 3 of the paper. Let `G = NC` be a group of type
+`(m, n, λ)`, with `N = ⟨y⟩` and `C = ⟨x⟩`, let `t ∣ m` and `s ∣ n`, and put `A = ⟨y^s⟩`,
+`B = ⟨x^t⟩`. The coordinate subgroup `AB = ⟨x^t, y^s⟩` consists of the elements `xⁱ yʲ` with `t ∣ i`
+and `s ∣ j`, and everything else follows from this description.
+
+## Main statements
+
+* `Davenport.IsSplitMetacyclic.zpow_mul_zpow_mem_coordSubgroup_iff` : `xⁱ yʲ ∈ ⟨x^t, y^s⟩` if and
+  only if `t ∣ i` and `s ∣ j`.
+* `Davenport.IsSplitMetacyclic.coordSubgroup_type` : `⟨x^t, y^s⟩` has type `(m/t, n/s, λ^t)`.
+* `Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff` : it is normal in `G` if and only if
+  `s ∣ λ^t - 1`.
+* `Davenport.IsSplitMetacyclic.quotient_type` : in this case the quotient has type `(t, s, λ)`.
+* `Davenport.IsSplitMetacyclic.centralizer_zpowers_pow` : the centralizer of the subgroup of order
+  `r` of `N` is `⟨x^d, y⟩`, where `d = ord_r(λ)`.
+* `Davenport.IsSplitMetacyclic.exists_frobeniusData` and
+  `Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient` : the Frobenius groups `C_d ⋉ C_p`
+  which occur as quotients of `G`.
+-/
+
+@[expose] public section
+
+namespace Davenport
+
+/-! ### Two general facts -/
+
+/-- The coordinate subgroup `⟨x^t, y^s⟩` is `⟨x^t⟩⟨y^s⟩`. -/
+theorem coordSubgroup_eq_sup {G : Type*} [Group G] (x y : G) (t s : ℕ) :
+    coordSubgroup x y t s = Subgroup.zpowers (x ^ t) ⊔ Subgroup.zpowers (y ^ s) := by
+  rw [coordSubgroup, Subgroup.zpowers_eq_closure, Subgroup.zpowers_eq_closure,
+    ← Subgroup.closure_union, Set.singleton_union]
+
+/-- An element centralizes the cyclic subgroup `⟨z⟩` if and only if it commutes with `z`. -/
+theorem mem_centralizer_zpowers_iff {G : Type*} [Group G] {g z : G} :
+    g ∈ Subgroup.centralizer (Subgroup.zpowers z : Set G) ↔ Commute g z := by
+  rw [Subgroup.mem_centralizer_iff]
+  refine ⟨fun h => (h z (Subgroup.mem_zpowers z)).symm, ?_⟩
+  rintro h _ ⟨k, rfl⟩
+  exact (h.zpow_right k).symm
+
+namespace IsSplitMetacyclic
+
+variable {G : Type*} [Group G] {m n : ℕ} {lam : ℤ} {x y : G}
+
+/-! ### The elements of a coordinate subgroup -/
+
+/-- The elements of `⟨x^t, y^s⟩` are those of the form `x^{ti} y^{sj}`. -/
+theorem mem_coordSubgroup_iff (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} {g : G} :
+    g ∈ coordSubgroup x y t s ↔ ∃ i j : ℤ, x ^ (t * i) * y ^ (s * j) = g := by
+  have := h.normal_zpowers_pow_y s
+  rw [coordSubgroup_eq_sup, Subgroup.mem_sup_of_normal_right]
+  simp only [zpow_mul, zpow_natCast, Subgroup.mem_zpowers_iff, exists_exists_eq_and]
+
+section Mem
+
+variable (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (ht : t ∣ m) (hs : s ∣ n)
+include h ht hs
+
+/-- For `t ∣ m` and `s ∣ n`, the element `xⁱ yʲ` belongs to `⟨x^t, y^s⟩` if and only if `t ∣ i` and
+`s ∣ j`. -/
+theorem zpow_mul_zpow_mem_coordSubgroup_iff {i j : ℤ} :
+    x ^ i * y ^ j ∈ coordSubgroup x y t s ↔ (t : ℤ) ∣ i ∧ (s : ℤ) ∣ j := by
+  rw [h.mem_coordSubgroup_iff]
+  constructor
+  · rintro ⟨i', j', hij⟩
+    rw [h.zpow_mul_zpow_eq_iff] at hij
+    exact ⟨(Int.dvd_iff_dvd_of_dvd_sub ((Int.natCast_dvd_natCast.2 ht).trans hij.1.dvd)).2
+      (dvd_mul_right _ _), (Int.dvd_iff_dvd_of_dvd_sub
+        ((Int.natCast_dvd_natCast.2 hs).trans hij.2.dvd)).2 (dvd_mul_right _ _)⟩
+  · rintro ⟨⟨i', rfl⟩, j', rfl⟩
+    exact ⟨i', j', rfl⟩
+
+theorem pow_mul_zpow_mem_coordSubgroup_iff {i : ℕ} {j : ℤ} :
+    x ^ i * y ^ j ∈ coordSubgroup x y t s ↔ t ∣ i ∧ (s : ℤ) ∣ j := by
+  rw [← zpow_natCast x i, h.zpow_mul_zpow_mem_coordSubgroup_iff ht hs, Int.natCast_dvd_natCast]
+
+theorem zpow_x_mem_coordSubgroup_iff {i : ℤ} : x ^ i ∈ coordSubgroup x y t s ↔ (t : ℤ) ∣ i := by
+  simpa using h.zpow_mul_zpow_mem_coordSubgroup_iff ht hs (i := i) (j := 0)
+
+theorem zpow_y_mem_coordSubgroup_iff {j : ℤ} : y ^ j ∈ coordSubgroup x y t s ↔ (s : ℤ) ∣ j := by
+  simpa using h.zpow_mul_zpow_mem_coordSubgroup_iff ht hs (i := 0) (j := j)
+
+end Mem
+
+/-! ### The type of a coordinate subgroup -/
+
+/-- The coordinate subgroup `⟨x^t, y^s⟩` has type `(m/t, n/s, λ^t)`. -/
+theorem coordSubgroup_type (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (ht : t ∣ m)
+    (hs : s ∣ n) :
+    IsSplitMetacyclic (m / t) (n / s) (lam ^ t)
+      (⟨x ^ t, pow_left_mem_coordSubgroup x y t s⟩ : coordSubgroup x y t s)
+      ⟨y ^ s, pow_right_mem_coordSubgroup x y t s⟩ := by
+  have ht0 : 0 < t := Nat.pos_of_dvd_of_pos ht h.pos_left
+  have hs0 : 0 < s := Nat.pos_of_dvd_of_pos hs h.pos_right
+  refine .of_closure_eq_top (Nat.div_pos (Nat.le_of_dvd h.pos_left ht) ht0)
+    (Nat.div_pos (Nat.le_of_dvd h.pos_right hs) hs0) ?_ ?_ ?_ ?_ ?_
+  · rw [Subgroup.orderOf_mk, orderOf_pow_of_dvd ht0.ne' (h.orderOf_x.symm ▸ ht), h.orderOf_x]
+  · rw [Subgroup.orderOf_mk, orderOf_pow_of_dvd hs0.ne' (h.orderOf_y.symm ▸ hs), h.orderOf_y]
+  · refine Subtype.ext ?_
+    change (x ^ t)⁻¹ * y ^ s * x ^ t = (y ^ s) ^ (lam ^ t)
+    rw [← zpow_natCast y s, h.conj_zpow_y, zpow_mul]
+  · intro i j hij
+    refine Subtype.ext ?_
+    replace hij : (y ^ s) ^ j = (x ^ t) ^ i := congrArg Subtype.val hij
+    change (x ^ t) ^ i = 1
+    have h1 : (x ^ t) ^ i ∈ Subgroup.zpowers y ⊓ Subgroup.zpowers x :=
+      ⟨hij ▸ Subgroup.zpow_mem _ (Subgroup.npow_mem_zpowers _ _) _,
+        Subgroup.zpow_mem _ (Subgroup.npow_mem_zpowers _ _) _⟩
+    rwa [h.inf_eq_bot, Subgroup.mem_bot] at h1
+  · refine Eq.trans ?_ (Subgroup.closure_closure_coe_preimage (k := {x ^ t, y ^ s}))
+    refine congrArg _ (Set.ext fun g => ?_)
+    rw [Set.mem_insert_iff, Set.mem_singleton_iff, Subtype.ext_iff, Subtype.ext_iff]
+    exact Iff.rfl
+
+/-- `|⟨x^t, y^s⟩| = (m/t)(n/s)`. -/
+theorem natCard_coordSubgroup (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (ht : t ∣ m)
+    (hs : s ∣ n) : Nat.card (coordSubgroup x y t s) = m / t * (n / s) :=
+  (h.coordSubgroup_type ht hs).natCard_eq
+
+/-! ### Normal coordinate subgroups and their quotients -/
+
+/-- `⟨x^t, y^s⟩` is normal if `s ∣ λ^t - 1`. -/
+theorem normal_coordSubgroup (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (ht : t ∣ m)
+    (hs : s ∣ n) (hts : (s : ℤ) ∣ lam ^ t - 1) : (coordSubgroup x y t s).Normal := by
+  refine ⟨fun a ha g => ?_⟩
+  obtain ⟨i, j, hij⟩ := h.exists_pow_mul_zpow_eq g⁻¹
+  obtain ⟨u, v, rfl⟩ := h.exists_pow_mul_zpow_eq a
+  rw [h.pow_mul_zpow_mem_coordSubgroup_iff ht hs] at ha
+  obtain ⟨⟨u, rfl⟩, hv⟩ := ha
+  -- `g a g⁻¹ = x^{tu} y^c`, where `s ∣ c`
+  have h1 : g * (x ^ (t * u) * y ^ v) * g⁻¹ =
+      x ^ (t * u) * y ^ (v * lam ^ i - j * (lam ^ (t * u) - 1)) := by
+    rw [← inv_inv g, inv_inv g⁻¹, mul_assoc, inv_mul_eq_iff_eq_mul, ← hij, h.mul_normalForm,
+      h.mul_normalForm, add_comm i]
+    congr 2
+    ring
+  rw [h1, h.pow_mul_zpow_mem_coordSubgroup_iff ht hs]
+  refine ⟨dvd_mul_right t u, dvd_sub (hv.mul_right _) (Dvd.dvd.mul_left ?_ _)⟩
+  rw [pow_mul]
+  exact hts.trans (sub_one_dvd_pow_sub_one _ u)
+
+/-- For `t ∣ m` and `s ∣ n`, the subgroup `⟨x^t, y^s⟩` is normal if and only if `s ∣ λ^t - 1`. -/
+theorem normal_coordSubgroup_iff (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (ht : t ∣ m)
+    (hs : s ∣ n) : (coordSubgroup x y t s).Normal ↔ (s : ℤ) ∣ lam ^ t - 1 := by
+  refine ⟨fun hN => ?_, h.normal_coordSubgroup ht hs⟩
+  have h1 : y⁻¹ * x ^ t * y = x ^ t * y ^ (-1 * lam ^ t + 1) := by
+    rw [← zpow_neg_one, h.zpow_y_mul_pow_x, mul_assoc, zpow_add_one]
+  have h2 := hN.conj_mem' _ (pow_left_mem_coordSubgroup x y t s) y
+  rw [h1, h.pow_mul_zpow_mem_coordSubgroup_iff ht hs] at h2
+  rw [← dvd_neg]
+  convert h2.2 using 1
+  ring
+
+/-- The quotient by the normal coordinate subgroup `⟨x^t, y^s⟩` has type `(t, s, λ)`. -/
+theorem quotient_type (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (ht : t ∣ m) (hs : s ∣ n)
+    [(coordSubgroup x y t s).Normal] :
+    IsSplitMetacyclic t s lam (QuotientGroup.mk' (coordSubgroup x y t s) x)
+      (QuotientGroup.mk' (coordSubgroup x y t s) y) := by
+  set π := QuotientGroup.mk' (coordSubgroup x y t s) with hπ
+  have hx : ∀ i : ℤ, π x ^ i = 1 ↔ (t : ℤ) ∣ i := fun i => by
+    rw [← map_zpow, hπ, QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff,
+      h.zpow_x_mem_coordSubgroup_iff ht hs]
+  have hy : ∀ j : ℤ, π y ^ j = 1 ↔ (s : ℤ) ∣ j := fun j => by
+    rw [← map_zpow, hπ, QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff,
+      h.zpow_y_mem_coordSubgroup_iff ht hs]
+  refine .of_closure_eq_top (Nat.pos_of_dvd_of_pos ht h.pos_left)
+    (Nat.pos_of_dvd_of_pos hs h.pos_right) ?_ ?_ ?_ ?_ ?_
+  · refine Nat.dvd_right_iff_eq.1 fun i => ?_
+    rw [orderOf_dvd_iff_pow_eq_one, ← zpow_natCast, hx, Int.natCast_dvd_natCast]
+  · refine Nat.dvd_right_iff_eq.1 fun j => ?_
+    rw [orderOf_dvd_iff_pow_eq_one, ← zpow_natCast, hy, Int.natCast_dvd_natCast]
+  · rw [← map_inv, ← map_mul, ← map_mul, h.conj_y, map_zpow]
+  · intro i j hij
+    have h1 : x ^ (-i) * y ^ j ∈ coordSubgroup x y t s := by
+      rw [← QuotientGroup.eq_one_iff, ← QuotientGroup.mk'_apply, ← hπ, map_mul, map_zpow, map_zpow,
+        hij, zpow_neg, inv_mul_cancel]
+    rw [h.zpow_mul_zpow_mem_coordSubgroup_iff ht hs, dvd_neg] at h1
+    exact (hx i).2 h1.1
+  · have h1 := congrArg (Subgroup.map π) h.closure_eq_top
+    rwa [MonoidHom.map_closure, Set.image_pair, Subgroup.map_top_of_surjective _
+      (QuotientGroup.mk'_surjective _)] at h1
+
+/-! ### The centralizer of a subgroup of `⟨y⟩` -/
+
+/-- The centralizer of the subgroup `⟨y^{n/r}⟩` of order `r` is `⟨x^d, y⟩`, `d = ord_r(λ)`. -/
+theorem centralizer_zpowers_pow (h : IsSplitMetacyclic m n lam x y) {r : ℕ} (hr : r ∣ n) :
+    Subgroup.centralizer (Subgroup.zpowers (y ^ (n / r)) : Set G) =
+      coordSubgroup x y (orderOf (lam : ZMod r)) 1 := by
+  ext g
+  obtain ⟨i, j, rfl⟩ := h.exists_pow_mul_zpow_eq g
+  have hy : Commute (y ^ j) (y ^ (n / r)) :=
+    ((Commute.refl y).zpow_left j).pow_right (n / r)
+  rw [mem_centralizer_zpowers_iff, h.pow_mul_zpow_mem_coordSubgroup_iff (h.orderOf_lam_dvd hr)
+    (one_dvd n), ← h.commute_pow_pow_div_iff hr]
+  refine ⟨fun hij => ⟨?_, by simp⟩, fun hi => hi.1.mul_left hy⟩
+  simpa using hij.mul_left hy.inv_left
+
+/-! ### Frobenius groups -/
+
+/-- The structure of Frobenius group with kernel `⟨y⟩` of a group of type `(d, p, λ)`, where `p` is
+prime and `ord_p(λ) = d`. -/
+noncomputable def frobeniusData {d p : ℕ} (h : IsSplitMetacyclic d p lam x y) (hp : p.Prime)
+    (hd : orderOf (lam : ZMod p) = d) : FrobeniusData G d p where
+  cls := h.cls
+  cls_surjective := h.cls_surjective
+  card_ker := by rw [h.ker_cls, Nat.card_zpowers, h.orderOf_y]
+  mem_ker_of_commute := by
+    intro a ha ha1 g hg
+    rw [h.ker_cls] at ha
+    obtain ⟨k, rfl⟩ := ha
+    obtain ⟨i, j, rfl⟩ := h.exists_pow_mul_zpow_eq g
+    change y ^ k ≠ 1 at ha1
+    change Commute (x ^ i * y ^ j) (y ^ k) at hg
+    -- `xⁱ` commutes with `y^k ≠ 1`, and therefore `d ∣ i`
+    have h1 : Commute (x ^ i) (y ^ k) := by
+      simpa using hg.mul_left (((Commute.refl y).zpow_left j).zpow_right k).inv_left
+    rw [h.commute_pow_zpow_iff] at h1
+    rcases (Nat.prime_iff_prime_int.1 hp).dvd_or_dvd h1 with h2 | h2
+    · exact absurd (h.zpow_y_eq_one_iff.2 h2) ha1
+    · rw [natCast_dvd_pow_sub_one_iff, hd] at h2
+      rw [← zpow_natCast, MonoidHom.mem_ker, h.cls_zpow_mul_zpow_eq_one_iff]
+      exact Int.natCast_dvd_natCast.2 h2
+
+/-- A group of type `(d, p, λ)`, with `p` prime and `ord_p(λ) = d`, is a Frobenius group with kernel
+`⟨y⟩`. -/
+theorem exists_frobeniusData {d p : ℕ} (h : IsSplitMetacyclic d p lam x y) (hp : p.Prime)
+    (hd : orderOf (lam : ZMod p) = d) :
+    ∃ F : FrobeniusData G d p, F.N = Subgroup.zpowers y :=
+  ⟨h.frobeniusData hp hd, h.ker_cls⟩
+
+/-- For a prime divisor `p` of `n` and `d = ord_p(λ)`, the quotient by `W = ⟨x^d, y^p⟩` is a
+Frobenius group `C_d ⋉ C_p` whose kernel is `L/W`, where `L = ⟨x^d, y⟩`. -/
+theorem exists_frobeniusData_quotient (h : IsSplitMetacyclic m n lam x y) {p d : ℕ} (hp : p.Prime)
+    (hpn : p ∣ n) (hd : orderOf (lam : ZMod p) = d) [(coordSubgroup x y d p).Normal] :
+    ∃ F : FrobeniusData (G ⧸ coordSubgroup x y d p) d p,
+      F.N.comap (QuotientGroup.mk' (coordSubgroup x y d p)) = coordSubgroup x y d 1 := by
+  have hdm : d ∣ m := hd ▸ h.orderOf_lam_dvd hpn
+  have hQ := h.quotient_type hdm hpn
+  refine ⟨hQ.frobeniusData hp hd, ?_⟩
+  ext g
+  obtain ⟨i, j, rfl⟩ := h.exists_pow_mul_zpow_eq g
+  rw [h.pow_mul_zpow_mem_coordSubgroup_iff hdm (one_dvd n), Subgroup.mem_comap, MonoidHom.mem_ker,
+    ← zpow_natCast, map_mul, map_zpow, map_zpow]
+  refine (hQ.cls_zpow_mul_zpow_eq_one_iff).trans ?_
+  simp [Int.natCast_dvd_natCast]
+
+end IsSplitMetacyclic
+
+end Davenport
