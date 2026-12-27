@@ -1,0 +1,13 @@
+D6 6 d+1 = 4  D_ord = 4  0.0s
+D8 8 d+1 = 5  D_ord = 5  0.0s
+Q8 8 d+1 = 5  D_ord = 5  0.0s
+D10 10 d+1 = 6  D_ord = 6  0.0s
+D12 12 d+1 = 7  D_ord = 7  0.0s
+Dic3 12 d+1 = 7  D_ord = 7  0.0s
+C2xD8 16 d+1 = 6  D_ord = 6  0.0s
+C2xQ8 16 d+1 = 6  D_ord = 6  0.0s
+C4:C4 16 d+1 = 7  D_ord = 7  0.0s
+(16,3) 16 d+1 = 6  D_ord = 7 STRICT 0.0s
+M16 16 d+1 = 9  D_ord = 9  0.0s
+D16 16 d+1 = 9  D_ord = 9  0.0s
+SD16 16 d+1 = 9  D_ord = 9  0.0s

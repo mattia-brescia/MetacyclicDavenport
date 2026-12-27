@@ -1,0 +1,72 @@
+{
+ "id": "2026-12-27-mutazioni-definizioni",
+ "descrizione": "Prova per mutazione di Tests/SemanticChecks.lean: 42 modifiche delle definizioni congelate, una alla volta; il file di prova, invariato, deve smettere di compilare",
+ "comando": "python3 mutate.py > mutate.log; BASE=(definizioni di main a 8d28ec1) python3 mutate.py C1 C2 C3 C4 C5 C6 C7 > mutate_main.log",
+ "programmi": [
+  {
+   "file": "/scratch/ref/arch/mutate.py",
+   "sha256": "52f21ebd8b8b07c599daf7c079c03e6e4a1ae3f0b612fd4c1f6703f2ae0b1d96"
+  }
+ ],
+ "ingressi": [
+  {
+   "file": "Tests/SemanticChecks.lean",
+   "sha256": "0d76923ea87e95e9548c949f052dce9fad36d316b2f302e7d0929cc5ec4d12ac"
+  },
+  {
+   "file": "Davenport/Sequences/Defs.lean",
+   "sha256": "983f2469058e6bd1cd4fc468f91cc89fd0407b209cc343e20faf1f51048033b7"
+  },
+  {
+   "file": "Davenport/Sequences/PartialProducts.lean",
+   "sha256": "2232994781508a8b688c735ef2d9a2cb8d5c1875b23c2577eba6fdc18f6a4d98"
+  },
+  {
+   "file": "Davenport/Invariants/Defs.lean",
+   "sha256": "680a97f76b9f343176dbc8bac928f3112270fd0b6f30aa3b8f680678ccb79818"
+  },
+  {
+   "file": "Davenport/Metacyclic/Defs.lean",
+   "sha256": "a6101948d0e2c95ec921544c6d12c934213ec448e90ab3acce5b5a1b8e5c4f96"
+  },
+  {
+   "file": "Davenport/Frobenius/Defs.lean",
+   "sha256": "afd93ccb00b082d431de0a2a444286f446619ab0ebc4355db2d3e4b66c23e6b2"
+  },
+  {
+   "file": "Davenport/Additive/InsertionConfiguration.lean",
+   "sha256": "0ca89caf4bb34cecf5af95e2437d2bba5fe67be074654c2d7baec44243d16b4a"
+  }
+ ],
+ "cpu_s": 950.0,
+ "data": "2026-12-27",
+ "macchina": "local",
+ "status": "42 modifiche su 42 respinte",
+ "provenienza": [
+  "/scratch/ref/arch/mutate.py",
+  "/scratch/ref/arch/mutate.log",
+  "/scratch/ref/arch/mutate_main.log"
+ ],
+ "uscite": [
+  {
+   "file": "mutate.log",
+   "sha256": "aee3ae84a155fec88180e968e812cced2572b6aec8601f6e7fa6fa4cb5d25ad8",
+   "byte": 7031,
+   "righe": 44
+  },
+  {
+   "file": "mutate.py",
+   "sha256": "52f21ebd8b8b07c599daf7c079c03e6e4a1ae3f0b612fd4c1f6703f2ae0b1d96",
+   "byte": 8962,
+   "righe": 114
+  },
+  {
+   "file": "mutate_main.log",
+   "sha256": "be8c9106d5967a67ad6261f734481b164c9983c798ba76f74ce6dd0cde8169d8",
+   "byte": 783,
+   "righe": 10
+  }
+ ],
+ "nota": "mutate.log: tutte le 42 modifiche, sulle definizioni di e5e0bd0, prima che al file di prova fosse aggiunto isInsertionConfiguration_iff e al programma l'opzione BASE. mutate_main.log: le sette modifiche di InsertionConfiguration.lean, con il file di prova definitivo e le definizioni di main a 8d28ec1. Tempo di CPU stimato per la prima parte (10 minuti e 27 secondi di tempo reale). Le cartelle W e B in testa al programma vanno adattate. Rapporto: Audit/reports/2026-12-27_semantic_review_definitions.md",
+ "chiave": "584c7a87c2f997df74583965ce9655a6f6fd0f4dc144a3ceb657d54aaa0b8eae"
+}

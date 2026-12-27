@@ -1,0 +1,44 @@
+baseline: exit 0, 13.6 s 
+S1 [empty sequence product-one]: KILLED (13 s), 16 declarations: isProductOne_coe@63, example@82, dvd_card_of_le_replicate@98, example@285, isBlock_iff_map@300, exists_productOne_of_card_le@858, isGreatest_smallDavenport@891, isLeast_of_sInv_eq@949, fInv_eq_min@986, not_hasDisjoint_productOne@1127, not_hasDisjoint_extremalSeq@1191, values_of_short@1233, trivial_short@1287, example@1388, isProductOne_map@1475, dihedral_three_LAs_one_two@2064
+S2 [products of the subsequences]: KILLED (13 s), 15 declarations: mem_prodSet_coe@59, dvd_card_of_le_replicate@98, isBlock_iff_map@300, insertion_mem_prodSet@389, exists_productOne_of_card_le@858, dvd_countP_of_isBlock@1066, trivial_short@1287, example@1388, isProductOne_map@1475, two_le_wt@1957, example@1975, example@1990, example@1997, hasDisjoint_isBlock_dihedral@2030, dihedral_three_LAs_one_two@2064
+S3 [subsequences not disjoint]: KILLED (13 s), 6 declarations: hasDisjoint_iff_disjoint_indices@164, hasDisjoint_succ@203, hasDisjoint_of_le@227, mul_le_weight@240, not_hasDisjoint_productOne@1127, hasDisjoint_map@1480
+S4 [members pairwise different as sequences]: KILLED (14 s), 7 declarations: hasDisjoint_iff_disjoint_indices@164, hasDisjoint_succ@203, hasDisjoint_of_le@227, mul_le_weight@240, example@261, not_hasDisjoint_productOne@1127, hasDisjoint_map@1480
+S5 [members exhaust S]: KILLED (14 s), 9 declarations: hasDisjoint_iff_disjoint_indices@164, hasDisjoint_zero@191, hasDisjoint_one@194, hasDisjoint_succ@203, hasDisjoint_of_le@227, mul_le_weight@240, not_hasDisjoint_productOne@1127, hasDisjoint_map@1480, example@2176
+S6 [empty block]: KILLED (12 s), 11 declarations: example@285, isBlock_iff_map@300, dvd_countP_of_isBlock@1066, not_hasDisjoint_productOne@1127, not_hasDisjoint_isBlock@1164, not_hasDisjoint_extremalSeq@1191, two_le_wt@1957, example@1975, example@1990, example@1997, hasDisjoint_isBlock_dihedral@2030
+S7 [all the products in A]: KILLED (12 s), 9 declarations: example@285, isBlock_iff_map@300, dvd_countP_of_isBlock@1066, not_hasDisjoint_productOne@1127, two_le_wt@1957, example@1975, example@1990, example@1997, hasDisjoint_isBlock_dihedral@2030
+S8 [minimality tested on too few subsequences]: KILLED (13 s), 3 declarations: example@1975, example@1990, example@1997
+P1 [total product included]: KILLED (12 s), 7 declarations: mem_partialProds@321, example@343, example@349, mem_Omega@355, mem_inv_Omega_mul_Omega@370, insertion_mem_prodSet@389, example@409
+P2 [empty product excluded]: KILLED (14 s), 13 declarations: mem_partialProds@321, example@341, example@343, example@345, example@349, mem_Omega@355, mem_inv_Omega_mul_Omega@370, insertion_mem_prodSet@389, example@409, example@426, example@430, example@435, example@441
+P3 [conjugation on the other side]: KILLED (14 s), 2 declarations: mem_Omega@355, mem_inv_Omega_mul_Omega@370
+P4 [Omega with the total product]: KILLED (14 s), 2 declarations: mem_Omega@355, mem_inv_Omega_mul_Omega@370
+I1 [constant increased by one]: KILLED (13 s), 6 declarations: isGreatest_smallDavenport@891, isGreatest_of_smallDavenport_ne_zero@922, smallDavenport_zero@1025, smallDavenport_int@1031, values_of_short@1233, smallDavenport_congr@1497
+I2 [lengths < l]: KILLED (13 s), 2 declarations: fInv_eq_min@986, values_of_short@1233
+I3 [f with length d(G)]: KILLED (12 s), 3 declarations: isLeast_of_fInv_ne_zero@937, isLeast_fInv@972, values_of_short@1233
+I4 [f with strict inequality]: KILLED (12 s), 3 declarations: isLeast_of_fInv_ne_zero@937, isLeast_fInv@972, values_of_short@1233
+I5 [D_ord without the order]: KILLED (12 s), 3 declarations: orderedDavenport_spec@867, example@1417, example@1462
+I6 [D_ord with consecutive terms]: KILLED (12 s), 3 declarations: orderedDavenport_spec@867, example@1417, example@1462
+M1 [presentation with xyx^-1 = y^lam]: KILLED (12 s), 3 declarations: regular@514, isSplitMetacyclic_presented@542, exists_mulEquiv@680
+M2 [xyx^-1 = y^lam]: KILLED (13 s), 12 declarations: isSplitMetacyclic_presented@542, lam_modEq@614, normal_zpowers@655, exists_mulEquiv@680, exists_isSplitMetacyclic@704, example@771, internal_of_bassMultiwise@1547, bassMultiwise_of_internal@1557, internal_of_oneFaithfulPrime@1569, oneFaithfulPrime_of_internal@1591, split_of_frobeniusData@1647, frobeniusData_of_split@1744
+M3 [orders exchanged]: KILLED (13 s), 3 declarations: regular@514, isSplitMetacyclic_presented@542, exists_mulEquiv@680
+M4 [trivial intersection dropped]: KILLED (13 s), 8 declarations: isSplitMetacyclic_presented@542, isComplement'@668, exists_isSplitMetacyclic@704, isSplitMetacyclic_dihedral@723, eq_one_of_eq@1056, dvd_countP_of_isBlock@1066, example@1294, split_of_frobeniusData@1647
+M5 [generation dropped]: KILLED (13 s), 9 declarations: isSplitMetacyclic_presented@542, normal_zpowers@655, isComplement'@668, exists_mulEquiv@680, exists_isSplitMetacyclic@704, isSplitMetacyclic_dihedral@723, example@1294, split_of_frobeniusData@1647, frobeniusData_of_split@1744
+F1 [centralizer condition dropped]: KILLED (13 s), 5 declarations: split_of_frobeniusData@1647, frobeniusData_of_split@1744, dihedralData@1865, example@1897, example@1931
+F2 [surjectivity dropped]: KILLED (13 s), 10 declarations: split_of_frobeniusData@1647, frobeniusData_of_split@1744, dihedralData@1865, example@1897, example@1931, two_le_wt@1957, example@1975, example@1990, example@1997, hasDisjoint_isBlock_dihedral@2030
+F3 [order of N only divides q]: KILLED (13 s), 2 declarations: split_of_frobeniusData@1647, N_unique@1818
+F4 [LA: length increased by one]: KILLED (13 s), 3 declarations: example@2010, example@2129, example@2137
+F5 [LA_s: M and q exchanged in the length]: KILLED (13 s), 4 declarations: example@2010, dihedral_three_LAs_one_two@2064, example@2129, example@2137
+F6 [LA: one more subsequence]: KILLED (13 s), 3 declarations: example@2010, example@2129, example@2137
+F7 [LA: one more block]: KILLED (13 s), 2 declarations: example@2129, example@2137
+F8 [LA_s: no bound on the length]: KILLED (13 s), 4 declarations: example@2010, dihedral_three_LAs_one_two@2064, example@2129, example@2137
+F10 [LA_s: one more block]: KILLED (13 s), 3 declarations: dihedral_three_LAs_one_two@2064, example@2129, example@2137
+F11 [LA_s: one more subsequence]: KILLED (13 s), 4 declarations: example@2010, dihedral_three_LAs_one_two@2064, example@2129, example@2137
+F12 [LA: length decreased by one]: KILLED (13 s), 3 declarations: example@2010, example@2129, example@2137
+F9 [short-free with strict inequality]: KILLED (18 s), 1 declarations: example@2163
+C1 [sums instead of differences]: KILLED (12 s), 1 declarations: example@435
+C2 [set-theoretic difference]: KILLED (13 s), 3 declarations: example@426, example@430, example@435
+C3 [empty Z allowed]: KILLED (13 s), 1 declarations: example@453
+C4 [members not disjoint]: KILLED (13 s), 1 declarations: example@446
+C5 [length of Z omitted]: KILLED (12 s), 1 declarations: example@426
+C6 [W_j not zero-sum]: KILLED (12 s), 1 declarations: example@453
+C7 [Z not zero-sum]: KILLED (13 s), 1 declarations: example@453
+end

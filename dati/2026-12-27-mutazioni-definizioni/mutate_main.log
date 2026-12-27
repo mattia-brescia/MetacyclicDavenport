@@ -1,0 +1,10 @@
+baseline: exit 0, 13.4 s 
+C1 [sums instead of differences]: KILLED (12 s), 1 declarations: example@435
+C2 [set-theoretic difference]: KILLED (12 s), 3 declarations: example@426, example@430, example@435
+C3 [empty Z allowed]: KILLED (12 s), 2 declarations: isInsertionConfiguration_iff@447, example@477
+C4 [members not disjoint]: KILLED (12 s), 2 declarations: isInsertionConfiguration_iff@447, example@470
+C5 [length of Z omitted]: KILLED (14 s), 1 declarations: example@426
+C6 [W_j not zero-sum]: KILLED (12 s), 2 declarations: isInsertionConfiguration_iff@447, example@477
+C7 [Z not zero-sum]: KILLED (14 s), 2 declarations: isInsertionConfiguration_iff@447, example@477
+end
+BASE=$R/mainsrc python3 mutate.py C1 C2 C3 C4 C5 C6 C7  125.09s user 19.70s system 129% cpu 1:51.98 total
