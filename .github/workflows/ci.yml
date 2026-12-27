@@ -20,4 +20,6 @@ jobs:
       - name: Sandbox for the comparator
         run: sudo apt-get update && sudo apt-get install -y bubblewrap
       - name: Comparator, all the bundled kernels
-        run: lake comparator --paranoid
+        run: |
+          lake comparator --paranoid
+          lake comparator --paranoid --config=Audit/comparator/further.json

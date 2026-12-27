@@ -34,10 +34,12 @@ for f in $(find Davenport -name '*.lean' | sort); do
   grep -qx "public import $m" Davenport.lean || fail "$m is not imported by Davenport.lean"
 done
 
-# 4. Frozen statements: the file approved by the last review (Challenge/README.md) is the current one.
-approved=$(grep -Eo '[0-9a-f]{64}' Challenge/README.md | tail -1)
-current=$(shasum -a 256 Challenge/Main.lean | cut -d' ' -f1)
-[ -n "$approved" ] && [ "$approved" != "$current" ] && fail "Challenge/Main.lean is not the approved version"
+# 4. Frozen statements: the files approved by the last review (Challenge/README.md) are the current ones.
+for f in Main Further; do
+  approved=$(grep "Challenge/$f.lean" Challenge/README.md | grep -Eo '[0-9a-f]{64}' | tail -1)
+  current=$(shasum -a 256 "Challenge/$f.lean" | cut -d' ' -f1)
+  [ -n "$approved" ] && [ "$approved" != "$current" ] && fail "Challenge/$f.lean is not the approved version"
+done
 
 # 5. Build, axioms and state of the nodes.
 if [ "${1:-}" != "--fast" ]; then

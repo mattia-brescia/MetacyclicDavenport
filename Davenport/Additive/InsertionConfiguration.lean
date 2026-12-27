@@ -5,6 +5,8 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Sequences.PartialProducts
+-- This instance makes `insertionWeight` elaborate as in `Challenge/Further.lean`.
+public import Mathlib.Algebra.GroupWithZero.Nat
 
 /-!
 # Insertion configurations

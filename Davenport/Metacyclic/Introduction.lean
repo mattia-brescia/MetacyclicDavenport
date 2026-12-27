@@ -99,12 +99,8 @@ end IsSplitMetacyclic
 
 /-! ### The holomorph of a group of prime order -/
 
-section Holomorph
-
-variable {N H : Type*} [Group N] [Group H] (φ : H →* MulAut N)
-
 /-- The two factors of a semidirect product are complements of each other. -/
-theorem isComplement'_range_inl_range_inr :
+theorem isComplement'_range_inl_range_inr {N H : Type*} [Group N] [Group H] (φ : H →* MulAut N) :
     (SemidirectProduct.inl : N →* N ⋊[φ] H).range.IsComplement'
       (SemidirectProduct.inr : H →* N ⋊[φ] H).range := by
   refine Subgroup.isComplement'_of_disjoint_and_mul_eq_univ ?_ ?_
@@ -147,8 +143,6 @@ theorem fInv_holomorph {C : Type*} [Group C] (hp : (Nat.card C).Prime) :
     have h2 := congrArg SemidirectProduct.left (hσ (SemidirectProduct.inl a) ⟨a, rfl⟩)
     simpa using h2
   rw [inv_eq_one.1 h1, map_one]
-
-end Holomorph
 
 /-! ### An example which is not a Frobenius group -/
 
