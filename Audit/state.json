@@ -400,8 +400,11 @@
   }
  },
  "cor:congruence": {
-  "state": "NOT STARTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.isLeast_dvd_card_of_faithful": "Davenport.Metacyclic.Congruence",
+   "Davenport.sInv_dvd_card_of_faithful": "Davenport.Metacyclic.Congruence"
+  }
  },
  "cor:eta": {
   "state": "KERNEL VERIFIED",
@@ -412,11 +415,19 @@
   }
  },
  "app:prop:nonsplit": {
-  "state": "NOT STARTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.smallDavenport_of_nonsplit": "Davenport.Metacyclic.NonSplit",
+   "Davenport.sLE_le_of_nonsplit": "Davenport.Metacyclic.NonSplit",
+   "Davenport.smallDavenport_of_natCard_eq_exponent": "Davenport.Metacyclic.NonSplit"
+  }
  },
  "app:cor:dimitrov": {
-  "state": "NOT STARTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.loewyLength": "Davenport.Primary.LoewyLength",
+   "Davenport.orderedDavenport_le_loewyLength": "Davenport.Primary.LoewyLength",
+   "Davenport.orderedDavenport_eq_loewyLength": "Davenport.Primary.LoewyLength"
+  }
  }
 }
