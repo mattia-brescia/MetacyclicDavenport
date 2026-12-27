@@ -50,6 +50,8 @@ types `(r p^a, p^e, λ)`. As in the paper, the cases `r = 1` and `a = 0` are `pr
 * `Davenport.davenportFormula_of_primary` : `pp:thm:primary` for the presented groups.
 * `Davenport.davenportFormula_of_faithful_of_prime_pow` : the case of `thm:main` in which `n` is a
   power of a prime.
+* `Davenport.one_faithful_prime_of_prime_pow` : the case of `thm:one-faithful-prime` in which `n` is
+  a power of a prime.
 -/
 
 @[expose] public section
@@ -359,6 +361,32 @@ theorem smallDavenport_eq_of_isPGroup (h : IsSplitMetacyclic m (p ^ e) lam x y) 
 end IsSplitMetacyclic
 
 /-! ### The formula for the presented groups -/
+
+/-- The case `n = q^e` of `thm:one-faithful-prime`, which the paper states after its proof: if `q`
+is a prime, `e ≥ 1`, `M ∣ q - 1` and `ord_{q^e}(λ) = M`, then also `ord_q(λ) = M`. Hence every
+sequence over `C_M ⋉ C_{q^e}` of length `kq^e + M - 1` contains `k` disjoint product-one
+subsequences of length at most `q^e`, and `𝖽ₖ = kq^e + M - 2`. -/
+theorem one_faithful_prime_of_prime_pow {q e M : ℕ} {lam : ℤ} (hq : q.Prime) (he : 1 ≤ e)
+    (hM : M ∣ q - 1) (hord : orderOf (lam : ZMod (q ^ e)) = M) :
+    orderOf (lam : ZMod q) = M ∧ ∀ k, 1 ≤ k →
+      (∀ S : Multiset (MetacyclicGroup M (q ^ e) lam), S.card = k * q ^ e + M - 1 →
+        HasDisjoint (fun T => IsProductOne T ∧ T.card ≤ q ^ e) k S) ∧
+      smallDavenport k (MetacyclicGroup M (q ^ e) lam) = k * q ^ e + M - 2 := by
+  have hq1 : 0 < q - 1 := Nat.sub_pos_of_lt hq.one_lt
+  have hM0 : 0 < M := Nat.pos_of_dvd_of_pos hM hq1
+  obtain ⟨s, hs⟩ := exists_orderOf_prime_pow_eq hq he lam
+  have hs0 : s = 0 := by
+    by_contra h0
+    have h1 : q ∣ q - 1 :=
+      ((dvd_pow_self q h0).trans (Dvd.intro_left _ (hs.symm.trans hord))).trans hM
+    exact absurd (Nat.le_of_dvd hq1 h1) (by omega)
+  have hord' : orderOf (lam : ZMod q) = M := by rw [← hord, hs, hs0, pow_zero, mul_one]
+  have hqe := dvd_pow_self q (by omega : e ≠ 0)
+  have hlam := pow_modEq_one_of_orderOf_eq hord
+  exact ⟨hord', fun k hk =>
+    ⟨fun S hS => one_faithful_prime hM0 (pow_pos hq.pos e) hlam hq hqe hord' hk S hS.ge,
+      (isSplitMetacyclic_metacyclicGroup hM0 (pow_pos hq.pos e)
+        hlam).smallDavenport_eq_of_one_faithful_prime hq hqe hord' hk⟩⟩
 
 /-- **`pp:thm:primary`** for the type `(r p^a, p^e, λ)`, with `ord_p(λ) = r` and `r p^a ≤ p^e`.
 

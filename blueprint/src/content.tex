@@ -953,7 +953,7 @@ Part (1) follows from Theorems~\ref{loc:thm:dihedral} and~\ref{loc:thm:three}, p
 We first consider the ordered Davenport constant $D_{\mathrm{ord}}(X)$ of a finite group $X$, namely the least positive integer $\ell$ such that, for every ordered sequence $g_1\cdots g_\ell$ over $X$, there are indices $i_1<\cdots<i_s$ with $s\ge1$ and $g_{i_1}\cdots g_{i_s}=1$. Clearly $\sd(X)+1\le D_{\mathrm{ord}}(X)$. The invariant goes back to Olson and White \cite{OlsonWhite}. Dimitrov \cite{Dimitrov} bounded it for finite $p$-groups by the Loewy length of the group algebra over $\mathbb F_p$. Godara, Joshi and Mazumdar computed it for a class of split metacyclic $p$-groups with $p$ odd \cite[Theorem~1.5(ii) and Corollary~1.6]{GodaraJoshiMazumdar} and for generalized dihedral groups \cite[Theorem~1.1]{GodaraJoshiMazumdarII}. For split metacyclic $p$-groups the formula for the small Davenport constant is already known \cite[Theorem~1.2]{BresciaMazumdar}. By considering a suitable filtration of the group algebra, we can determine both invariants for certain split extensions of abelian $p$-groups of arbitrary rank by cyclic groups.
 
 
-\begin{theorem}\label{pp:thm:ordinary}\lean{Davenport.orderedDavenport_eq_and_smallDavenport_eq, Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini, Davenport.exists_sublist_prod_eq_one_of_primary, Davenport.orderedDavenport_eq_card_add_smallDavenport, Davenport.smallDavenport_one_of_primary, Davenport.exists_sublist_prod_eq_one_of_hom}\leanok \uses{bp:def:constants}
+\begin{theorem}\label{pp:thm:ordinary}\lean{Davenport.orderedDavenport_eq_and_smallDavenport_eq, Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini, Davenport.exists_sublist_prod_eq_one_of_primary, Davenport.orderedDavenport_eq_card_add_smallDavenport, Davenport.exists_orderOf_eq_mul_pow_iff, Davenport.smallDavenport_one_of_primary, Davenport.exists_sublist_prod_eq_one_of_hom}\leanok \uses{bp:def:constants}
 
 Let $p$ be a prime, $r\mid p-1$ and $\alpha=p^a$, where $a\ge0$. Let
 $$
@@ -1653,7 +1653,7 @@ See the text of the paper.
 \end{proof}
 
 \begin{lemma}[Remarks of the introduction]\label{bp:introduction-remarks}\lean{Davenport.IsSplitMetacyclic.faithful_iff, Davenport.IsSplitMetacyclic.fInv_eq_iff, Davenport.nonempty_metacyclicGroup_six_fourteen_mulEquiv, Davenport.center_metacyclicGroup_six_fourteen_ne_bot, Davenport.fInv_metacyclicGroup_six_fourteen, Davenport.smallDavenport_metacyclicGroup_six_fourteen}\leanok 
-Let $G=G(m,n,\lambda)$, with $N=\langle y\rangle$ and $C=\langle x\rangle$. The action of $C$ on $N$ is faithful if and only if $\operatorname{ord}_n(\lambda)=m$. In this case $f(G)=n$ if and only if, for every $k\ge1$, every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint product-one subsequences of length at most $n$. The group $G(6,14,3)\simeq C_2\times\Hol(C_7)$ is not a Frobenius group; it has $f(G)=14$ and $\sd_k(G)=14k+4$ for every $k\ge1$.
+Let $G=G(m,n,\lambda)$, with $N=\langle y\rangle$ and $C=\langle x\rangle$. The action of $C$ on $N$ is faithful if and only if $\operatorname{ord}_n(\lambda)=m$. In this case $f(G)=n$ if and only if, for every $k\ge1$, every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint product-one subsequences of length at most $n$. The group $G(6,14,3)\simeq C_2\times\Hol(C_7)$ has non-trivial centre, so that it is not a Frobenius group; it has $f(G)=14$ and $\sd_k(G)=14k+4$ for every $k\ge1$.
 \end{lemma}
 \begin{proof}\leanok \uses{bp:eq:intro-lower, thm:main, thm:one-faithful-prime, cor:short-constants, prop:kernel-reduction, bp:metacyclic-groups}
 See the text of the paper.
@@ -1663,5 +1663,12 @@ See the text of the paper.
 For a finite group $G$ let $e(G)$ be the largest length of a product-one sequence containing no proper non-empty product-one subsequence. Then $f(G)\le e(G)\le\sd(G)+1$. If $G=\Hol(C_p)$, where $p$ is a prime, then $f(G)=p$ and $\sd_k(G)=kp+p-3$ for every $k\ge1$; if moreover $p\ge5$, then $f(G)<e(G)<\sd(G)+1$.
 \end{lemma}
 \begin{proof}\leanok \uses{bp:introduction-remarks, thm:main, cor:short-constants, bp:metacyclic-groups, bp:frobenius-structure}
+See the text of the paper.
+\end{proof}
+
+\begin{lemma}[Claims in the text of Sections 2 and 5]\label{bp:unlabelled-remarks}\lean{Davenport.isLeast_fInv, Davenport.smallDavenport_le_add_mul_fInv, Davenport.sLE_fInv_mul_fInv_le, Davenport.smallDavenport_le_fInv_mul_add, Davenport.fInv_le_fInv_mul_fInv, Davenport.card_partialSums_replicate, Davenport.one_faithful_prime_of_prime_pow}\leanok \uses{bp:def:constants}
+Let $G$ be a finite group. Then $f(G)=\min\{\ell\ge1:\ssh_{\le\ell}(G)=\sd(G)+1\}$ and $\sd_k(G)\le\sd(G)+(k-1)f(G)$. If $A$ is a normal subgroup of $G$, then $\ssh_{\le f(A)f(G/A)}(G)\le f(G/A)\sd(A)+\sd(G/A)+1$, so that $\sd(G)\le f(G/A)\sd(A)+\sd(G/A)$, and equality implies $f(G)\le f(A)f(G/A)$. If $W$ is a non-empty zero-sum sequence with all terms equal to $b$, then $|\mathcal P(W)|=\ord(b)$. If $q$ is a prime, $e\ge1$, $M\mid q-1$ and $\ord_{q^e}(\lambda)=M$, then $\ord_q(\lambda)=M$ and Theorem~\ref{thm:one-faithful-prime} applies to $C_M\ltimes_\lambda C_{q^e}$.
+\end{lemma}
+\begin{proof}\leanok \uses{lem:inductive-short-packing, bp:metacyclic-groups, thm:one-faithful-prime}
 See the text of the paper.
 \end{proof}

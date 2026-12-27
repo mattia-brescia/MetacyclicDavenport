@@ -26,6 +26,7 @@ import Mathlib.Tactic.Ring
   `n` has a product-one subsequence of length at most `ℓ`.
 * `Davenport.smallDavenport_congr`, `Davenport.sLE_congr` : invariance under isomorphisms.
 * `Davenport.smallDavenport_add_one_le_sLE` : `𝖽(G) + 1 ≤ 𝗌_{≤ℓ}(G)`.
+* `Davenport.isLeast_fInv` : `f(G) = min{ℓ ≥ 1 : 𝗌_{≤ℓ}(G) = 𝖽(G) + 1}`.
 -/
 
 @[expose] public section
@@ -373,6 +374,23 @@ theorem sLE_eq_of_smallDavenport_lt (h : smallDavenport 1 G < ℓ) :
   intro S hS
   obtain ⟨T, hTS, hT, hcard⟩ := exists_isProductOne_card_le_of_smallDavenport_lt (S := S) hS
   exact ⟨T, hTS, hT, hcard.trans h⟩
+
+theorem fInv_pos (G : Type*) [Group G] [Finite G] : 0 < fInv G := by
+  obtain ⟨T, -, hT, h⟩ := exists_isProductOne_card_le_fInv (G := G)
+    (S := Multiset.replicate (smallDavenport 1 G + 1) 1) (by simp)
+  exact hT.card_pos.trans_le h
+
+/-- `𝗌_{≤f(G)}(G) = 𝖽(G) + 1`. -/
+theorem sLE_fInv (G : Type*) [Group G] [Finite G] :
+    sLE (fInv G) G = (smallDavenport 1 G + 1 : ℕ) :=
+  le_antisymm (sLE_le_natCast_iff.2 fun _ hS => exists_isProductOne_card_le_fInv hS)
+    (smallDavenport_add_one_le_sLE _ G)
+
+/-- `f(G) = min{ℓ ≥ 1 : 𝗌_{≤ℓ}(G) = 𝖽(G) + 1}`, as it is stated after `def:short-extraction`. -/
+theorem isLeast_fInv (G : Type*) [Group G] [Finite G] :
+    IsLeast {ℓ : ℕ | 1 ≤ ℓ ∧ sLE ℓ G = (smallDavenport 1 G + 1 : ℕ)} (fInv G) :=
+  ⟨⟨fInv_pos G, sLE_fInv G⟩, fun _ hℓ =>
+    Nat.sInf_le ⟨hℓ.1, fun S hS => sLE_le_natCast_iff.1 hℓ.2.le S hS.ge⟩⟩
 
 end Comparison
 

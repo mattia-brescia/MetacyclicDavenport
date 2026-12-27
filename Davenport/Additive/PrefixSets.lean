@@ -30,6 +30,8 @@ minimal zero-sum sequences.
   `Davenport.IsMinimalZeroSum.card_eq_card_closure_iff` : `lem:prefix-sets`, part (3).
 * `Davenport.sub_eq_univ_of_card_lt` and `Davenport.sub_ne_univ_iff_of_card_eq` :
   `lem:prefix-sets`, part (4).
+* `Davenport.card_partialSums_replicate` : `|𝒫(W)| = ord(b)` if all the terms of `W` are equal to
+  `b`.
 * `Davenport.partialSums_cons_eq_vadd` : the effect on `𝒫(X)` of a cyclic permutation of `X`.
 * `Davenport.IsMinimalZeroSum.partialSums_swap_sdiff` : the effect on `𝒫(X)` of the exchange of two
   consecutive distinct terms, from the proof of `lem:prefix-sets`.
@@ -155,6 +157,30 @@ theorem closure_partialSums (hl : l.sum = 0) :
         (mem_partialSums_of_sum_eq_zero hl).2 ⟨p ++ [x], ⟨q, by simp⟩, rfl⟩
     have h₃ := AddSubgroup.sub_mem _ h₂ h₁
     simpa using h₃
+
+/-- If all the terms of the non-empty zero-sum sequence `W` are equal to `b`, then
+`|𝒫(W)| = ord(b)`. -/
+theorem card_partialSums_replicate {b : A} {k : ℕ} (hk : 0 < k) (h : k • b = 0) :
+    (partialSums (List.replicate k b)).card = addOrderOf b := by
+  have hb : 0 < addOrderOf b :=
+    addOrderOf_pos_iff.2 (isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨k, hk, h⟩)
+  have h1 : partialSums (List.replicate k b) = (Finset.range (addOrderOf b)).image (· • b) := by
+    ext x
+    rw [mem_partialSums, Finset.mem_image, List.dropLast_replicate]
+    constructor
+    · rintro ⟨p, hp, rfl⟩
+      obtain ⟨-, hp⟩ := List.prefix_replicate_iff.1 hp
+      refine ⟨p.length % addOrderOf b, Finset.mem_range.2 (Nat.mod_lt _ hb), ?_⟩
+      rw [hp, List.sum_replicate, List.length_replicate]
+      exact mod_addOrderOf_nsmul b _
+    · rintro ⟨i, hi, rfl⟩
+      have := Nat.le_of_dvd hk (addOrderOf_dvd_of_nsmul_eq_zero h)
+      have := Finset.mem_range.1 hi
+      exact ⟨List.replicate i b, List.prefix_replicate_iff.2 ⟨by simp; omega, by simp⟩,
+        List.sum_replicate _ _⟩
+  rw [h1, Finset.card_image_of_injOn, Finset.card_range]
+  intro i hi j hj hij
+  exact nsmul_injOn_Iio_addOrderOf (by simpa using hi) (by simpa using hj) hij
 
 end Group
 

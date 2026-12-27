@@ -16,6 +16,7 @@ import Davenport.Frobenius.Structure
 import Davenport.Invariants.Basic
 import Davenport.Invariants.Cyclic
 import Davenport.Sequences.Basic
+import Davenport.Sequences.CyclicPermutations
 import Davenport.Transfer.KernelReduction
 import Davenport.Transfer.ShortPacking
 import Mathlib.Algebra.Group.TypeTags.Finite
@@ -69,6 +70,8 @@ written for the class `u ∈ {1, 3}` which occurs most often.
 * `Davenport.FrobeniusData.hasDisjoint_short` : `k` disjoint product-one subsequences of length at
   most `q`.
 * `Davenport.FrobeniusData.smallDavenport_eq` : `𝖽ₖ(Q) = kq + M - 2`.
+* `Davenport.FrobeniusData.exists_isProductOne_le_of_maximal_block` : the direct argument for
+  `𝖽(Q) = q + M - 2` of the remark `metamn`.
 -/
 
 @[expose] public section
@@ -711,6 +714,37 @@ theorem smallDavenport_eq (F : FrobeniusData Q M q) (hM : 0 < M) (hq : q.Prime) 
     Nat.card_congr Multiplicative.toAdd, Nat.card_zmod] at h₁
   have h₂ : 0 < k * q := Nat.mul_pos hk hq.pos
   omega
+
+/-- The argument of the remark `metamn`: if `W` is a maximal `N`-block of a sequence `S` of length
+`q + M - 1`, then `|SW⁻¹| ≤ M - 1`, so that `|W| ≥ q`, and `W` contains a product-one
+subsequence. -/
+theorem exists_isProductOne_le_of_maximal_block (F : FrobeniusData Q M q) (hM : 0 < M)
+    (hq : q.Prime) {S W : Multiset Q} (hS : S.card = q + M - 1) (hW : W ≤ S) (hWN : IsBlock F.N W)
+    (hmax : ∀ W' ≤ S, IsBlock F.N W' → W ≤ W' → W' = W) :
+    S.card - W.card ≤ M - 1 ∧ q ≤ W.card ∧ ∃ T ≤ W, IsProductOne T := by
+  have : Finite Q := F.finite hM hq.pos
+  have : NeZero M := ⟨hM.ne'⟩
+  have := F.isMulCommutative_N hq
+  obtain ⟨R, rfl⟩ := Multiset.le_iff_exists_add.1 hW
+  have hR : R.card ≤ M - 1 := by
+    by_contra! hlt
+    have h₁ : smallDavenport 1 (Multiplicative (ZMod M)) < (R.map F.cls).card := by
+      rw [smallDavenport_of_isCyclic le_rfl, Multiset.card_map,
+        Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
+      omega
+    obtain ⟨T, hT, hT₁⟩ := exists_isProductOne_of_smallDavenport_lt h₁
+    obtain ⟨U, hU, rfl⟩ := exists_le_map_eq F.cls hT
+    have hUb : IsBlock F.N U := (isBlock_ker_iff_isProductOne_map F.cls).2 hT₁
+    have hWU : IsBlock F.N (W + U) := by
+      rw [F.isBlock_N_iff] at hWN hUb ⊢
+      refine ⟨fun h => hWN.1 (add_eq_zero.1 h).1, ?_⟩
+      rw [Multiset.map_add, Multiset.sum_add, hWN.2, hUb.2, add_zero]
+    have h₂ := hmax (W + U) (by gcongr) hWU (Multiset.le_add_right _ _)
+    exact hUb.1 (by simpa using h₂)
+  rw [Multiset.card_add] at hS ⊢
+  have hWq : q ≤ W.card := by omega
+  exact ⟨by omega, hWq, exists_isProductOne_le_of_isBlock F.commutator_le_N F.mem_ker_of_commute
+    hWN (by rwa [F.natCard_N])⟩
 
 end FrobeniusData
 

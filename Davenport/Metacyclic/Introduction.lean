@@ -33,7 +33,8 @@ arXiv:2612.37532v1 states without a label. Those on the holomorph of a group of 
   every sequence of length at least `kn + m - 1` contains `k` disjoint product-one subsequences of
   length at most `n`.
 * `Davenport.nonempty_metacyclicGroup_six_fourteen_mulEquiv` : `G(6,14,3) ≃ C₂ × Hol(C₇)`.
-* `Davenport.center_metacyclicGroup_six_fourteen_ne_bot` : `G(6,14,3)` is not a Frobenius group.
+* `Davenport.center_metacyclicGroup_six_fourteen_ne_bot` : the centre of `G(6,14,3)` is not trivial,
+  so that `G(6,14,3)` is not a Frobenius group.
 * `Davenport.fInv_metacyclicGroup_six_fourteen` and
   `Davenport.smallDavenport_metacyclicGroup_six_fourteen` : for `G = G(6,14,3)`, `f(G) = 14` and
   `𝖽ₖ(G) = 14k + 4`.

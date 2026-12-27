@@ -25,6 +25,9 @@ inducing scalar automorphisms on `A / Φ(A)`, then `D_ord(C ⋉ A) = 𝖽(C ⋉ 
 * `Davenport.smallDavenport_one_of_primary` : Olson's theorem.
 * `Davenport.exists_orderOf_eq_mul_pow` : under the hypotheses above, `|C| = r p ^ a` with
   `r ∣ p - 1`, as in the statement of `pp:thm:ordinary`.
+* `Davenport.exists_orderOf_eq_mul_pow_iff` : if `A ≠ 1` and `x` acts on `A / Φ(A)` as a scalar of
+  order `r`, then `ord(x)` is `r` times a power of `p` if and only if the kernel of the action of
+  `⟨x⟩` on `A` is a `p`-group.
 * `Davenport.orderedDavenport_eq_card_add_smallDavenport` : the formula
   `D_ord(X) = 𝖽(X) + 1 = |C| + 𝖽(A)`.
 -/
@@ -217,37 +220,40 @@ theorem orderOf_dvd_orderOf_of_not_exists_pow {A : Subgroup X} [A.Normal] [IsMul
   push_cast at h3
   exact (sub_eq_zero.1 h3).symm
 
-/-- Let `C = ⟨x⟩` act on the finite abelian `p`-group `A`, with kernel of `p`-power order, and let
-`x` act on `A / A^p` as the power of exponent `ξ`. Then `|C| = r p^a`, where `r ∣ p - 1`, and `x`
-acts on `A / A^p` as the power of an exponent which has order `r` modulo `p`. -/
-theorem exists_orderOf_eq_mul_pow [Finite X] {A : Subgroup X} [A.Normal] [IsMulCommutative A]
-    (hA : IsPGroup p A) {x : X} {ξ : ℤ}
-    (hker : IsPGroup p (Subgroup.zpowers x ⊓ Subgroup.centralizer (A : Set X) : Subgroup X))
+/-- Let `x` act on `A / A^p` as the power of exponent `ξ`, where `A ≠ 1` is an abelian normal
+`p`-subgroup, and let `r` be the order of `ξ` modulo `p`. Then `ord(x) = r p^a` for some `a` if and
+only if the kernel of the action of `⟨x⟩` on `A` is a `p`-group. This is the comment which follows
+the proof of `pp:thm:ordinary` in the paper. -/
+theorem exists_orderOf_eq_mul_pow_iff [Finite X] {A : Subgroup X} [A.Normal] [IsMulCommutative A]
+    (hA : IsPGroup p A) (hA1 : A ≠ ⊥) {x : X} {ξ : ℤ}
     (hact : ∀ v ∈ A, ∃ w ∈ A, x⁻¹ * v * x = v ^ ξ * w ^ p) :
-    ∃ (r a : ℕ) (ζ : ℤ), r ∣ p - 1 ∧ orderOf x = r * p ^ a ∧ orderOf (ζ : ZMod p) = r ∧
-      ∀ v ∈ A, ∃ w ∈ A, x⁻¹ * v * x = v ^ ζ * w ^ p := by
+    (∃ a, orderOf x = orderOf (ξ : ZMod p) * p ^ a) ↔
+      IsPGroup p (Subgroup.zpowers x ⊓ Subgroup.centralizer (A : Set X) : Subgroup X) := by
   obtain ⟨E, hE⟩ := IsPGroup.iff_card.1 hA
   have hexp : ∀ v ∈ A, v ^ p ^ E = 1 := fun v hv => by
     rw [← hE]
     exact congrArg Subtype.val (pow_card_eq_one' (x := (⟨v, hv⟩ : A)))
-  by_cases hP : ∀ v ∈ A, ∃ w ∈ A, v = w ^ p
-  · -- `A = 1`, and the kernel of the action is `C`
-    have hA1 := eq_one_of_forall_exists_eq_pow hexp hP
-    obtain ⟨a, ha⟩ := IsPGroup.iff_orderOf.1 hker ⟨x, Subgroup.mem_inf.2 ⟨Subgroup.mem_zpowers x,
-      Subgroup.mem_centralizer_iff.2 fun v hv => by rw [hA1 v hv, one_mul, mul_one]⟩⟩
-    rw [Subgroup.orderOf_mk] at ha
-    exact ⟨1, a, 1, one_dvd _, by rw [ha, one_mul], by simp,
-      fun v hv => ⟨1, A.one_mem, by simp [hA1 v hv]⟩⟩
-  · push Not at hP
-    obtain ⟨v₀, hv₀, hv₀p⟩ := hP
+  obtain ⟨v₀, hv₀, hv₀p⟩ : ∃ v₀ ∈ A, ∀ w ∈ A, v₀ ≠ w ^ p := by
+    by_contra! h
+    exact hA1 ((Subgroup.eq_bot_iff_forall A).2 (eq_one_of_forall_exists_eq_pow hexp h))
+  constructor
+  · rintro ⟨a, hx⟩ ⟨z, hz, hzA⟩
+    obtain ⟨j, rfl⟩ := mem_powers_iff_mem_zpowers.2 hz
+    -- `x ^ j` centralizes `A`, hence `ξ ^ j = 1` modulo `p`
+    have h1 : orderOf ((ξ ^ j : ℤ) : ZMod p) ∣ orderOf (1 : X) :=
+      orderOf_dvd_orderOf_of_not_exists_pow (x := 1) (fun v hv => by
+        obtain ⟨w, hw, h⟩ := exists_conj_pow_eq hact j v hv
+        refine ⟨w, hw, ?_⟩
+        rw [← h, inv_one, one_mul, mul_one, mul_assoc, Subgroup.mem_centralizer_iff.1 hzA v hv,
+          inv_mul_cancel_left]) hv₀ hv₀p
+    rw [orderOf_one, Nat.dvd_one, orderOf_eq_one_iff, Int.cast_pow] at h1
+    obtain ⟨i, hi⟩ := orderOf_dvd_of_pow_eq_one h1
+    refine ⟨a, Subtype.ext ?_⟩
+    change (x ^ j) ^ p ^ a = 1
+    rw [← pow_mul, hi, mul_right_comm, ← hx, pow_mul, pow_orderOf_eq_one, one_pow]
+  · intro hker
     have hr := orderOf_dvd_orderOf_of_not_exists_pow hact hv₀ hv₀p
     have hr0 : 0 < orderOf (ξ : ZMod p) := Nat.pos_of_dvd_of_pos hr (orderOf_pos x)
-    have hξ0 : (ξ : ZMod p) ≠ 0 := by
-      intro h0
-      rw [h0, orderOf_pos_iff, isOfFinOrder_iff_pow_eq_one] at hr0
-      obtain ⟨k, hk, h1⟩ := hr0
-      rw [zero_pow hk.ne'] at h1
-      exact zero_ne_one h1
     obtain ⟨j, hj⟩ := hker ⟨_, Subgroup.mem_inf.2 ⟨Subgroup.npow_mem_zpowers x _,
       pow_mem_centralizer_of_pow_eq_one hact hexp (pow_orderOf_eq_one (ξ : ZMod p))⟩⟩
     obtain ⟨t, ht⟩ := hr
@@ -257,7 +263,34 @@ theorem exists_orderOf_eq_mul_pow [Finite X] {A : Subgroup X} [A.Normal] [IsMulC
       rw [pow_mul]
       exact congrArg Subtype.val hj
     obtain ⟨a, -, rfl⟩ := (Nat.dvd_prime_pow Fact.out).1 (Nat.dvd_of_mul_dvd_mul_left hr0 h1)
-    exact ⟨_, a, ξ, ZMod.orderOf_dvd_card_sub_one hξ0, ht, rfl, hact⟩
+    exact ⟨a, ht⟩
+
+/-- Let `C = ⟨x⟩` act on the finite abelian `p`-group `A`, with kernel of `p`-power order, and let
+`x` act on `A / A^p` as the power of exponent `ξ`. Then `|C| = r p^a`, where `r ∣ p - 1`, and `x`
+acts on `A / A^p` as the power of an exponent which has order `r` modulo `p`. -/
+theorem exists_orderOf_eq_mul_pow [Finite X] {A : Subgroup X} [A.Normal] [IsMulCommutative A]
+    (hA : IsPGroup p A) {x : X} {ξ : ℤ}
+    (hker : IsPGroup p (Subgroup.zpowers x ⊓ Subgroup.centralizer (A : Set X) : Subgroup X))
+    (hact : ∀ v ∈ A, ∃ w ∈ A, x⁻¹ * v * x = v ^ ξ * w ^ p) :
+    ∃ (r a : ℕ) (ζ : ℤ), r ∣ p - 1 ∧ orderOf x = r * p ^ a ∧ orderOf (ζ : ZMod p) = r ∧
+      ∀ v ∈ A, ∃ w ∈ A, x⁻¹ * v * x = v ^ ζ * w ^ p := by
+  by_cases hA1 : A = ⊥
+  · -- the kernel of the action is `C`
+    rw [Subgroup.eq_bot_iff_forall] at hA1
+    obtain ⟨a, ha⟩ := IsPGroup.iff_orderOf.1 hker ⟨x, Subgroup.mem_inf.2 ⟨Subgroup.mem_zpowers x,
+      Subgroup.mem_centralizer_iff.2 fun v hv => by rw [hA1 v hv, one_mul, mul_one]⟩⟩
+    rw [Subgroup.orderOf_mk] at ha
+    exact ⟨1, a, 1, one_dvd _, by rw [ha, one_mul], by simp,
+      fun v hv => ⟨1, A.one_mem, by simp [hA1 v hv]⟩⟩
+  · obtain ⟨a, ha⟩ := (exists_orderOf_eq_mul_pow_iff hA hA1 hact).2 hker
+    have hr0 : 0 < orderOf (ξ : ZMod p) := Nat.pos_of_mul_pos_right (ha ▸ orderOf_pos x)
+    have hξ0 : (ξ : ZMod p) ≠ 0 := by
+      intro h0
+      rw [h0, orderOf_pos_iff, isOfFinOrder_iff_pow_eq_one] at hr0
+      obtain ⟨k, hk, h1⟩ := hr0
+      rw [zero_pow hk.ne'] at h1
+      exact zero_ne_one h1
+    exact ⟨_, a, ξ, ZMod.orderOf_dvd_card_sub_one hξ0, ha, rfl, hact⟩
 
 end Semidirect
 

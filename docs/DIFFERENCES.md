@@ -106,7 +106,15 @@ They are kept in the final statements, where they are part of the definition of 
 
 ## What is not formalized
 
-Only what the paper quotes from the literature without using it: the history of the conjecture in the
-introduction, the bounds `p + 1 ≤ e(Hol(C_p)) ≤ (3p - 3)/2` of Babu, Bera, Ghosh and Sury (of which the first
-one is proved here), and the references to other invariants in Section 9. The consequences which the paper
-states without a label are in `Metacyclic/Introduction.lean` and `Metacyclic/Holomorph.lean`.
+* The history of the conjecture and the cases known before, and the references to other invariants in Section 9.
+* The upper bound in `p + 1 ≤ e(Hol(C_p)) ≤ (3p - 3)/2` of Babu, Bera, Ghosh and Sury, which the paper uses for
+  `f(Hol(C_p)) < e(Hol(C_p)) < 𝖽(Hol(C_p)) + 1`. The lower bound and the two inequalities are proved here.
+* The notion of a Frobenius group. For the sentence "`G(6,14,3)` is not a Frobenius group" the library proves that the
+  centre is not trivial; the sentence itself, with the usual definition, is in `Tests/SemanticChecksSection9.lean`.
+* The comments which follow the definition of the local alternative and `loc:thm:dihedral` (the length in the
+  definition is the best possible, (I) and (II) may fail): they are in `Tests/SemanticChecks.lean`.
+
+The other claims which the paper makes without a label are in the library. Those of the introduction and of
+Section 9 are in `Metacyclic/Introduction.lean`, `Metacyclic/Holomorph.lean` and
+`Invariants/MinimalProductOne.lean`, those of Sections 2, 5 and 7 in the files of the corresponding results; the
+nodes `introduction-remarks`, `holomorph` and `unlabelled-remarks` of the graph list them.

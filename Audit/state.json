@@ -239,6 +239,7 @@
  "metamn": {
   "state": "KERNEL VERIFIED",
   "lean": {
+   "Davenport.FrobeniusData.exists_isProductOne_le_of_maximal_block": "Davenport.Frobenius.ShortExtraction",
    "Davenport.FrobeniusData.smallDavenport_eq": "Davenport.Frobenius.ShortExtraction"
   }
  },
@@ -380,6 +381,7 @@
    "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini": "Davenport.Primary.OrderedDavenport",
    "Davenport.exists_sublist_prod_eq_one_of_primary": "Davenport.Primary.GroupAlgebraFiltration",
    "Davenport.orderedDavenport_eq_card_add_smallDavenport": "Davenport.Primary.Olson",
+   "Davenport.exists_orderOf_eq_mul_pow_iff": "Davenport.Primary.Olson",
    "Davenport.smallDavenport_one_of_primary": "Davenport.Primary.Olson",
    "Davenport.exists_sublist_prod_eq_one_of_hom": "Davenport.Primary.GroupAlgebraFiltration"
   }
@@ -501,6 +503,18 @@
    "Davenport.fInv_holomorph": "Davenport.Metacyclic.Holomorph",
    "Davenport.smallDavenport_holomorph": "Davenport.Metacyclic.Holomorph",
    "Davenport.fInv_lt_eInv_lt_holomorph": "Davenport.Metacyclic.Holomorph"
+  }
+ },
+ "unlabelled-remarks": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.isLeast_fInv": "Davenport.Invariants.Basic",
+   "Davenport.smallDavenport_le_add_mul_fInv": "Davenport.Transfer.ShortPacking",
+   "Davenport.sLE_fInv_mul_fInv_le": "Davenport.Transfer.ShortPacking",
+   "Davenport.smallDavenport_le_fInv_mul_add": "Davenport.Transfer.ShortPacking",
+   "Davenport.fInv_le_fInv_mul_fInv": "Davenport.Transfer.ShortPacking",
+   "Davenport.card_partialSums_replicate": "Davenport.Additive.PrefixSets",
+   "Davenport.one_faithful_prime_of_prime_pow": "Davenport.Metacyclic.Primary"
   }
  }
 }

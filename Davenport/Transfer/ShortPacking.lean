@@ -23,6 +23,9 @@ This file covers `lem:inductive-short-packing` and the general form of the lower
 * `Davenport.hasDisjoint_isBlock_of_sLE` : `lem:inductive-short-packing`, part (1).
 * `Davenport.sLE_mul_le` : `lem:inductive-short-packing`, part (2).
 * `Davenport.smallDavenport_le_smallDavenport_quotient` : `lem:inductive-short-packing`, part (3).
+* `Davenport.smallDavenport_le_add_mul_fInv`, `Davenport.sLE_fInv_mul_fInv_le`,
+  `Davenport.smallDavenport_le_fInv_mul_add` and `Davenport.fInv_le_fInv_mul_fInv` : the bounds of
+  Babu, Bera, Ghosh and Sury in terms of the invariant `f`, which the paper deduces from the lemma.
 * `Davenport.smallDavenport_add_smallDavenport_quotient_le` :
   `𝖽ₖ(A) + 𝖽(G/A) ≤ 𝖽ₖ(G)` for every normal subgroup `A`.
 -/
@@ -91,6 +94,38 @@ theorem smallDavenport_le_smallDavenport_quotient [Finite G] (A : Subgroup G) [A
     hasDisjoint_of_smallDavenport_lt (by rwa [Multiset.card_map])
   rw [hasDisjoint_map_mk_iff] at h1
   exact h1.of_isBlock fun T hT => hasDisjoint_of_smallDavenport_lt (by omega)
+
+/-! ### Bounds in terms of the invariant `f` -/
+
+/-- `𝖽ₖ(G) ≤ 𝖽(G) + (k-1)f(G)`: part (1) of `lem:inductive-short-packing` with `A = 1`. -/
+theorem smallDavenport_le_add_mul_fInv (G : Type*) [Group G] [Finite G] (k : ℕ) :
+    smallDavenport k G ≤ smallDavenport 1 G + (k - 1) * fInv G :=
+  smallDavenport_le_of_forall fun S hS =>
+    (hasDisjoint_of_forall_exists (n := smallDavenport 1 G + 1)
+      (fun _ hU => exists_isProductOne_card_le_fInv hU) k (by omega)).mono fun _ _ hT => hT.1
+
+/-- `𝗌_{≤f(A)f(G/A)}(G) ≤ f(G/A)𝖽(A) + 𝖽(G/A) + 1`: part (2) of `lem:inductive-short-packing` with
+`ℓ = f(G/A)` and `ℓ' = f(A)`. -/
+theorem sLE_fInv_mul_fInv_le [Finite G] (A : Subgroup G) [A.Normal] :
+    sLE (fInv A * fInv (G ⧸ A)) G ≤
+      (fInv (G ⧸ A) * smallDavenport 1 A + smallDavenport 1 (G ⧸ A) + 1 : ℕ) := by
+  have h := sLE_mul_le A (ℓ' := fInv A) (fInv_pos (G ⧸ A))
+  rw [sLE_fInv A, sLE_fInv (G ⧸ A), mul_comm (fInv (G ⧸ A)) (fInv A)] at h
+  refine h.trans (le_of_eq ?_)
+  norm_cast
+
+/-- `𝖽(G) ≤ f(G/A)𝖽(A) + 𝖽(G/A)`. -/
+theorem smallDavenport_le_fInv_mul_add [Finite G] (A : Subgroup G) [A.Normal] :
+    smallDavenport 1 G ≤ fInv (G ⧸ A) * smallDavenport 1 A + smallDavenport 1 (G ⧸ A) :=
+  smallDavenport_le_of_sLE_le (sLE_fInv_mul_fInv_le A)
+
+/-- If equality holds in `Davenport.smallDavenport_le_fInv_mul_add`, then `f(G) ≤ f(A)f(G/A)`. -/
+theorem fInv_le_fInv_mul_fInv [Finite G] (A : Subgroup G) [A.Normal]
+    (h : smallDavenport 1 G =
+      fInv (G ⧸ A) * smallDavenport 1 A + smallDavenport 1 (G ⧸ A)) :
+    fInv G ≤ fInv A * fInv (G ⧸ A) :=
+  (isLeast_fInv G).2 ⟨Nat.mul_pos (fInv_pos A) (fInv_pos (G ⧸ A)),
+    le_antisymm (h ▸ sLE_fInv_mul_fInv_le A) (smallDavenport_add_one_le_sLE _ G)⟩
 
 /-! ### The lower bound -/
 

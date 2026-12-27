@@ -652,7 +652,13 @@ theorem metamn_literal {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M 
   exact ⟨by omega, hWq, exists_isProductOne_le_of_isBlock F.commutator_le_N F.mem_ker_of_commute
     hWN (by rwa [F.natCard_N])⟩
 
-/-! ### Claims without a label in Sections 2, 5 and 7 which the library does not state -/
+/-! ### Claims without a label in Sections 2, 5 and 7
+
+At `41cf334` the library did not state them. It does now, after this review:
+`Davenport.isLeast_fInv`, `Davenport.smallDavenport_le_add_mul_fInv`,
+`Davenport.sLE_fInv_mul_fInv_le`, `Davenport.fInv_le_fInv_mul_fInv`,
+`Davenport.card_partialSums_replicate`, `Davenport.one_faithful_prime_of_prime_pow`,
+`Davenport.exists_orderOf_eq_mul_pow_iff`. -/
 
 /-- Lines 164–167: `𝗌_{≤f(G)}(G) = 𝖽(G) + 1`. -/
 theorem sLE_fInv (G : Type*) [Group G] [Finite G] :
