@@ -70,6 +70,13 @@ end Group
 
 /-! ### Squarefree subsequences and products of subsequences of a given length -/
 
+/-- If every element occurs at most `n` times in `T`, then `|T| ≤ sn`, where `s` is the number of
+the distinct terms of `T`. -/
+theorem card_le_card_toFinset_mul {α : Type*} [DecidableEq α] {T : Multiset α} {n : ℕ}
+    (hcount : ∀ g, T.count g ≤ n) : T.card ≤ T.toFinset.card * n := by
+  rw [← Multiset.toFinset_sum_count_eq T, ← smul_eq_mul, ← Finset.sum_const]
+  exact Finset.sum_le_sum fun g _ => hcount g
+
 /-- Let `T` be a sequence of length `i(m+1)` in which every element occurs at most `m + 1` times.
 Then `T` contains a squarefree subsequence `A` of length `i` such that every element occurs at most
 `m` times in the remaining sequence: it is enough that `A` contains the elements which occur `m + 1`
@@ -86,8 +93,8 @@ theorem exists_squarefree_le {α : Type*} [DecidableEq α] {T : Multiset α} {m 
       _ ≤ ∑ g ∈ T.toFinset, T.count g := Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)
   have h2 : i ≤ T.toFinset.card := by
     refine Nat.le_of_mul_le_mul_right ?_ (Nat.succ_pos m)
-    rw [← hcard, ← Multiset.toFinset_sum_count_eq T, ← smul_eq_mul, ← Finset.sum_const]
-    exact Finset.sum_le_sum fun g _ => hcount g
+    rw [← hcard]
+    exact card_le_card_toFinset_mul hcount
   obtain ⟨A, hA1, hA2, hAi⟩ :=
     Finset.exists_subsuperset_card_eq (Finset.filter_subset _ T.toFinset) h1 h2
   have hAT : A.val ≤ T :=
