@@ -12,7 +12,8 @@ Updated 27 December 2026. The state of every node is computed by `scripts/graph.
   files of `Challenge/` contain all of them, with the labels of the paper. All the nodes of the graph are FULLY VERIFIED.
 * **Verification**: `scripts/verify.sh` accepts a clean clone on macOS (output in
   `Audit/reports/2026-12-27_final_verification.txt`) and on Linux, where the comparator and `lake check` compile the
-  library in a sandbox (`2026-12-27_linux_verification.txt`).
+  library in a sandbox (`2026-12-27_linux_verification.txt`); on macOS again after the licence was added to the headers
+  (`2026-12-27_release_verification.txt`).
 * **Audit**: two rounds, by an agent with no part in the work (`Audit/reports/2026-12-27_audit.md`,
   `2026-12-27_audit2.md`). It had no objection to the theorems. With altered copies of the library it deceived the
   procedure of verification, the second time after a first correction. The ways which it found are closed, and

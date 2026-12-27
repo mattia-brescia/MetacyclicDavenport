@@ -12,7 +12,8 @@ explicit authorization.
      `git archive --prefix=DavenportLean/ main | tar x -C DIRECTORY`, then `git init` there. The commits cited in
      `Audit/reports/`, `docs/REPORT.md` and `docs/AI.md` can then no longer be looked up, and the documents should say so.
 2. **Look at `docs/MANDATE.md`**, the author's instructions, on which `docs/AI.md` relies: it would be public.
-3. **Check** that nothing has come back: `git grep -nE '/Users/|/private/|\.local"'` must find nothing.
+3. **Check** that nothing has come back: `git grep -nE '/Users/|/private/|\.local"' -- ':!docs/RELEASE.md'` must find
+   nothing.
    (`archivio.py` writes the name of the computer in every new record.)
 4. **Create the repository on GitHub and push** `main`. The workflow `.github/workflows/ci.yml` starts by itself. It has
    never been run: correct it if necessary before going on.

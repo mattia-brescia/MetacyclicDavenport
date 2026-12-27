@@ -97,7 +97,7 @@ their proofs in the kernel, together with those of the library.
 
 ## 4. Verification
 
-The procedure of [VERIFY.md](VERIFY.md) was followed twice, with `scripts/verify.sh`, on clean clones, and the results
+The procedure of [VERIFY.md](VERIFY.md) was followed three times, with `scripts/verify.sh`, on clean clones, and the results
 are the same:
 
 * on macOS (Apple silicon), without a sandbox, at commit `3e8cbf7`:
@@ -105,10 +105,13 @@ are the same:
   local copies; the script checks their commits;
 * on Linux (Ubuntu 24.04 in a virtual machine on the same computer), with the sandbox, at commit `46f65f1`:
   [output](../Audit/reports/2026-12-27_linux_verification.txt). Lean and Mathlib were downloaded from their official
-  sources.
+  sources;
+* on macOS again, at commit `3cba68b`, which prepares the publication:
+  [output](../Audit/reports/2026-12-27_release_verification.txt).
 
-Between the two commits, and after them, only documents and the scripts which organize the runs have changed. Each run
-starts from its own copy of the repository, in which nothing of the project has been compiled.
+Between the first two commits only documents and the scripts which organize the runs have changed. The third has the
+licence in the header of our Lean files, one line in each, and no other difference in a Lean file; after it only
+documents have changed. Each run starts from its own copy of the repository, in which nothing of the project has been compiled.
 
 * **The Challenge** (`lake comparator --paranoid`, once for each of the three files). The statements and the
   definitions coincide with those of the library. The proofs, with everything they use in Mathlib (24 182
