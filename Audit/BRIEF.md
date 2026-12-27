@@ -14,7 +14,7 @@ the statements, the definitions, the procedure, the documents. Try to refute the
 ## Rules
 
 * Work on a clean clone, and leave it as it is; the only output is a report. The experiments of C.3 are made in copies
-  of the clone (on a Mac `cp -Rc` costs neither time nor space).
+  of the clone (on a Mac `cp -Rc` takes no space).
 * Form your own verdict on A and B before you read `Audit/reports/`, `docs/REPORT.md` and
   `docs/DIFFERENCES.md`.
 * Every objection needs a proof. For A and B: the words of the paper, the Lean statement, and a group, a sequence or a
@@ -42,23 +42,25 @@ theorems: FAITHFUL, STRONGER, WEAKER, DIFFERENT or EMPTY. In particular:
 
 1. `Challenge/Further.lean` against Theorems 5.5 and 7.1, Propositions 3.5 and 9.6, Corollaries 9.2–9.5 and 9.7,
    Proposition 9.1, and against the statements of the introduction.
-2. A sample of the labels in `DEPENDENCIES.md`, chosen by you: at least ten, among them `lem:block-insertion`,
-   `loc:def:alternative`, `loc:def:reduced`, `tr:prop:transfer`, `loc:prop:core`, `cl:lem:large-cofactor`, and the main
-   ones which are in no file of the Challenge: `eq:intro-lower`, `thm:prime-kernel-short-extraction-general`
-   (Theorem 5.1), `loc:thm:dihedral` (Theorem 6.6), `pp:thm:primary` (Theorem 7.2).
-   Do the declarations listed cover the whole statement of the paper?
+2. `Challenge/Labels.lean`, which contains the statements of all the labels, copied from the library by a script. A
+   sample chosen by you: at least ten labels, among them `lem:block-insertion`, `loc:def:alternative`,
+   `loc:def:reduced`, `tr:prop:transfer`, `loc:prop:core`, `cl:lem:large-cofactor`, `eq:intro-lower`,
+   `thm:prime-kernel-short-extraction-general` (Theorem 5.1), `loc:thm:dihedral` (Theorem 6.6), `pp:thm:primary`
+   (Theorem 7.2). Do the declarations which carry a label cover the whole statement of the paper? Does each of them
+   belong to that label?
 
 ## C. The procedure
 
 1. Follow `docs/VERIFY.md` from the clean clone, on Linux with the sandbox if you can. Report the output. Is each run of
    `lake comparator` and of `lake check` started from a tree in which nothing of the project has been compiled?
-2. `comparator.json`, `Audit/comparator/further.json`: do they name all the theorems of the two files, and
-   only the three axioms?
-3. The scripts (`verify.sh`, `check.sh`, `check_text.py`, `graph.py`, `graph_deps.py`), the comparator and
-   `lake check`: find a change of the library, of the lakefile or of the lists which would make a labelled theorem
-   false, unproved or weaker, and which none of them would notice. The appendix of
-   `Audit/reports/2026-12-27_audit.md` lists the changes tried in the first audit; they are all noticed now
-   (`Audit/sabotage.py`). Find another.
+2. `comparator.json`, `Audit/comparator/further.json`, `Audit/comparator/labels.json`: do they name all the theorems of
+   the three files, and only the three axioms?
+3. The scripts (`verify.sh`, `check.sh`, `check_text.py`, `check_packages.py`, `graph.py`, `graph_deps.py`), the
+   comparator and `lake check`: find a change of the library, of the lakefile or of the lists which would make a labelled
+   theorem false, unproved or weaker, and which none of them would notice. `Audit/sabotage.py` contains the changes tried
+   in the first two audits, which are all noticed now. Find another. (Whoever changes also the records, that is the
+   table of `Challenge/README.md`, the files `SHA256SUMS`, `Audit/graph.toml`, `Audit/reviewed.json`, or the scripts
+   themselves, can deceive them: `docs/VERIFY.md` says so.)
 4. `vendor/formal-papers`: are the six files identical to those of `google-deepmind/formal-papers` at the commit
    in `vendor/README.md`? Which axioms do they use?
 5. `lake-manifest.json`: official repositories, and commits which exist there?

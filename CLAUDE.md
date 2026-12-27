@@ -38,7 +38,9 @@ scripts/check.sh                 # text, frozen files, build, axioms, reviewed s
 scripts/check.sh --draft         # the same, when there are new nodes without a review
 scripts/graph.py                 # recompute DEPENDENCIES.md
 scripts/graph_deps.py            # compare the declared dependencies with those of the proofs
+scripts/challenge_labels.py      # write Challenge/Labels.lean again, when new statements have been reviewed
 scripts/verify.sh                # complete verification, only in a clean clone (docs/VERIFY.md)
+Audit/sabotage.py                # after a change of the checks: do they still notice all the known alterations?
 ```
 
 Lean and Mathlib are pinned (`lean-toolchain`, `lakefile.toml`); never run `lake update`.

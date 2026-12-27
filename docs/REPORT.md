@@ -45,8 +45,8 @@ The kernel cannot answer this question. What has been done about it:
   paper or different from it. Twelve labels were found incomplete, because a secondary assertion had been
   left out, and some claims without a number were missing; all of them have been added, and reviewed
   again. Finally an auditor, who had seen neither the library nor these reviews, wrote down from the paper what
-  the statements should say, and then compared with them the 20 theorems of the Challenge and the 64 nodes of the
-  graph: it found no difference. The reports are in [Audit/reports](../Audit/reports).
+  the statements should say, and then compared with them the 20 theorems of `Main.lean` and `Further.lean` and the 64
+  nodes of the graph: it found no difference. The reports are in [Audit/reports](../Audit/reports).
 * **Tests.** `Tests/` contains the statements of the paper written again by the reviewers in its own words and
   deduced from the library, small cases computed by hand, and counterexamples showing that some hypotheses
   cannot be omitted. The definitions were altered in 42 ways, one at a time: the tests detected every
@@ -216,6 +216,6 @@ Remarks on the paper, none of which affects its correctness (details in [DIFFERE
 ## 8. For an independent audit
 
 [Audit/BRIEF.md](../Audit/BRIEF.md) can be handed as it is to an independent reviewer, Codex for example; it has
-been corrected after its first use. The proofs need no audit beyond the kernel. An error can only be in what the
-kernel does not see: the definitions and the statements of the Challenge, the correspondence between the other
-labels and the Lean declarations, the procedure of verification, the claims of the documents.
+been corrected after each of its uses. The proofs need no audit beyond the kernel. An error can only be in what the
+kernel does not see: the definitions and the statements of the Challenge, with the labels which they carry, the
+procedure of verification, the claims of the documents.

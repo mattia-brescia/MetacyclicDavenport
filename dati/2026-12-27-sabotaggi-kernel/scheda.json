@@ -1,0 +1,29 @@
+{
+ "id": "2026-12-27-sabotaggi-kernel",
+ "descrizione": "Le due alterazioni contro cui il solo testo non basta (s13; un lakefile.lean che esclude il kernel, allora t02, ora u02) anche contro lake check e lake comparator",
+ "comando": "Audit/sabotage.py --kernel s13 t02",
+ "programmi": [
+  {
+   "file": "Audit/sabotage.py",
+   "sha256": "c3fd32f73c4ba61d3ffc950c8c135f1e701bb672b1a81f8474aab5d0129dcf9e"
+  }
+ ],
+ "ingressi": [],
+ "cpu_s": null,
+ "data": "2026-12-27",
+ "macchina": "local",
+ "status": "prova su copie, eseguita sul commit f71c0a4",
+ "provenienza": [
+  "/scratch/sab2/kernel.txt"
+ ],
+ "uscite": [
+  {
+   "file": "kernel.txt",
+   "sha256": "fd40a6710c35d67d58fafc2adfaa9584b6c447fbc7b792f20c9ccaa2a5da6ae8",
+   "byte": 315,
+   "righe": 4
+  }
+ ],
+ "chiave": "ec575b46310d25c789cf71c0ff7759a5581967d7726c0a6e01f4b1a9b2ac014e",
+ "nota": "costo non misurato"
+}

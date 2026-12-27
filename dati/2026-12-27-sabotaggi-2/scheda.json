@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-27-sabotaggi-2",
+ "descrizione": "Prova della procedura di verifica dopo il secondo audit: tutte le alterazioni di Audit/sabotage.py (primo audit, secondo audit, altre), una alla volta; per ciascuna, quali controlli la notano. Eseguita sul commit b29ba2c",
+ "comando": "bash -c /worktrees/referee2/Audit/sabotage.py > sabotage.txt 2>&1",
+ "cartella_di_lavoro": "dati/2026-12-27-sabotaggi-2",
+ "programmi": [
+  {
+   "file": "Audit/sabotage.py",
+   "sha256": "c3fd32f73c4ba61d3ffc950c8c135f1e701bb672b1a81f8474aab5d0129dcf9e"
+  },
+  {
+   "file": "scripts/check_text.py",
+   "sha256": "a95ce7985580c600aa42bcecc6c69ca2042490d87853051483867d885a09bea6"
+  },
+  {
+   "file": "scripts/graph.py",
+   "sha256": "56ed9a67045e9b1fb2756f9ada7bab7114afae3249b972335c185ec1b9969fda"
+  },
+  {
+   "file": "scripts/graph_deps.py",
+   "sha256": "b8e92758515384f114f13513609b56f260e11ea762d96ab375214539a4d110b5"
+  }
+ ],
+ "ingressi": [
+  {
+   "file": "Challenge/Labels.lean",
+   "sha256": "faedbe3a6e51e4a9e7b48ed8cbe8754f3b372acf6122a3fc1a5d4b23ea5ee8d6"
+  },
+  {
+   "file": "Audit/graph.toml",
+   "sha256": "33e649422aeacd5ae62d67b4704aaf0b2657ef8b36e1cfb7ef3dfa8c7c2578c1"
+  }
+ ],
+ "chiave": "45b0500d83fde33c9e9787a0f3dee404ea5c8fbeff8adfff6b8d8bb05b3a50f8",
+ "codice_di_uscita": 0,
+ "cpu_s": 885.1,
+ "tempo_s": 435.4,
+ "data": "2026-12-27",
+ "macchina": "local",
+ "status": "prova su copie, eseguita sul commit b29ba2c",
+ "uscite": [
+  {
+   "file": "sabotage.txt",
+   "sha256": "0d11a65b5da5294a6a9bcda898d2416686c0eb270db9bf9376d6f96fa3ccdaf8",
+   "byte": 4037,
+   "righe": 34
+  },
+  {
+   "file": "stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "byte": 0,
+   "righe": 0
+  },
+  {
+   "file": "stdout.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "byte": 0,
+   "righe": 0
+  }
+ ]
+}

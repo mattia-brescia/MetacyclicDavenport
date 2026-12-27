@@ -19,6 +19,8 @@
   same model which wrote the statements: this review is not a substitute for reading `Challenge/Main.lean`, which is
   short and self-contained. As long as the author, or another mathematician, has not read it, the faithfulness of
   the statements rests on these reviews.
+* **Checks of the procedure.** The scripts which verify the repository were written by the orchestrator. The auditor
+  tried twice to deceive them and succeeded; `docs/REPORT.md`, Section 4, says how, and what has been changed.
 * **External code.** See `vendor/README.md`. It was written by others, with their own use of AI; its proofs are
   checked by the kernel with those of the library (`lake check`).
 
@@ -49,6 +51,7 @@ orchestrator then changed imports, names and docstrings, and added what the revi
 | `referee` | the definitions and `Challenge/Main.lean` | `Audit/reports/2026-12-27_semantic_review_definitions.md`, `Tests/SemanticChecks.lean` |
 | `referee2` | the 53 labels of Sections 1–8, in three rounds; in a fourth one, the statements proposed by the third reviewer | `Audit/reports/2026-12-27_semantic_review_labels.md`, `Tests/SemanticChecksLabels.lean` |
 | `referee3` | Section 9 and the introduction, in two rounds | `Audit/reports/2026-12-27_semantic_review_section9.md`, `Tests/SemanticChecksSection9.lean` |
-| auditor (commit `f226bcd`) | everything, following `Audit/BRIEF.md`: the Challenge, the graph, the procedure of verification, the documents; the proofs of the paper, read by hand | `Audit/reports/2026-12-27_audit.md`; its alterations of the library are in `Audit/sabotage.py` |
+| auditor, first round (commit `f226bcd`) | everything, following `Audit/BRIEF.md`: the Challenge, the graph, the procedure of verification, the documents; the proofs of the paper, read by hand | `Audit/reports/2026-12-27_audit.md`; its alterations of the library are in `Audit/sabotage.py` |
+| the same auditor, second round (commits `0e7e264` and `f71c0a4`) | the corrected procedure and documents | `Audit/reports/2026-12-27_audit2.md`; `Audit/sabotage.py` |
 
 Decisions of the author: the mandate. Those which are waiting for the author are in `STATUS.md`.

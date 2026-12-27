@@ -1,0 +1,35 @@
+{
+ "id": "2026-12-27-comparator-labels-e-check",
+ "descrizione": "Prime esecuzioni di lake comparator su Challenge/Labels.lean (199 teoremi, senza --paranoid) e di lake check --paranoid sulla libreria intera (355059 dichiarazioni, cinque programmi, 1375 s); superate dalla verifica finale in Audit/reports/2026-12-27_final_verification.txt",
+ "comando": "lake comparator --inadvisably-no-sandbox --config=Audit/comparator/labels.json; lake check --paranoid --inadvisably-no-sandbox",
+ "programmi": [],
+ "ingressi": [
+  {
+   "file": "Challenge/Labels.lean",
+   "sha256": "faedbe3a6e51e4a9e7b48ed8cbe8754f3b372acf6122a3fc1a5d4b23ea5ee8d6"
+  }
+ ],
+ "cpu_s": 2023.7,
+ "data": "2026-12-27",
+ "macchina": "local",
+ "status": "accettate; labels sul commit 407cb14, check sul commit cd80b36 (stessa libreria)",
+ "provenienza": [
+  "/scratch/arch/labels_second.log",
+  "/scratch/arch/check_paranoid.log"
+ ],
+ "uscite": [
+  {
+   "file": "check_paranoid.log",
+   "sha256": "d7365388e804bff032153251b398cd4aa9b28261b0aa863b1f844f71819a8484",
+   "byte": 7398,
+   "righe": 127
+  },
+  {
+   "file": "labels_second.log",
+   "sha256": "9417e0c4ecf81b8b9d098fa056bb74f923ca3ac569e7543e52e19d8016af9d61",
+   "byte": 33422,
+   "righe": 252
+  }
+ ],
+ "chiave": "0da6670622f88210894846836b4413004eaf083ef03aa31c36ba35c7eb109412"
+}

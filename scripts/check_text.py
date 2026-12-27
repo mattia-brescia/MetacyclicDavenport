@@ -205,10 +205,11 @@ def check_lake():
 PARTS = """sorry unsafe opaque implemented_by native_decide bv_decide ofReduce reduceBool reduceNat trustCompiler
     skipKernelTC run_cmd run_tac run_elab run_meta by_elab elab_rules macro_rules eval% declare_ register_ initialize
     simproc unif_hint"""
-# As words: what assumes something or is not seen by the kernel; what is run during the compilation; what changes the
-# meaning of the notation.
+# As words: what assumes something or is not seen by the kernel; what is run during the compilation, options of tactics
+# included; what changes the meaning of the notation.
 WORDS = """admit axiom native partial extern csimp
     elab macro syntax meta Lean Elab Meta IO prelude
+    config oracle preprocessors discharge discharger proc suspend
     notation notation3 infix infixl infixr prefix postfix instance attribute local export renaming"""
 FORBIDDEN = re.compile("|".join(map(re.escape, PARTS.split())) + r"|(?<![A-Za-z_])(?:" + "|".join(WORDS.split())
                        + r")(?![A-Za-z0-9_'])" + r"|#[a-z]{2}\w*|\b0[xX]")

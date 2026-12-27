@@ -28,8 +28,8 @@ covered.
      of Lake; in the Lean files, no word or attribute of a list of those by which a proof could avoid the kernel, code
      could be run during the compilation, or a notation could change its meaning; every label of the paper in
      `Challenge/Labels.lean`.
-   * `lake exe cache get`, which downloads the compiled files of Mathlib, and `scripts/check_packages.py`: all the
-     packages are at the commits which Mathlib requires.
+   * `lake exe cache get`, which downloads the compiled files of Mathlib, and `scripts/check_packages.py`: Mathlib is at
+     the commit to which GitHub assigns the tag `v4.37.1`, the other packages at the commits which it requires.
    * `lake comparator --paranoid`, and the same with `--config=Audit/comparator/further.json` and with
      `--config=Audit/comparator/labels.json`: the library proves exactly the statements of the three files of the
      Challenge, with the axioms `propext`, `Classical.choice`, `Quot.sound` only, and the proofs, with everything they use
@@ -52,8 +52,8 @@ covered.
 
 * The kernel of Lean, or one of the independent checkers (with `--paranoid`, `lean4lean`, `nanoda`, `con-leche` and
   `con-ron` are run besides the kernel of Lean).
-* The commit of Mathlib named in `lakefile.toml` and the release of Lean in `lean-toolchain`, and the compiled files of
-  Mathlib which are downloaded, as far as the definitions are concerned (the proofs are checked again).
+* The release of Lean in `lean-toolchain`, and the release of Mathlib with the same number, as far as the definitions are
+  concerned (the proofs are checked again): the compiled files which are downloaded have to correspond to its sources.
 * `lakefile.toml`, which decides from which file each module is compiled (`Challenge.Main` too), and the configurations
   of the comparator. `scripts/check_text.py` examines them.
 * The scripts of this repository, and the records on which they rely: the table of `Challenge/README.md`, the files

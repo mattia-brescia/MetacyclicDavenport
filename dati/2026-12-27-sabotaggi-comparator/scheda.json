@@ -1,0 +1,44 @@
+{
+ "id": "2026-12-27-sabotaggi-comparator",
+ "descrizione": "Il comparator con Audit/comparator/labels.json su tre enunciati indeboliti nella sola libreria (s02, s03, t01 di Audit/sabotage.py): tutti respinti, 'Challenge and solution theorem statement do not match'",
+ "comando": "python3 -I labels_alt.py s02 s03 t01",
+ "programmi": [
+  {
+   "file": "/scratch/labels_alt.py",
+   "sha256": "c6b743517b188c6c3c85def466ea601519f1e087808f8e2c8a8d4c7dd9809cbc"
+  },
+  {
+   "file": "Audit/sabotage.py",
+   "sha256": "c3fd32f73c4ba61d3ffc950c8c135f1e701bb672b1a81f8474aab5d0129dcf9e"
+  }
+ ],
+ "ingressi": [
+  {
+   "file": "Challenge/Labels.lean",
+   "sha256": "faedbe3a6e51e4a9e7b48ed8cbe8754f3b372acf6122a3fc1a5d4b23ea5ee8d6"
+  }
+ ],
+ "cpu_s": 608.8,
+ "data": "2026-12-27",
+ "macchina": "local",
+ "status": "prova su copie, eseguita dopo il commit b29ba2c",
+ "provenienza": [
+  "/scratch/labels_alt.txt",
+  "/scratch/labels_alt.py"
+ ],
+ "uscite": [
+  {
+   "file": "labels_alt.py",
+   "sha256": "c6b743517b188c6c3c85def466ea601519f1e087808f8e2c8a8d4c7dd9809cbc",
+   "byte": 858,
+   "righe": 14
+  },
+  {
+   "file": "labels_alt.txt",
+   "sha256": "aa74867665455e03369c89766afbb64f7c9163be4efd96d1156da7ef54f5412f",
+   "byte": 1620,
+   "righe": 16
+  }
+ ],
+ "chiave": "67b6148eb5ae9407ea4f928d2747bee079cfd74107aa09b32cc766e4fc05f55f"
+}

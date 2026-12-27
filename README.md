@@ -27,6 +27,7 @@ correspondence between the paper and the Lean declarations, [STATUS.md](STATUS.m
 * [Challenge/Main.lean](Challenge/Main.lean): the statements, with all their definitions, in one file
   which depends only on Mathlib.
 * [Challenge/Further.lean](Challenge/Further.lean): the other main results of the paper, in the same form.
+* [Challenge/Labels.lean](Challenge/Labels.lean): all the statements of the paper, each with its label and its number.
 * [Showcase.lean](Showcase.lean): the same theorems as proved by the library, and their axioms.
 * [DEPENDENCIES.md](DEPENDENCIES.md): for every label of the paper, its number, the Lean names, the state.
 * [docs/DIFFERENCES.md](docs/DIFFERENCES.md): where the formalized proofs differ from those of the paper.

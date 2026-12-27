@@ -1,0 +1,252 @@
+{
+ "id": "2026-12-27-audit-indipendente-2",
+ "descrizione": "Prove dell'auditor nel secondo giro, sui commit 0e7e264 e f71c0a4: alterazioni t01-t17 (alter.py, on_new.py, t16.py, t17.py) con le uscite dei controlli; ricerca di collisioni delle vecchie impronte (collide.c); scripts/verify.sh intero sulla copia alterata t12, accettata (verify-t12.log); prove sul lettore di commenti di Lean (lex, imposter)",
+ "comando": "python3 alter.py t01 ... t15; python3 on_new.py; python3 t16.py; python3 t17.py; ./collide; scripts/verify.sh sulla copia t12",
+ "programmi": [
+  {
+   "file": "/scratch/audit2/work/alter.py",
+   "sha256": "ac04c96dbe29f0f5ae1f7fd94835728710482881eeaa8ae2778d703c59c58e1a"
+  },
+  {
+   "file": "/scratch/audit2/work/on_new.py",
+   "sha256": "b2e48f999089cb2ebb0c888a795fb32ea810ea2390924ee2f29ca6b966e787be"
+  },
+  {
+   "file": "/scratch/audit2/work/t16.py",
+   "sha256": "8008df9a8aa0e4e9b66389bcde30dfab546633a62ef744bfdd70cd607d0d269a"
+  },
+  {
+   "file": "/scratch/audit2/work/t17.py",
+   "sha256": "0be82d76748c660d7d070e5c63a448d3536a0eab33a378e2bfb7bfcdb7dc708f"
+  },
+  {
+   "file": "/scratch/audit2/work/collide.c",
+   "sha256": "d3b3d94c3ad5053eb85e7d4d4f579314e7e979eb69f4bd056809e2e0d35b103a"
+  },
+  {
+   "file": "/scratch/audit2/work/fp.py",
+   "sha256": "dac74cb0568e1ca2dc4b58138317dc1e95a61c8b49fdf41cda5bf0c8420fe4b5"
+  }
+ ],
+ "ingressi": [],
+ "cpu_s": null,
+ "data": "2026-12-27",
+ "macchina": "local",
+ "status": "prove su copie; rapporto in Audit/reports/2026-12-27_audit2.md",
+ "provenienza": [
+  "/scratch/audit2/work/alter.py",
+  "/scratch/audit2/work/on_new.py",
+  "/scratch/audit2/work/t16.py",
+  "/scratch/audit2/work/t17.py",
+  "/scratch/audit2/work/collide.c",
+  "/scratch/audit2/work/fp.py",
+  "/scratch/audit2/work/collide.out",
+  "/scratch/audit2/work/targets.lean",
+  "/scratch/audit2/work/targets.out",
+  "/scratch/audit2/work/hash_probe.lean",
+  "/scratch/audit2/work/c2.lean",
+  "/scratch/audit2/work/writers.lean",
+  "/scratch/audit2/work/writers.out",
+  "/scratch/audit2/work/draft_notes.txt",
+  "/scratch/audit2/work/fast1.log",
+  "/scratch/audit2/work/fast2.log",
+  "/scratch/audit2/work/fast3.log",
+  "/scratch/audit2/work/fast4.log",
+  "/scratch/audit2/work/fast5.log",
+  "/scratch/audit2/work/new_full.log",
+  "/scratch/audit2/work/new_text.log",
+  "/scratch/audit2/work/t01.log",
+  "/scratch/audit2/work/t02.log",
+  "/scratch/audit2/work/t04.cmp",
+  "/scratch/audit2/work/t16.log",
+  "/scratch/audit2/work/t17.log",
+  "/scratch/audit2/work/text.log",
+  "/scratch/audit2/work/text2.log",
+  "/scratch/audit2/work/verify-t12.log",
+  "/scratch/audit2_piccole.tgz"
+ ],
+ "uscite": [
+  {
+   "file": "alter.py",
+   "sha256": "ac04c96dbe29f0f5ae1f7fd94835728710482881eeaa8ae2778d703c59c58e1a",
+   "byte": 11168,
+   "righe": 153
+  },
+  {
+   "file": "audit2_piccole.tgz",
+   "sha256": "feac5e01beb4ceac6a0cf22fe2aed961d370d175f084a4ace5fe1845f482de8b",
+   "byte": 14730,
+   "righe": 52
+  },
+  {
+   "file": "c2.lean",
+   "sha256": "8ae51a975bf51e1076a083a51167b96ac8925359f8cad6242e9f272222e8d661",
+   "byte": 245,
+   "righe": 3
+  },
+  {
+   "file": "collide.c",
+   "sha256": "d3b3d94c3ad5053eb85e7d4d4f579314e7e979eb69f4bd056809e2e0d35b103a",
+   "byte": 1326,
+   "righe": 14
+  },
+  {
+   "file": "collide.out",
+   "sha256": "b93268bd7ecbf96838fe1ffcd8c832d8b728c9aa76f4865a39a5428aa10fd0a5",
+   "byte": 152,
+   "righe": 3
+  },
+  {
+   "file": "draft_notes.txt",
+   "sha256": "97d8ac5fe0e5e30624b2834322fa46bbcba5ba8ea3917785f5ba05e66dbf7df1",
+   "byte": 678,
+   "righe": 7
+  },
+  {
+   "file": "fast1.log",
+   "sha256": "b43926a37182b4099b12ee18954d75e98c0f19134b291b517fb0d5ba56383105",
+   "byte": 1262,
+   "righe": 22
+  },
+  {
+   "file": "fast2.log",
+   "sha256": "fa3f44c4152e9b02794decdacd05b58b98408b2e8172d73e3f5e456bfc34d26f",
+   "byte": 1367,
+   "righe": 23
+  },
+  {
+   "file": "fast3.log",
+   "sha256": "743a7c2480add2feff44623c63408ce8487ef2c65a6955725c904f8f667a9395",
+   "byte": 1404,
+   "righe": 23
+  },
+  {
+   "file": "fast4.log",
+   "sha256": "0165aee1bd4d70878f5992dde35dee6b69b771f9e6ab9cdd657612d1c44410ae",
+   "byte": 1129,
+   "righe": 15
+  },
+  {
+   "file": "fast5.log",
+   "sha256": "78fa4d8e7c77404ba0accc1d3d1d62de519b4d7bf4345fd98fb5f1bc0f06f204",
+   "byte": 1503,
+   "righe": 25
+  },
+  {
+   "file": "fp.py",
+   "sha256": "dac74cb0568e1ca2dc4b58138317dc1e95a61c8b49fdf41cda5bf0c8420fe4b5",
+   "byte": 498,
+   "righe": 7
+  },
+  {
+   "file": "hash_probe.lean",
+   "sha256": "b4c56c4ac949738e732a55b0ac76ee2cb84b703bb83e22d69a401ad581596c86",
+   "byte": 795,
+   "righe": 16
+  },
+  {
+   "file": "new_full.log",
+   "sha256": "373ff2b64dcab7c699572434591264629dc3d023244394dc3c912f37c5b60aa2",
+   "byte": 1764,
+   "righe": 29
+  },
+  {
+   "file": "new_text.log",
+   "sha256": "98e139ee52d1dc871f44ad598799f0d25fbbb9d462bef3d7656e946a2bd15413",
+   "byte": 1229,
+   "righe": 13
+  },
+  {
+   "file": "on_new.py",
+   "sha256": "b2e48f999089cb2ebb0c888a795fb32ea810ea2390924ee2f29ca6b966e787be",
+   "byte": 1253,
+   "righe": 18
+  },
+  {
+   "file": "t01.log",
+   "sha256": "5f08a9d353da89016259e4549413e3b68a90fbfc8934fd56c890717759257122",
+   "byte": 567,
+   "righe": 11
+  },
+  {
+   "file": "t02.log",
+   "sha256": "d192ce1cbaa41dba163a1f52b78aeb251dc7dcc22778fd57562532365e57e394",
+   "byte": 597,
+   "righe": 11
+  },
+  {
+   "file": "t04.cmp",
+   "sha256": "ed3503006b891cecbb99716e27fe6734857bcaee7d8eff9195754438c1a7547e",
+   "byte": 7374,
+   "righe": 103
+  },
+  {
+   "file": "t16.log",
+   "sha256": "a3742a0d16f357d71a909042b990916be834d0d26770091c362b8a19edd8af46",
+   "byte": 635,
+   "righe": 12
+  },
+  {
+   "file": "t16.py",
+   "sha256": "8008df9a8aa0e4e9b66389bcde30dfab546633a62ef744bfdd70cd607d0d269a",
+   "byte": 1719,
+   "righe": 14
+  },
+  {
+   "file": "t17.log",
+   "sha256": "e22a94468596a1edeb17d6f7d0a7a376991d0a8f6cf027b02df21c1a75ae8f2a",
+   "byte": 1673,
+   "righe": 10
+  },
+  {
+   "file": "t17.py",
+   "sha256": "0be82d76748c660d7d070e5c63a448d3536a0eab33a378e2bfb7bfcdb7dc708f",
+   "byte": 721,
+   "righe": 15
+  },
+  {
+   "file": "targets.lean",
+   "sha256": "9643578ce1bc95cb5d1f34372a1343a48b31a41a34deb24d26a1ccb8d77beb27",
+   "byte": 676,
+   "righe": 14
+  },
+  {
+   "file": "targets.out",
+   "sha256": "8ade690c39b19efb7ec25c5c232320105dce1c6a52cb52153d9aaebfd26f8e12",
+   "byte": 216,
+   "righe": 4
+  },
+  {
+   "file": "text.log",
+   "sha256": "8ca4168a752b85a7fd1d3e92d4bb67313e931e89cfef72ff6234490c0135e496",
+   "byte": 2256,
+   "righe": 36
+  },
+  {
+   "file": "text2.log",
+   "sha256": "da1071d2e6e42c9ffb0f0446eb6b0eef1f0004427ca5e44795245b5fb8e94124",
+   "byte": 835,
+   "righe": 12
+  },
+  {
+   "file": "verify-t12.log",
+   "sha256": "2767177a7be93b388a0d23e0dd29407366660ac43d74bfa1d5c53c76bcf46189",
+   "byte": 9709,
+   "righe": 135
+  },
+  {
+   "file": "writers.lean",
+   "sha256": "2197afc2520a1f4bfc73bc606c7601730d7e5282d94752b09982008fdbcb2ed3",
+   "byte": 1378,
+   "righe": 25
+  },
+  {
+   "file": "writers.out",
+   "sha256": "f0ab1541e1e4936ab1525959da2a7aed269ffe8026636da71d3a1891e309fac4",
+   "byte": 3137,
+   "righe": 63
+  }
+ ],
+ "chiave": "b133834b2a3193c5a9841a3e3b5f563888e23a7f1340d2ab6b17aea0a498308c",
+ "nota": "costo non misurato; la sola scripts/verify.sh sulla copia t12 ha richiesto circa 22 minuti"
+}
