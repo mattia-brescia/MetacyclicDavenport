@@ -76,7 +76,7 @@ theorem div_orderOf_lt_div {m n p : ℕ} {lam : ℤ} (hm : 0 < m) (hn : 0 < n)
   obtain ⟨r, hr, hrn, hrp⟩ := exists_prime_ne_dvd_of_not_isPrimePow hp hpn hpp
   have : NeZero n := ⟨hn.ne'⟩
   have : Fact r.Prime := ⟨hr⟩
-  set f : ZMod n →+* ZMod p := ZMod.castHom hpn (ZMod p) with hf
+  set f : ZMod n →+* ZMod p := ZMod.castHom hpn (ZMod p)
   set d := orderOf (lam : ZMod p) with hd
   obtain ⟨b, hb⟩ : d ∣ m := by rw [hd, ← hord]; exact orderOf_dvd_of_dvd hpn
   have hd0 : 0 < d := Nat.pos_of_mul_pos_right (hb ▸ hm)
@@ -245,6 +245,7 @@ theorem davenportFormula_of_isPrimePow {m n : ℕ} {lam : ℤ} (hm : 0 < m)
     have h2 := orderOf_dvd_prime_sub_one hp hm.ne' (hlam.of_dvd (Int.natCast_dvd_natCast.2 hpe))
     rw [hr] at h2
     exact (Nat.le_of_dvd (Nat.sub_pos_of_lt hp.one_lt) h2).trans (Nat.sub_le p 1)
+  -- the hypothesis `0 < r`, here `hr0`, is needed for the truth of `davenportFormula_of_primary`
   refine davenportFormula_of_primary hp (Nat.le_add_left 1 e) hlam hr ?_
   rw [pow_succ']
   exact Nat.mul_le_mul hrp (Nat.pow_le_pow_right hp.pos ha)
