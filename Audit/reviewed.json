@@ -1,774 +1,774 @@
 {
  "Davenport.DavenportFormula": {
-  "statement": "511a7383123222a2",
+  "statement": "04524491272352c91f21a62119dd02f5be386bccfeb17bb232a64289bfcb3e24",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData": {
-  "statement": "4bf8c1da51d68724",
+  "statement": "8baa10289360cd24a83ce224a93ff3c6b41b98c72770d20e9d48f76590804833",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.IsReduced": {
-  "statement": "d8d974dbaaf054a0",
+  "statement": "4bcdeeff553098bf586d3de1be3187b36ceb61fe72647da09a666428c54236be",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LA": {
-  "statement": "677cd3a937753d15",
+  "statement": "75b5fe963cbdb88ea139658baa90cd148cf2a50c1eef2df9402ef0d381e7fb52",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs": {
-  "statement": "52fc14e9a0d5eb95",
+  "statement": "fc82c5c820dfc36e9b9163298fce8805d7baed857bf8a31e1e74fad66a53cc8e",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs.LA": {
-  "statement": "50e9e6fc5a828d58",
+  "statement": "878d4fe71c6a2dfa5e50e6bed3c7bdaf635a09da24a32958d4513f081463a612",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs_of_cofactor_one": {
-  "statement": "b3099b28f153fce6",
+  "statement": "d24d119ac860bc966d0161df746c819879d8ffae26f6c02fb546bdb6f52880f0",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs_of_cofactor_two_or_three": {
-  "statement": "1efdd0084dd365ce",
+  "statement": "b6e0e22a6b4384a77d36823d39fd8d91fa5c80415bfacfda17f989a9c778b1c2",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs_of_forall_isReduced": {
-  "statement": "fda8471a1d978f47",
+  "statement": "fa4914bc76aef543fcfe33bbae690425077c7284f8c392850b9d880d8b7e7903",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs_of_not_isShortFree": {
-  "statement": "8a5757136b6c7124",
+  "statement": "7f164aba7bb6a4548f15e34c77b92d594a02705475454b2659c7f681e69e87c7",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs_of_three": {
-  "statement": "a2ebed12a5da50c4",
+  "statement": "eef7f9f5609cb11dd32e62b3a0cb8582dfbae672d99b781f6a111855f33e4327",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs_of_two": {
-  "statement": "e4b2aed70d8c1b33",
+  "statement": "3213ff59808fa1f082eb7dd4eaf6e007c69bc0ff5ad670afc0ac5e45a58dbce8",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs_of_two_blocks": {
-  "statement": "239123e9cd87b2f0",
+  "statement": "7d960dfe0d5af95dacde2337cee171fd7f361f3d54a57c2bb2d9cfc79d5328cf",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.LAs_one": {
-  "statement": "fa4fc4e8c1eb5a52",
+  "statement": "5f0a0da5c26c9ffe5c14bf8fd3fa01a30904cb552cb3198a9766d13d66b26369",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.card_add_ceilDiv_le": {
-  "statement": "cec8c37fb849d6b3",
+  "statement": "dae1ab4a6e468d515c2b057da1e60bce51d0dad3ffe6c7d3383cf5a5ea72615e",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.card_external_le": {
-  "statement": "a8cd03e0235cf69a",
+  "statement": "592064e231dc9bd01f19c8be6b2f8462ab26a92cb68154a90aedd49006bf8a38",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.card_filter_cl_eq_le": {
-  "statement": "b6bde2a399a6ae34",
+  "statement": "251abb0f6c800bd756891c33165abef365c472ce466d6b2bc2e2e4a35d3aa402",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.centralizer_eq_N": {
-  "statement": "82b09c8b602a6916",
+  "statement": "d5074a1e386b24173d7920705f78af545ba80b79ae0e10024aa7ea88f83c7266",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.commutator_le_N": {
-  "statement": "3391ed8a2523182b",
+  "statement": "29aa38b1917485f0f99b776e4c6a57f48f5d623d68b8effb1b4946a50aee6667",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.concentration": {
-  "statement": "7a9132c9acf4b82d",
+  "statement": "e5a4ee30ca77d519981f807bbea8abd31ea205c5d46db4ccea20340cdc594725",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.conj_smul_eq_centralizer": {
-  "statement": "d612a457baf635d4",
+  "statement": "2229d626bece34205c40c4d7e70184fa68f121b0dc8896da082ec84ecd7c15aa",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.count_lt_addOrderOf_cl": {
-  "statement": "bcc4aea79fffd010",
+  "statement": "fa958568c44731bfacced379f1a40f37d8eefba7c3a63279afa8048517c70d13",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.dvd_sub_one": {
-  "statement": "543247345aed45d9",
+  "statement": "42f721cbf0dd641d399af73e2622004ef3ca8b50de2f88516d1b19b8f65e6929",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.existsUnique_mem_conj_smul": {
-  "statement": "0e32f6aa0cdeb72b",
+  "statement": "8929031dda0fe21d9115aa3ef11ecccadf4b27c024407d411d1373bc08681212",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.exists_colouring": {
-  "statement": "5708cd66c8b76d2a",
+  "statement": "74516626e8f8f161c96a3930d950e6d751b85cac41d9bb49492e0bfcb2a11974",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.exists_completion": {
-  "statement": "d5bc585a6df33570",
+  "statement": "12eec94357ebf5a495a2efc53543fbb5155b9183813193bc4096b592ee46c2e3",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.exists_isComplement'": {
-  "statement": "10543e4c6461536b",
+  "statement": "16dbdff8895b5cd12e71d16c374590b3368571bb811a3307a276640ab87c30ae",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.exists_isProductOne_le_of_maximal_block": {
-  "statement": "419fbcda10ff6c43",
+  "statement": "2a1fb197cc2ed7cc340a34927ed760a6817a503daa553a048edc09ffc4dc1ce5",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.exists_isProductOne_of_insertionConfiguration": {
-  "statement": "b74afe47166349f0",
+  "statement": "9657fc9120fe63db71c4c175c870e77616b544413b6df84367051d8da402bf72",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.exists_short_of_forall_cl_eq": {
-  "statement": "c1ebd83f89a1cf8d",
+  "statement": "4804e24df34d2d3bbafe7d6bb4c6adc1ab8abc37c3011efdb94f4f8d6bd1e53b",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.hasDisjoint_isBlock_of_card_external_le": {
-  "statement": "1a10fac157ca6926",
+  "statement": "9d380a7ca60f75890bb27d1389d32dcc557256c2916ffec1449ad1fed13a5209",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.hasDisjoint_short": {
-  "statement": "ef4ec762a593754f",
+  "statement": "49ba4c827ef76aaa8935468ea9bd03eeb325eaf25559135fc72c13876d1a0019",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.hasDisjoint_short_of_isReduced": {
-  "statement": "45248b5fac0cb9fd",
+  "statement": "35e4756fbe9572d7f12a76d2a9ddea46e04e91f74e225e5afb06954d4456a868",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.hasDisjoint_short_of_saving": {
-  "statement": "48a4b5541bd5b15b",
+  "statement": "3025938ab7b2486c3f4c294b883f7678fd1a54a97e9607ddef9e32a106dac5b4",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.local_input": {
-  "statement": "03cf0942f8b12d8f",
+  "statement": "cb40fc9cbc02137729681a8f9c9c6c33f02238773366a38747175be9078ad344",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.multiplicity_products": {
-  "statement": "45e65bc54684100c",
+  "statement": "3c80d94ffab5b7ef68ac375831f53993b6df2d6ac0c3441896b6603e3d1d635e",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.natCard_eq": {
-  "statement": "1563220280ed5147",
+  "statement": "3ffcafc387baf2f5401e0a6c7c26c8e9108179dd3ffa4d952bece2861d36d379",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.ncard_inv_Omega_mul_Omega": {
-  "statement": "16766a8e1787053e",
+  "statement": "a11fadc7f5db7063a6ece540a45b3e3d43d677a6a2ae080e00e030ba225e6a15",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.nonempty_mulEquiv": {
-  "statement": "e68154fa4e9f6e9b",
+  "statement": "429b4cd3702919f4eb2f283f4fa6a5a7a75034b56a993d04c628110d45aa01b8",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl": {
-  "statement": "bf1d80f0f790a0f3",
+  "statement": "7e29c1e5fdd99d1b4c4d877c00370323adf4e7fe202fcc40e2ca9d0b5d84ae5d",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.sLE_le": {
-  "statement": "40f1bdc59d61d065",
+  "statement": "2913d23f5c090cc1a85f02d75f06467b12da44c36b0f49ace8775a91f1a40abc",
   "commit": "f226bcd"
  },
  "Davenport.FrobeniusData.smallDavenport_eq": {
-  "statement": "c87386507080e11e",
+  "statement": "d94ffe3fa4808837b0dcc3576ae8bd05941f7d17d2dbb0ed69338b7eefe3a004",
   "commit": "f226bcd"
  },
  "Davenport.HasDisjoint": {
-  "statement": "9be217444aa2c2b2",
+  "statement": "ede639743255e642e92df8894d6e16f6a1e490b46d4a915a1aca22d2009a655f",
   "commit": "f226bcd"
  },
  "Davenport.InductiveHypothesis": {
-  "statement": "9003976339b3b9f5",
+  "statement": "afad6bfa002f75d8af42f2569827bbde55c0c5840f2297517e94815c9922bbce",
   "commit": "f226bcd"
  },
  "Davenport.IsBlock": {
-  "statement": "7107546b01981faa",
+  "statement": "ce81883aedc0a2993ed59d4977f0900ea46836693b1e165c8410e7ce12c3bee1",
   "commit": "f226bcd"
  },
  "Davenport.IsInsertionConfiguration": {
-  "statement": "38402c79110bc79c",
+  "statement": "3eb10ba82c7aa17aee4481cdd1b6684ab0c044069eb783f498cbc6c525b546e6",
   "commit": "f226bcd"
  },
  "Davenport.IsMinimalBlock": {
-  "statement": "ae23a6461e3dd1ad",
+  "statement": "dde212ecfdf05397ec96c756efbc783d80877eaf230ee1c9ba8348d9d671d63d",
   "commit": "f226bcd"
  },
  "Davenport.IsMinimalZeroSum.card_eq_card_closure_iff": {
-  "statement": "d2c4a568d59b0e95",
+  "statement": "02a016e99cb46dde9d4fcab588e9b69103db054300aba5fa6eff8ef32791f734",
   "commit": "f226bcd"
  },
  "Davenport.IsMinimalZeroSum.card_le_card_closure": {
-  "statement": "94947512d227730c",
+  "statement": "6f2b80c02d202b2bc8ec52d91043205cf07f4db432c40fdb5c58c4875b96eed8",
   "commit": "f226bcd"
  },
  "Davenport.IsMinimalZeroSum.card_partialSums": {
-  "statement": "e01a07dd3d3644e3",
+  "statement": "b635dc44ae92c3e61f4aeff3fce66e4c6049890987db2611785902f8a68b81e8",
   "commit": "f226bcd"
  },
  "Davenport.IsMinimalZeroSum.partialSums_swap_sdiff": {
-  "statement": "a764e921dfbb5e3a",
+  "statement": "18a65f986326100cc1af63097f6050ad08a300ad11f79b32340f271615245910",
   "commit": "f226bcd"
  },
  "Davenport.IsProductOne": {
-  "statement": "fa4eda366a804db0",
+  "statement": "6058f8871c4319b26c7d0e9acc2a08d15edcb072ec5bf813e95ca51b6cd66e79",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic": {
-  "statement": "49e78a7145ed60ab",
+  "statement": "636e104c42ced00371386d7d39e65660d48321f851fb825dfcc1556bfc1ec864",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.coordSubgroup_type": {
-  "statement": "b8e0c37b46d211d2",
+  "statement": "e511083dcdc46d912e60cf341e0cbd314acd2b188ccf01ff9d1765a630efcd49",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.exists_eq_orderOf_mul_pow": {
-  "statement": "f853faa23c9e2b87",
+  "statement": "adb55e22a148d6aebdc8d375bcbb16b34b24e53ac01763afc565f7bbdfc934c1",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient": {
-  "statement": "663de2ec84481fdc",
+  "statement": "086f140ebaeaa45501a3a2c334c0d774be65a5f419cac6585ffb4c5fc8bf74fb",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.fInv_eq_iff": {
-  "statement": "0610f2215c93e928",
+  "statement": "b6d3af890101b56055f6c5f6e8e15c51ece2b9137f71fe5626ff29cb7fe077de",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.fInv_eq_of_one_faithful_prime": {
-  "statement": "14aad0d28ec42c7e",
+  "statement": "84a616b8e896d167057da98ec3684a25491da36998dbe35bf23709771fdc4d3d",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.faithful_iff": {
-  "statement": "365ab7d33fd7c616",
+  "statement": "152529862d57352c81e27eadad84e29d615a2956ea62f9d1c19bba9520f0d4ef",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.forall_smallDavenport_eq_iff_of_prime_pow": {
-  "statement": "5fa980f64f444294",
+  "statement": "0777de8404eec6a126a2353dbb971f6510092516c6fa4bd68076e01eee01839f",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.hasDisjoint_short_of_one_faithful_prime": {
-  "statement": "07e646afa7456678",
+  "statement": "2f714cd8a45193cec34c153eb1addfa2d309f70ec33e2cdafef628e5ccf82644",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.isLeast_length_short_exponent": {
-  "statement": "661f52848a1159fa",
+  "statement": "afba3b0680c15af0137f1d4931f9ccdb9b738f561c33876ba5eff54b708572b2",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.kernel_reduction": {
-  "statement": "361b98e21e93fbbd",
+  "statement": "92265b9a1db13ecfae64e762c7bbe384a7729857814faa038a9be2500582545f",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.le_smallDavenport": {
-  "statement": "4df7318d7892758e",
+  "statement": "d0b72865b80229922626143fb0f492322be92e9f65da771b5cf9e105ff747c93",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff": {
-  "statement": "8c3dcd45065e9f61",
+  "statement": "8878935c0c817c984c4a20d06085ba0a7600d2d6776d580b414d7b0a9567a893",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.nonempty_mulEquiv": {
-  "statement": "6afa01f369b8eeb6",
+  "statement": "6b0140e128a088f72e7c9b11cf723433289ba942df33cbbb83ea455445cd85bc",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff": {
-  "statement": "cfcaf72731ae14e1",
+  "statement": "6ede6925e2ea86605654a602048f65d7bd8eff9f8c61b2193c01c357614b16b4",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le": {
-  "statement": "11e519e8aeb40245",
+  "statement": "f2a55f8ae37ccabf42db5e5aa507ba6e1c2658e6f3cb259234b35958fe9f7c0e",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.orderedDavenport_eq_of_isPGroup": {
-  "statement": "99e77f28dac8a36c",
+  "statement": "d7b34b9d10c02aee41d8b48a6515fb21b20194e19f05ada72b56ebe714e34597",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.quotient_type": {
-  "statement": "63a24463e31df150",
+  "statement": "3d209b3355547fb3d7308c4dc1f20e27d6126bd668cedb9328869079005f1fec",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.sLE_eq_of_one_faithful_prime": {
-  "statement": "a156307279f131f6",
+  "statement": "d733832ff810149181499bda3323e2ff2172c7e004d52bee3d6cbefc2ce46ccf",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.sLE_exponent_eq": {
-  "statement": "dd23c14cb98fe143",
+  "statement": "d2f91ec3590612140fc540155ef62b1af8585efbc77f6183f3c4752161306917",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.sLE_le_of_dvd_right": {
-  "statement": "78a6abc2db5845c0",
+  "statement": "68055323af01dd3506482342e4e6ad0f7a1d973881d0b592603a2827a8e6e190",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.sLE_le_of_one_faithful_prime": {
-  "statement": "0f6ff1ef14591dfd",
+  "statement": "359c313abb6e77511838ddba1de71e9fd20d025d83dd330921df045ef3878f84",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_isPGroup": {
-  "statement": "9c1d6fa9deebbd05",
+  "statement": "bfa635d01bf718f140487f180a1197a34841985125a1382e7bd99702bdab4c2c",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful": {
-  "statement": "4fa72f67403af710",
+  "statement": "d1799e50ff025ad875799ba79c03dd27eabbefa7ccd7827c7ff3c24a83736158",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_one_faithful_prime": {
-  "statement": "e9427bad73be6f07",
+  "statement": "32c84c3c4218d24529700eeebc2144ccc0d8b2c4c396e8f51fba1b7011905ac8",
   "commit": "f226bcd"
  },
  "Davenport.IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup": {
-  "statement": "e9437590b4ff66b8",
+  "statement": "49247bc0e1bd9b8c2c30b9e86a4f418718019702456e23183db9955b345eec89",
   "commit": "f226bcd"
  },
  "Davenport.MetacyclicGroup": {
-  "statement": "c1ca5ad48739e9c6",
+  "statement": "85bf7bb6337a5a8ffdd00c7d4fbf52e405ce42b0b7f87c2302f63d0b3d631871",
   "commit": "f226bcd"
  },
  "Davenport.bass_multiwise": {
-  "statement": "a6d5efa0f3d0ed1f",
+  "statement": "9487bd197f181c38ad2d0d3c60d3733009be6cbe7f65c4747eb2e05e67c47e0b",
   "commit": "f226bcd"
  },
  "Davenport.bass_multiwise_internal": {
-  "statement": "c9dbf0620c17da1f",
+  "statement": "67d7b7a25e750afbc3b87e3127ff974e505fbd08bb75db943237411d6c0c802d",
   "commit": "f226bcd"
  },
  "Davenport.bass_multiwise_nonfaithful": {
-  "statement": "ecfb48866436d7f1",
+  "statement": "f105c84a32c1adc86c26d37e2b7f27eb672650d4132b93642262abf98c33432a",
   "commit": "f226bcd"
  },
  "Davenport.bass_multiwise_prime_pow_iff": {
-  "statement": "19658e7583da90a1",
+  "statement": "26cf0e94b6fc7b14897414227df3fec875cf914d123867854c84767c18af2dc1",
   "commit": "f226bcd"
  },
  "Davenport.bass_multiwise_quotient_center": {
-  "statement": "cd19ad6fb97f3231",
+  "statement": "d65f72aedddb9ad6cdd53c17d28a7c48c10d9994dd52f21a8cbf7e37b60e96ce",
   "commit": "f226bcd"
  },
  "Davenport.bass_multiwise_quotient_center_internal": {
-  "statement": "6bf1f8c382d4e6d2",
+  "statement": "dee9e5901b2bde6d2e123b51fb709f6dd53f25e1b817052091407361b83806c2",
   "commit": "f226bcd"
  },
  "Davenport.block_insertion_subset": {
-  "statement": "289fc92126828ffe",
+  "statement": "828a2f1f92af52105b529f901889b78c721e77f6d50abf83e842d75580c3ae78",
   "commit": "f226bcd"
  },
  "Davenport.card_filter_notMem_le": {
-  "statement": "a61dd5145ab9d5bf",
+  "statement": "bc24c6da10f0980240a30a652bef7b11ba4b7aba3ee0ceb71c0f31c3ff456f6e",
   "commit": "f226bcd"
  },
  "Davenport.card_le_ncard_prodSet_of_isMinimalBlock": {
-  "statement": "363bf418a8fa24f4",
+  "statement": "51f07b29b1a98527bffe30d4efc8c22e267c9ec2e955ffa2961c08232e1212b8",
   "commit": "f226bcd"
  },
  "Davenport.card_metacyclicGroup": {
-  "statement": "c7c6e72b61875d78",
+  "statement": "2407762eb4b4e4c132ce74aeb032fa4431d6e673caf79ee9c2cdafd97eafd89b",
   "commit": "f226bcd"
  },
  "Davenport.card_partialSums_replicate": {
-  "statement": "23902393c27208d8",
+  "statement": "31c396ac45844e57237d9117075316ede8d60a115fb050993986fc26286d1b3d",
   "commit": "f226bcd"
  },
  "Davenport.center_metacyclicGroup_six_fourteen_ne_bot": {
-  "statement": "4e4fe691f8085079",
+  "statement": "171681a452c285a405bfcf5a910704bdbb8013e587414a505a1fc725e768cbb6",
   "commit": "f226bcd"
  },
  "Davenport.closure_partialSums": {
-  "statement": "432018846215c4ea",
+  "statement": "2977ff067bb11a26eb9a2fe00f00a07322cea2482ac5e187f1d3f9aaa14a185c",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_coordSubgroup": {
-  "statement": "ef9d100c1c669855",
+  "statement": "da14fbabe66f3b2cf8b5db40e41cbe896d552557beb7f974cbc0f27aef44c2b5",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_of_LA": {
-  "statement": "bd08e8d9ff695ec6",
+  "statement": "94290acfc4a85ff13589b8a0bb1bdf52610e262aa120c01bb479e2a17075c95b",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_of_dvd": {
-  "statement": "b7aec67cb829dff8",
+  "statement": "092daee0bfb2459597fb63fb9d8892f68b087c66a6b92f0b67327950a834b2e6",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_of_dvd_of_modEq_one": {
-  "statement": "383213f34c33fa09",
+  "statement": "914ae3945af3e5c12a97f0db25bdf9e224ef35ba5988aa534a82c5ca5f42a46c",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_of_faithful": {
-  "statement": "7db845fb5d3ae4e4",
+  "statement": "d387e05fa767952256b136ce907c2621a1f1e129701461e544a2b65d83cad49c",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_of_large_cofactor": {
-  "statement": "f1d3ef12ba0e107f",
+  "statement": "79489a5fde168a0d55d1e95ad0afca29e0648f9ad1985b691dcc1678e7b11e7b",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_of_nonfaithful": {
-  "statement": "a6774935c0a96dd3",
+  "statement": "bc87eef5a80b80914aaa00e18e2c63dfdf585248bafa5dbc613ec115c53bfc9e",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_of_primary": {
-  "statement": "1875ac50d4c5ec37",
+  "statement": "74db388844ff962ed08edbb8f24fb8e4ed6db12d587f03555cc4562f5b781a81",
   "commit": "f226bcd"
  },
  "Davenport.davenportFormula_prime_prime": {
-  "statement": "87c02d7134423a84",
+  "statement": "0ac32b40f6aed68ef308592e9a2897aa729595e7288956ed46dd4bc1909bdc8c",
   "commit": "f226bcd"
  },
  "Davenport.div_orderOf_lt_div": {
-  "statement": "31c965478e98e694",
+  "statement": "f3077046a6795573b0fe5714c213aaf4f9a91361a149aac84d77eab2ee7d20c6",
   "commit": "f226bcd"
  },
  "Davenport.eInv": {
-  "statement": "a08521ddc21bb305",
+  "statement": "b1ebd90ba61510f37ea74042a7332b515a64b5b6e1eef6d364bb04583c8f0820",
   "commit": "f226bcd"
  },
  "Davenport.eInv_le": {
-  "statement": "3751fefd2fe16d7c",
+  "statement": "5614d65145709bf532ba54034de58baa1ee4e3c92126a5bbcd8d358a13ebe622",
   "commit": "f226bcd"
  },
  "Davenport.exists_coset_of_no_zeroSum": {
-  "statement": "8d243c303ad1c16e",
+  "statement": "8254621b9a8189f0f95b60bf0b0a3e7f6e460d479e6bfd9dce6b6f89e5b430c8",
   "commit": "f226bcd"
  },
  "Davenport.exists_insertionConfiguration_of_three_factors": {
-  "statement": "0674bd862a7becae",
+  "statement": "0e362a473d654daf9eafb5403c3dc5cb65535b9bdf8d0614312c7c36661cb152",
   "commit": "f226bcd"
  },
  "Davenport.exists_isProductOne_le_of_isBlock": {
-  "statement": "5ac6f13b7754514b",
+  "statement": "2fe154ab40286636ad49889db9136714ccf6901aac216c4efb5c7d8955f1ffc4",
   "commit": "f226bcd"
  },
  "Davenport.exists_isProductOne_of_card_le": {
-  "statement": "8f040e68e31cc087",
+  "statement": "86e0741bd97d32649efec12de13971a15f8cbd35765e8dffadc0641d1fb524cc",
   "commit": "f226bcd"
  },
  "Davenport.exists_orderOf_eq_mul_pow_iff": {
-  "statement": "84a737d131be3670",
+  "statement": "f8a16d6d4bfca79d1bfd95d2a877314e1172c462c10d4c0545abd03176a5dc57",
   "commit": "f226bcd"
  },
  "Davenport.exists_short_zero_sum_rank_two": {
-  "statement": "5b26cb1f6851aedc",
+  "statement": "37dc3fc6628aaec380530960f08fd9dc23698a8bb74352f6a7e3466a31bfa587",
   "commit": "f226bcd"
  },
  "Davenport.exists_sublist_prod_eq_one_of_filtration": {
-  "statement": "261dfb0fc2e1f983",
+  "statement": "47c1d9c9ddd21fc6714e588ea81c870f71a194359b2c9b1a73a8edde37f7a2cc",
   "commit": "f226bcd"
  },
  "Davenport.exists_sublist_prod_eq_one_of_hom": {
-  "statement": "9276d1d94e4f7ff2",
+  "statement": "7991adc0ce3c646917ba761d2d4f50efc53695b7512091fd0cdae61fcaf4a55b",
   "commit": "f226bcd"
  },
  "Davenport.exists_sublist_prod_eq_one_of_primary": {
-  "statement": "83bac00c3fdd7433",
+  "statement": "344d9fae20ff0ae1f9658450f4bbe0cc16e35c36cdc5f56262b846a158c3aa9b",
   "commit": "f226bcd"
  },
  "Davenport.exists_zeroSum_of_sub_mem": {
-  "statement": "108719a05dd3845b",
+  "statement": "ce8c29535b128c61c3ea0ac3bdc4609e4049f1b6cefb10bf530021b13675c24d",
   "commit": "f226bcd"
  },
  "Davenport.fInv": {
-  "statement": "a379857f69193fe1",
+  "statement": "ed6e612c65be489b0a0db04f91dbaca91e20218a3a9bbd3354aeadf6776d678e",
   "commit": "f226bcd"
  },
  "Davenport.fInv_holomorph": {
-  "statement": "b86cc56ef7b9abff",
+  "statement": "8ae110e331b4cd57ea9a099a6ee200570d9f0ed11c607212ad9d17cb77511638",
   "commit": "f226bcd"
  },
  "Davenport.fInv_le_eInv": {
-  "statement": "660846e591046f4c",
+  "statement": "780703cd91807299835236e044f3f6f840bb6163348ff081bd29596ec5863c4b",
   "commit": "f226bcd"
  },
  "Davenport.fInv_le_fInv_mul_fInv": {
-  "statement": "b1d85f96637e0542",
+  "statement": "018dd33c7705d3d4a626ed0688c86b2e5dde443701740238ba0ff332a485fe6d",
   "commit": "f226bcd"
  },
  "Davenport.fInv_lt_eInv_lt_holomorph": {
-  "statement": "daf787a30960d918",
+  "statement": "afa82628d69d63ad18b75bbd8e1e1f2e1707ddcff469d68bbe6da93411ce07d7",
   "commit": "f226bcd"
  },
  "Davenport.fInv_metacyclicGroup_six_fourteen": {
-  "statement": "1747b162f5ecad87",
+  "statement": "b21112a9b51f3df0b22394daadd394d5c639245f90ae6f4269cbb796dfebd785",
   "commit": "f226bcd"
  },
  "Davenport.groupFiltration": {
-  "statement": "bd1724e4b91dd644",
+  "statement": "20f84d53b55413c82e583f7d834936b4d15dc700da4e2264f2a517ed884727b7",
   "commit": "f226bcd"
  },
  "Davenport.groupFiltration_eq_bot": {
-  "statement": "8f5d342d28c83410",
+  "statement": "0934c07a3c3c5ad075c7cce9c50248fe959b7f2345ed8557de12c3c953dee985",
   "commit": "f226bcd"
  },
  "Davenport.hasDisjoint_iff_indexed": {
-  "statement": "bb259ccb419de45d",
+  "statement": "7d339d8c39b870d204d08914fd53d17d3d3e3d2a6facd5a2e442631f86dd3d75",
   "commit": "f226bcd"
  },
  "Davenport.hasDisjoint_isBlock_of_sLE": {
-  "statement": "309e89e90279193c",
+  "statement": "32bedb1615b8c2c1c08d3aa6f3b091483861ff5a4ceed8fe909cad6352e9cd90",
   "commit": "f226bcd"
  },
  "Davenport.hasDisjoint_short_of_sLE_le_add": {
-  "statement": "06c38be7e6b78225",
+  "statement": "b0969dab46cd22df7f887824c726e0b40e4d57b4b9faf1384de4028d215f2f81",
   "commit": "f226bcd"
  },
  "Davenport.hasDisjoint_zeroSum_of_card": {
-  "statement": "911d5ba317535bfc",
+  "statement": "8e7b80d17abc1c3025e16eba03d03fa2fea9b28e6113e64cfc63f132fe7e7280",
   "commit": "f226bcd"
  },
  "Davenport.hasDisjoint_zero_sum_rank_two": {
-  "statement": "9409ec13ea0478b7",
+  "statement": "3f4004fabe251a5c264c148faed0de77c6ab75bc6c7d42b6094e7a8e0a8be762",
   "commit": "f226bcd"
  },
  "Davenport.insertionLength": {
-  "statement": "15178fb905fff356",
+  "statement": "330c75de2d5e350cc82d5ea2915caf4d61772d99665822b93811eaf19defd049",
   "commit": "f226bcd"
  },
  "Davenport.insertionWeight": {
-  "statement": "8af2e05c2fa9bb80",
+  "statement": "75a1c2521d47038233520e786e278710fc33349a87b3782019b89f9bd2b12c19",
   "commit": "f226bcd"
  },
  "Davenport.insertionWeight_lt_iff": {
-  "statement": "906eef8339014d43",
+  "statement": "293d8f4390624cea0a61026c0e34117472d013ffb28fd996dbd63a27fb432cac",
   "commit": "f226bcd"
  },
  "Davenport.isGreatest_eInv": {
-  "statement": "df16d77ea5c5dccc",
+  "statement": "9ffc774923ffd12f22aac3e6fc7999826e47619914d4bd45d80f21ccf8820be9",
   "commit": "f226bcd"
  },
  "Davenport.isGreatest_smallDavenport": {
-  "statement": "a4f286ae2febb0d4",
+  "statement": "5392e8cb4066bcc4f043bb4e0167211a907860a8366d8bb8b15c5dadb0485f24",
   "commit": "f226bcd"
  },
  "Davenport.isLeast_dvd_card_of_coprime": {
-  "statement": "055d97d283535ac5",
+  "statement": "7678aac4e099143fa874b66071a93c58a9cd1cfc90032567e870a05de39ca654",
   "commit": "f226bcd"
  },
  "Davenport.isLeast_dvd_card_of_faithful": {
-  "statement": "b19e04504d92ddea",
+  "statement": "19f6700156bc09ceb6b1115d59693a42d1dd78c942813d25322ab48ac54f41ae",
   "commit": "f226bcd"
  },
  "Davenport.isLeast_fInv": {
-  "statement": "6e1647bbb00dc208",
+  "statement": "1f6812688e260994193028852e56434239cb48ff4c574b390020465f2063b1cb",
   "commit": "f226bcd"
  },
  "Davenport.isSplitMetacyclic_metacyclicGroup": {
-  "statement": "23aca7a5c72e133a",
+  "statement": "c638b0f520444f107ba15058c66bdc905c60158cf0536d83723a830489227213",
   "commit": "f226bcd"
  },
  "Davenport.kemperman_scherk": {
-  "statement": "756c2c27bbdfc9a2",
+  "statement": "8d41cda6a6d893a4efb8d9f56623ae84a1bdabe16f366a9ab6f14113db4d71e7",
   "commit": "f226bcd"
  },
  "Davenport.kemperman_scherk_add": {
-  "statement": "e684fd68c49f0b28",
+  "statement": "9578c4c0899b0e44e62003a45e4e84eec91b8ad0fafa3e6f72912349a471dcce",
   "commit": "f226bcd"
  },
  "Davenport.kneser_mul_stabilizer": {
-  "statement": "31f74c4e5b32af54",
+  "statement": "c6bf17f584ab36bc5cc6f09d4df064724a4cf95dd4bf90b0d44aaf4137898230",
   "commit": "f226bcd"
  },
  "Davenport.kneser_prod_stabilizer": {
-  "statement": "9ab84d34d81273ac",
+  "statement": "10540f067dee71e40de9a93991145a50b6c0811fb913eb05530a99584c3f54e1",
   "commit": "f226bcd"
  },
  "Davenport.loewyLength": {
-  "statement": "357f9b7dfddaf226",
+  "statement": "49061bd2187fc9b4c35f7c62efd339cdc551ff3bcea8ebe85946686a2ee43a7a",
   "commit": "f226bcd"
  },
  "Davenport.min_card_le_card_prod": {
-  "statement": "421af9fcb4ad0470",
+  "statement": "12d66c03152f27d5e27e27f1cde3e7f4b54384c62bd3520b1845801107f2376c",
   "commit": "f226bcd"
  },
  "Davenport.min_card_le_card_sum": {
-  "statement": "97e34bf02599399f",
+  "statement": "0da661b5d4475e028e37ec7d53f0c1807c4a019a6815b25444f4e10fe1475ae3",
   "commit": "f226bcd"
  },
  "Davenport.mul_one_sub_single_mem_groupFiltration": {
-  "statement": "449141c736e4753b",
+  "statement": "86a8cedbf112414184796d63bdda479c1286a9182a21b90010bfddeeb520d316",
   "commit": "f226bcd"
  },
  "Davenport.nonempty_frobeniusData_iff": {
-  "statement": "14453fe928662d51",
+  "statement": "ecd2e7b5fcd8c0f660b16b727d8de3a632eaf7a98602366bfd09c19ec5641323",
   "commit": "f226bcd"
  },
  "Davenport.nonempty_metacyclicGroup_six_fourteen_mulEquiv": {
-  "statement": "af8ce1119fee57ff",
+  "statement": "d818b9341bdeab78d25e3d0e2f25e70e1195a4af009d7a622896fb07ff4ec2dc",
   "commit": "f226bcd"
  },
  "Davenport.nonsplit_hypotheses_of_natCard_eq_exponent": {
-  "statement": "48bbde090f50df8f",
+  "statement": "7e7664565733a0b5d45d20fa8625dd7ce3d213c4516520fdaca4c8a597b81427",
   "commit": "f226bcd"
  },
  "Davenport.one_faithful_prime": {
-  "statement": "2af79f4975b26008",
+  "statement": "a66ce36d75c8429f3d83e224664399cdc7d1ff39e20bfc9fb4f34af897ee31e2",
   "commit": "f226bcd"
  },
  "Davenport.one_faithful_prime_internal": {
-  "statement": "559013721d51c140",
+  "statement": "a2be15eac8c9948e00d0ea2d2044ea2ce9cb2ffdc3c5954e6b3873b54fb2074c",
   "commit": "f226bcd"
  },
  "Davenport.one_faithful_prime_of_prime_pow": {
-  "statement": "b2a35d46f1c15ae0",
+  "statement": "2b85d620ba530f5d5c71837f38ce420df386a20f691e854f3ca2386c14b0ea04",
   "commit": "f226bcd"
  },
  "Davenport.one_mem_mixedFiltration": {
-  "statement": "53c7377030d83db9",
+  "statement": "97051056cc52042b8f1d211e56481a6fd7f54062c5fcaadab0b77bd93b951868",
   "commit": "f226bcd"
  },
  "Davenport.orderedDavenport_eq_and_smallDavenport_eq": {
-  "statement": "6752d220fef96ef1",
+  "statement": "0d908073bb1f1c2532be43afa1ac68d5329589d63d25981985772a76c5d8342c",
   "commit": "f226bcd"
  },
  "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini": {
-  "statement": "b7582eeb7979841b",
+  "statement": "b2a9e11e1b7cd07bda7513fa08aeb3e1693821c79d3ece59f97f30c8ba2529ce",
   "commit": "f226bcd"
  },
  "Davenport.orderedDavenport_eq_card_add_smallDavenport": {
-  "statement": "2b7f0433a8b33325",
+  "statement": "224346c3160a01abc5f65527db9986b3f0a61530bde161aa63e7f32dddea5867",
   "commit": "f226bcd"
  },
  "Davenport.orderedDavenport_eq_loewyLength": {
-  "statement": "ba3528073f7498d6",
+  "statement": "bfc0141d4f7c94a31eef1020a4d53434235d1e24baeab258ba8ecee4abccffbd",
   "commit": "f226bcd"
  },
  "Davenport.orderedDavenport_le_loewyLength": {
-  "statement": "2c8da04b5efbf6a2",
+  "statement": "54ba1eabee90ee05e96d0c817f534f50baaaa8db77ea47fd94f3ce4b46817f75",
   "commit": "f226bcd"
  },
  "Davenport.phase_lemma": {
-  "statement": "47e88005cc85cd36",
+  "statement": "252e6e8c8716226bd5f7faeff972ac37f0e5a0dabf97ad71ed9cada8139d3b62",
   "commit": "f226bcd"
  },
  "Davenport.phase_three_factors": {
-  "statement": "2f52894393d7f011",
+  "statement": "e8063d8b6ba85b67433dbcb392f136f325afef66facb823102a458f6954db9f0",
   "commit": "f226bcd"
  },
  "Davenport.prodSet": {
-  "statement": "7333142750844ce6",
+  "statement": "c5bee67475d1cb3d0a1e2cd8d6601ffd88631bbc8f97b1b97d925b3422bdbfca",
   "commit": "f226bcd"
  },
  "Davenport.sInv": {
-  "statement": "2a29dabfb3d72a28",
+  "statement": "2542ce34fd4412c8f64e30e6c443a9cc9f348debdc771fb43cabeb6671e2debe",
   "commit": "f226bcd"
  },
  "Davenport.sInv_dvd_card_of_faithful": {
-  "statement": "f7c5f720107ad95e",
+  "statement": "c06bd68c8278dfa7eec6de450619b4f098248a41e691f6ec9886a7078af4555b",
   "commit": "f226bcd"
  },
  "Davenport.sInv_singleton_mul": {
-  "statement": "8875a7b1efc4fa11",
+  "statement": "5b74c10bf260f7a5a79245340718f8a78a09ebd3b8153b27828077ab29a7e682",
   "commit": "f226bcd"
  },
  "Davenport.sLE": {
-  "statement": "56980f3925fdf8a1",
+  "statement": "6280341c4a4f3325d37e06650332424bcf1478eb894c27c9090f2209cda11183",
   "commit": "f226bcd"
  },
  "Davenport.sLE_fInv_mul_fInv_le": {
-  "statement": "270307a53ca639d0",
+  "statement": "4c0f26bad21c24c4eaea041c33ffa614f9a2946a392fe599474fe705d953dfbe",
   "commit": "f226bcd"
  },
  "Davenport.sLE_le_of_isCyclic_of_quotient": {
-  "statement": "8cfea4edffacd368",
+  "statement": "ec5f234f81011cb9847deedf471dd4085b0063f2f99be05d0b8adcbab5e2c9c7",
   "commit": "f226bcd"
  },
  "Davenport.sLE_le_of_nonsplit": {
-  "statement": "509e161a43170162",
+  "statement": "74da1f219196165c949d2c34b179523f6360c5150aeccfadfc2430e333c2071a",
   "commit": "f226bcd"
  },
  "Davenport.sLE_mul_le": {
-  "statement": "c0c35283f7922226",
+  "statement": "f91b568d93b88babe1a003f77027984c1eb2b88e906ff8017e3bf3730d2a5b7e",
   "commit": "f226bcd"
  },
  "Davenport.sLE_natCard_of_isCyclic": {
-  "statement": "f51a3c8676a9876e",
+  "statement": "c73730a7243c4dbaecc5fccc0b316d43624e515b2a1158e3e7c95d15dd828318",
   "commit": "f226bcd"
  },
  "Davenport.sLE_rank_two": {
-  "statement": "730396a76d465e29",
+  "statement": "42df55a4b6a3019734908eae34d0fb742e2c12df1ff8ac0777e09bff95daf7a4",
   "commit": "f226bcd"
  },
  "Davenport.short_constants": {
-  "statement": "534affaaa3dffbd1",
+  "statement": "b95cff80c3fd66f6e098776bcfd578ed7ce89242d445a2c02f765f2cc271658f",
   "commit": "f226bcd"
  },
  "Davenport.short_constants_exponent": {
-  "statement": "9f1f9948975c15f0",
+  "statement": "d25dbf80c8e7c8e7f3065711e24728a9a7ddb74dbf2b85af5c096ef0510edc28",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport": {
-  "statement": "34a5969add50f703",
+  "statement": "a1c9caeb31f42222bf88ccdda636f31017a068d02685a62a719186a149a66dec",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_add_smallDavenport_quotient_le": {
-  "statement": "490b7d146b3e4f23",
+  "statement": "495762aec7ec72b4d86b29b3dfb765364a5a2d5f46d0f3a0389ba4dbaabd27a2",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_coordSubgroup": {
-  "statement": "d022aca59408fe68",
+  "statement": "a698754925a3cf417c4e44fd0b5fbd78c1721341094e8c545d2e7ea3e65e1b0f",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_holomorph": {
-  "statement": "30c9b788506914ca",
+  "statement": "7701b6cbf70c6e3cbdcff93375f86d4dab2bf45ad7841709388f4eaf71e49b66",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_le_add_mul_fInv": {
-  "statement": "dec27c271184e59a",
+  "statement": "21dca093f10da7f3cf335e3e8831b17aacac378f993878917fc0e1ae25ef8c7a",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_le_fInv_mul_add": {
-  "statement": "5c33e5105655742c",
+  "statement": "e6b3e42804fa0db4d19d34e32620b0be60ebb43e35bb7bc89c71746c615700c7",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_le_of_LA": {
-  "statement": "0fc26b8cde036551",
+  "statement": "1200e2d8115cc0acd67994cf5ac7270aa57648bbede6666cb1072baa6b76dd01",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_le_of_large_cofactor": {
-  "statement": "0d7e631c65917b64",
+  "statement": "1fc08d63c5077e4d56fbb4c07a8ce1bc50be42cf05004a691b9774bc5c599271",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_le_of_sLE_le_add": {
-  "statement": "b00ab5e5bb729b51",
+  "statement": "56287dcd04345dbf03ebb4968739a0135dcb5c7e1da8d60eb1fe1dbf60043d46",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_le_smallDavenport_quotient": {
-  "statement": "adeb8f51d3b4a263",
+  "statement": "aa4105271c0d61e8812f3c3411d8951d3bf849da1f8f6ae3e5ded0dd6bc085b1",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_metacyclicGroup_six_fourteen": {
-  "statement": "f9a1b1ce782d1e27",
+  "statement": "ccd3e63609d9c7ded102e2ef9339521b75c58b9f1aeda4655b17b700c3b2b712",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_of_isCyclic": {
-  "statement": "e18593570c261b5f",
+  "statement": "025ed4ed3d66df929dfc0892ede07f3ec9d2036d10242b549935eb534d9ea767",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_of_natCard_eq_exponent": {
-  "statement": "8f61e435ce72dc75",
+  "statement": "50f3609b9e7b19c93147c0f7dbbfd6cc817dc417630b1737ec87daa09dcf5924",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_of_nonsplit": {
-  "statement": "c2f4fdc4820e6f7d",
+  "statement": "ed4df1919795fa9e0367b5c30ec2f75d3f0e8f473a32dc7c2b7e4ade5a4ae6af",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_one_of_primary": {
-  "statement": "5a4e790715506b96",
+  "statement": "21ec95224e1d56b78ed1ea53225b28df35f5d48bb3d4a4f30387f053e6301f7b",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_quotient_zpowers": {
-  "statement": "a3e42572b4d6a3c7",
+  "statement": "e2f465c7b4ee44582794d558f42555303c7558f1fbbfb91d8b6c8a1fb6290bc0",
   "commit": "f226bcd"
  },
  "Davenport.smallDavenport_rank_two": {
-  "statement": "bee4430b83fe7b0f",
+  "statement": "a7294edd642bda261db057d21cf296729e1010493937f8054dae92624f75951f",
   "commit": "f226bcd"
  },
  "Davenport.sub_eq_univ_of_card_lt": {
-  "statement": "aca0cd53a0473000",
+  "statement": "dc8bbd9a1d390df556d5bac2fbcd098acd5151c3fa0160d7d47d201a119c139e",
   "commit": "f226bcd"
  },
  "Davenport.sub_ne_univ_iff_of_card_eq": {
-  "statement": "d5bb377f49732ac8",
+  "statement": "c6ac3c02d5a32e4d79f962093852b5efdf54aa0a32b8303b7fa83edfcd1c6198",
   "commit": "f226bcd"
  },
  "Finset.card_add_stabilizer_add_le": {
-  "statement": "383e0f8d10e9dada",
+  "statement": "a86b58981ce4139d7258a2387b061ef220b9f0f228adff2a937be61e1d23b648",
   "commit": "f226bcd"
  },
  "Multiset.card_subsumSet_ge_add_stabilizer": {
-  "statement": "d8c615c6c6a480b1",
+  "statement": "aefcc42b390c967af87676bf4cfd7d143834698abfe6d7c3147350d95dd245d1",
   "commit": "f226bcd"
  },
  "cauchy_davenport_minOrder_mul": {
-  "statement": "8a5fd459576b9531",
+  "statement": "2b2c969ea42ce0debae23b89acd3623770ce42fbc6d754fdfe5410e91d1268ff",
   "commit": "f226bcd"
  }
 }

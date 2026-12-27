@@ -30,7 +30,7 @@ jobs:
         command:
           - lake comparator --paranoid
           - lake comparator --paranoid --config=Audit/comparator/further.json
-          - lake check
+          - lake check --paranoid
     steps:
       - uses: actions/checkout@v4
       # Only Lean and the compiled Mathlib.
@@ -40,6 +40,7 @@ jobs:
           build: "false"
           use-mathlib-cache: "true"
           use-github-cache: "false"
+      - run: scripts/check_packages.py
       # The runners of GitHub forbid the user namespaces which bubblewrap needs (README of lean-action).
       - run: |
           sudo apt-get update && sudo apt-get install -y bubblewrap

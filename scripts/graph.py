@@ -4,7 +4,7 @@
 Usage: scripts/graph.py [--check [--draft] | --fingerprints | --reviewed COMMIT LABEL...]
 
 The script asks Lean, for each declaration named in the graph, whether it exists in the library
-`Davenport`, in which module, which axioms it uses, and the fingerprint of its statement: a hash of its
+`Davenport`, in which module, which axioms it uses, and the fingerprint of its statement: the SHA-256 hash of its
 type and of all the definitions of the library on which the type depends. The names which do not exist are
 searched in the text of `Skeleton/` and `Wip/`. Run `lake build Davenport` first.
 
@@ -24,6 +24,7 @@ depends, changes after the review, the node loses the state SEMANTICALLY REVIEWE
                   `review`) as those reviewed at COMMIT
 """
 import collections
+import hashlib
 import json
 import pathlib
 import re
@@ -62,12 +63,38 @@ partial def support (env : Environment) (n : Name) (root : Bool) (s : NameSet) :
     for d in i.ctors do s := support env d false s
   return s
 
-def fingerprint (env : Environment) (n : Name) : UInt64 := Id.run do
-  let mut h : UInt64 := 0
-  for d in (support env n true {{}}).toArray.qsort Name.lt do
-    let some ci := env.find? d | continue
-    h := mixHash h (mixHash d.hash (mixHash (hash ci.levelParams.length) (hash ((meaning ci).map (·.hash)))))
-  return h
+/-- Write one line for each subterm of `e`, after those of its own subterms, and return the number of the line of `e`.
+Two expressions have the same lines if and only if they differ at most in the names and in the kind of the binders. -/
+partial def describe (e : Expr) : StateM (Std.HashMap Expr Nat × Array String) Nat := do
+  if let .mdata _ e := e then return ← describe e
+  if let some i := (← get).1[e]? then return i
+  let line ← match e with
+    | .bvar i => pure s!"var {{i}}"
+    | .sort u => pure s!"sort {{u}}"
+    | .const n us => pure s!"const {{n}} {{us}}"
+    | .app f a => do pure s!"app {{← describe f}} {{← describe a}}"
+    | .lam _ t b _ => do pure s!"fun {{← describe t}} {{← describe b}}"
+    | .forallE _ t b _ => do pure s!"forall {{← describe t}} {{← describe b}}"
+    | .letE _ t v b _ => do pure s!"let {{← describe t}} {{← describe v}} {{← describe b}}"
+    | .lit (.natVal n) => pure s!"number {{n}}"
+    | .lit (.strVal t) => pure s!"string {{repr t}}"
+    | .proj n i a => do pure s!"proj {{n}} {{i}} {{← describe a}}"
+    | _ => pure "?"
+  let i := (← get).2.size
+  modify fun (m, a) => (m.insert e i, a.push line)
+  return i
+
+/-- The text of which the fingerprint is the hash, for a single declaration. -/
+def descriptionOf (ci : ConstantInfo) : List String := Id.run do
+  let kind := match ci with
+    | .defnInfo _ => "definition" | .thmInfo _ => "theorem" | .axiomInfo _ => "axiom" | .opaqueInfo _ => "opaque"
+    | .quotInfo _ => "quotient" | .inductInfo i => s!"inductive {{i.numParams}} {{i.ctors}}"
+    | .ctorInfo i => s!"constructor {{i.induct}} {{i.cidx}}" | .recInfo _ => "recursor"
+  let mut out := [s!"{{kind}} {{ci.name}} {{ci.levelParams}}"]
+  for e in meaning ci do
+    let (i, _, lines) := (describe e).run ({{}}, #[])
+    out := out ++ lines.toList ++ [s!"end {{i}}"]
+  return out
 
 /-- The constants which occur in a declaration; for an inductive type, in the whole mutual block. -/
 def occurring (env : Environment) (ci : ConstantInfo) : Array Name :=
@@ -93,19 +120,26 @@ partial def axiomsOf (env : Environment) (n : Name) : StateM (NameMap NameSet) N
 
 def show' (a : NameSet) : String := ",".intercalate (a.toList.map toString)
 
+-- The answer goes to a file: Lean is slow in showing long messages.
 run_cmd do
   let env ← getEnv
+  let mut out : Array String := #[]
   let mut st : NameMap NameSet := {{}}
+  let mut described : NameSet := {{}}
   for n in [{names}] do
-    match env.find? n with
-    | none => IO.println s!"@@ {{n}} | MISSING | | |"
-    | some _ =>
-      let (ax, st') := (axiomsOf env n).run st
-      st := st'
-      let mod := match env.getModuleIdxFor? n with
-        | some i => toString (env.header.moduleNames[i.toNat]!)
-        | none => "?"
-      IO.println s!"@@ {{n}} | FOUND | {{mod}} | {{show' ax}} | {{fingerprint env n}}"
+    unless env.contains n do continue
+    let (ax, st') := (axiomsOf env n).run st
+    st := st'
+    let mod := match env.getModuleIdxFor? n with
+      | some i => toString (env.header.moduleNames[i.toNat]!)
+      | none => "?"
+    let s := (support env n true {{}}).toList
+    for d in s do
+      if described.contains d then continue
+      described := described.insert d
+      if let some ci := env.find? d then
+        out := out ++ (descriptionOf ci).map (s!"@: {{d}} | " ++ ·)
+    out := out.push s!"@@ {{n}} | {{mod}} | {{show' ax}} | {{",".intercalate (s.map toString)}}"
   let library := env.constants.fold (init := #[]) fun (a : Array Name) n _ =>
     match env.getModuleIdxFor? n with
     | some i => if (`Davenport).isPrefixOf env.header.moduleNames[i.toNat]! ||
@@ -116,7 +150,8 @@ run_cmd do
     let (ax, st') := (axiomsOf env n).run st
     st := st'
     all := ax.foldl (·.insert ·) all
-  IO.println s!"@@ * | FOUND | {{library.size}} | {{show' all}} | 0"
+  out := out.push s!"@@ * | {{library.size}} | {{show' all}} |"
+  IO.FS.writeFile {answer} ("\\n".intercalate out.toList)
 """
 
 
@@ -125,24 +160,24 @@ def query(imports, names):
     the number of all the declarations of the library, and the axioms which they use."""
     if not names:
         return {}
-    text = LEAN.format(imports="\n".join(f"import {i}" for i in imports),
-                       names=", ".join("`" + n for n in names))
-    with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=ROOT / "Audit", delete=False) as f:
-        f.write(text)
-        path = pathlib.Path(f.name)
-    try:
-        out = subprocess.run(["lake", "env", "lean", str(path)], cwd=ROOT, text=True,
-                             capture_output=True, check=False)
-    finally:
-        path.unlink()
-    res = {}
-    for line in out.stdout.splitlines():
-        if line.startswith("@@ "):
-            n, st, mod, ax, fp = [t.strip() for t in line[3:].split("|")]
-            if st == "FOUND":
-                res[n] = (mod, set(filter(None, ax.split(","))), f"{int(fp):016x}")
-    if "@@" not in out.stdout:
-        sys.exit("Lean failed:\n" + out.stdout[-3000:] + out.stderr[-3000:])
+    with tempfile.TemporaryDirectory() as directory:
+        question, answer = pathlib.Path(directory) / "question.lean", pathlib.Path(directory) / "answer"
+        question.write_text(LEAN.format(imports="\n".join(f"import {i}" for i in imports),
+                                        names=", ".join("`" + n for n in names), answer=json.dumps(str(answer))))
+        run = subprocess.run(["lake", "env", "lean", str(question)], cwd=ROOT, text=True, capture_output=True)
+        if run.returncode or not answer.exists():
+            sys.exit("Lean failed:\n" + run.stdout[-3000:] + run.stderr[-3000:])
+        lines = answer.read_text().split("\n")
+    res, described = {}, collections.defaultdict(hashlib.sha256)
+    for line in lines:
+        if line.startswith("@: "):
+            n, text = line[3:].split(" | ", 1)
+            described[n].update((text + "\n").encode())
+        else:
+            n, mod, ax, support = [t.strip() for t in line[3:].split("|")]
+            fingerprint = hashlib.sha256("".join(
+                f"{d} {described[d].hexdigest()}\n" for d in sorted(support.split(","))).encode()).hexdigest()
+            res[n] = (mod, set(filter(None, ax.split(","))), fingerprint)
     return res
 
 

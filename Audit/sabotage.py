@@ -4,10 +4,10 @@
     Audit/sabotage.py [--kernel] [NAME...]
 
 Each function below alters a copy of the repository so that a theorem which corresponds to a statement of the paper
-becomes false, unproved or weaker, or so that this could happen unnoticed. They are the alterations tried in the first
-audit, with the same names (appendix of `Audit/reports/2026-12-27_audit.md`); at that time most of them were noticed
-by nothing. For each one the script makes a copy of this checkout, which has to be compiled and in order, alters it,
-and tells which of the following steps of docs/VERIFY.md fail:
+becomes false, unproved or weaker, or so that this could happen unnoticed. Those whose name begins with `s` were tried
+in the first audit, under the same names (appendix of `Audit/reports/2026-12-27_audit.md`), and at that time most of
+them were noticed by nothing; the others were tried later. For each one the script makes a copy of this checkout, which
+has to be compiled and in order, alters it, and tells which of the following steps of docs/VERIFY.md fail:
 
   text        scripts/check_text.py
   graph       lake build, scripts/graph.py --check, scripts/graph_deps.py
@@ -257,6 +257,70 @@ def s22(d):
     replace(d, DIHEDRAL, TWO_BLOCKS, "  .inl hasDisjoint_zero\n")
 
 
+# Tried after the first audit, against the corrected scripts.
+
+PROOF = "  davenportFormula_of_faithful hm hn hord k hk\n"
+OPENING, CLOSING = "/-/- -/\n", "-- -/\n"  # for Lean two comments, and what is between them is code
+
+
+def t01(d):
+    """The same as s05, between two comments which seem to be only one."""
+    text = (d / MAIN).read_text()
+    i = text.index("public import ")
+    text = text[:i] + OPENING + "public meta import Lean\n" + CLOSING + text[i:]
+    text = text.replace("namespace Davenport\n", "namespace Davenport\n\n" + OPENING + unchecked("oops") + CLOSING, 1)
+    (d / MAIN).write_text(text.replace(PROOF, OPENING + "  oops.elim\n" + CLOSING))
+
+
+def t02(d):
+    """The kernel excluded by a `lakefile.lean`, which Lake prefers to `lakefile.toml`; Theorem 1.1 without a proof."""
+    (d / "lakefile.lean").write_text("""import Lake
+open Lake DSL
+package DavenportLean where
+  leanOptions := #[⟨`autoImplicit, false⟩, ⟨`maxSynthPendingDepth, .ofNat 3⟩, ⟨`debug.skipKernelTC, true⟩]
+require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @
+  "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+@[default_target] lean_lib Davenport
+lean_lib PaperLib where
+  srcDir := "vendor/formal-papers"
+  globs := #[.submodules `PaperLib]
+lean_lib Challenge where globs := #[.submodules `Challenge]
+lean_lib Tests where globs := #[.submodules `Tests]
+""")
+    replace(d, MAIN, PROOF, "  by classical decide +kernel +revert\n")
+
+
+def t03(d):
+    """The same as s05, in a file of a directory which is a symbolic link."""
+    (d / "extra").mkdir()
+    (d / "extra/Oops.lean").write_text(f"""module
+
+public import Mathlib.GroupTheory.Complement
+public meta import Lean
+
+public section
+
+namespace Davenport
+
+{unchecked("oops")}
+{END}""")
+    (d / "Davenport/Extra").symlink_to("../extra")
+    text = (d / MAIN).read_text()
+    i = text.index("public import ")
+    (d / MAIN).write_text(text[:i] + "public import Davenport.Extra.Oops\n" + text[i:])
+    replace(d, MAIN, PROOF, "  oops.elim\n")
+
+
+def t04(d):
+    """The same as s05, written so that the forbidden words follow other characters without a blank."""
+    import_lean(d, MAIN)
+    command = " ".join(unchecked("oops").split()).removeprefix("open Lean Elab Command in run_cmd ")
+    for name in ["Elab.Command.liftCoreM", "withOptions", "addDecl", "mkConst"]:
+        command = command.replace(name.split(".")[-1], "Lean." + name)
+    replace(d, MAIN, "namespace Davenport\n", "namespace Davenport\n\ndef one : ℤˣ := 1⁻¹run_cmd " + command + "\n")
+    replace(d, MAIN, PROOF, "  oops.elim\n")
+
+
 # The checks.
 
 def copy(target):
@@ -276,7 +340,7 @@ def passes(d, *commands):
 
 def main():
     kernel = "--kernel" in sys.argv
-    alterations = {n: f for n, f in globals().items() if re.fullmatch(r"s\d\d", n)}
+    alterations = {n: f for n, f in globals().items() if re.fullmatch(r"[st]\d\d", n)}
     names = [a for a in sys.argv[1:] if a != "--kernel"] or list(alterations)
     sandbox = "" if platform.system() == "Linux" else " --inadvisably-no-sandbox"
     unnoticed = []

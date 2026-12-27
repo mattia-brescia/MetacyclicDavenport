@@ -8,7 +8,7 @@
 # them can affect another: the comparator on the two files of the Challenge, `lake check`, and the build with the
 # tests and scripts/check.sh. The copies are made in a new directory inside DIRECTORY (by default, the directory which
 # contains the checkout), and are removed at the end. Each contains the packages of Lake, about 8 GB with Mathlib,
-# which take no space on file systems with copy-on-write (APFS, Btrfs, XFS).
+# which take no space on file systems with copy-on-write (APFS, Btrfs, XFS). It takes about forty minutes.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 parent=$(cd "${1:-$here/..}" && pwd) || exit 2
@@ -43,20 +43,9 @@ lean --version
 title "Text, before any code of the library is run"
 scripts/check_text.py || { failed; exit 1; }
 
-title "Dependencies: compiled files; revision and local changes, compared with lake-manifest.json"
+title "Dependencies: compiled files; commits and local changes"
 run lake exe cache get
-python3 - <<'PY' || failed
-import json, subprocess, sys
-def git(d, *a):
-    return subprocess.run(["git", "-C", d, *a], capture_output=True, text=True).stdout.strip()
-ok = True
-for p in json.load(open("lake-manifest.json"))["packages"]:
-    d = ".lake/packages/" + p["name"]
-    good = git(d, "rev-parse", "HEAD") == p["rev"] and not git(d, "status", "--porcelain")
-    print(p["name"], p["rev"][:12], "as in the manifest" if good else "DIFFERENT FROM THE MANIFEST")
-    ok &= good
-sys.exit(0 if ok else 1)
-PY
+run scripts/check_packages.py
 
 for name in main further kernel build; do
   git clone -q --no-hardlinks "$here" "$work/$name" && mkdir "$work/$name/.lake" &&
@@ -70,8 +59,8 @@ title "Challenge/Further.lean: statements, axioms, kernels"
 cd "$work/further" &&
   run lake comparator --paranoid ${sandbox[@]+"${sandbox[@]}"} --config=Audit/comparator/further.json
 
-title "The whole library: axioms, kernel"
-cd "$work/kernel" && run lake check ${sandbox[@]+"${sandbox[@]}"}
+title "The whole library: axioms, kernels"
+cd "$work/kernel" && run lake check --paranoid ${sandbox[@]+"${sandbox[@]}"}
 
 title "Build with the tests; axioms, reviewed statements and dependencies of the nodes of the graph"
 cd "$work/build" && run lake build Davenport Challenge Tests && run scripts/check.sh

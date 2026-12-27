@@ -6,21 +6,26 @@
 2. The files of the Challenge are the approved versions (table of `Challenge/README.md`), and the configurations of
    the comparator name all their theorems and permit only the three standard axioms.
 3. `lakefile.toml`, `lake-manifest.json` and `lean-toolchain` contain a release of Lean, fixed commits of official
-   repositories, the libraries of the project, and only options which do not concern the kernel.
-4. No Lean file contains a word by which a proof can avoid the kernel or assume something, code can be run during the
-   compilation, or the usual notation can change its meaning. Only the Challenge contains `sorry`.
-5. `Davenport.lean` imports every file of the library, and the library imports only itself, Mathlib and `PaperLib`.
+   repositories, the libraries of the project, and only options which do not concern the kernel; no other file
+   configures Lake.
+4. No Lean file contains a word or an attribute by which a proof can avoid the kernel or assume something, code can be
+   run during the compilation, or the usual notation can change its meaning. Only the Challenge contains `sorry`. The
+   comments have a form which leaves no doubt about where they end.
+5. `Davenport.lean` imports every file of the library; the library imports only itself, Mathlib and `PaperLib`, and
+   nothing which has not been examined.
 6. Every label of the paper, except those of the sections, is a node of `Audit/graph.toml`.
 
 These checks find mistakes and simple tricks. They do not replace `lake comparator` and `lake check`: see
 docs/VERIFY.md.
 """
+import functools
 import hashlib
 import json
 import pathlib
 import re
 import sys
 import tomllib
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -52,37 +57,48 @@ def check_sums(folder, tree):
             fail(f"{folder}/{name} is not the original file")
 
 
-# 2. The Challenge.
+# Reading a Lean file.
 
-def code(text):
-    """The text of a Lean file without comments (which can be nested); the line breaks are kept."""
-    out, i, n = [], 0, len(text)
-    while i < n:
-        if text.startswith("--", i):
-            j = text.find("\n", i)
-            j = n if j < 0 else j
-        elif text.startswith("/-", i):
-            depth, j = 1, i + 2
-            while j < n and depth:
-                if text.startswith("/-", j):
-                    depth, j = depth + 1, j + 2
-                elif text.startswith("-/", j):
-                    depth, j = depth - 1, j + 2
-                else:
-                    j += 1
+MARK = re.compile(r"--|/-|-/")
+OPENING = re.compile(r"/-[-!]?[ \n]+[^-/ \n]")
+
+
+@functools.cache
+def code(path):
+    """The text of a Lean file without comments; the line breaks are kept.
+
+    Lean has its own ways of reading a comment: `/-/- -/` is closed, `//-` opens nothing. The comments of this
+    repository are plain: the opening follows a blank and is followed by a blank, and the text neither begins with `-`
+    or `/` nor contains another opening. For any other form, or for characters which are not visible, there is an error.
+    """
+    name, text = path.relative_to(ROOT), path.read_bytes().decode()
+    for c in sorted(set(text) - {" ", "\n"}):
+        if unicodedata.category(c)[0] in "CZ":
+            fail(f"{name}: the character U+{ord(c):04X} is not allowed")
+    out, i = [], 0
+    while m := MARK.search(text, i):
+        start = m.start()
+        plain = start == 0 or text[start - 1] in " \n"
+        if m[0] == "--":
+            end = text.find("\n", start)
+            end = len(text) if end < 0 else end
         else:
-            out.append(text[i])
-            i += 1
-            continue
-        out.append(" " + "\n" * text.count("\n", i, j))
-        i = j
-    return "".join(out)
+            close = text.find("-/", start + 2)
+            end = len(text) if close < 0 else close + 2
+            plain = plain and close > 0 and OPENING.match(text, start) and "/-" not in text[start + 2:close + 1]
+        if not plain:
+            fail(f"{name}:{text.count(chr(10), 0, start) + 1}: a comment of an unusual form")
+        out += [text[i:start], " ", "\n" * text.count("\n", start, end)]
+        i = end
+    return "".join(out) + text[i:]
 
+
+# 2. The Challenge.
 
 def theorems(path):
     """Full names of the theorems of a file whose commands begin at the beginning of a line."""
     names, scopes = [], []
-    for line in code(path.read_text()).split("\n"):
+    for line in code(path).split("\n"):
         if m := re.match(r"(?:@\[[^\]]*\]\s*)?(?:theorem|lemma)\s+(\S+)", line):
             names.append(".".join([s for s in scopes if s] + [m[1]]))
         elif m := re.match(r"namespace\s+(\S+)", line):
@@ -133,7 +149,14 @@ def check_challenge():
 
 # 3. Lake.
 
+LIBRARIES = [("Davenport", {}), ("PaperLib", {"srcDir": "vendor/formal-papers", "globs": ["PaperLib.+"]})] + [
+    (name, {"globs": [name + ".+"]}) for name in ["Challenge", "Skeleton", "Wip", "Tests", "Audit"]]
+
+
 def check_lake():
+    for name in ["lakefile.lean", ".lake/package-overrides.json"]:
+        if (ROOT / name).exists():
+            fail(f"{name}: Lake would use it in addition to the files examined here, or instead of them")
     if not re.fullmatch(r"leanprover/lean4:v\d+\.\d+\.\d+", (ROOT / "lean-toolchain").read_text().strip()):
         fail("lean-toolchain is not a release of Lean")
     lake = tomllib.loads((ROOT / "lakefile.toml").read_text())
@@ -148,9 +171,8 @@ def check_lake():
     for option in flat(lake.pop("leanOptions", {})):
         if option not in options and not option.startswith("weak.linter."):
             fail(f"lakefile.toml: option {option}")
-    for library in lake.pop("lean_lib"):
-        if not set(library) <= {"name", "srcDir", "globs"}:
-            fail(f"lakefile.toml: library {library['name']} has fields {sorted(library)}")
+    if [(library.pop("name"), library) for library in lake.pop("lean_lib")] != LIBRARIES:
+        fail("lakefile.toml: the libraries are not those which this script knows")
     if lake.pop("defaultTargets", []) != ["Davenport"]:
         fail("lakefile.toml: the default target, on which `lake check` works, is not `Davenport`")
     required = lake.pop("require")
@@ -158,61 +180,79 @@ def check_lake():
         lake.pop(key, None)
     if lake:
         fail(f"lakefile.toml: unknown fields {sorted(lake)}")
-    packages = {p["name"]: p for p in json.loads((ROOT / "lake-manifest.json").read_text())["packages"]}
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text())
+    if manifest["lakeDir"] != ".lake" or manifest["packagesDir"] != ".lake/packages":
+        fail("lake-manifest.json: unusual directories")
+    packages = {p["name"]: p for p in manifest["packages"]}
     if [(r["name"], r["git"], r["rev"]) for r in required] != [
             ("mathlib", "https://github.com/leanprover-community/mathlib4.git", packages["mathlib"]["rev"])]:
         fail("lakefile.toml: the only requirement should be Mathlib, at the commit of lake-manifest.json")
     for name, p in packages.items():
-        if (p["type"] != "git" or not re.match(r"https://github\.com/leanprover(-community)?/[\w-]+(\.git)?$", p["url"])
-                or not re.fullmatch(r"[0-9a-f]{40}", p["rev"])):
+        if (p["type"] != "git" or not re.fullmatch(r"\w+", name) or not re.fullmatch(r"[0-9a-f]{40}", p["rev"])
+                or not re.fullmatch(r"https://github\.com/leanprover(-community)?/[\w-]+(\.git)?", p["url"])
+                or p["subDir"] is not None or p["manifestFile"] != "lake-manifest.json"
+                or p["configFile"] not in ("lakefile.toml", "lakefile.lean")):
             fail(f"lake-manifest.json: {name} is not a fixed commit of an official repository")
 
 
 # 4 and 5. The Lean files.
 
-KERNEL = """sorry admit axiom native_decide native bv_decide opaque unsafe partial implemented_by extern csimp
-    ofReduceBool ofReduceNat reduceBool reduceNat trustCompiler skipKernelTC"""
-COMPILATION = """run_cmd run_tac run_elab run_meta by_elab elab elab_rules macro macro_rules syntax
-    declare_syntax_cat initialize builtin_initialize simproc dsimproc simproc_decl dsimproc_decl #eval #exit meta
-    Lean Elab Meta IO"""
-MEANING = """notation notation3 infix infixl infixr prefix postfix unif_hint instance attribute local export
-    renaming"""
-WORDS = set(f"{KERNEL} {COMPILATION} {MEANING}".split())
-OPTIONS = r"linter\.[\w.]+|maxHeartbeats|maxRecDepth|synthInstance\.\w+"
+# Not even as a part of another word.
+PARTS = """sorry unsafe opaque implemented_by native_decide bv_decide ofReduce reduceBool reduceNat trustCompiler
+    skipKernelTC run_cmd run_tac run_elab run_meta by_elab elab_rules macro_rules eval% declare_ register_ initialize
+    simproc unif_hint"""
+# As words: what assumes something or is not seen by the kernel; what is run during the compilation; what changes the
+# meaning of the notation.
+WORDS = """admit axiom native partial extern csimp
+    elab macro syntax meta Lean Elab Meta IO prelude
+    notation notation3 infix infixl infixr prefix postfix instance attribute local export renaming"""
+FORBIDDEN = re.compile("|".join(map(re.escape, PARTS.split())) + r"|(?<![A-Za-z_])(?:" + "|".join(WORDS.split())
+                       + r")(?![A-Za-z0-9_'])" + r"|#[a-z]{2}\w*|\b0[xX]")
+OPTIONS = re.compile(r"linter\.[\w.]+|maxHeartbeats|maxRecDepth|synthInstance\.\w+")
+ATTRIBUTE = r"expose|simp|grind =|to_additive(?: \(attr := (?:simp|simp high|grind =|simp, grind =)\))?(?: [\w.]+)?"
+ATTRIBUTES = re.compile(rf"(?:{ATTRIBUTE})(?:, ?(?:{ATTRIBUTE}))*")
 
 
-def check_lean(paths, imports, allowed=()):
-    for path in paths:
-        name = path.relative_to(ROOT)
-        for i, line in enumerate(code(path.read_text()).split("\n"), 1):
-            words = {w for w in re.findall(r"(?<![\w.'])#?[A-Za-z_][\w']*", line)} & (WORDS - set(allowed))
-            if re.search(r"\bscoped\s+(?=instance|notation|infix|prefix|postfix|macro|syntax|elab)", line):
-                words.add("scoped")
-            for option in re.findall(r"\bset_option\s+(\S+)", line):
-                if not re.fullmatch(OPTIONS, option):
-                    words.add(f"set_option {option}")
-            for mark in '"«':
-                if mark in line:  # the comments cannot be recognized with certainty
-                    words.add(mark)
-            if m := re.match(r"\s*(?:public\s+)?import\s+(?:all\s+)?([\w.]+)", line):
-                if m[1].split(".")[0] not in imports:
-                    words.add(f"import {m[1]}")
-            for word in sorted(words):
-                fail(f"{name}:{i}: `{word}` is not allowed here")
+def modules(paths, folder=""):
+    return {str(p.relative_to(ROOT / folder)).removesuffix(".lean").replace("/", "."): p for p in paths}
+
+
+def check_lean(files, others, allowed=()):
+    """`files`: {module: path}. They may import only each other, Mathlib and the modules in `others`."""
+    for path in files.values():
+        name, text = path.relative_to(ROOT), code(path)
+
+        def error(position, what):
+            fail(f"{name}:{text.count(chr(10), 0, position) + 1}: `{what}` is not allowed here")
+        for m in FORBIDDEN.finditer(text):
+            if m[0] not in allowed:
+                error(m.start(), m[0])
+        for m in re.finditer(r"set_option\s+(\S+)", text):
+            if not OPTIONS.fullmatch(m[1]):
+                error(m.start(), m[0])
+        for m in re.finditer(r"@\[([^\]]*)\]?", text):
+            if not ATTRIBUTES.fullmatch(" ".join(m[1].split())):
+                error(m.start(), m[0])
+        for m in re.finditer(r"\bimport\s+(?:all\s+)?(\S+)", text):
+            if not re.fullmatch(r"Mathlib(\.\w+)*", m[1]) and m[1] not in files and m[1] not in others:
+                error(m.start(), m[0])
+        for m in re.finditer(r'["«]', text):  # with these, the comments cannot be recognized with certainty
+            error(m.start(), m[0])
 
 
 def check_library():
-    library = sorted((ROOT / "Davenport").rglob("*.lean"))
-    check_lean([ROOT / "Davenport.lean", *library], {"Mathlib", "Davenport", "PaperLib"})
-    check_lean(sorted((ROOT / "vendor").rglob("*.lean")), {"Mathlib", "PaperLib"})
-    check_lean(sorted((ROOT / "Challenge").rglob("*.lean")), {"Mathlib", "Challenge"}, {"sorry"})
-    check_lean(sorted((ROOT / "Tests").rglob("*.lean")), {"Mathlib", "Davenport", "PaperLib", "Tests"})
-    check_lean([ROOT / "Showcase.lean"], {"Davenport"})
-    imported = set(re.findall(r"(?m)^public import (\S+)$", code((ROOT / "Davenport.lean").read_text())))
-    for path in library:
-        module = str(path.relative_to(ROOT)).removesuffix(".lean").replace("/", ".")
-        if module not in imported:
-            fail(f"{module} is not imported by Davenport.lean")
+    def files(folder, base=""):
+        return modules(sorted((ROOT / folder).rglob("*.lean")), base)
+    library = {"Davenport": ROOT / "Davenport.lean", **files("Davenport")}
+    vendor, challenge = files("vendor/formal-papers", "vendor/formal-papers"), files("Challenge")
+    check_lean(library, vendor)
+    check_lean(vendor, {})
+    check_lean(challenge, {}, {"sorry"})
+    check_lean(files("Tests"), library)
+    check_lean({"Showcase": ROOT / "Showcase.lean"}, library, {"#check", "#print"})
+    imported = set(re.findall(r"(?m)^public import (\S+)$", code(library.pop("Davenport"))))
+    for module in sorted(set(library) - imported):
+        fail(f"{module} is not imported by Davenport.lean")
     return len(library)
 
 

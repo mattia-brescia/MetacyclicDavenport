@@ -105,9 +105,9 @@ starts from its own copy of the repository, in which nothing of the project has 
   definitions coincide with those of the library. The proofs, with everything they use in Mathlib (@@MAIN@@
   declarations for the first file, @@FURTHER@@ for the second), are checked again from their exported form by the
   kernel of Lean and by four other programs, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. All of them accept.
-* **The whole library** (`lake check@@PARANOID@@`). All the declarations of the library, of the vendored files and of the
-  part of Mathlib which they import are accepted when they are replayed @@KERNELS@@. The only axioms are `propext`,
-  `Classical.choice`, `Quot.sound`.
+* **The whole library** (`lake check --paranoid`). All the declarations of the library, of the vendored files and of
+  the part of Mathlib which they import, @@CHECK@@ in all, are accepted by the same five programs. The only axioms
+  are `propext`, `Classical.choice`, `Quot.sound`.
 * **Integrity** (`scripts/check.sh`). The source of the paper and the vendored files are the original ones, the
   Challenge is the approved version. The 193 declarations listed in the graph have been reviewed, and no statement
   has changed since; the dependencies in the graph are those of the proofs. The library contains no `sorry`, no

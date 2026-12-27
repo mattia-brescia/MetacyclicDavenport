@@ -24,16 +24,17 @@ covered.
 
    * `scripts/check_text.py`, before any code of the library is run: original files of the paper and of `vendor/`;
      approved versions of the Challenge; configurations of the comparator which name all the theorems of the Challenge
-     and only the three standard axioms; no options which concern the kernel; no word by which a proof could avoid the
-     kernel, code could be run during the compilation, or a notation could change its meaning; every label of the paper
-     in the graph.
-   * `lake exe cache get`, which downloads the compiled files of Mathlib.
+     and only the three standard axioms; no unknown library and no option which concerns the kernel in the configuration
+     of Lake; no word or attribute by which a proof could avoid the kernel, code could be run during the compilation, or
+     a notation could change its meaning; every label of the paper in the graph.
+   * `lake exe cache get`, which downloads the compiled files of Mathlib, and `scripts/check_packages.py`: all the
+     packages are at the commits which Mathlib requires.
    * `lake comparator --paranoid`, and `lake comparator --paranoid --config=Audit/comparator/further.json`: the library
      proves exactly the statements of the Challenge, with the axioms `propext`, `Classical.choice`, `Quot.sound` only,
      and the proofs, with everything they use in Mathlib, are accepted by the kernel of Lean and by the independent
      checkers distributed with it. The verdict must be `Your solution is okay!`.
-   * `lake check`: every declaration of the library and of the files on which it depends is accepted by the kernel, and
-     no other axiom is used.
+   * `lake check --paranoid`: every declaration of the library and of the files on which it depends, Mathlib included,
+     is accepted by the same checkers, and no other axiom is used.
    * `lake build Davenport Challenge Tests` and `scripts/check.sh`: the tests of the definitions compile; no reviewed
      statement has changed; the dependencies declared in the graph are those of the proofs. The only warnings about
      `sorry` are those of the Challenge.
@@ -47,10 +48,12 @@ covered.
 
 ## What has to be trusted
 
-* The kernel of Lean, or one of the independent checkers (the comparator runs `lean4lean`, `nanoda`, `con-leche` and
-  `con-ron` besides the kernel of Lean).
-* `lakefile.toml` and `lake-manifest.json`, short files which only name official repositories and commits; those
-  repositories; their compiled files, as far as the definitions are concerned (the proofs are checked again).
+* The kernel of Lean, or one of the independent checkers (with `--paranoid`, `lean4lean`, `nanoda`, `con-leche` and
+  `con-ron` are run besides the kernel of Lean).
+* The commit of Mathlib named in `lakefile.toml` and the release of Lean in `lean-toolchain`, and the compiled files of
+  Mathlib which are downloaded, as far as the definitions are concerned (the proofs are checked again).
+* The scripts of this repository, if one uses them instead of doing the same by hand. They are short, and can be read:
+  whoever alters the library can alter them too.
 * The definitions of Mathlib which occur in the Challenge: `Multiset`, `List`, `PresentedGroup`, `ZMod`,
   `orderOf`, `Nat.card`, `sSup`, `iInf`, …
 * That the statements of the Challenge say what the paper says; for the other labels, the reviews.
