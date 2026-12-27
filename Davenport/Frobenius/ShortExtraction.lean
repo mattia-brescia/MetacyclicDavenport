@@ -6,7 +6,8 @@ module
 
 public import Davenport.Additive.ErdosGinzburgZiv
 public import Davenport.Additive.PhaseLemma
-public import Wip.Frobenius.Concentration
+public import Davenport.Frobenius.Concentration
+public import Davenport.Transfer.KernelReduction
 public import Mathlib
 
 /-!

@@ -6,9 +6,9 @@ module
 
 public import Davenport.Frobenius.Reduced
 public import Skeleton.LocalCore
-public import Wip.Frobenius.CofactorOne
-public import Wip.Frobenius.Dihedral
-public import Wip.Frobenius.Three
+public import Davenport.Frobenius.CofactorOne
+public import Davenport.Frobenius.Dihedral
+public import Davenport.Frobenius.Three
 public import Mathlib
 
 /-!

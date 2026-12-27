@@ -6,7 +6,7 @@ module
 
 public import Davenport.Metacyclic.Formula
 public import Davenport.Transfer.KernelReduction
-public import Skeleton.Extraction
+public import Davenport.Frobenius.ShortExtraction
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Quotients
 public import Mathlib

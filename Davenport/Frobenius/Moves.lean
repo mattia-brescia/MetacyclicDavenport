@@ -6,7 +6,7 @@ module
 
 public import Davenport.Frobenius.Reduced
 public import Davenport.Invariants.Basic
-public import Skeleton.Extraction
+public import Davenport.Frobenius.ShortExtraction
 public import Mathlib
 
 /-!

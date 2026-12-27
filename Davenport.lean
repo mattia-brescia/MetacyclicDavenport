@@ -38,3 +38,12 @@ public import Davenport.Frobenius.Structure
 public import Davenport.Frobenius.Insertion
 public import Davenport.Frobenius.Cosets
 public import Davenport.Frobenius.HeavyClass
+public import Davenport.Frobenius.Concentration
+public import Davenport.Frobenius.ShortExtraction
+public import Davenport.Frobenius.Moves
+public import Davenport.Frobenius.Dihedral
+public import Davenport.Frobenius.CofactorOne
+public import Davenport.Frobenius.Three
+public import Davenport.Transfer.Colours
+public import Davenport.Transfer.LargeCofactor
+public import Davenport.Metacyclic.OneFaithfulPrime

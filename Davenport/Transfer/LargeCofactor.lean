@@ -6,7 +6,7 @@ module
 
 public import Davenport.Transfer.BlockInsertion
 public import Davenport.Transfer.LocalAlternative
-public import Wip.Transfer.Colours
+public import Davenport.Transfer.Colours
 public import Mathlib
 
 /-!

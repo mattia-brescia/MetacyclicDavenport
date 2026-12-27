@@ -9,7 +9,9 @@ public import Skeleton.LocalInput
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Quotients
 public import Skeleton.Primary
-public import Skeleton.Transfer
+public import Davenport.Transfer.LocalAlternative
+public import Davenport.Transfer.Colours
+public import Davenport.Transfer.LargeCofactor
 public import Davenport.Metacyclic.Reductions
 public import Wip.Metacyclic.Transfer
 public import Mathlib

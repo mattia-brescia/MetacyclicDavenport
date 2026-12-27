@@ -7,7 +7,9 @@ module
 public import Davenport.Frobenius.Defs
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Quotients
-public import Skeleton.Transfer
+public import Davenport.Transfer.LocalAlternative
+public import Davenport.Transfer.Colours
+public import Davenport.Transfer.LargeCofactor
 public import Davenport.Metacyclic.Reductions
 public import Mathlib
 

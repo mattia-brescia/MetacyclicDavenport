@@ -6,7 +6,7 @@ module
 
 public import Davenport.Frobenius.Reduced
 public import Davenport.Invariants.Basic
-public import Wip.Frobenius.Moves
+public import Davenport.Frobenius.Moves
 public import Mathlib
 
 /-!
