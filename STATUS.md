@@ -1,45 +1,42 @@
 # Status
 
-Updated 27 December 2026. States: NOT STARTED, STATEMENT DRAFTED, STATEMENT REVIEWED, IN PROGRESS,
-COMPILED WITH PLACEHOLDERS, KERNEL VERIFIED, SEMANTICALLY REVIEWED, FULLY VERIFIED, BLOCKED.
+Updated 27 December 2026. The state of every node is computed by `scripts/graph.py` and is in
+[DEPENDENCIES.md](DEPENDENCIES.md).
 
-KERNEL VERIFIED means: compiled in `Davenport/`, no `sorry`, `#print axioms` gives only `propext`,
-`Classical.choice`, `Quot.sound`.
+## Where the work stands
 
-## Closed (KERNEL VERIFIED, semantic review pending)
+* **Theorem 1.1 (`thm:main`), Theorem 1.2 (`thm:one-faithful-prime`) and Corollary 1.3
+  (`cor:short-constants`) are proved** in `Davenport/`, with the statements of `Challenge/Main.lean`,
+  without `sorry` and with the axioms `propext`, `Classical.choice`, `Quot.sound` only. All the 53 nodes of
+  the paper on which they depend are KERNEL VERIFIED.
+* Not yet FULLY VERIFIED: the independent semantic review is in progress (below).
+* Nothing depends on `Skeleton/` or `Wip/` any more.
 
-| Label | Lean | File |
+## In progress (agents, one worktree each in `../worktrees/`)
+
+| Worktree | Task | Output |
 |---|---|---|
-| `eq:intro-lower` (general form) | `smallDavenport_add_smallDavenport_quotient_le` | `Transfer/ShortPacking` |
-| `eq:cyclic-multiwise`, `𝗌_{≤n}(C_n) = n` | `smallDavenport_of_isCyclic`, `sLE_natCard_of_isCyclic` | `Invariants/Cyclic` |
-| `lem:inductive-short-packing` (1)(2)(3) | `hasDisjoint_isBlock_of_sLE`, `sLE_mul_le`, `smallDavenport_le_smallDavenport_quotient` | `Transfer/ShortPacking` |
-| `lem:block-insertion` (1)(2) | `block_insertion_subset`, `exists_isProductOne_of_card_le` | `Transfer/BlockInsertion` |
-| `prop:kernel-reduction` (general form) | `sLE_le_of_isCyclic_of_quotient`, `hasDisjoint_short_of_sLE_le_add` | `Transfer/KernelReduction` |
-| Cauchy–Davenport, `t` sets | `min_card_le_card_prod` | `Additive/CauchyDavenport` |
-| `thm:Kneser` and `t`-set form | `kneser_mul_stabilizer`, `kneser_prod_stabilizer` | `Additive/Kneser` |
-| `scherk` | `kemperman_scherk` | `Additive/Scherk` |
-| `thm:EGZ` | `hasDisjoint_zeroSum_of_card`, `sInv_singleton_mul` | `Additive/ErdosGinzburgZiv` |
-| `prop:concentration`, additive part | `exists_coset_of_no_zeroSum` | `Additive/Concentration` |
-| `pp:thm:ordinary` | `orderedDavenport_eq_and_smallDavenport_eq` | `Primary/OrderedDavenport` |
-| `pre:lem:ranktwo`, upper bounds | `hasDisjoint_zero_sum_rank_two`, `exists_short_zero_sum_rank_two` | `Primary/ElementaryAbelian` |
+| `referee` | semantic review of the definitions and of `Challenge/Main.lean` | `Audit/reports/`, `Tests/SemanticChecks.lean` |
+| `referee2` | semantic review of every labelled statement | `Audit/reports/2026-12-27_semantic_review_labels.md` |
+| `applicationsA` | Section 9: `app:prop:nonfaithful`, `app:cor:primary-nonfaithful`, `app:cor:central-quotients`, `cor:eta` | `Wip/Metacyclic/{NonFaithful,CentralQuotients,Exponent}.lean` |
+| `applicationsB` | Section 9: `cor:congruence`, `app:prop:nonsplit`, `app:cor:dimitrov` | `Wip/Metacyclic/{NonSplit,Congruence}.lean`, `Davenport/Primary/LoewyLength.lean` |
 
-## In progress (one agent per worktree `../worktrees/NAME`, branch `work/NAME`)
+## Next steps, in this order
 
-| Worktree | Nucleus | Proves |
-|---|---|---|
-| `referee` | semantic review of definitions and `Challenge/Main.lean` | report in `Audit/reports/` |
-| `phase` | done and merged | `Davenport/Additive/{PrefixSets,Phase*}` |
-| `frobenius` | Sections 2.3 and 4 | `Skeleton/FrobeniusTools` |
-| `local` | Section 6 without its core | `Skeleton/Moves`, `Skeleton/LocalInput` |
-| `core` | `loc:prop:core`, `loc:thm:main` | `Skeleton/LocalCore` |
-| `transfer` | `loc:int:transfer`, `pre:lem:colours`, abstract `cl:lem:large-cofactor` | `Skeleton/Transfer` |
-| `metacyclic` | types, coordinate subgroups, presentation, `eq:intro-lower` | `Skeleton/Metacyclic` |
-| `reductions` | Section 3 in numbers, Section 8, `thm:main` | `Skeleton/Reductions`, `Skeleton/Final` |
-| `primary` | `thm:one-faithful-prime`, `cor:short-constants`, `pp:thm:primary` | `Skeleton/Primary` |
-| `extraction` | `prop:concentration`, `thm:prime-kernel-short-extraction-general` | `Skeleton/Extraction` |
+1. Read the verdict of `lake comparator --paranoid --inadvisably-no-sandbox` (all seven theorems, all the
+   kernels distributed with Lean).
+2. Act on the two semantic reports: correct what is not faithful (procedure in `Challenge/README.md`),
+   then freeze: add to the table of `Challenge/README.md` the commit and the hash of `Main.lean`, and
+   set `review = "…"` on the nodes of `Audit/graph.toml` with a favourable verdict.
+3. Known defect to fix together with the review: in `IsInsertionConfiguration.le` the coercion of `W`
+   elaborates as a monadic bind; write `fun w : List A => (w : Multiset A)`.
+4. Merge Section 9; add its Lean names to `Audit/graph.toml`.
+5. Verification from a clean checkout (`docs/VERIFY.md`).
+6. Cleaning: minimal imports (`lake shake`), duplicated small lemmas (`Three.lean` and `CoreBlocks.lean`),
+   modules of general interest separated for Mathlib, `Showcase.lean` with the main theorems.
+7. Final mathematical and technical report; blueprint regenerated with `scripts/build_blueprint.sh`.
 
 ## How to merge a finished branch
 
 `git merge work/NAME`; `scripts/promote.py P ...` moves `Wip/P.lean` to `Davenport/P.lean` and replaces
-the imports, once the skeletons it uses are proved; delete a skeleton module when nothing imports it;
-`lake build Davenport`; `scripts/graph.py`; `scripts/check.sh`; commit.
+the imports; `lake build Davenport`; `scripts/graph.py`; `scripts/check.sh`; commit.
