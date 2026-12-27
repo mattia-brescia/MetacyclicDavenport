@@ -310,7 +310,8 @@
  "thm:phase-lemma": {
   "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.phase_lemma": "Davenport.Additive.PhaseLemma"
+   "Davenport.phase_lemma": "Davenport.Additive.PhaseLemma",
+   "Davenport.insertionWeight_lt_iff": "Davenport.Additive.PhaseLemma"
   }
  },
  "loc:lem:moves": {
@@ -367,7 +368,8 @@
    "Davenport.orderedDavenport_eq_and_smallDavenport_eq": "Davenport.Primary.OrderedDavenport",
    "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini": "Davenport.Primary.OrderedDavenport",
    "Davenport.exists_sublist_prod_eq_one_of_primary": "Davenport.Primary.GroupAlgebraFiltration",
-   "Davenport.orderedDavenport_eq_card_add_smallDavenport": "Davenport.Primary.Olson"
+   "Davenport.orderedDavenport_eq_card_add_smallDavenport": "Davenport.Primary.Olson",
+   "Davenport.smallDavenport_one_of_primary": "Davenport.Primary.Olson"
   }
  },
  "eq:scalar-filtration": {
@@ -435,7 +437,8 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.isLeast_dvd_card_of_faithful": "Davenport.Metacyclic.Congruence",
-   "Davenport.sInv_dvd_card_of_faithful": "Davenport.Metacyclic.Congruence"
+   "Davenport.sInv_dvd_card_of_faithful": "Davenport.Metacyclic.Congruence",
+   "Davenport.isLeast_dvd_card_of_coprime": "Davenport.Metacyclic.Congruence"
   }
  },
  "cor:eta": {
@@ -451,7 +454,8 @@
   "lean": {
    "Davenport.smallDavenport_of_nonsplit": "Davenport.Metacyclic.NonSplit",
    "Davenport.sLE_le_of_nonsplit": "Davenport.Metacyclic.NonSplit",
-   "Davenport.smallDavenport_of_natCard_eq_exponent": "Davenport.Metacyclic.NonSplit"
+   "Davenport.smallDavenport_of_natCard_eq_exponent": "Davenport.Metacyclic.NonSplit",
+   "Davenport.nonsplit_hypotheses_of_natCard_eq_exponent": "Davenport.Metacyclic.NonSplit"
   }
  },
  "app:cor:dimitrov": {
@@ -460,6 +464,29 @@
    "Davenport.loewyLength": "Davenport.Primary.LoewyLength",
    "Davenport.orderedDavenport_le_loewyLength": "Davenport.Primary.LoewyLength",
    "Davenport.orderedDavenport_eq_loewyLength": "Davenport.Primary.LoewyLength"
+  }
+ },
+ "introduction-remarks": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.IsSplitMetacyclic.faithful_iff": "Davenport.Metacyclic.Basic",
+   "Davenport.IsSplitMetacyclic.fInv_eq_iff": "Davenport.Metacyclic.Introduction",
+   "Davenport.nonempty_metacyclicGroup_six_fourteen_mulEquiv": "Davenport.Metacyclic.Introduction",
+   "Davenport.center_metacyclicGroup_six_fourteen_ne_bot": "Davenport.Metacyclic.Introduction",
+   "Davenport.fInv_metacyclicGroup_six_fourteen": "Davenport.Metacyclic.Introduction",
+   "Davenport.smallDavenport_metacyclicGroup_six_fourteen": "Davenport.Metacyclic.Introduction"
+  }
+ },
+ "holomorph": {
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.eInv": "Davenport.Invariants.MinimalProductOne",
+   "Davenport.isGreatest_eInv": "Davenport.Invariants.MinimalProductOne",
+   "Davenport.fInv_le_eInv": "Davenport.Invariants.MinimalProductOne",
+   "Davenport.eInv_le": "Davenport.Invariants.MinimalProductOne",
+   "Davenport.fInv_holomorph": "Davenport.Metacyclic.Holomorph",
+   "Davenport.smallDavenport_holomorph": "Davenport.Metacyclic.Holomorph",
+   "Davenport.fInv_lt_eInv_lt_holomorph": "Davenport.Metacyclic.Holomorph"
   }
  }
 }

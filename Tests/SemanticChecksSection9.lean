@@ -2,8 +2,10 @@
 Copyright (c) 2026 Mattia Brescia. All rights reserved.
 Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 -/
-import Davenport
-import Mathlib
+module
+
+public import Davenport
+public import Mathlib
 
 /-!
 # Semantic checks: Section 9 and the introduction
@@ -13,6 +15,8 @@ possible to the words of the paper and deduced from the statements of the librar
 few degenerate cases and examples. Nothing in the library depends on this file. The report is
 `Audit/reports/2026-12-27_semantic_review_section9.md`.
 -/
+
+@[expose] public section
 
 namespace Davenport.Tests
 

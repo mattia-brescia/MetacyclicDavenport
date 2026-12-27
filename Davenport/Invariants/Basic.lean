@@ -216,6 +216,18 @@ theorem exists_isProductOne_card_le_of_smallDavenport_lt [Group G] [Finite G] {S
   obtain ⟨T, hTU, hT⟩ := exists_isProductOne_of_smallDavenport_lt (S := U) (by omega)
   exact ⟨T, hTU.trans hUS, hT, (Multiset.card_le_card hTU).trans hU.le⟩
 
+/-- A sequence of length greater than `𝖽(G)` has a product-one subsequence of length at most
+`f(G)`: the minimum in the definition of `f(G)` exists. -/
+theorem exists_isProductOne_card_le_fInv [Group G] [Finite G] {S : Multiset G}
+    (h : smallDavenport 1 G < S.card) : ∃ T ≤ S, IsProductOne T ∧ T.card ≤ fInv G := by
+  have hf : fInv G ∈ {t : ℕ | 1 ≤ t ∧ ∀ S : Multiset G, S.card = smallDavenport 1 G + 1 →
+      ∃ T ≤ S, IsProductOne T ∧ T.card ≤ t} :=
+    Nat.sInf_mem ⟨smallDavenport 1 G + 1, by omega, fun S hS =>
+      exists_isProductOne_card_le_of_smallDavenport_lt (by omega)⟩
+  obtain ⟨U, hUS, hU⟩ := exists_le_card_eq (S := S) (n := smallDavenport 1 G + 1) h
+  obtain ⟨T, hTU, hT⟩ := hf.2 U hU
+  exact ⟨T, hTU.trans hUS, hT⟩
+
 end SmallDavenport
 
 /-! ### The constants `𝗌_L(G)` and `𝗌_{≤ℓ}(G)` -/

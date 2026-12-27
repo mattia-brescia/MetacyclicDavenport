@@ -21,6 +21,7 @@ homogeneous or `V = g^[M-2] w₁ w₂` with `ord g = M` and `w₁, w₂ ≠ g`.
 ## Main results
 
 * `Davenport.phase_lemma` : `thm:phase-lemma`.
+* `Davenport.insertionWeight_lt_iff` : the same result in the form given in the introduction.
 * `Davenport.not_exists_insertionConfiguration_iff` : the same statement for sequences of length
   `|Γ|` over an arbitrary finite abelian group `Γ`. The paper considers cyclic groups only.
 
@@ -1455,5 +1456,51 @@ theorem phase_lemma {M : ℕ} (hM : 2 ≤ M) (V : Multiset (ZMod M)) (h0 : (0 : 
   have h := not_exists_insertionConfiguration_iff (Γ := ZMod M) (by rwa [ZMod.card]) h0 hsum
     (by rw [hcard, ZMod.card])
   rwa [ZMod.card] at h
+
+/-- `thm:phase-lemma` in the form given in the introduction: the zero-sum sequences `V` of length
+`M` over `C_M ∖ {0}` for which `∑ⱼ |𝒫(Z) - 𝒫(Wⱼ)| < M`, for every family `(Z; W₁, …, W_ℓ)` of
+disjoint non-empty ordered zero-sum subsequences, are precisely those whose terms are all equal or
+which contain at least `M - 2` copies of a generator. -/
+theorem insertionWeight_lt_iff {M : ℕ} (hM : 2 ≤ M) (V : Multiset (ZMod M))
+    (h0 : (0 : ZMod M) ∉ V) (hsum : V.sum = 0) (hcard : V.card = M) :
+    (∀ Z W, IsInsertionConfiguration V Z W → insertionWeight Z W < M) ↔
+      (∀ a ∈ V, ∀ b ∈ V, a = b) ∨ ∃ g, addOrderOf g = M ∧ M - 2 ≤ V.count g := by
+  have h1 : (∀ Z W, IsInsertionConfiguration V Z W → insertionWeight Z W < M) ↔
+      ¬ ∃ Z W, IsInsertionConfiguration V Z W ∧ M ≤ insertionWeight Z W := by
+    push Not
+    rfl
+  rw [h1, phase_lemma hM V h0 hsum hcard]
+  constructor
+  · rintro (⟨b, hb⟩ | ⟨g, w₁, w₂, hg, -, -, hV⟩)
+    · refine .inl fun a ha c hc => ?_
+      rw [hb] at ha hc
+      rw [Multiset.eq_of_mem_replicate ha, Multiset.eq_of_mem_replicate hc]
+    · refine .inr ⟨g, hg, ?_⟩
+      rw [Multiset.le_count_iff_replicate_le, hV]
+      exact Multiset.le_add_right _ _
+  · rintro (hb | ⟨g, hg, hle⟩)
+    · obtain ⟨b, hbV⟩ := Multiset.card_pos_iff_exists_mem.1 (by omega : 0 < V.card)
+      exact .inl ⟨b, Multiset.eq_replicate.2 ⟨hcard, fun a ha => hb a ha b hbV⟩⟩
+    · obtain ⟨U, rfl⟩ := Multiset.le_iff_exists_add.1 (Multiset.le_count_iff_replicate_le.1 hle)
+      have hU : U.card = 2 := by
+        rw [Multiset.card_add, Multiset.card_replicate] at hcard
+        omega
+      obtain ⟨w₁, w₂, rfl⟩ := Multiset.card_eq_two.1 hU
+      -- the sum of `V` is zero and `M g = 0`, so that `w₁ + w₂ = 2g`
+      have hs : w₁ + w₂ = g + g := by
+        have h2 : (M - 2) • g + (g + g) = 0 := by
+          rw [← two_nsmul, ← add_nsmul, Nat.sub_add_cancel hM]
+          exact addOrderOf_dvd_iff_nsmul_eq_zero.1 hg.dvd
+        rw [Multiset.sum_add, Multiset.sum_replicate, Multiset.sum_pair] at hsum
+        exact add_left_cancel (hsum.trans h2.symm)
+      by_cases h₁ : w₁ = g
+      · subst h₁
+        obtain rfl := add_left_cancel hs
+        refine .inl ⟨w₂, ?_⟩
+        change _ + Multiset.replicate 2 w₂ = _
+        rw [← Multiset.replicate_add, Nat.sub_add_cancel hM]
+      · refine .inr ⟨g, w₁, w₂, hg, h₁, fun h₂ => h₁ ?_, rfl⟩
+        subst h₂
+        exact add_right_cancel hs
 
 end Davenport

@@ -82,10 +82,25 @@ They are kept in the final statements, where they are part of the definition of 
 `λ^m ≡ 1 (mod n)` follows from `ord_n(λ) = m`. In `tr:prop:transfer`, `cl:lem:large-cofactor` and
 `thm:one-faithful-prime` the hypothesis `k ≥ 1` can be dropped.
 
+## Remarks on statements of the paper
+
+* **The invariant `e(G)`** (after `cor:eta`; `Frobenius/MinimalProductOne.lean`,
+  `Metacyclic/Holomorph.lean`). The inequalities `f(Hol(C_p)) < e(Hol(C_p)) < 𝖽(Hol(C_p)) + 1` for `p ≥ 5`
+  do not need the results of Babu, Bera, Ghosh and Sury. For every finite group, `f(G) < 𝖽(G) + 1`
+  implies `e(G) < 𝖽(G) + 1`, since a minimal product-one sequence of length `𝖽(G) + 1` would contain a
+  product-one subsequence of length at most `f(G)`. On the other hand, over `C_M ⋉ C_q` with `M ≥ 3` the
+  sequence `x^[M-1] · xy · xy⁻¹ · x⁻¹w` is product-one and has no proper product-one subsequence, for a
+  suitable `w ∈ N`; hence `e(C_M ⋉ C_q) ≥ M + 2`, which is `p + 1` for `Hol(C_p)`.
+* **`pp:thm:ordinary`**. The hypothesis that `x` induces a scalar automorphism on `A/Φ(A)` cannot be
+  dropped, not even for `p`-groups. For the group `(C₂ × C₂) ⋊ C₄` of order 16, in which a generator of
+  `C₄` exchanges the two coordinates, `D_ord ≥ 7` (`Tests/SemanticChecks.lean`), while `𝖽 + 1 = 6` by an
+  exhaustive computation (`dati/2026-12-27-costanti-gruppi-piccoli`, not formalized).
+* **`app:cor:primary-nonfaithful`**, last assertion. The equality `D_ord(G) = p^b + m - 1` holds
+  whenever `C_C(N)` is a `p`-group, also if `m > p^b`.
+
 ## What is not formalized
 
-The remarks without a label which only quote the literature: the historical part of the introduction, and
-in Section 9 the inequalities for `e(Hol(C_p))`, which depend on the results of Babu, Bera, Ghosh and Sury.
-The other consequences stated in the introduction are in `Metacyclic/Introduction.lean`: the action is
-faithful if and only if `ord_n(λ) = m`, the reformulation of the equality `f(G) = n`, `f(Hol(C_p)) = p`,
-and the example `G(6,14,3) ≃ C₂ × Hol(C₇)`.
+Only what the paper quotes from the literature without using it: the history of the conjecture in the
+introduction, the bounds `p + 1 ≤ e(Hol(C_p)) ≤ (3p - 3)/2` of Babu, Bera, Ghosh and Sury (of which the first
+one is proved here), and the references to other invariants in Section 9. The consequences which the paper
+states without a label are in `Metacyclic/Introduction.lean` and `Metacyclic/Holomorph.lean`.

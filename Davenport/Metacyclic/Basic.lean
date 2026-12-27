@@ -6,9 +6,10 @@ module
 
 public import Davenport.Metacyclic.Defs
 public import Mathlib.GroupTheory.Complement
+import Mathlib.Algebra.Torsor.Defs
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+import Mathlib.Order.CompletePartialOrder
 import Mathlib.Tactic.Group
-
 
 /-!
 # Basic theory of split metacyclic groups
@@ -35,6 +36,8 @@ paper uses freely from the introduction on. Every element of `G` can be written 
   the subgroup `⟨y^{n/r}⟩` of order `r` if and only if `ord_r(λ) ∣ i`.
 * `Davenport.IsSplitMetacyclic.orderOf_eq_of_faithful` : if `C` acts faithfully on `⟨y^{n/r}⟩`, then
   `ord_r(λ) = m`.
+* `Davenport.IsSplitMetacyclic.faithful_iff` : `C` acts faithfully on `N` if and only if
+  `ord_n(λ) = m`.
 * `Davenport.exists_isSplitMetacyclic` : the internal semidirect products of cyclic groups are split
   metacyclic.
 -/
@@ -305,6 +308,25 @@ theorem orderOf_eq_of_faithful {r : ℕ} (hr : r ∣ n)
   change (x ^ orderOf (lam : ZMod r))⁻¹ * (y ^ (n / r)) ^ k * x ^ orderOf (lam : ZMod r) =
     (y ^ (n / r)) ^ k
   rw [mul_assoc, ← h1.eq, inv_mul_cancel_left]
+
+/-- The complement `C = ⟨x⟩` acts faithfully on `N = ⟨y⟩` if and only if `ord_n(λ) = m`. -/
+theorem faithful_iff :
+    (∀ c ∈ Subgroup.zpowers x, (∀ a ∈ Subgroup.zpowers y, c⁻¹ * a * c = a) → c = 1) ↔
+      orderOf (lam : ZMod n) = m := by
+  constructor
+  · intro hf
+    refine h.orderOf_eq_of_faithful dvd_rfl fun c hc hfix => hf c hc fun a ha => hfix a ?_
+    rwa [Nat.div_self h.pos_right, pow_one]
+  · rintro hord _ ⟨i, rfl⟩ hfix
+    obtain ⟨j, hj⟩ := h.exists_pow_x_eq i
+    change x ^ i = 1
+    rw [← hj, ← orderOf_dvd_iff_pow_eq_one, h.orderOf_x, ← hord,
+      ← h.commute_pow_pow_div_iff dvd_rfl, Nat.div_self h.pos_right, pow_one]
+    have h1 : (x ^ j)⁻¹ * y * x ^ j = y := by
+      rw [hj]
+      exact hfix y (Subgroup.mem_zpowers y)
+    rw [mul_assoc, inv_mul_eq_iff_eq_mul] at h1
+    exact h1.symm
 
 /-- The type depends only on the residue class of `λ` modulo `n`. -/
 theorem congr_lam {lam' : ℤ} (hl : lam ≡ lam' [ZMOD n]) : IsSplitMetacyclic m n lam' x y :=

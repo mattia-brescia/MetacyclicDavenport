@@ -67,7 +67,7 @@ pre = ["\\section{Definitions, structural facts and external results}\n",
        "environments: definitions given in the text, displayed formulas and theorems quoted from the ",
        "literature. The preceding sections are the text of the paper, with the same numbers.\n"]
 for label, n in nodes.items():
-    if label in inside or n["role"] == "accessory":
+    if label in inside or n["role"] == "accessory" and "latex" not in n:
         continue
     env = "definition" if n["kind"] == "definition" else "theorem" if n["role"] == "external" else "lemma"
     if "latex" not in n:

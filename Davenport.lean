@@ -7,6 +7,7 @@ public import Davenport.Sequences.CyclicPermutations
 public import Davenport.Invariants.Defs
 public import Davenport.Invariants.Basic
 public import Davenport.Invariants.Cyclic
+public import Davenport.Invariants.MinimalProductOne
 public import Davenport.Additive.CauchyDavenport
 public import Davenport.Additive.Kneser
 public import Davenport.Additive.Scherk
@@ -41,6 +42,7 @@ public import Davenport.Frobenius.CoreClass
 public import Davenport.Frobenius.CorePairs
 public import Davenport.Frobenius.LocalCore
 public import Davenport.Frobenius.LocalInput
+public import Davenport.Frobenius.MinimalProductOne
 public import Davenport.Primary.GroupAlgebraFiltration
 public import Davenport.Primary.OrderedDavenport
 public import Davenport.Primary.ElementaryAbelian
@@ -66,4 +68,5 @@ public import Davenport.Metacyclic.CentralQuotients
 public import Davenport.Metacyclic.Exponent
 public import Davenport.Metacyclic.NonSplit
 public import Davenport.Metacyclic.Congruence
+public import Davenport.Metacyclic.Holomorph
 public import Davenport.Metacyclic.Introduction

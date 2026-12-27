@@ -21,6 +21,8 @@ the group is finite or commutative.
 ## Main statements
 
 * `Davenport.prodSet_map` : `π(f(S)) = f(π(S))` for a homomorphism `f`.
+* `Davenport.isProductOne_cons_iff` : over a group, a product-one sequence can be ordered with
+  product `1` beginning with any of its terms.
 * `Davenport.isBlock_comap_iff`, `Davenport.isBlock_iff_isProductOne_map` : `A`-blocks are the
   sequences whose image in `G/A` is product-one.
 * `Davenport.isBlock_ker_iff` : if `f` maps to a commutative group, `B` is a `ker f`-block if and
@@ -167,23 +169,33 @@ theorem prodSet_map_subset_prodSet_sum {F : Multiset α} {a : α → G} {B : α 
     rw [← Multiset.cons_coe, Multiset.map_cons, Multiset.sum_cons, List.map_cons, List.prod_cons]
     exact mul_mem_prodSet_add h1 h2
 
+/-- The products of a sequence in which a term `z` is singled out. -/
+theorem mem_prodSet_cons {z g : G} {S : Multiset G} : g ∈ prodSet (z ::ₘ S) ↔
+    ∃ l₁ l₂ : List G, ((l₁ ++ l₂ : List G) : Multiset G) = S ∧ l₁.prod * z * l₂.prod = g := by
+  constructor
+  · rintro ⟨l, hl, rfl⟩
+    have hz : z ∈ l := by
+      rw [← Multiset.mem_coe, hl]
+      exact Multiset.mem_cons_self z S
+    obtain ⟨l₁, l₂, rfl⟩ := List.append_of_mem hz
+    refine ⟨l₁, l₂, (Multiset.cons_inj_right z).1 ?_, by simp [mul_assoc]⟩
+    rw [Multiset.cons_coe, ← hl, Multiset.coe_eq_coe]
+    exact List.perm_middle.symm
+  · rintro ⟨l₁, l₂, rfl, rfl⟩
+    refine ⟨l₁ ++ z :: l₂, ?_, by simp [mul_assoc]⟩
+    rw [Multiset.cons_coe, Multiset.coe_eq_coe]
+    exact List.perm_middle
+
 /-- Terms equal to `1` do not change the set of products. -/
 @[simp]
 theorem prodSet_cons_one (S : Multiset G) : prodSet (1 ::ₘ S) = prodSet S := by
   ext g
+  rw [mem_prodSet_cons]
   constructor
-  · rintro ⟨l, hl, rfl⟩
-    have h1 : (1 : G) ∈ l := by
-      rw [← Multiset.mem_coe, hl]
-      exact Multiset.mem_cons_self 1 S
-    obtain ⟨l₁, l₂, rfl⟩ := List.append_of_mem h1
-    refine ⟨l₁ ++ l₂, ?_, by simp⟩
-    have h2 : ((l₁ ++ 1 :: l₂ : List G) : Multiset G) = 1 ::ₘ ((l₁ ++ l₂ : List G) : Multiset G) :=
-      Quotient.sound List.perm_middle
-    rw [h2] at hl
-    exact (Multiset.cons_inj_right 1).1 hl
+  · rintro ⟨l₁, l₂, rfl, rfl⟩
+    exact ⟨l₁ ++ l₂, rfl, by simp⟩
   · rintro ⟨l, rfl, rfl⟩
-    exact ⟨1 :: l, rfl, by simp⟩
+    exact ⟨[], l, rfl, by simp⟩
 
 theorem prodSet_add_of_forall_eq_one (S : Multiset G) {T : Multiset G} (hT : ∀ a ∈ T, a = 1) :
     prodSet (S + T) = prodSet S := by
@@ -269,6 +281,26 @@ end Monoid
 section Group
 
 variable [Group G] [Group H]
+
+/-- A product-one sequence over a group can be ordered with product `1` beginning with any of its
+terms. -/
+theorem isProductOne_cons_iff {z : G} {S : Multiset G} :
+    IsProductOne (z ::ₘ S) ↔ z⁻¹ ∈ prodSet S := by
+  constructor
+  · rintro ⟨-, h⟩
+    obtain ⟨l₁, l₂, rfl, h1⟩ := mem_prodSet_cons.1 h
+    refine ⟨l₂ ++ l₁, Multiset.coe_eq_coe.2 List.perm_append_comm, ?_⟩
+    rw [List.prod_append]
+    rw [mul_assoc, mul_eq_one_comm, mul_assoc] at h1
+    exact eq_inv_of_mul_eq_one_right h1
+  · intro h
+    refine ⟨Multiset.cons_ne_zero, ?_⟩
+    have h1 := mul_mem_prodSet_add (S := {z}) (T := S) (a := z) (by simp) h
+    rwa [mul_inv_cancel, Multiset.singleton_add] at h1
+
+theorem isProductOne_pair {g h : G} : IsProductOne ({g, h} : Multiset G) ↔ g * h = 1 := by
+  rw [Multiset.insert_eq_cons, isProductOne_cons_iff, prodSet_singleton, Set.mem_singleton_iff,
+    inv_eq_iff_mul_eq_one]
 
 theorem IsBlock.ne_zero {A : Subgroup G} {B : Multiset G} (h : IsBlock A B) : B ≠ 0 := h.1
 

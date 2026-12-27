@@ -21,6 +21,7 @@ the orchestrator, open to revision.
 | D14 | 2026-12-27 | Where a formalized proof differs from that of the paper, the difference is recorded in `docs/DIFFERENCES.md`. |
 | D15 | 2026-12-27 | After the semantic review of the labels, the assertions of the paper which had no counterpart were added: `sLE_rank_two`, `smallDavenport_rank_two` (`pre:lem:ranktwo` with equality), `groupFiltration` (the `V_t` of the paper), `FrobeniusData.card_add_ceilDiv_le` (last sentence of `loc:pre:completion`), complements and centralizers in `Frobenius/Structure.lean`, centralizer of `N/N^r` in `Metacyclic/Quotients.lean`, and `nonempty_frobeniusData_iff`, which says that `FrobeniusData Q M q` describes exactly the groups `C_M ⋉ C_q` with faithful action. No frozen statement changed. |
 | D16 | 2026-12-27 | Computations are archived in `dati/`, with one record each. The records contain absolute paths and the name of the machine: they are to be removed before any publication. |
+| D17 | 2026-12-27 | After the semantic review of Section 9 and of the introduction, the claims without a label which were missing were added: the invariant `e(G)` with `f(G) ≤ e(G) ≤ 𝖽(G) + 1`, the constants of `Hol(C_p)`, the strict inequalities for `p ≥ 5` (proved without the results of Babu et al.), the centre of `G(6,14,3)`, and `thm:phase-lemma` in the form of the introduction. |
 
 Open for the author: licence of the library (Apache-2.0 would match Mathlib and the vendored files);
 nothing is published until then.

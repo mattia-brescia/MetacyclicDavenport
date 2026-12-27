@@ -432,7 +432,7 @@ line = 620
 role = "main"
 kind = "theorem"
 statement = "No configuration of weight ≥ M if and only if V = b^[M] or V = g^[M−2] w₁ w₂, ord g = M, w₁, w₂ ≠ g"
-lean = ["Davenport.phase_lemma"]
+lean = ["Davenport.phase_lemma", "Davenport.insertionWeight_lt_iff"]
 deps = ["prop:phase-three-factors", "lem:prefix-sets"]
 
 [[node]]
@@ -512,7 +512,7 @@ line = 926
 role = "main"
 kind = "theorem"
 statement = "D_ord(X) = 𝖽(X) + 1 = r p^a + Σ(p^{b_ν} − 1)"
-lean = ["Davenport.orderedDavenport_eq_and_smallDavenport_eq", "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini", "Davenport.exists_sublist_prod_eq_one_of_primary", "Davenport.orderedDavenport_eq_card_add_smallDavenport"]
+lean = ["Davenport.orderedDavenport_eq_and_smallDavenport_eq", "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini", "Davenport.exists_sublist_prod_eq_one_of_primary", "Davenport.orderedDavenport_eq_card_add_smallDavenport", "Davenport.smallDavenport_one_of_primary"]
 deps = ["eq:scalar-filtration", "def:constants"]
 
 [[node]]
@@ -603,8 +603,8 @@ title = "Product-one subsequences of length divisible by r"
 line = 1281
 role = "accessory"
 kind = "corollary"
-statement = "Least length forcing k disjoint product-one subsequences of length divisible by r: k·lcm(n,r) + m·gcd(n,r) − 1"
-lean = ["Davenport.isLeast_dvd_card_of_faithful", "Davenport.sInv_dvd_card_of_faithful"]
+statement = "For a faithful action, r ≥ 1, h = gcd(n,r), gcd(m,h) = 1 and λ ≡ 1 mod h: the least length forcing k disjoint product-one subsequences of length divisible by r is k·lcm(n,r) + m·h − 1; the case gcd(n,r) = 1"
+lean = ["Davenport.isLeast_dvd_card_of_faithful", "Davenport.sInv_dvd_card_of_faithful", "Davenport.isLeast_dvd_card_of_coprime"]
 deps = ["thm:main", "lem:inductive-short-packing", "pre:lem:divisible"]
 
 [[node]]
@@ -624,15 +624,37 @@ line = 1342
 role = "accessory"
 kind = "proposition"
 statement = "G/N cyclic of order m ∣ n, G = N⟨x⟩, x^m ∈ N^m: 𝖽ₖ(G) = kn + m − 2 and 𝗌_{≤n}(G) ≤ n + 2m − 2"
-lean = ["Davenport.smallDavenport_of_nonsplit", "Davenport.sLE_le_of_nonsplit", "Davenport.smallDavenport_of_natCard_eq_exponent"]
+lean = ["Davenport.smallDavenport_of_nonsplit", "Davenport.sLE_le_of_nonsplit", "Davenport.smallDavenport_of_natCard_eq_exponent", "Davenport.nonsplit_hypotheses_of_natCard_eq_exponent"]
 deps = ["lem:inductive-short-packing", "pre:lem:ranktwo", "eq:cyclic-multiwise"]
 
 [[node]]
 label = "app:cor:dimitrov"
-title = "Dimitrov's inequality"
+title = "Dimitrov's conjecture for a class of p-groups"
 line = 1383
 role = "accessory"
 kind = "corollary"
-statement = "For a p-group C ⋉ A with C cyclic acting trivially on A/Φ(A): D_ord(G) = 𝖽(G) + 1 = L(G)"
+statement = "For a finite p-group C ⋉ A with C cyclic acting trivially on A/Φ(A): D_ord(G) = 𝖽(G) + 1 = L(G); also D_ord(G) ≤ L(G) for every finite p-group"
 lean = ["Davenport.loewyLength", "Davenport.orderedDavenport_le_loewyLength", "Davenport.orderedDavenport_eq_loewyLength"]
 deps = ["pp:thm:ordinary", "eq:scalar-filtration"]
+
+[[node]]
+label = "introduction-remarks"
+latex = "Let $G=G(m,n,\\lambda)$, with $N=\\langle y\\rangle$ and $C=\\langle x\\rangle$. The action of $C$ on $N$ is faithful if and only if $\\operatorname{ord}_n(\\lambda)=m$. In this case $f(G)=n$ if and only if, for every $k\\ge1$, every sequence over $G$ of length at least $kn+m-1$ contains $k$ pairwise disjoint product-one subsequences of length at most $n$. The group $G(6,14,3)\\simeq C_2\\times\\Hol(C_7)$ is not a Frobenius group; it has $f(G)=14$ and $\\sd_k(G)=14k+4$ for every $k\\ge1$."
+title = "Remarks of the introduction"
+line = 57
+role = "accessory"
+kind = "text"
+statement = "Faithful action iff ord_n(λ) = m; f(G) = n iff the short form of thm:main holds for every k; the example G(6,14,3) ≃ C₂ × Hol(C₇)"
+lean = ["Davenport.IsSplitMetacyclic.faithful_iff", "Davenport.IsSplitMetacyclic.fInv_eq_iff", "Davenport.nonempty_metacyclicGroup_six_fourteen_mulEquiv", "Davenport.center_metacyclicGroup_six_fourteen_ne_bot", "Davenport.fInv_metacyclicGroup_six_fourteen", "Davenport.smallDavenport_metacyclicGroup_six_fourteen"]
+deps = ["thm:main", "thm:one-faithful-prime", "cor:short-constants", "prop:kernel-reduction", "metacyclic-groups"]
+
+[[node]]
+label = "holomorph"
+latex = "For a finite group $G$ let $e(G)$ be the largest length of a product-one sequence containing no proper non-empty product-one subsequence. Then $f(G)\\le e(G)\\le\\sd(G)+1$. If $G=\\Hol(C_p)$, where $p$ is a prime, then $f(G)=p$ and $\\sd_k(G)=kp+p-3$ for every $k\\ge1$; if moreover $p\\ge5$, then $f(G)<e(G)<\\sd(G)+1$."
+title = "The invariant e(G) and the holomorph of a group of prime order"
+line = 1328
+role = "accessory"
+kind = "text"
+statement = "f(G) ≤ e(G) ≤ 𝖽(G) + 1; f(Hol(C_p)) = p, 𝖽ₖ(Hol(C_p)) = kp + p − 3; f < e < 𝖽 + 1 for Hol(C_p), p ≥ 5"
+lean = ["Davenport.eInv", "Davenport.isGreatest_eInv", "Davenport.fInv_le_eInv", "Davenport.eInv_le", "Davenport.fInv_holomorph", "Davenport.smallDavenport_holomorph", "Davenport.fInv_lt_eInv_lt_holomorph"]
+deps = ["thm:main", "cor:short-constants", "frobenius-structure"]
