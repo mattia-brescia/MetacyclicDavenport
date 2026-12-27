@@ -6,6 +6,7 @@ module
 
 public import Davenport.Additive.CauchyDavenport
 public import Davenport.Transfer.BlockInsertion
+public import Skeleton.FrobeniusTools
 public import Wip.Frobenius.CoreBlocks
 public import Mathlib
 
