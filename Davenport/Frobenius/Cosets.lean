@@ -213,7 +213,7 @@ complement. -/
 theorem card_external_le (hM : 0 < M) (hq : q.Prime) {S : Multiset Q} (hS : IsShortFree M S) :
     (F.external S).card ≤ q * (M - 1) := by
   classical
-  obtain ⟨C, col, -, hcard, hcol⟩ := F.exists_colouring hM hq
+  obtain ⟨C, col, -, hcard, hcol⟩ := F.exists_colouring hq
   -- the external terms in each conjugate of the complement are at most `M - 1`
   have h1 : ∀ j : Fin q, ((F.external S).map col).count j ≤ M - 1 := by
     intro j

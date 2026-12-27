@@ -16,7 +16,7 @@ proper initial segments, `{1, v₁, v₁v₂, …, v₁⋯v_{ℓ-1}}`; the empty
 included, also for the empty sequence. In additive notation this is the set `𝒫(X)` of
 Section 4.1 of the paper.
 
-`Omega N V` is the set `Ω(V)` of Section 2.5: the automorphisms of the normal subgroup `N` induced
+`Omega N V` is the set `Ω(V)` of Section 2.4: the automorphisms of the normal subgroup `N` induced
 by conjugation by the proper partial products of `V`.
 
 ## Conventions

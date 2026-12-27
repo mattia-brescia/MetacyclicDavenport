@@ -6,12 +6,16 @@ module
 
 public import Davenport.Additive.InsertionConfiguration
 public import Davenport.Frobenius.Class
+public import Mathlib.Algebra.Order.Floor.Div
 import Davenport.Additive.PhaseThreeFactors
 import Davenport.Frobenius.Structure
 import Davenport.Sequences.Basic
 import Davenport.Sequences.CyclicPermutations
 import Davenport.Transfer.BlockInsertion
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Tactic.Linarith
 
 /-!
 # Insertions in Frobenius groups
@@ -30,7 +34,8 @@ subsequences of `S`.
 * `Davenport.FrobeniusData.exists_isProductOne_of_insertionConfiguration` : an insertion
   configuration of weight at least `q - 1` in the classes of `S` gives a product-one subsequence of
   `S`.
-* `Davenport.FrobeniusData.exists_completion` : `loc:pre:completion`.
+* `Davenport.FrobeniusData.exists_completion` and `Davenport.FrobeniusData.card_add_ceilDiv_le` :
+  `loc:pre:completion`.
 -/
 
 @[expose] public section
@@ -127,6 +132,14 @@ theorem card_partialSums_map_cl {l : List Q} (hl : IsMinimalBlock F.N (l : Multi
     have := Finset.mem_range.1 hj
     omega
 
+/-- A minimal `N`-block has length at most `M`. -/
+theorem card_le_of_isMinimalBlock (hM : 0 < M) {B : Multiset Q} (hB : IsMinimalBlock F.N B) :
+    B.card ≤ M := by
+  have : NeZero M := ⟨hM.ne'⟩
+  induction B using Quotient.inductionOn with | h l =>
+  exact (F.card_partialSums_map_cl hB).symm.trans_le
+    ((Finset.card_le_univ _).trans (ZMod.card M).le)
+
 /-! ### Insertion configurations -/
 
 /-- An ordered sequence whose classes have sum `0` has product in `N`. -/
@@ -222,6 +235,30 @@ theorem exists_completion (hq : q.Prime) {B R' : Multiset Q} (hB : IsMinimalBloc
       ((fun r : Q => ({r} : Multiset Q)) ∘ fun r : R₀ => (r : Q))).sum) = R₀
     rw [← Multiset.map_map, Multiset.map_univ_coe, Multiset.sum_map_singleton]
   exact ⟨_, hle.trans hR₀, Multiset.card_le_card hle, hI⟩
+
+/-- `loc:pre:completion`, last assertion: put `c = (q - 1)/M` and `c_ℓ = ⌈(q - 1)/ℓ⌉`. If `c ≥ 2`,
+then `ℓ + c_ℓ ≤ (q - 1)/2 + 2 ≤ q` for the length `ℓ ≥ 2` of every minimal `N`-block. -/
+theorem card_add_ceilDiv_le (hq : q.Prime) {c : ℕ} (hqc : q - 1 = M * c) (hc : 2 ≤ c)
+    {B : Multiset Q} (hB : IsMinimalBlock F.N B) (h2 : 2 ≤ B.card) :
+    B.card + (q - 1) ⌈/⌉ B.card ≤ (q - 1) / 2 + 2 ∧ (q - 1) / 2 + 2 ≤ q := by
+  have hq1 := hq.one_lt
+  have hM : 0 < M := Nat.pos_of_ne_zero fun h => by rw [h, zero_mul] at hqc; omega
+  have hBM := F.card_le_of_isMinimalBlock hM hB
+  have h4 : M * 2 ≤ M * c := Nat.mul_le_mul_left M hc
+  obtain ⟨v, hv⟩ : ∃ v, q - 1 = 2 * v := by
+    rcases hq.eq_two_or_odd' with h | ⟨t, ht⟩
+    · omega
+    · exact ⟨t, by omega⟩
+  rw [show (q - 1) / 2 = v by omega]
+  refine ⟨?_, by omega⟩
+  -- `(ℓ - 2)((q - 1)/2 - ℓ) ≥ 0`
+  have h5 : (q - 1) ⌈/⌉ B.card ≤ v + 2 - B.card := by
+    rw [ceilDiv_le_iff_le_smul (by omega), smul_eq_mul, hv]
+    obtain ⟨a, ha⟩ := Nat.exists_eq_add_of_le h2
+    obtain ⟨e, he⟩ := Nat.exists_eq_add_of_le (show B.card ≤ v by omega)
+    rw [he, ha, show 2 + a + e + 2 - (2 + a) = e + 2 by omega]
+    nlinarith [Nat.zero_le (a * e)]
+  omega
 
 end FrobeniusData
 

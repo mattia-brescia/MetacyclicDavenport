@@ -42,6 +42,8 @@ def cl (g : Q) : ZMod M := (F.cls g).toAdd
 
 @[simp] theorem cl_pow (g : Q) (k : ℕ) : F.cl (g ^ k) = k • F.cl g := by simp [cl]
 
+@[simp] theorem cl_zpow (g : Q) (k : ℤ) : F.cl (g ^ k) = k • F.cl g := by simp [cl]
+
 theorem cl_surjective : Function.Surjective F.cl := fun i => by
   obtain ⟨g, hg⟩ := F.cls_surjective (Multiplicative.ofAdd i)
   exact ⟨g, by rw [cl, hg, toAdd_ofAdd]⟩

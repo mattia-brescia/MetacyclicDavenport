@@ -102,7 +102,7 @@ theorem card_filter_notMem_le {X : Type*} [Group X] [Finite X] (K : Subgroup X) 
     (hL : F.N.comap (QuotientGroup.mk' K) = L) {u : ℕ} {S : Multiset X} (hS : IsShortFree u S)
     (hu : d * (smallDavenport 1 K + 1) ≤ u) :
     (S.filter fun g => g ∉ L).card ≤ d * smallDavenport 1 K + q * (d - 1) := by
-  obtain ⟨C, col, -, hCcard, hcol⟩ := F.exists_colouring hd hq
+  obtain ⟨C, col, -, hCcard, hcol⟩ := F.exists_colouring hq
   set E := S.filter fun g => g ∉ L with hE
   set c : X → Fin q := fun g => col (QuotientGroup.mk' K g) with hc
   -- the terms of each colour are arranged in blocks of length at most `d`

@@ -6,6 +6,8 @@ module
 
 public import Davenport.Invariants.Defs
 public import Mathlib.SetTheory.Cardinal.Finite
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Torsor.Defs
 import Mathlib.Combinatorics.Additive.ErdosGinzburgZiv
 
 
@@ -30,16 +32,6 @@ sequence over `C_M` whose terms belong to a coset of a subgroup.
 @[expose] public section
 
 namespace Davenport
-
-/-! ### Extraction -/
-
-/-- A subsequence of the image of a sequence is the image of a subsequence. -/
-private theorem exists_le_map_eq {α β : Type*} {f : α → β} {S : Multiset α} {U : Multiset β}
-    (h : U ≤ S.map f) : ∃ V ≤ S, V.map f = U := by
-  have hU : U ∈ (S.map f).powersetCard U.card := Multiset.mem_powersetCard.2 ⟨h, rfl⟩
-  rw [Multiset.powersetCard_map, Multiset.mem_map] at hU
-  obtain ⟨V, hV, rfl⟩ := hU
-  exact ⟨V, (Multiset.mem_powersetCard.1 hV).1, rfl⟩
 
 section Cyclic
 
@@ -104,18 +96,6 @@ theorem hasDisjoint_zeroSum_of_card {h s : ℕ} (hh : 0 < h) (T : Multiset (ZMod
 
 /-! ### The constant `𝗌_{sh}(C_h)` -/
 
-/-- Over an additive commutative group written multiplicatively, a sequence is product-one if and
-only if it is non-empty and zero-sum. -/
-private theorem isProductOne_iff_sum_toAdd {A : Type*} [AddCommGroup A]
-    (T : Multiset (Multiplicative A)) :
-    IsProductOne T ↔ T ≠ 0 ∧ (T.map Multiplicative.toAdd).sum = 0 := by
-  rw [← toAdd_multiset_sum, toAdd_eq_zero]
-  refine and_congr_right fun _ => ⟨?_, fun h => ?_⟩
-  · rintro ⟨l, rfl, hl⟩
-    rwa [Multiset.prod_coe]
-  · obtain ⟨l, rfl⟩ := Quot.exists_rep T
-    exact ⟨l, rfl, by rwa [Multiset.quot_mk_to_coe', Multiset.prod_coe] at h⟩
-
 /-- The sequence `0^{[sh-1]} 1^{[h-1]}` over `C_h` has no zero-sum subsequence of length `sh`. -/
 private theorem sum_ne_zero_of_le_replicate {h s : ℕ} (hs : 1 ≤ s) (hh : 1 ≤ h)
     {U : Multiset (ZMod h)}
@@ -142,11 +122,11 @@ theorem sInv_singleton_mul {h s : ℕ} (hs : 1 ≤ s) (hh : 1 ≤ h) :
   refine le_antisymm (iInf₂_le ((s + 1) * h - 1) fun S hS => ?_) (le_iInf₂ fun N hN => ?_)
   · obtain ⟨U, hU, hUc, hU0⟩ := exists_zeroSum_card_eq_mul (s := s) (S.map Multiplicative.toAdd)
       (by rwa [Multiset.card_map, Nat.card_zmod])
-    obtain ⟨V, hV, rfl⟩ := exists_le_map_eq hU
+    obtain ⟨V, hV, rfl⟩ := exists_le_map_eq _ hU
     rw [Multiset.card_map, Nat.card_zmod] at hUc
-    refine ⟨V, hV, (isProductOne_iff_sum_toAdd V).2 ⟨?_, hU0⟩, hUc⟩
-    rintro rfl
-    exact hsh.ne (by simpa using hUc)
+    refine ⟨V, hV, isProductOne_iff_map_toAdd.2 ⟨fun h0 => ?_, hU0⟩, hUc⟩
+    rw [Multiset.map_eq_zero.1 h0, Multiset.card_zero] at hUc
+    exact hsh.ne hUc
   · rw [Nat.cast_le]
     by_contra! hlt
     have hh' : (s + 1) * h = s * h + h := Nat.succ_mul _ _
@@ -155,7 +135,7 @@ theorem sInv_singleton_mul {h s : ℕ} (hs : 1 ≤ s) (hh : 1 ≤ h) :
         rw [Multiset.card_map, Multiset.card_add, Multiset.card_replicate, Multiset.card_replicate]
         omega)
     refine sum_ne_zero_of_le_replicate hs hh (U := U.map Multiplicative.toAdd) ?_
-      (by rw [Multiset.card_map]; exact hUc) ((isProductOne_iff_sum_toAdd U).1 hU1).2
+      (by rw [Multiset.card_map]; exact hUc) (isProductOne_iff_map_toAdd.1 hU1).2
     simpa [Multiset.map_map] using Multiset.map_le_map (f := Multiplicative.toAdd) hU
 
 /-! ### Sequences in a coset of a subgroup -/

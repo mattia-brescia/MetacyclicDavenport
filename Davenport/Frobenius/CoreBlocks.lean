@@ -27,7 +27,6 @@ The auxiliary statements for `loc:prop:core` are in the namespace
 ## Main statements
 
 * `exists_isBlock_N_le` : a sequence of length `M` contains an `N`-block.
-* `card_le_of_isMinimalBlock` : a minimal `N`-block has length at most `M`.
 * `exists_forall_cl_eq` : in a minimal `N`-block of length `M` all the terms have the same class,
   and this class generates `C_M`.
 * `hasSaving_sum_of_isMinimalBlock` : completion of disjoint minimal blocks.
@@ -59,18 +58,11 @@ theorem sum_map_cl_eq {B : Multiset Q} {u : ZMod M} (hB : ∀ g ∈ B, F.cl g = 
     (B.map F.cl).sum = B.card • u := by
   rw [Multiset.map_congr rfl hB, Multiset.map_const', Multiset.sum_replicate]
 
-/-- A minimal `N`-block has length at most `M`. -/
-theorem card_le_of_isMinimalBlock (hM : 0 < M) {B : Multiset Q} (hB : IsMinimalBlock F.N B) :
-    B.card ≤ M := by
-  by_contra! hlt
-  obtain ⟨T, hTB, hT, hTc⟩ := exists_isBlock_N_le F hM hlt.le
-  exact hB.2 T (lt_of_le_of_ne hTB fun h => by rw [h] at hTc; omega) hT
-
 /-- A minimal `N`-block contained in a sequence of external terms has length between `2` and `M`. -/
 theorem card_mem_Icc_of_isMinimalBlock (hM : 0 < M) {S B : Multiset Q} (hS : ∀ g ∈ S, g ∉ F.N)
     (hBS : B ≤ S) (hB : IsMinimalBlock F.N B) : 2 ≤ B.card ∧ B.card ≤ M :=
   ⟨two_le_card_of_isBlock F hB.1 fun g hg => hS g (Multiset.mem_of_le hBS hg),
-    card_le_of_isMinimalBlock F hM hB⟩
+    F.card_le_of_isMinimalBlock hM hB⟩
 
 /-- An `N`-block which is not minimal contains two disjoint minimal `N`-blocks. -/
 theorem exists_two_isMinimalBlock {B : Multiset Q} (hB : IsBlock F.N B)

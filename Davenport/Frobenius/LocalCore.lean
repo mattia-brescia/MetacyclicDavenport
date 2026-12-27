@@ -12,6 +12,7 @@ import Davenport.Frobenius.CoreBlocks
 import Davenport.Frobenius.CoreClass
 import Davenport.Frobenius.CorePairs
 import Davenport.Frobenius.Cosets
+import Davenport.Frobenius.Insertion
 import Davenport.Frobenius.Moves
 import Davenport.Sequences.Basic
 import Mathlib.Algebra.Order.Ring.Star
@@ -155,7 +156,7 @@ theorem hasSaving_compensation_two (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc :
       rw [hqM, mul_comm]
       exact add_le_mul_add_one (by omega) (by omega)
     exact (hasSaving_of_isMinimalBlock hq (by rw [hqM, mul_comm]) hBm (by omega : c ≤ B.card)
-      (card_le_of_isMinimalBlock F (by omega) hBm) hR (by omega)).mono (by omega) le_rfl le_rfl
+      (F.card_le_of_isMinimalBlock (by omega) hBm) hR (by omega)).mono (by omega) le_rfl le_rfl
   · exact (hasSaving_of_not_isMinimalBlock (by omega) hq hqv hMv hB
       (fun g hg => hU g (Multiset.mem_of_le hBU hg)) hBm hR hRc).mono le_rfl (by omega) le_rfl
 

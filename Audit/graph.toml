@@ -19,7 +19,7 @@ line = 136
 role = "main"
 kind = "definition"
 statement = "Finite sequences over G up to order; π(S); product-one sequences are non-empty; k pairwise disjoint subsequences"
-lean = ["Davenport.prodSet", "Davenport.IsProductOne", "Davenport.HasDisjoint"]
+lean = ["Davenport.prodSet", "Davenport.IsProductOne", "Davenport.HasDisjoint", "Davenport.hasDisjoint_iff_indexed"]
 deps = []
 
 [[node]]
@@ -46,13 +46,13 @@ deps = ["def:constants", "eq:cyclic-multiwise", "metacyclic-groups"]
 
 [[node]]
 label = "metacyclic-groups"
-latex = "Let $\\lambda^m\\equiv1\\pmod n$. The group $G(m,n,\\lambda)=\\langle x,y\\mid x^m=y^n=1,\\ y^x=y^\\lambda\\rangle$ has order $mn$. For $t\\mid m$ and $s\\mid n$, the subgroup $\\langle x^t,y^s\\rangle$ is isomorphic to $G(m/t,n/s,\\lambda^t)$; it is normal if and only if $s\\mid\\lambda^t-1$, and then the quotient is isomorphic to $G(t,s,\\lambda)$."
+latex = "Let $\\lambda^m\\equiv1\\pmod n$. The group $G(m,n,\\lambda)=\\langle x,y\\mid x^m=y^n=1,\\ y^x=y^\\lambda\\rangle$ has order $mn$. For $t\\mid m$ and $s\\mid n$, the subgroup $\\langle x^t,y^s\\rangle$ is isomorphic to $G(m/t,n/s,\\lambda^t)$; it is normal if and only if $s\\mid\\lambda^t-1$, that is if and only if $[N,\\langle x^t\\rangle]\\le N^s$, where $N=\\langle y\\rangle$, and then the quotient is isomorphic to $G(t,s,\\lambda)$. For a prime $p\\mid n$ the centralizer of $N/N^p$ in $G$ is $L_p=\\langle x^d,y\\rangle=N(\\langle x\\rangle\\cap L_p)$, where $d=\\operatorname{ord}_p(\\lambda)$."
 title = "The groups G(m,n,λ), their coordinate subgroups and quotients"
 line = 345
 role = "main"
 kind = "text"
-statement = "Order mn; ⟨x^t,y^s⟩ has type (m/t, n/s, λ^t), is normal iff s ∣ λ^t − 1, quotient of type (t,s,λ)"
-lean = ["Davenport.MetacyclicGroup", "Davenport.IsSplitMetacyclic", "Davenport.card_metacyclicGroup", "Davenport.IsSplitMetacyclic.nonempty_mulEquiv", "Davenport.IsSplitMetacyclic.coordSubgroup_type", "Davenport.IsSplitMetacyclic.normal_coordSubgroup", "Davenport.IsSplitMetacyclic.quotient_type", "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient"]
+statement = "Order mn; ⟨x^t,y^s⟩ has type (m/t, n/s, λ^t), is normal iff s ∣ λ^t − 1 iff [N,⟨x^t⟩] ≤ N^s, quotient of type (t,s,λ); C_G(N/N^p) = N(C ∩ C_G(N/N^p)) = ⟨x^d,y⟩, d = ord_p(λ)"
+lean = ["Davenport.MetacyclicGroup", "Davenport.IsSplitMetacyclic", "Davenport.card_metacyclicGroup", "Davenport.isSplitMetacyclic_metacyclicGroup", "Davenport.IsSplitMetacyclic.nonempty_mulEquiv", "Davenport.IsSplitMetacyclic.coordSubgroup_type", "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff", "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le", "Davenport.IsSplitMetacyclic.quotient_type", "Davenport.IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff", "Davenport.IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup", "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient"]
 deps = []
 
 [[node]]
@@ -102,7 +102,7 @@ title = "H-blocks and minimal H-blocks"
 line = 154
 role = "main"
 kind = "definition"
-statement = "A non-empty sequence with a product (equivalently, all products) in H; minimal if no proper subsequence is an H-block"
+statement = "A non-empty sequence with a product in H (equivalently, with all its products in H, if H is normal and G/H is abelian); minimal if no proper subsequence is an H-block"
 lean = ["Davenport.IsBlock", "Davenport.IsMinimalBlock"]
 deps = ["def:sequences"]
 
@@ -122,7 +122,7 @@ title = "Transfer to a normal subgroup and its quotient"
 line = 172
 role = "main"
 kind = "lemma"
-statement = "(1) disjoint A-blocks of length ≤ ℓ; (2) 𝗌_{≤ℓr}(G) ≤ (r'−1)ℓ + s'; (3) 𝖽ₖ(G) ≤ 𝖽_{𝖽ₖ(A)+1}(G/A)"
+statement = "(1) r disjoint A-blocks of length ≤ ℓ; (2) 𝗌_{≤ℓℓ'}(G) ≤ ℓ(𝗌_{≤ℓ'}(A) − 1) + 𝗌_{≤ℓ}(G/A); (3) 𝖽ₖ(G) ≤ 𝖽_{𝖽ₖ(A)+1}(G/A)"
 lean = ["Davenport.hasDisjoint_isBlock_of_sLE", "Davenport.sLE_mul_le", "Davenport.smallDavenport_le_smallDavenport_quotient"]
 deps = ["def:constants", "def:H-blocks"]
 
@@ -132,9 +132,9 @@ title = "Reduction to the quotient by a cyclic normal subgroup"
 line = 197
 role = "main"
 kind = "proposition"
-statement = "If 𝗌_{≤r}(G/A) ≤ m + r − 1 and |A|r = n, then 𝗌_{≤n}(G) ≤ n + m − 1, with k disjoint short subsequences"
-lean = ["Davenport.sLE_le_of_isCyclic_of_quotient", "Davenport.hasDisjoint_short_of_sLE_le_add", "Davenport.smallDavenport_le_of_sLE_le_add"]
-deps = ["lem:inductive-short-packing", "eq:cyclic-multiwise"]
+statement = "If r ∣ n and 𝗌_{≤r}(G/N^r) ≤ m + r − 1, then every sequence of length ≥ kn + m − 1 has k disjoint product-one subsequences of length ≤ n, and 𝖽ₖ(G) = kn + m − 2"
+lean = ["Davenport.IsSplitMetacyclic.kernel_reduction", "Davenport.sLE_le_of_isCyclic_of_quotient", "Davenport.hasDisjoint_short_of_sLE_le_add", "Davenport.smallDavenport_le_of_sLE_le_add"]
+deps = ["lem:inductive-short-packing", "eq:cyclic-multiwise", "eq:intro-lower"]
 
 [[node]]
 label = "cauchy-davenport"
@@ -230,7 +230,7 @@ line = 308
 role = "main"
 kind = "lemma"
 statement = "𝖽ₖ(C_p²) = kp + p − 2 and 𝗌_{≤p}(C_p²) = 3p − 2"
-lean = ["Davenport.hasDisjoint_zero_sum_rank_two", "Davenport.exists_short_zero_sum_rank_two", "Davenport.davenportFormula_prime_prime"]
+lean = ["Davenport.smallDavenport_rank_two", "Davenport.sLE_rank_two", "Davenport.davenportFormula_prime_prime"]
 deps = ["pp:thm:ordinary", "eq:intro-lower"]
 
 [[node]]
@@ -260,8 +260,8 @@ line = 351
 role = "main"
 kind = "lemma"
 statement = "Under the inductive hypothesis, the formula holds for every proper normal ⟨x^t,y^s⟩"
-lean = ["Davenport.davenportFormula_coordSubgroup"]
-deps = ["pre:lem:divisible", "lem:inductive-short-packing", "metacyclic-groups", "eq:intro-lower"]
+lean = ["Davenport.davenportFormula_coordSubgroup", "Davenport.smallDavenport_coordSubgroup"]
+deps = ["eq:inductive-hypothesis", "pre:lem:divisible", "lem:inductive-short-packing", "metacyclic-groups", "eq:intro-lower"]
 
 [[node]]
 label = "loc:def:alternative"
@@ -291,7 +291,7 @@ role = "main"
 kind = "proposition"
 statement = "The formula follows (1) if p ∣ m, λ ≡ 1 mod p; (2) from LA(C_d ⋉ C_p; kn/p, m/d) for every k"
 lean = ["Davenport.davenportFormula_of_dvd_of_modEq_one", "Davenport.davenportFormula_of_LA"]
-deps = ["tr:lem:normal", "pre:lem:ranktwo", "lem:inductive-short-packing", "loc:int:transfer", "metacyclic-groups"]
+deps = ["eq:inductive-hypothesis", "tr:lem:normal", "pre:lem:ranktwo", "lem:inductive-short-packing", "loc:int:transfer", "metacyclic-groups"]
 
 [[node]]
 label = "tr:prop:local-input"
@@ -305,13 +305,13 @@ deps = ["loc:thm:dihedral", "loc:thm:three", "loc:cor:cofactor-one", "loc:thm:ma
 
 [[node]]
 label = "frobenius-structure"
-latex = "Let $q$ be a prime and let $Q=C_M\\ltimes C_q$ with faithful action, $M\\mid q-1$. Then the normal subgroup $N$ of order $q$ contains the centralizers of its non-identity elements, the set $Q\\setminus N$ is partitioned by the non-identity elements of the $q$ conjugates of $C_M$, and each element of $Q\\setminus N$ has the same order as its image in $Q/N$."
+latex = "Let $q$ be a prime and let $Q=C_M\\ltimes C_q$ with faithful action, so that $M\\mid q-1$; the group $Q$ is determined by $q$ and $M$ up to isomorphism. Let $N$ be the normal subgroup of order $q$ and let $C$ be a complement of $N$. Then $C_Q(h)=N$ for every $1\\ne h\\in N$. Every element $g\\in Q\\setminus N$ belongs to a unique conjugate of $C$, which is also its centralizer, and has the same order as its image in $Q/N$. The $q$ conjugates of $C$ cover $Q\\setminus N$."
 title = "The groups C_M ⋉ C_q"
 line = 433
 role = "main"
 kind = "text"
-statement = "Order Mq, M ∣ q−1, centralizers, partition of Q∖N into q cyclic complements, orders of the elements outside N"
-lean = ["Davenport.FrobeniusData", "Davenport.FrobeniusData.natCard_eq", "Davenport.FrobeniusData.dvd_sub_one", "Davenport.FrobeniusData.commutator_le_N", "Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl", "Davenport.FrobeniusData.exists_colouring"]
+statement = "Order Mq, M ∣ q−1, Q determined by q and M; C_Q(h) = N for 1 ≠ h ∈ N; each g ∉ N lies in a unique conjugate of a complement, which is its centralizer; the q conjugates cover Q∖N; ord(g) = ord(gN) for g ∉ N"
+lean = ["Davenport.FrobeniusData", "Davenport.nonempty_frobeniusData_iff", "Davenport.FrobeniusData.nonempty_mulEquiv", "Davenport.FrobeniusData.natCard_eq", "Davenport.FrobeniusData.dvd_sub_one", "Davenport.FrobeniusData.commutator_le_N", "Davenport.FrobeniusData.exists_isComplement'", "Davenport.FrobeniusData.existsUnique_mem_conj_smul", "Davenport.FrobeniusData.conj_smul_eq_centralizer", "Davenport.FrobeniusData.centralizer_eq_N", "Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl", "Davenport.FrobeniusData.exists_colouring"]
 deps = []
 
 [[node]]
@@ -330,8 +330,8 @@ title = "Partial sums of minimal zero-sum sequences"
 line = 453
 role = "main"
 kind = "lemma"
-statement = "Partial sums are distinct; a rearrangement of a non-constant sequence gives another set; difference sets"
-lean = ["Davenport.IsMinimalZeroSum.card_partialSums", "Davenport.IsMinimalZeroSum.partialSums_swap_sdiff", "Davenport.sub_ne_univ_iff_of_card_eq"]
+statement = "(1) |𝒫(X)| = |X| if X is minimal; (2) ⟨𝒫(X)⟩ = ⟨X⟩; (3) |X| ≤ |⟨X⟩| if X is minimal, with equality iff X is constant; (4) A − B = Γ if |A| + |B| > |Γ|, and the case of equality"
+lean = ["Davenport.IsMinimalZeroSum.card_partialSums", "Davenport.closure_partialSums", "Davenport.IsMinimalZeroSum.card_le_card_closure", "Davenport.IsMinimalZeroSum.card_eq_card_closure_iff", "Davenport.IsMinimalZeroSum.partialSums_swap_sdiff", "Davenport.sub_eq_univ_of_card_lt", "Davenport.sub_ne_univ_iff_of_card_eq"]
 deps = []
 
 [[node]]
@@ -351,8 +351,8 @@ title = "Completion of a minimal N-block"
 line = 486
 role = "main"
 kind = "corollary"
-statement = "A minimal N-block of length ℓ and ⌈(q−1)/ℓ⌉ normal terms contain a product-one subsequence containing the block"
-lean = ["Davenport.FrobeniusData.exists_completion"]
+statement = "A minimal N-block of length ℓ and c_ℓ = ⌈(q−1)/ℓ⌉ non-trivial normal terms contain a product-one subsequence containing the block; ℓ + c_ℓ ≤ (q−1)/2 + 2 ≤ q if (q−1)/M ≥ 2"
+lean = ["Davenport.FrobeniusData.exists_completion", "Davenport.FrobeniusData.card_add_ceilDiv_le"]
 deps = ["lem:prefix-sets", "eq:insertion-partial-sums", "lem:block-insertion"]
 
 [[node]]
@@ -391,8 +391,8 @@ title = "Short extraction, kernel of prime order"
 line = 550
 role = "main"
 kind = "theorem"
-statement = "𝗌_{≤q}(C_M ⋉ C_q) ≤ q + M − 1, and k disjoint short subsequences in length kq + M − 1"
-lean = ["Davenport.FrobeniusData.sLE_le", "Davenport.FrobeniusData.hasDisjoint_short"]
+statement = "𝗌_{≤q}(C_M ⋉ C_q) ≤ q + M − 1, k disjoint short subsequences in length kq + M − 1, and 𝖽ₖ(C_M ⋉ C_q) = kq + M − 2"
+lean = ["Davenport.FrobeniusData.sLE_le", "Davenport.FrobeniusData.hasDisjoint_short", "Davenport.FrobeniusData.smallDavenport_eq"]
 deps = ["prop:kernel-reduction", "eq:cyclic-multiwise", "prop:concentration", "thm:EGZ", "lem:block-insertion", "eq:insertion-partial-sums", "thm:phase-lemma", "frobenius-structure"]
 
 [[node]]
@@ -411,8 +411,8 @@ title = "Insertion configurations"
 line = 578
 role = "main"
 kind = "definition"
-statement = "Disjoint ordered zero-sum subsequences Z, W₁,…,W_r of V, with weight Σ|𝒫(W_i) − 𝒫(Z)|"
-lean = ["Davenport.IsInsertionConfiguration", "Davenport.insertionWeight"]
+statement = "Disjoint ordered zero-sum subsequences Z, W₁,…,W_r of V, with weight Σ|𝒫(W_i) − 𝒫(Z)| and length |Z| + Σ|W_i|"
+lean = ["Davenport.IsInsertionConfiguration", "Davenport.insertionWeight", "Davenport.insertionLength"]
 deps = []
 
 [[node]]
@@ -441,8 +441,8 @@ title = "Reductions for the local alternative"
 line = 717
 role = "main"
 kind = "lemma"
-statement = "(1) total saving; (2) b = 1; (3)(4) reduction to reduced sequences"
-lean = ["Davenport.FrobeniusData.hasDisjoint_short_of_saving", "Davenport.FrobeniusData.LAs_one", "Davenport.FrobeniusData.LAs_of_forall_isReduced"]
+statement = "(1) total saving; (2) (I_s) holds if b = 1; (3) a product-one subsequence of length ≤ M reduces b by one; (4) if (II) fails, more than bM terms lie outside N"
+lean = ["Davenport.FrobeniusData.hasDisjoint_short_of_saving", "Davenport.FrobeniusData.hasDisjoint_short", "Davenport.FrobeniusData.LAs_one", "Davenport.FrobeniusData.LAs_of_not_isShortFree", "Davenport.FrobeniusData.hasDisjoint_isBlock_of_card_external_le", "Davenport.FrobeniusData.LAs_of_forall_isReduced"]
 deps = ["loc:def:alternative", "thm:prime-kernel-short-extraction-general"]
 
 [[node]]
@@ -451,7 +451,7 @@ title = "Reduced sequences"
 line = 744
 role = "main"
 kind = "definition"
-statement = "|S| = Aq + bM − 1, M-short-free, more than b(M−1) terms outside N"
+statement = "|S| = Aq + bM − 1, M-short-free, more than bM terms outside N"
 lean = ["Davenport.FrobeniusData.IsReduced"]
 deps = ["loc:def:alternative"]
 
@@ -517,13 +517,13 @@ deps = ["eq:scalar-filtration", "def:constants"]
 
 [[node]]
 label = "eq:scalar-filtration"
-latex = "Let $V_t=\\sum_jP_j(x)I^{\\max(t-j,0)}$, where $I$ is generated by the augmentation ideal of $\\mathbb F_p[A]$. Then $V_t(1-g)\\subseteq V_{t+1}$ after rescaling each term $g$ by the appropriate power of $\\xi$, and $V_{m+\\delta}=0$."
+latex = "Let $V_t=\\sum_{i+j\\ge t}P_j(x)I^i$, where $I$ is the augmentation ideal of $\\mathbb F_p[A]$ and $P_j(Z)=\\prod_{h<j}(Z-\\xi^h)$. Then $V_t(1-\\xi^{-tu}g)\\subseteq V_{t+1}$ for every $g=x^uv$ with $v\\in A$. Moreover $1\\in V_0$ and $V_{m+\\delta}=0$, where $m$ is the order of $x$ and $\\delta=\\sum_\\nu(p^{b_\\nu}-1)$."
 title = "Weighted filtration of the group algebra"
 line = 1003
 role = "main"
 kind = "equation"
-statement = "V_t(1 − g) ⊆ V_{t+1} for the filtration defined by the augmentation ideal and the polynomials P_j"
-lean = ["Davenport.exists_filtration_of_hom", "Davenport.ActsAsScalar.mul_one_sub_single_mem", "Davenport.exists_sublist_prod_eq_one_of_filtration"]
+statement = "V_t(1 − ξ^{−tu} g) ⊆ V_{t+1} for g = x^u v, where V_t = Σ_{i+j≥t} P_j(x) I^i; moreover 1 ∈ V_0 and V_{m+δ} = 0"
+lean = ["Davenport.groupFiltration", "Davenport.mul_one_sub_single_mem_groupFiltration", "Davenport.groupFiltration_eq_bot", "Davenport.exists_sublist_prod_eq_one_of_filtration"]
 deps = []
 
 [[node]]
@@ -532,8 +532,8 @@ title = "n a prime power"
 line = 1022
 role = "main"
 kind = "theorem"
-statement = "The formula for m = r p^a ≤ n = p^b, r = ord_p(λ)"
-lean = ["Davenport.davenportFormula_of_primary"]
+statement = "If m ≤ p^b and C_C(N) is a p-group, then 𝖽ₖ(G(m,p^b,λ)) = kp^b + m − 2; here m = r p^a with r = ord_p(λ)"
+lean = ["Davenport.IsSplitMetacyclic.smallDavenport_eq_of_isPGroup", "Davenport.IsSplitMetacyclic.exists_eq_orderOf_mul_pow", "Davenport.davenportFormula_of_primary"]
 deps = ["pre:lem:divisible", "thm:one-faithful-prime", "tr:prop:local-input", "loc:int:transfer", "pre:lem:colours", "pp:thm:ordinary", "eq:intro-lower", "metacyclic-groups"]
 
 [[node]]
@@ -553,9 +553,9 @@ title = "The centralizer of N/N^p"
 line = 1079
 role = "main"
 kind = "lemma"
-statement = "Constants of L, W and L/U_p; b = m/d < A = n/p"
-lean = ["Davenport.div_orderOf_lt_div"]
-deps = ["tr:lem:normal", "metacyclic-groups"]
+statement = "For d = ord_p(λ) > 1, A = n/p, b = m/d, L = ⟨x^d,y⟩, W = ⟨x^d,y^p⟩: b < A, 𝖽ⱼ(W) = 𝖽ⱼ(L/U_p) = jA + b − 2, 𝖽ⱼ(L) = jn + b − 2"
+lean = ["Davenport.div_orderOf_lt_div", "Davenport.smallDavenport_coordSubgroup", "Davenport.smallDavenport_quotient_zpowers"]
+deps = ["eq:inductive-hypothesis", "tr:lem:normal", "metacyclic-groups"]
 
 [[node]]
 label = "cl:lem:large-cofactor"
@@ -599,7 +599,7 @@ deps = ["app:prop:nonfaithful", "metacyclic-groups"]
 
 [[node]]
 label = "cor:congruence"
-title = "Congruence conditions on λ"
+title = "Product-one subsequences of length divisible by r"
 line = 1281
 role = "accessory"
 kind = "corollary"

@@ -5,6 +5,7 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Class
+public import Mathlib.GroupTheory.Complement
 import Davenport.Transfer.BlockInsertion
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Tactic.Group
@@ -31,10 +32,17 @@ distributed among the `q` conjugates of a complement of `N`.
 * `Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl` : `ord(g) = ord(gN)` for `g ∉ N`.
 * `Davenport.FrobeniusData.exists_conj_eq_of_cl_eq` : elements of the same non-zero class are
   conjugate under `N`.
+* `Davenport.FrobeniusData.centralizer_eq_N` : `C_Q(h) = N` for every `1 ≠ h ∈ N`.
+* `Davenport.FrobeniusData.exists_isComplement'` : `N` has a complement, cyclic of order `M`.
+* `Davenport.FrobeniusData.existsUnique_mem_conj_smul` and
+  `Davenport.FrobeniusData.conj_smul_eq_centralizer` : every `g ∉ N` belongs to a unique conjugate
+  of a given complement of `N`, which is the centralizer of `g`.
 * `Davenport.FrobeniusData.exists_colouring` : the conjugates of a complement cover `Q ∖ N`.
 -/
 
 @[expose] public section
+
+open scoped Pointwise
 
 namespace Davenport
 
@@ -177,31 +185,121 @@ theorem exists_cl_eq_one : ∃ x : Q, F.cl x = 1 ∧ orderOf x = M := by
       exact one_ne_zero
     rw [F.orderOf_eq_addOrderOf_cl hxN, hx, ZMod.addOrderOf_one]
 
+/-! ### Complements of the kernel and centralizers -/
+
+/-- `C_Q(h) = N` for every `1 ≠ h ∈ N`. -/
+theorem centralizer_eq_N (hq : q.Prime) {h : Q} (hh : h ∈ F.N) (h1 : h ≠ 1) :
+    Subgroup.centralizer {h} = F.N := by
+  have := F.isMulCommutative_N hq
+  ext g
+  rw [Subgroup.mem_centralizer_singleton_iff]
+  exact ⟨fun hg => F.mem_ker_of_commute h hh h1 g hg, fun hg => setLike_mul_comm hg hh⟩
+
+/-- An element of order `M` whose class is the generator `1` of `ℤ/Mℤ` generates a complement
+of `N`. -/
+theorem isComplement'_zpowers {x : Q} (hx : F.cl x = 1) (hxM : orderOf x = M) :
+    F.N.IsComplement' (Subgroup.zpowers x) := by
+  refine Subgroup.isComplement'_of_disjoint_and_mul_eq_univ ?_ (Set.eq_univ_of_forall fun g => ?_)
+  · rw [Subgroup.disjoint_def]
+    rintro _ hg ⟨k, rfl⟩
+    have h1 : F.cl (x ^ k) = 0 := F.mem_N_iff.1 hg
+    rw [cl_zpow, hx, zsmul_one, ZMod.intCast_zmod_eq_zero_iff_dvd, ← hxM] at h1
+    exact orderOf_dvd_iff_zpow_eq_one.1 h1
+  · obtain ⟨k, hk⟩ := ZMod.intCast_surjective (F.cl g)
+    refine ⟨g * (x ^ k)⁻¹, F.mem_N_iff.2 ?_, x ^ k, ⟨k, rfl⟩, inv_mul_cancel_right g _⟩
+    rw [cl_mul, cl_inv, cl_zpow, hx, zsmul_one, hk, add_neg_cancel]
+
+/-- The kernel `N` has a complement, cyclic of order `M`. -/
+theorem exists_isComplement' :
+    ∃ x : Q, F.cl x = 1 ∧ orderOf x = M ∧ F.N.IsComplement' (Subgroup.zpowers x) := by
+  obtain ⟨x, hx, hxM⟩ := F.exists_cl_eq_one
+  exact ⟨x, hx, hxM, F.isComplement'_zpowers hx hxM⟩
+
+variable {F} in
+/-- A complement `C` of `N` is the centralizer of each of its non-identity elements. -/
+theorem centralizer_eq_of_isComplement' {C : Subgroup Q} (hC : F.N.IsComplement' C) {g : Q}
+    (hg : g ∈ C) (h1 : g ≠ 1) : Subgroup.centralizer {g} = C := by
+  have hgN : g ∉ F.N := fun h => h1 (Subgroup.disjoint_def.1 hC.disjoint h hg)
+  -- `C` is abelian, because so is `Q/N`
+  have hcomm : ∀ c ∈ C, Commute g c := fun c hc => commutatorElement_eq_one_iff_commute.1 <|
+    Subgroup.disjoint_def.1 hC.disjoint
+      (F.commutator_le_N (Subgroup.commutator_mem_commutator (Subgroup.mem_top g)
+        (Subgroup.mem_top c)))
+      (C.mul_mem (C.mul_mem (C.mul_mem hg hc) (C.inv_mem hg)) (C.inv_mem hc))
+  ext z
+  rw [Subgroup.mem_centralizer_singleton_iff]
+  refine ⟨fun hz => ?_, fun hz => (hcomm z hz).eq.symm⟩
+  obtain ⟨⟨⟨n, hn⟩, ⟨c, hc⟩⟩, rfl⟩ := hC.2 z
+  -- if `z = nc` commutes with `g`, then so does `n`
+  have hng : Commute g n := by
+    have h2 := (show Commute g (n * c) from hz.symm).mul_right (hcomm c hc).inv_right
+    rwa [mul_inv_cancel_right] at h2
+  by_cases hn1 : n = 1
+  · subst hn1
+    simpa using hc
+  · exact absurd (F.mem_ker_of_commute n hn hn1 g hng) hgN
+
+variable {F} in
+/-- Let `C` be a complement of `N`. If a conjugate of `C` contains the element `g ∉ N`, then it is
+the centralizer of `g`. -/
+theorem conj_smul_eq_centralizer {C : Subgroup Q} (hC : F.N.IsComplement' C) {g h : Q}
+    (hg : g ∉ F.N) (hgh : g ∈ MulAut.conj h • C) :
+    MulAut.conj h • C = Subgroup.centralizer {g} := by
+  obtain ⟨c, hc, rfl⟩ := hgh
+  have hc1 : c ≠ 1 := by
+    rintro rfl
+    exact hg (by simp)
+  ext z
+  rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← centralizer_eq_of_isComplement' hC hc hc1,
+    Subgroup.mem_centralizer_singleton_iff, Subgroup.mem_centralizer_singleton_iff]
+  change (MulAut.conj h)⁻¹ z * c = c * (MulAut.conj h)⁻¹ z ↔
+    z * MulAut.conj h c = MulAut.conj h c * z
+  rw [← (MulAut.conj h).injective.eq_iff, map_mul, map_mul, MulAut.apply_inv_self]
+
+variable {F} in
+/-- Let `C` be a complement of `N`. The centralizer of an element `g ∉ N` is a conjugate of `C`. -/
+theorem exists_conj_smul_eq_centralizer {C : Subgroup Q} (hC : F.N.IsComplement' C) (hq : 0 < q)
+    {g : Q} (hg : g ∉ F.N) : ∃ n ∈ F.N, MulAut.conj n • C = Subgroup.centralizer {g} := by
+  obtain ⟨⟨⟨n, hn⟩, ⟨c, hc⟩⟩, hgc⟩ := hC.2 g
+  have hcl : F.cl g = F.cl c := by
+    rw [← hgc, cl_mul, F.mem_N_iff.1 hn, zero_add]
+  have hcN : c ∉ F.N := by rwa [F.mem_N_iff, ← hcl, ← F.mem_N_iff]
+  obtain ⟨u, hu, rfl⟩ := F.exists_conj_eq_of_cl_eq hq hcN hcl
+  exact ⟨u⁻¹, F.N.inv_mem hu, conj_smul_eq_centralizer hC hg ⟨c, hc, by simp⟩⟩
+
+variable {F} in
+/-- Let `C` be a complement of `N`. Every element `g ∉ N` belongs to a unique conjugate of `C`; by
+`conj_smul_eq_centralizer`, it is the centralizer of `g`. -/
+theorem existsUnique_mem_conj_smul {C : Subgroup Q} (hC : F.N.IsComplement' C) (hq : 0 < q)
+    {g : Q} (hg : g ∉ F.N) : ∃! D : Subgroup Q, (∃ h : Q, MulAut.conj h • C = D) ∧ g ∈ D := by
+  obtain ⟨n, -, hn⟩ := exists_conj_smul_eq_centralizer hC hq hg
+  refine ⟨Subgroup.centralizer {g}, ⟨⟨n, hn⟩, Subgroup.mem_centralizer_singleton_iff.2 rfl⟩, ?_⟩
+  rintro _ ⟨⟨h, rfl⟩, hgh⟩
+  exact conj_smul_eq_centralizer hC hg hgh
+
 /-- The elements outside `N` are partitioned by the `q` conjugates of a complement, which are cyclic
 of order `M`: `col g` is the index of the conjugate containing `g`. -/
-theorem exists_colouring (hM : 0 < M) (hq : q.Prime) :
+theorem exists_colouring (hq : q.Prime) :
     ∃ (C : Fin q → Subgroup Q) (col : Q → Fin q), (∀ j, IsCyclic (C j)) ∧
       (∀ j, Nat.card (C j) = M) ∧ ∀ g, g ∉ F.N → g ∈ C (col g) := by
   have := F.finite_N hq.pos
-  have : NeZero M := ⟨hM.ne'⟩
-  obtain ⟨x, hx, hxM⟩ := F.exists_cl_eq_one
+  obtain ⟨x, -, hxM, hC⟩ := F.exists_isComplement'
   let e : F.N ≃ Fin q := Finite.equivFinOfCardEq F.card_ker
-  let C : Fin q → Subgroup Q := fun j =>
-    Subgroup.zpowers ((e.symm j : Q)⁻¹ * x * ((e.symm j : Q)⁻¹)⁻¹)
-  have hcol : ∀ g, ∃ j, g ∉ F.N → g ∈ C j := by
+  have hcol : ∀ g, ∃ j, g ∉ F.N → g ∈ MulAut.conj (e.symm j : Q) • Subgroup.zpowers x := by
     intro g
     by_cases hg : g ∈ F.N
     · exact ⟨⟨0, hq.pos⟩, fun h => absurd hg h⟩
-    · have h1 : F.cl g = F.cl (x ^ (F.cl g).val) := by
-        rw [cl_pow, hx, nsmul_one, ZMod.natCast_zmod_val]
-      have h2 : x ^ (F.cl g).val ∉ F.N := by
-        rwa [mem_N_iff, ← h1, ← mem_N_iff]
-      obtain ⟨n, hn, hgn⟩ := F.exists_conj_eq_of_cl_eq hq.pos h2 h1
-      refine ⟨e ⟨n, hn⟩, fun _ => Subgroup.mem_zpowers_iff.2 ⟨(F.cl g).val, ?_⟩⟩
-      rw [Equiv.symm_apply_apply, zpow_natCast, conj_pow, inv_inv, ← hgn]
+    · obtain ⟨n, hn, h⟩ := exists_conj_smul_eq_centralizer hC hq.pos hg
+      refine ⟨e ⟨n, hn⟩, fun _ => ?_⟩
+      rw [Equiv.symm_apply_apply, h]
+      exact Subgroup.mem_centralizer_singleton_iff.2 rfl
   choose col hcol using hcol
-  refine ⟨C, col, fun j => inferInstance, fun j => ?_, hcol⟩
-  rw [Nat.card_zpowers, ← MulAut.conj_apply, MulEquiv.orderOf_eq, hxM]
+  refine ⟨fun j => MulAut.conj (e.symm j : Q) • Subgroup.zpowers x, col, fun j => ?_, fun j => ?_,
+    hcol⟩
+  · exact (Subgroup.equivSMul (MulAut.conj (e.symm j : Q)) (Subgroup.zpowers x)).isCyclic.1
+      inferInstance
+  · exact (Nat.card_congr (Subgroup.equivSMul (MulAut.conj (e.symm j : Q))
+      (Subgroup.zpowers x)).symm.toEquiv).trans ((Nat.card_zpowers x).trans hxM)
 
 end FrobeniusData
 

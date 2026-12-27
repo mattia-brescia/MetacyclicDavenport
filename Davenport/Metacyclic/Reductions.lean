@@ -35,7 +35,8 @@ collected in the first section.
 
 * `Davenport.davenportFormula_of_normal` : the use of `lem:inductive-short-packing`, part (3), for a
   normal coordinate subgroup.
-* `Davenport.davenportFormula_prime_prime` : `pre:lem:ranktwo`.
+* `Davenport.smallDavenport_rank_two` and `Davenport.sLE_rank_two` : `pre:lem:ranktwo`;
+  `Davenport.davenportFormula_prime_prime` is the same for the type `(p, p, λ)` with `λ ≡ 1`.
 * `Davenport.davenportFormula_of_dvd` : `pre:lem:divisible`.
 * `Davenport.davenportFormula_coordSubgroup` : `tr:lem:normal`.
 * `Davenport.davenportFormula_of_dvd_of_modEq_one` : `tr:prop:transfer`, part (1).
@@ -169,26 +170,12 @@ theorem davenportFormula_of_normal {m n t s : ℕ} {lam : ℤ} (hm : 0 < m) (hn 
     (hle.imp id fun h => ?_)
   exact Nat.eq_of_mul_eq_mul_left ht0 (by rw [mul_one]; exact h.symm)
 
-/-! ### The type `(p, p, λ)` with trivial action -/
-
-/-- Product-one sequences over a group which embeds in the additive abelian group `A`. -/
-theorem isProductOne_iff_of_injective_multiplicative {G A : Type*} [Group G] [AddCommGroup A]
-    {f : G →* Multiplicative A} (hf : Function.Injective f) {T : Multiset G} :
-    IsProductOne T ↔
-      T.map (fun g => (f g).toAdd) ≠ 0 ∧ (T.map fun g => (f g).toAdd).sum = 0 := by
-  rw [← isProductOne_map_iff_of_injective hf, isProductOne_iff_prod_eq_one]
-  refine and_congr (by simp) ?_
-  have h : (T.map f).prod = Multiplicative.ofAdd (T.map fun g => (f g).toAdd).sum := by
-    induction T using Multiset.induction_on with
-    | empty => rfl
-    | cons a T ih =>
-      rw [Multiset.map_cons, Multiset.prod_cons, ih, Multiset.map_cons, Multiset.sum_cons,
-        ofAdd_add, ofAdd_toAdd]
-  rw [h, ofAdd_eq_one]
+/-! ### Abelian groups of rank two -/
 
 /-- A group of type `(p, p, λ)` with `λ ≡ 1 (mod p)` is isomorphic to `C_p²`. -/
-theorem exists_injective_of_modEq_one {p : ℕ} (hp : p.Prime) {lam : ℤ} (hlam : lam ≡ 1 [ZMOD p]) :
-    ∃ f : MetacyclicGroup p p lam →* Multiplicative (ZMod p × ZMod p), Function.Injective f := by
+theorem nonempty_mulEquiv_of_modEq_one {p : ℕ} (hp : p.Prime) {lam : ℤ}
+    (hlam : lam ≡ 1 [ZMOD p]) :
+    Nonempty (MetacyclicGroup p p lam ≃* Multiplicative (ZMod p × ZMod p)) := by
   have hlam' : (lam : ZMod p) = 1 := by
     rw [← Int.cast_one, ZMod.intCast_eq_intCast_iff]; exact hlam
   let v : Fin 2 → Multiplicative (ZMod p × ZMod p) :=
@@ -202,7 +189,8 @@ theorem exists_injective_of_modEq_one {p : ℕ} (hp : p.Prime) {lam : ℤ} (hlam
   have h := isSplitMetacyclic_metacyclicGroup hp.pos hp.pos (hlam.pow p |>.trans (by simp))
   have := h.finite
   have : NeZero p := ⟨hp.ne_zero⟩
-  refine ⟨PresentedGroup.toGroup hv, (Function.Surjective.bijective_of_nat_card_le ?_ ?_).1⟩
+  refine ⟨MulEquiv.ofBijective (PresentedGroup.toGroup hv)
+    (Function.Surjective.bijective_of_nat_card_le ?_ ?_)⟩
   · intro g
     refine ⟨PresentedGroup.of 0 ^ g.toAdd.1.val * PresentedGroup.of 1 ^ g.toAdd.2.val, ?_⟩
     rw [map_mul, map_pow, map_pow, PresentedGroup.toGroup.of, PresentedGroup.toGroup.of]
@@ -210,27 +198,57 @@ theorem exists_injective_of_modEq_one {p : ℕ} (hp : p.Prime) {lam : ℤ} (hlam
     ext <;> simp [v]
   · rw [h.natCard_eq, Nat.card_congr Multiplicative.toAdd, Nat.card_prod, Nat.card_zmod]
 
-/-- `pre:lem:ranktwo` for the type `(p, p, λ)` with trivial action. -/
-theorem davenportFormula_prime_prime {p : ℕ} (hp : p.Prime) {lam : ℤ} (hlam : lam ≡ 1 [ZMOD p]) :
-    DavenportFormula p p lam ∧ sLE p (MetacyclicGroup p p lam) ≤ (3 * p - 2 : ℕ) := by
+/-- `pre:lem:ranktwo`, first formula: `𝖽ⱼ(C_p²) = jp + p - 2`. -/
+theorem smallDavenport_rank_two {p : ℕ} (hp : p.Prime) {j : ℕ} (hj : 1 ≤ j) :
+    smallDavenport j (Multiplicative (ZMod p × ZMod p)) = j * p + p - 2 := by
   have : Fact p.Prime := ⟨hp⟩
-  have h := isSplitMetacyclic_metacyclicGroup hp.pos hp.pos (hlam.pow p |>.trans (by simp))
-  have := h.finite
-  obtain ⟨f, hf⟩ := exists_injective_of_modEq_one hp hlam
-  constructor
-  · intro k hk
-    refine le_antisymm (smallDavenport_le_of_forall fun S hS => ?_) (h.le_smallDavenport hk)
-    have h1 := hasDisjoint_zero_sum_rank_two (p := p) hk (S.map fun g => (f g).toAdd)
+  apply le_antisymm
+  · refine smallDavenport_le_of_forall fun S hS => ?_
+    have h := hasDisjoint_zero_sum_rank_two (p := p) hj (S.map Multiplicative.toAdd)
       (by rw [Multiset.card_map]; have := hp.two_le; omega)
-    rw [hasDisjoint_map_iff] at h1
-    exact h1.mono fun T _ hT => (isProductOne_iff_of_injective_multiplicative hf).2 hT
+    rw [hasDisjoint_map_iff] at h
+    exact h.mono fun T _ hT => isProductOne_iff_map_toAdd.2 hT
+  · obtain ⟨e⟩ := nonempty_mulEquiv_of_modEq_one hp (Int.ModEq.refl 1)
+    have h := isSplitMetacyclic_metacyclicGroup (lam := 1) hp.pos hp.pos (by simp)
+    have := h.finite
+    rw [← smallDavenport_congr e]
+    exact h.le_smallDavenport hj
+
+/-- `pre:lem:ranktwo`, second formula: `𝗌_{≤p}(C_p²) = 3p - 2`. -/
+theorem sLE_rank_two {p : ℕ} (hp : p.Prime) :
+    sLE p (Multiplicative (ZMod p × ZMod p)) = (3 * p - 2 : ℕ) := by
+  have : Fact p.Prime := ⟨hp⟩
+  have h2 := hp.two_le
+  apply le_antisymm
   · rw [sLE_le_natCast_iff]
     intro S hS
-    obtain ⟨T, hT, h0, h1, hc⟩ := exists_short_zero_sum_rank_two (p := p)
-      (S.map fun g => (f g).toAdd) (by rwa [Multiset.card_map])
+    obtain ⟨T, hT, h0, h1, hc⟩ := exists_short_zero_sum_rank_two (S.map Multiplicative.toAdd)
+      (by rwa [Multiset.card_map])
     obtain ⟨U, hU, rfl⟩ := exists_le_map_eq _ hT
-    exact ⟨U, hU, (isProductOne_iff_of_injective_multiplicative hf).2 ⟨h0, h1⟩,
-      by rwa [Multiset.card_map] at hc⟩
+    exact ⟨U, hU, isProductOne_iff_map_toAdd.2 ⟨h0, h1⟩, by rwa [Multiset.card_map] at hc⟩
+  · set S : Multiset (ZMod p × ZMod p) := Multiset.replicate (p - 1) (1, 0) +
+      Multiset.replicate (p - 1) (0, 1) + Multiset.replicate (p - 1) (1, 1) with hS
+    have h := natCast_lt_sLE_of_forall (ℓ := p) (S := S.map Multiplicative.ofAdd) (by
+      rintro ⟨T, hT, h1, h3⟩
+      rw [isProductOne_iff_map_toAdd] at h1
+      have h4 := lt_card_of_sum_eq_zero_rank_two
+        (by simpa [Multiset.map_map] using Multiset.map_le_map (f := Multiplicative.toAdd) hT)
+        h1.1 h1.2
+      rw [Multiset.card_map] at h4
+      omega)
+    have hc : (S.map Multiplicative.ofAdd).card = 3 * p - 3 := by
+      simp only [hS, Multiset.card_map, Multiset.card_add, Multiset.card_replicate]
+      omega
+    rw [hc] at h
+    rw [show 3 * p - 2 = 3 * p - 3 + 1 by omega]
+    exact Order.add_one_le_of_lt h
+
+/-- `pre:lem:ranktwo` for the type `(p, p, λ)` with trivial action. -/
+theorem davenportFormula_prime_prime {p : ℕ} (hp : p.Prime) {lam : ℤ} (hlam : lam ≡ 1 [ZMOD p]) :
+    DavenportFormula p p lam ∧ sLE p (MetacyclicGroup p p lam) = (3 * p - 2 : ℕ) := by
+  obtain ⟨e⟩ := nonempty_mulEquiv_of_modEq_one hp hlam
+  exact ⟨fun k hk => (smallDavenport_congr e k).trans (smallDavenport_rank_two hp hk),
+    (sLE_congr e p).trans (sLE_rank_two hp)⟩
 
 /-! ### The case `m ∣ n` -/
 
@@ -263,7 +281,8 @@ theorem sLE_metacyclicGroup_le_of_modEq_one {p m n : ℕ} {lam : ℤ} (hp : p.Pr
   have := hG.normal_coordSubgroup hpm hpn ((hl.pow p).symm.dvd.trans (by simp))
   have hH := (hG.coordSubgroup_type hpm hpn).sLE_eq n
   rw [Nat.mul_div_cancel_left _ hp.pos, Nat.mul_div_cancel_left _ hp.pos] at hH
-  have hQ := ((hG.quotient_type hpm hpn).sLE_eq p).trans_le (davenportFormula_prime_prime hp hl).2
+  have hQ := ((hG.quotient_type hpm hpn).sLE_eq p).trans_le
+    (davenportFormula_prime_prime hp hl).2.le
   refine (sLE_mul_le (coordSubgroup (PresentedGroup.of 0) (PresentedGroup.of 1) p p)
     hp.one_le).trans ?_
   rw [hH]

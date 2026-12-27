@@ -10,3 +10,10 @@ __pycache__/
 /.claude/settings.local.json
 /Audit/tmp*.lean
 /blueprint/plastex.log
+# Archive of the computations: records, index and README are versioned, large outputs are not.
+dati/**
+!dati/
+!dati/*/
+!dati/README.md
+!dati/INDICE.jsonl
+!dati/*/scheda.json

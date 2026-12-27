@@ -68,6 +68,13 @@ theorem exists_le_map_eq (f : α → β) {S : Multiset α} {T : Multiset β} (h 
   obtain ⟨u, hus, rfl⟩ := List.sublist_map_iff.1 ht's
   exact ⟨(u : Multiset α), Multiset.coe_le.2 hus.subperm, Quotient.sound htt'⟩
 
+/-- A subsequence of `U + V` is the sum of a subsequence of `U` and one of `V`. -/
+theorem exists_eq_add_of_le_add {S U V : Multiset α} (h : S ≤ U + V) :
+    ∃ T₁ ≤ U, ∃ T₂ ≤ V, S = T₁ + T₂ := by
+  classical
+  refine ⟨S ∩ U, Multiset.inter_le_right, S - U, tsub_le_iff_left.2 h, ?_⟩
+  rw [add_comm, Multiset.sub_add_inter]
+
 /-- A sequence of length at least `n` has a subsequence of length `n`. -/
 theorem exists_le_card_eq {S : Multiset α} {n : ℕ} (h : n ≤ S.card) : ∃ T ≤ S, T.card = n := by
   induction S using Quotient.inductionOn with | h l =>
@@ -231,6 +238,12 @@ theorem isProductOne_iff_exists_list {S : Multiset G} :
 theorem isProductOne_iff_prod_eq_one {M : Type*} [CommMonoid M] {S : Multiset M} :
     IsProductOne S ↔ S ≠ 0 ∧ S.prod = 1 := by
   rw [IsProductOne, prodSet_eq_singleton, Set.mem_singleton_iff, eq_comm (a := (1 : M))]
+
+/-- Product-one sequences over an abelian group in additive notation. -/
+theorem isProductOne_iff_map_toAdd {A : Type*} [AddCommGroup A] {T : Multiset (Multiplicative A)} :
+    IsProductOne T ↔ T.map Multiplicative.toAdd ≠ 0 ∧ (T.map Multiplicative.toAdd).sum = 0 := by
+  rw [isProductOne_iff_prod_eq_one, ← toAdd_multiset_sum, toAdd_eq_zero, ne_eq, ne_eq,
+    Multiset.map_eq_zero]
 
 theorem IsProductOne.map (f : G →* H) {S : Multiset G} (h : IsProductOne S) :
     IsProductOne (S.map f) :=

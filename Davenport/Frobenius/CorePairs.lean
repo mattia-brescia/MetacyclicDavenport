@@ -7,6 +7,7 @@ module
 public import Davenport.Frobenius.Class
 public import Davenport.Frobenius.CoreSaving
 import Davenport.Frobenius.CoreBlocks
+import Davenport.Frobenius.Insertion
 import Davenport.Sequences.Basic
 import Mathlib.Tactic.Abel
 
@@ -204,7 +205,7 @@ theorem exists_three_isMinimalBlock (hM : 4 ≤ M) {B₁ B₂ : Multiset Q} {u�
     omega
   obtain ⟨V₁, hV₁, hV₁m⟩ := hV.exists_isMinimalBlock_le
   obtain ⟨V₂, V₃, hV₂₃, hV₂m, hV₃m⟩ := exists_two_isMinimalBlock F hW fun h =>
-    absurd (card_le_of_isMinimalBlock F (by omega) h) (not_le.2 hWc)
+    absurd (F.card_le_of_isMinimalBlock (by omega) h) (not_le.2 hWc)
   refine ⟨{V₁, V₂, V₃}, by simp, ?_, ?_⟩
   · rw [hsum]
     simpa using add_le_add hV₁ hV₂₃
@@ -232,7 +233,7 @@ theorem hasSaving_of_not_opposite (hM : 4 ≤ M) (hq : q.Prime) {c : ℕ} (hc : 
     have h3 := three_le_card_of_isBlock (hd hu₁) (hd hu₂) hopp (hP B hB).1 fun g hg =>
       (Multiset.mem_add.1 (Multiset.mem_of_le ((Multiset.le_sum_of_mem hB).trans hPs) hg)).imp
         (hB₁ g) (hB₂ g)
-    exact ⟨hP B hB, by omega, card_le_of_isMinimalBlock F (by omega) (hP B hB)⟩
+    exact ⟨hP B hB, by omega, F.card_le_of_isMinimalBlock (by omega) (hP B hB)⟩
   have h := hasSaving_sum_of_isMinimalBlock hq (a := c) (b := M) (by rw [hqM, mul_comm]) hP' hR
     (by rw [hPc]; rcases hc with rfl | rfl <;> omega)
   rw [hPc] at h

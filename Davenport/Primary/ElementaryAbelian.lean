@@ -7,17 +7,17 @@ module
 public import Davenport.Sequences.Defs
 public import Mathlib.Algebra.Field.ZMod
 import Davenport.Primary.GroupAlgebraFiltration
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.IntervalCases
+import Davenport.Sequences.Basic
+import Mathlib.GroupTheory.Nilpotent
 
 
 /-!
 # Zero-sum sequences over abelian `p`-groups
 
-The upper bounds of `pre:lem:ranktwo` (Section 2.6 of arXiv:2612.37532v1), in additive notation.
-The paper quotes them from the book of Geroldinger and Halter-Koch. Here they are deduced from the
-case `x = 1` of the upper bound of `pp:thm:ordinary`, which is Olson's theorem for abelian
-`p`-groups.
+The bounds of `pre:lem:ranktwo` (Section 2.6 of arXiv:2612.37532v1), in additive notation. The paper
+quotes the lemma from the book of Geroldinger and Halter-Koch. Here the upper bounds are deduced
+from the case `x = 1` of the upper bound of `pp:thm:ordinary`, which is Olson's theorem for abelian
+`p`-groups. The lemma itself is in `Davenport.Metacyclic.Reductions`.
 
 ## Main results
 
@@ -30,6 +30,8 @@ case `x = 1` of the upper bound of `pp:thm:ordinary`, which is Olson's theorem f
   zero-sum subsequence of length at most `p`.
 * `Davenport.hasDisjoint_zero_sum_rank_two` : `jp + p - 1` terms of `C_p ^ 2` are enough for `j`
   disjoint zero-sum subsequences.
+* `Davenport.lt_card_of_sum_eq_zero_rank_two` : a sequence of length `3p - 3` over `C_p ^ 2` without
+  non-empty zero-sum subsequences of length at most `p`.
 -/
 
 @[expose] public section
@@ -109,21 +111,6 @@ theorem exists_zero_sum_rank_three (S : Multiset (ZMod p × ZMod p × ZMod p))
   · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, pow_one]
     omega
 
-private theorem exists_le_card_eq {α : Type*} {S : Multiset α} {n : ℕ} (h : n ≤ S.card) :
-    ∃ T ≤ S, T.card = n := by
-  induction S using Quotient.inductionOn with
-  | h l => exact ⟨(l.take n : Multiset α), (List.take_sublist n l).subperm, by simpa using h⟩
-
-private theorem exists_map_eq_of_le_map {α β : Type*} (f : α → β) {S : Multiset α}
-    {U : Multiset β} (h : U ≤ S.map f) : ∃ T ≤ S, T.map f = U := by
-  induction S using Quotient.inductionOn with
-  | h l =>
-    induction U using Quotient.inductionOn with
-    | h u =>
-      obtain ⟨u', hu', hsub⟩ := (h : List.Subperm u (l.map f))
-      obtain ⟨t, ht, rfl⟩ := List.sublist_map_iff.1 hsub
-      exact ⟨t, ht.subperm, Quotient.sound hu'⟩
-
 /-- Every sequence of length at least `3p - 2` over `C_p ^ 2` has a zero-sum subsequence of length
 `p` or `2p`: append to each term a third coordinate equal to `1` and apply the bound for
 `C_p ^ 3`. -/
@@ -133,7 +120,7 @@ theorem exists_zero_sum_card_rank_two (S : Multiset (ZMod p × ZMod p))
   obtain ⟨S', hS', hcard⟩ := exists_le_card_eq hS
   let f : ZMod p × ZMod p → ZMod p × ZMod p × ZMod p := fun v => (v.1, v.2, 1)
   obtain ⟨U, hU, hU0, hU1⟩ := exists_zero_sum_rank_three (S'.map f) (by simp [hcard])
-  obtain ⟨T, hT, rfl⟩ := exists_map_eq_of_le_map f hU
+  obtain ⟨T, hT, rfl⟩ := exists_le_map_eq f hU
   have hsum (R : Multiset (ZMod p × ZMod p)) :
       (R.map f).sum = (R.sum.1, R.sum.2, (R.card : ZMod p)) := by
     induction R using Multiset.induction_on with
@@ -193,5 +180,32 @@ theorem hasDisjoint_zero_sum_rank_two {j : ℕ} (hj : 1 ≤ j) (S : Multiset (ZM
       · exact hP U hU
     · rw [Multiset.sum_cons]
       exact add_le_add_right hle T
+
+/-- `pre:lem:ranktwo`, the lower bound for `𝗌_{≤p}(C_p ^ 2)`: every non-empty zero-sum subsequence
+of `(1,0)^{[p-1]} (0,1)^{[p-1]} (1,1)^{[p-1]}`, which has length `3p - 3`, is longer than `p`. -/
+theorem lt_card_of_sum_eq_zero_rank_two {T : Multiset (ZMod p × ZMod p)}
+    (hT : T ≤ Multiset.replicate (p - 1) (1, 0) + Multiset.replicate (p - 1) (0, 1) +
+      Multiset.replicate (p - 1) (1, 1)) (h0 : T ≠ 0) (hsum : T.sum = 0) : p < T.card := by
+  have hp : 2 ≤ p := (Fact.out : p.Prime).two_le
+  obtain ⟨T₁₂, h12, T₃, h3, rfl⟩ := exists_eq_add_of_le_add hT
+  obtain ⟨T₁, h1, T₂, h2, rfl⟩ := exists_eq_add_of_le_add h12
+  obtain ⟨a, ha, rfl⟩ := Multiset.le_replicate_iff.1 h1
+  obtain ⟨b, hb, rfl⟩ := Multiset.le_replicate_iff.1 h2
+  obtain ⟨c, hc, rfl⟩ := Multiset.le_replicate_iff.1 h3
+  -- `p` divides `a + c` and `b + c`, and both numbers are at most `2p - 2`
+  simp only [Multiset.sum_add, Multiset.sum_replicate, Prod.smul_mk, nsmul_zero, nsmul_one,
+    Prod.mk_add_mk, add_zero, zero_add, Prod.mk_eq_zero, ← Nat.cast_add,
+    ZMod.natCast_eq_zero_iff] at hsum
+  have key : ∀ s, p ∣ s → s ≤ 2 * (p - 1) → s = 0 ∨ s = p := by
+    rintro _ ⟨k, rfl⟩ hs
+    have : k < 2 := by
+      by_contra hk
+      have := Nat.mul_le_mul_left p (not_lt.1 hk)
+      omega
+    interval_cases k <;> simp
+  have hne : a + b + c ≠ 0 := by simpa [← Multiset.card_eq_zero] using h0
+  simp only [Multiset.card_add, Multiset.card_replicate]
+  rcases key _ hsum.1 (by omega) with h6 | h6 <;> rcases key _ hsum.2 (by omega) with h7 | h7 <;>
+    omega
 
 end Davenport

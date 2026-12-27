@@ -52,6 +52,7 @@ public import Davenport.Metacyclic.Formula
 public import Davenport.Metacyclic.Basic
 public import Davenport.Metacyclic.Presentation
 public import Davenport.Metacyclic.Quotients
+public import Davenport.Metacyclic.Frobenius
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Reductions
 public import Davenport.Metacyclic.OneFaithfulPrime

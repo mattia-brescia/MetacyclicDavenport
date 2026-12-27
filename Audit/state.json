@@ -4,7 +4,8 @@
   "lean": {
    "Davenport.prodSet": "Davenport.Sequences.Defs",
    "Davenport.IsProductOne": "Davenport.Sequences.Defs",
-   "Davenport.HasDisjoint": "Davenport.Sequences.Defs"
+   "Davenport.HasDisjoint": "Davenport.Sequences.Defs",
+   "Davenport.hasDisjoint_iff_indexed": "Davenport.Sequences.Basic"
   }
  },
  "def:constants": {
@@ -30,10 +31,14 @@
    "Davenport.MetacyclicGroup": "Davenport.Metacyclic.Defs",
    "Davenport.IsSplitMetacyclic": "Davenport.Metacyclic.Defs",
    "Davenport.card_metacyclicGroup": "Davenport.Metacyclic.Presentation",
+   "Davenport.isSplitMetacyclic_metacyclicGroup": "Davenport.Metacyclic.Presentation",
    "Davenport.IsSplitMetacyclic.nonempty_mulEquiv": "Davenport.Metacyclic.Presentation",
    "Davenport.IsSplitMetacyclic.coordSubgroup_type": "Davenport.Metacyclic.Quotients",
-   "Davenport.IsSplitMetacyclic.normal_coordSubgroup": "Davenport.Metacyclic.Quotients",
+   "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff": "Davenport.Metacyclic.Quotients",
+   "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le": "Davenport.Metacyclic.Quotients",
    "Davenport.IsSplitMetacyclic.quotient_type": "Davenport.Metacyclic.Quotients",
+   "Davenport.IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff": "Davenport.Metacyclic.Quotients",
+   "Davenport.IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup": "Davenport.Metacyclic.Quotients",
    "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient": "Davenport.Metacyclic.Quotients"
   }
  },
@@ -90,6 +95,7 @@
  "prop:kernel-reduction": {
   "state": "KERNEL VERIFIED",
   "lean": {
+   "Davenport.IsSplitMetacyclic.kernel_reduction": "Davenport.Metacyclic.OneFaithfulPrime",
    "Davenport.sLE_le_of_isCyclic_of_quotient": "Davenport.Transfer.KernelReduction",
    "Davenport.hasDisjoint_short_of_sLE_le_add": "Davenport.Transfer.KernelReduction",
    "Davenport.smallDavenport_le_of_sLE_le_add": "Davenport.Transfer.KernelReduction"
@@ -152,8 +158,8 @@
  "pre:lem:ranktwo": {
   "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.hasDisjoint_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian",
-   "Davenport.exists_short_zero_sum_rank_two": "Davenport.Primary.ElementaryAbelian",
+   "Davenport.smallDavenport_rank_two": "Davenport.Metacyclic.Reductions",
+   "Davenport.sLE_rank_two": "Davenport.Metacyclic.Reductions",
    "Davenport.davenportFormula_prime_prime": "Davenport.Metacyclic.Reductions"
   }
  },
@@ -172,7 +178,8 @@
  "tr:lem:normal": {
   "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.davenportFormula_coordSubgroup": "Davenport.Metacyclic.Reductions"
+   "Davenport.davenportFormula_coordSubgroup": "Davenport.Metacyclic.Reductions",
+   "Davenport.smallDavenport_coordSubgroup": "Davenport.Metacyclic.Transfer"
   }
  },
  "loc:def:alternative": {
@@ -206,9 +213,15 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.FrobeniusData": "Davenport.Frobenius.Defs",
+   "Davenport.nonempty_frobeniusData_iff": "Davenport.Metacyclic.Frobenius",
+   "Davenport.FrobeniusData.nonempty_mulEquiv": "Davenport.Metacyclic.Frobenius",
    "Davenport.FrobeniusData.natCard_eq": "Davenport.Frobenius.Structure",
    "Davenport.FrobeniusData.dvd_sub_one": "Davenport.Frobenius.Structure",
    "Davenport.FrobeniusData.commutator_le_N": "Davenport.Frobenius.Structure",
+   "Davenport.FrobeniusData.exists_isComplement'": "Davenport.Frobenius.Structure",
+   "Davenport.FrobeniusData.existsUnique_mem_conj_smul": "Davenport.Frobenius.Structure",
+   "Davenport.FrobeniusData.conj_smul_eq_centralizer": "Davenport.Frobenius.Structure",
+   "Davenport.FrobeniusData.centralizer_eq_N": "Davenport.Frobenius.Structure",
    "Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl": "Davenport.Frobenius.Structure",
    "Davenport.FrobeniusData.exists_colouring": "Davenport.Frobenius.Structure"
   }
@@ -223,7 +236,11 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.IsMinimalZeroSum.card_partialSums": "Davenport.Additive.PrefixSets",
+   "Davenport.closure_partialSums": "Davenport.Additive.PrefixSets",
+   "Davenport.IsMinimalZeroSum.card_le_card_closure": "Davenport.Additive.PrefixSets",
+   "Davenport.IsMinimalZeroSum.card_eq_card_closure_iff": "Davenport.Additive.PrefixSets",
    "Davenport.IsMinimalZeroSum.partialSums_swap_sdiff": "Davenport.Additive.PrefixSets",
+   "Davenport.sub_eq_univ_of_card_lt": "Davenport.Additive.PrefixSets",
    "Davenport.sub_ne_univ_iff_of_card_eq": "Davenport.Additive.PrefixSets"
   }
  },
@@ -237,7 +254,8 @@
  "loc:pre:completion": {
   "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.FrobeniusData.exists_completion": "Davenport.Frobenius.Insertion"
+   "Davenport.FrobeniusData.exists_completion": "Davenport.Frobenius.Insertion",
+   "Davenport.FrobeniusData.card_add_ceilDiv_le": "Davenport.Frobenius.Insertion"
   }
  },
  "loc:lem:fixed-points": {
@@ -264,7 +282,8 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.FrobeniusData.sLE_le": "Davenport.Frobenius.ShortExtraction",
-   "Davenport.FrobeniusData.hasDisjoint_short": "Davenport.Frobenius.ShortExtraction"
+   "Davenport.FrobeniusData.hasDisjoint_short": "Davenport.Frobenius.ShortExtraction",
+   "Davenport.FrobeniusData.smallDavenport_eq": "Davenport.Frobenius.ShortExtraction"
   }
  },
  "prop:concentration": {
@@ -278,7 +297,8 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.IsInsertionConfiguration": "Davenport.Additive.InsertionConfiguration",
-   "Davenport.insertionWeight": "Davenport.Additive.InsertionConfiguration"
+   "Davenport.insertionWeight": "Davenport.Additive.InsertionConfiguration",
+   "Davenport.insertionLength": "Davenport.Additive.InsertionConfiguration"
   }
  },
  "prop:phase-three-factors": {
@@ -297,7 +317,10 @@
   "state": "KERNEL VERIFIED",
   "lean": {
    "Davenport.FrobeniusData.hasDisjoint_short_of_saving": "Davenport.Frobenius.Moves",
+   "Davenport.FrobeniusData.hasDisjoint_short": "Davenport.Frobenius.ShortExtraction",
    "Davenport.FrobeniusData.LAs_one": "Davenport.Frobenius.Moves",
+   "Davenport.FrobeniusData.LAs_of_not_isShortFree": "Davenport.Frobenius.Moves",
+   "Davenport.FrobeniusData.hasDisjoint_isBlock_of_card_external_le": "Davenport.Frobenius.Moves",
    "Davenport.FrobeniusData.LAs_of_forall_isReduced": "Davenport.Frobenius.Moves"
   }
  },
@@ -350,13 +373,17 @@
  "eq:scalar-filtration": {
   "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.exists_sublist_prod_eq_one_of_filtration": "Davenport.Primary.GroupAlgebraFiltration",
-   "Davenport.ActsAsScalar.mul_one_sub_single_mem": "Davenport.Primary.GroupAlgebraFiltration"
+   "Davenport.groupFiltration": "Davenport.Primary.GroupAlgebraFiltration",
+   "Davenport.mul_one_sub_single_mem_groupFiltration": "Davenport.Primary.GroupAlgebraFiltration",
+   "Davenport.groupFiltration_eq_bot": "Davenport.Primary.GroupAlgebraFiltration",
+   "Davenport.exists_sublist_prod_eq_one_of_filtration": "Davenport.Primary.GroupAlgebraFiltration"
   }
  },
  "pp:thm:primary": {
   "state": "KERNEL VERIFIED",
   "lean": {
+   "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_isPGroup": "Davenport.Metacyclic.Primary",
+   "Davenport.IsSplitMetacyclic.exists_eq_orderOf_mul_pow": "Davenport.Metacyclic.Primary",
    "Davenport.davenportFormula_of_primary": "Davenport.Metacyclic.Primary"
   }
  },
@@ -370,7 +397,9 @@
  "cl:lem:centralizer": {
   "state": "KERNEL VERIFIED",
   "lean": {
-   "Davenport.div_orderOf_lt_div": "Davenport.Metacyclic.Final"
+   "Davenport.div_orderOf_lt_div": "Davenport.Metacyclic.Final",
+   "Davenport.smallDavenport_coordSubgroup": "Davenport.Metacyclic.Transfer",
+   "Davenport.smallDavenport_quotient_zpowers": "Davenport.Metacyclic.Final"
   }
  },
  "cl:lem:large-cofactor": {

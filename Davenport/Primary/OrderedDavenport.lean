@@ -8,7 +8,11 @@ public import Davenport.Invariants.Defs
 public import Davenport.Metacyclic.Defs
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.GroupTheory.Frattini
+import Davenport.Invariants.Basic
+import Davenport.Metacyclic.Basic
 import Davenport.Primary.GroupAlgebraFiltration
+import Davenport.Sequences.Basic
+import Mathlib.Algebra.Torsor.Defs
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.GroupTheory.IndexNormal
 
@@ -88,11 +92,6 @@ theorem exists_sublist_of_orderedDavenport_le {l : List X} (hl : orderedDavenpor
     (by rw [List.length_take, min_eq_left hl])
   exact ⟨t, ht.trans (List.take_sublist _ _), h⟩
 
-/-- A single product-one subsequence is a disjoint family with one member. -/
-private theorem hasDisjoint_one {G : Type*} {P : Multiset G → Prop} {S T : Multiset G} (hT : T ≤ S)
-    (h : P T) : HasDisjoint P 1 S :=
-  ⟨{T}, by simp, by simpa using h, by simpa using hT⟩
-
 /-- A sequence without product-one subsequences is shorter than `D_ord(X)`. -/
 private theorem card_lt_orderedDavenport {S : Multiset X} (hS : ¬ HasDisjoint IsProductOne 1 S) :
     S.card < orderedDavenport X := by
@@ -100,7 +99,7 @@ private theorem card_lt_orderedDavenport {S : Multiset X} (hS : ¬ HasDisjoint I
   induction S using Quotient.inductionOn with
   | h l =>
     obtain ⟨t, ht, hne, h1⟩ := exists_sublist_of_orderedDavenport_le (l := l) (by simpa using h)
-    exact hS (hasDisjoint_one (T := (t : Multiset X)) ht.subperm ⟨by simpa using hne, t, rfl, h1⟩)
+    exact hS (hasDisjoint_one.2 ⟨t, ht.subperm, by simpa using hne, t, rfl, h1⟩)
 
 variable (X) in
 /-- `𝖽(X) + 1 ≤ D_ord(X)` for every finite group `X`. -/
@@ -113,26 +112,11 @@ theorem smallDavenport_one_add_one_le_orderedDavenport :
   have := (orderedDavenport_mem (X := X)).1
   omega
 
-/-- The set defining `𝖽(X)` is bounded. -/
-private theorem card_le_smallDavenport_one {S : Multiset X}
-    (hS : ¬ HasDisjoint IsProductOne 1 S) : S.card ≤ smallDavenport 1 X := by
-  refine le_csSup ⟨orderedDavenport X, ?_⟩ ⟨S, rfl, hS⟩
-  rintro _ ⟨T, rfl, hT⟩
-  exact (card_lt_orderedDavenport hT).le
-
 end Finite
 
 /-! ### The lower bound -/
 
 section LowerBound
-
-/-- A subsequence of `U + V` is the sum of a subsequence of `U` and one of `V`. -/
-private theorem exists_add_of_le_add {α : Type*} {T U V : Multiset α} (h : T ≤ U + V) :
-    ∃ T₁ ≤ U, ∃ T₂ ≤ V, T = T₁ + T₂ := by
-  classical
-  refine ⟨T ∩ U, Multiset.inter_le_right, T - U, ?_, ?_⟩
-  · rwa [tsub_le_iff_left]
-  · rw [add_comm, Multiset.sub_add_inter]
 
 /-- A subsequence of `∏ᵢ (a i)^{[n i]}` has the form `∏ᵢ (a i)^{[c i]}`, with `c i ≤ n i`. -/
 private theorem exists_replicate_of_le_sum {α ι : Type*} (s : Finset ι) (n : ι → ℕ) (a : ι → α)
@@ -143,7 +127,7 @@ private theorem exists_replicate_of_le_sum {α ι : Type*} (s : Finset ι) (n : 
   | empty => exact ⟨0, fun i => Nat.zero_le _, by simpa using h⟩
   | insert i s hi ih =>
     rw [Finset.sum_insert hi] at h
-    obtain ⟨T₁, h₁, T₂, h₂, rfl⟩ := exists_add_of_le_add h
+    obtain ⟨T₁, h₁, T₂, h₂, rfl⟩ := exists_eq_add_of_le_add h
     obtain ⟨u, hu, rfl⟩ := Multiset.le_replicate_iff.1 h₁
     obtain ⟨c, hc, rfl⟩ := ih h₂
     refine ⟨Function.update c i u, fun j => ?_, ?_⟩
@@ -228,7 +212,7 @@ private theorem not_isProductOne_of_le {X : Type*} [Group X] {ι : Type*} [Finty
       ∑ i, Multiset.replicate (n i - 1) (e.symm (.ofAdd (Pi.single i 1)) : X)) :
     ¬ IsProductOne T := by
   rintro ⟨hT0, hT1⟩
-  obtain ⟨T₁, h₁, T₂, h₂, rfl⟩ := exists_add_of_le_add hT
+  obtain ⟨T₁, h₁, T₂, h₂, rfl⟩ := exists_eq_add_of_le_add hT
   obtain ⟨u, hu, rfl⟩ := Multiset.le_replicate_iff.1 h₁
   obtain ⟨c, hc, rfl⟩ := exists_replicate_of_le_sum _ _ _ h₂
   have hu0 : u = 0 := by
@@ -269,7 +253,7 @@ theorem orderOf_sub_one_add_sum_le_smallDavenport_one {X : Type*} [Group X] [Fin
     (hinf : A ⊓ Subgroup.zpowers x = ⊥) :
     orderOf x - 1 + ∑ i, (n i - 1) ≤ smallDavenport 1 X := by
   classical
-  have h := card_le_smallDavenport_one (X := X)
+  have h := card_le_smallDavenport (k := 1) (G := X)
     (S := Multiset.replicate (orderOf x - 1) x +
       ∑ i, Multiset.replicate (n i - 1) (e.symm (.ofAdd (Pi.single i 1)) : X)) ?_
   · simpa using h
@@ -376,26 +360,6 @@ theorem orderedDavenport_eq_and_smallDavenport_eq_of_frattini {X : Type*} [Group
   obtain ⟨u, rfl⟩ := exists_pow_eq_of_mem_frattini e hw
   exact ⟨u, u.property, by simpa using h⟩
 
-/-- In a split metacyclic group, `x⁻¹ v x = v ^ λ` for every `v ∈ ⟨y⟩`. -/
-private theorem IsSplitMetacyclic.conj_zpow_y {G : Type*} [Group G] {m n : ℕ} {lam : ℤ} {x y : G}
-    (h : IsSplitMetacyclic m n lam x y) (k : ℤ) : x⁻¹ * y ^ k * x = (y ^ k) ^ lam := by
-  have := conj_zpow (i := k) (a := x⁻¹) (b := y)
-  rw [inv_inv, h.conj_y] at this
-  rw [← this, ← zpow_mul, ← zpow_mul, mul_comm]
-
-/-- The subgroup `⟨y⟩` of a split metacyclic group is normal. -/
-private theorem IsSplitMetacyclic.normal_zpowers {G : Type*} [Group G] {m n : ℕ} {lam : ℤ} {x y : G}
-    (h : IsSplitMetacyclic m n lam x y) : (Subgroup.zpowers y).Normal := by
-  have hfin : Finite (Subgroup.zpowers y) :=
-    Nat.finite_of_card_ne_zero (by rw [Nat.card_zpowers, h.orderOf_y]; exact h.pos_right.ne')
-  rw [← Subgroup.normalizer_eq_top_iff, eq_top_iff, ← h.sup_eq_top, sup_le_iff]
-  refine ⟨Subgroup.le_normalizer, ?_⟩
-  rw [Subgroup.zpowers_le, ← inv_mem_iff]
-  refine Subgroup.mem_normalizer_fintype fun g hg => ?_
-  obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 hg
-  rw [inv_inv, h.conj_zpow_y]
-  exact Subgroup.zpow_mem _ hg _
-
 /-- `pp:thm:ordinary` for a split metacyclic group `G(r p ^ a, p ^ b, λ)` with `ord_p(λ) = r`. -/
 private theorem IsSplitMetacyclic.primary_aux {G : Type*} [Group G] {b r a : ℕ} {lam : ℤ}
     {x y : G} (h : IsSplitMetacyclic (r * p ^ a) (p ^ b) lam x y)
@@ -407,7 +371,7 @@ private theorem IsSplitMetacyclic.primary_aux {G : Type*} [Group G] {b r a : ℕ
     intro h0
     rw [h0, orderOf_zero] at hr
     omega
-  have := h.normal_zpowers
+  have := h.normal_zpowers_y
   -- `⟨y⟩` is cyclic of order `p ^ b`
   let e₀ : Multiplicative (ZMod (p ^ b)) ≃* Subgroup.zpowers y :=
     zmodMulEquivOfGenerator (g := ⟨y, Subgroup.mem_zpowers y⟩)
@@ -425,7 +389,7 @@ private theorem IsSplitMetacyclic.primary_aux {G : Type*} [Group G] {b r a : ℕ
     simp only [Finset.univ_unique, Finset.sum_singleton] at hmain
     omega
   · obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 hv
-    rw [one_pow, mul_one, h.conj_zpow_y]
+    simpa [zpow_mul] using h.conj_zpow_y 1 k
 
 /-- `pp:thm:ordinary` for split metacyclic groups: if `ord_p(λ) = r`, then
 `D_ord(G) = p ^ b + r p ^ a - 1` for `G = G(r p ^ a, p ^ b, λ)`. -/

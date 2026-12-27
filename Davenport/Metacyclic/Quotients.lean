@@ -11,7 +11,7 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.ZMod.QuotientGroup
 import Mathlib.Order.CompletePartialOrder
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Group
 
 /-!
 # Coordinate subgroups and their quotients
@@ -33,12 +33,18 @@ and `s ∣ j`, and everything else follows from this description.
   quotient of `⟨x^t, y^s⟩` by `⟨x^{t'}, y^{s'}⟩` has type `(t'/t, s'/s, λ^t)`.
 * `Davenport.IsSplitMetacyclic.centralizer_zpowers_pow` : the centralizer of the subgroup of order
   `r` of `N` is `⟨x^d, y⟩`, where `d = ord_r(λ)`.
+* `Davenport.IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff` : the centralizer of `N/N^r` is the
+  same subgroup.
+* `Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le` : `AB` is normal if and only
+  if `[N, B] ≤ A`.
 * `Davenport.IsSplitMetacyclic.exists_frobeniusData` and
   `Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient` : the Frobenius groups `C_d ⋉ C_p`
   which occur as quotients of `G`.
 -/
 
 @[expose] public section
+
+open scoped commutatorElement
 
 namespace Davenport
 
@@ -256,7 +262,7 @@ theorem quotient_subgroupOf_type (h : IsSplitMetacyclic m n lam x y) {t s t' s' 
   (h.coordSubgroup_type (ht.trans ht') (hs.trans hs')).quotient_type_of_eq
     (Nat.div_dvd_div ht ht') (Nat.div_dvd_div hs hs') (coordSubgroup_subgroupOf x y ht hs)
 
-/-! ### The centralizer of a subgroup of `⟨y⟩` -/
+/-! ### Centralizers and commutators with `⟨y⟩` -/
 
 /-- The centralizer of the subgroup `⟨y^{n/r}⟩` of order `r` is `⟨x^d, y⟩`, `d = ord_r(λ)`. -/
 theorem centralizer_zpowers_pow (h : IsSplitMetacyclic m n lam x y) {r : ℕ} (hr : r ∣ n) :
@@ -270,6 +276,83 @@ theorem centralizer_zpowers_pow (h : IsSplitMetacyclic m n lam x y) {r : ℕ} (h
     (one_dvd n), ← h.commute_pow_pow_div_iff hr]
   refine ⟨fun hij => ⟨?_, by simp⟩, fun hi => hi.1.mul_left hy⟩
   simpa using hij.mul_left hy.inv_left
+
+/-- `y^l ∈ ⟨y^s⟩` if and only if `s ∣ l`, for `s ∣ n`. -/
+theorem zpow_y_mem_zpowers_iff (h : IsSplitMetacyclic m n lam x y) {s : ℕ} (hs : s ∣ n) {l : ℤ} :
+    y ^ l ∈ Subgroup.zpowers (y ^ s) ↔ (s : ℤ) ∣ l := by
+  rw [← h.coordSubgroup_left s]
+  exact h.zpow_y_mem_coordSubgroup_iff dvd_rfl hs
+
+/-- The centralizer of `N/N^r`, where `N = ⟨y⟩` and `r ∣ n`, is `⟨x^d, y⟩`, with `d = ord_r(λ)`: an
+element `g` belongs to this subgroup if and only if `a^g ≡ a (mod N^r)` for every `a ∈ N`. For `r`
+prime it is the subgroup `L_r = C_G(N/N^r)` of Sections 3 and 8 of the paper; by
+`centralizer_zpowers_pow`, it is also the centralizer of the subgroup of order `r` of `N`. -/
+theorem mem_coordSubgroup_orderOf_iff (h : IsSplitMetacyclic m n lam x y) {r : ℕ} (hr : r ∣ n)
+    {g : G} : g ∈ coordSubgroup x y (orderOf (lam : ZMod r)) 1 ↔
+      ∀ a ∈ Subgroup.zpowers y, g⁻¹ * a * g * a⁻¹ ∈ Subgroup.zpowers (y ^ r) := by
+  obtain ⟨i, j, rfl⟩ := h.exists_pow_mul_zpow_eq g
+  have hconj : ∀ k : ℤ, (x ^ i * y ^ j)⁻¹ * y ^ k * (x ^ i * y ^ j) * (y ^ k)⁻¹ =
+      y ^ (k * (lam ^ i - 1)) := by
+    intro k
+    calc _ = (y ^ j)⁻¹ * ((x ^ i)⁻¹ * y ^ k * x ^ i) * y ^ j * (y ^ k)⁻¹ := by group
+      _ = _ := by rw [h.conj_zpow_y i k]; group
+  rw [h.pow_mul_zpow_mem_coordSubgroup_iff (h.orderOf_lam_dvd hr) (one_dvd n)]
+  constructor
+  · rintro ⟨h1, -⟩ _ ⟨k, rfl⟩
+    change (x ^ i * y ^ j)⁻¹ * y ^ k * (x ^ i * y ^ j) * (y ^ k)⁻¹ ∈ _
+    rw [hconj, h.zpow_y_mem_zpowers_iff hr]
+    exact (natCast_dvd_pow_sub_one_iff.2 h1).mul_left k
+  · intro H
+    have h1 := H (y ^ (1 : ℤ)) ⟨1, rfl⟩
+    rw [hconj, h.zpow_y_mem_zpowers_iff hr, one_mul, natCast_dvd_pow_sub_one_iff] at h1
+    exact ⟨h1, by simp⟩
+
+/-- `N^s (C ∩ L) = ⟨x^d, y^s⟩` for `L = ⟨x^d, y⟩`, `N = ⟨y⟩`, `C = ⟨x⟩` and `d ∣ m`. In the notation
+of the paper, for `d = ord_p(λ)` the case `s = 1` is `L_p = N(C ∩ L_p)`, and the case `s = p` says
+that the subgroup `W = N^p D` of `cl:lem:centralizer` is `⟨x^d, y^p⟩`. -/
+theorem zpowers_sup_inf_coordSubgroup (h : IsSplitMetacyclic m n lam x y) {d : ℕ} (hd : d ∣ m)
+    (s : ℕ) : Subgroup.zpowers (y ^ s) ⊔ (Subgroup.zpowers x ⊓ coordSubgroup x y d 1) =
+      coordSubgroup x y d s := by
+  have h1 : Subgroup.zpowers x ⊓ coordSubgroup x y d 1 = Subgroup.zpowers (x ^ d) := by
+    apply le_antisymm
+    · rintro _ ⟨⟨i, rfl⟩, hi⟩
+      obtain ⟨j, rfl⟩ := (h.zpow_x_mem_coordSubgroup_iff hd (one_dvd n)).1 hi
+      exact ⟨j, by simp [zpow_mul]⟩
+    · rw [Subgroup.zpowers_le]
+      exact ⟨Subgroup.pow_mem _ (Subgroup.mem_zpowers x) d, pow_left_mem_coordSubgroup x y d 1⟩
+  rw [h1, coordSubgroup_eq_sup, sup_comm]
+
+/-- Let `N = ⟨y⟩` and `s ∣ n`. Then `[N, ⟨x^t⟩] ≤ N^s` if and only if `s ∣ λ^t - 1`. -/
+theorem commutator_le_iff (h : IsSplitMetacyclic m n lam x y) {t s : ℕ} (hs : s ∣ n) :
+    ⁅Subgroup.zpowers y, Subgroup.zpowers (x ^ t)⁆ ≤ Subgroup.zpowers (y ^ s) ↔
+      (s : ℤ) ∣ lam ^ t - 1 := by
+  have : Finite G := h.finite
+  have hcomm : ∀ (j : ℤ) (i : ℕ), ⁅y ^ j, (x ^ i)⁻¹⁆ = y ^ (j * (1 - lam ^ i)) := by
+    intro j i
+    rw [commutatorElement_def]
+    calc y ^ j * (x ^ i)⁻¹ * (y ^ j)⁻¹ * ((x ^ i)⁻¹)⁻¹
+        = y ^ j * ((x ^ i)⁻¹ * y ^ (-j) * x ^ i) := by group
+      _ = _ := by rw [h.conj_zpow_y i (-j)]; group
+  rw [Subgroup.commutator_le]
+  constructor
+  · intro H
+    have h1 := H (y ^ (1 : ℤ)) ⟨1, rfl⟩ (x ^ t)⁻¹ (inv_mem (Subgroup.mem_zpowers _))
+    rw [hcomm, h.zpow_y_mem_zpowers_iff hs, one_mul] at h1
+    simpa using (dvd_neg.2 h1)
+  · rintro hd _ ⟨j, rfl⟩ g hg
+    obtain ⟨k, hk⟩ := mem_powers_iff_mem_zpowers.2 (inv_mem hg)
+    have h3 : g = (x ^ (t * k))⁻¹ := by rw [pow_mul]; exact (inv_eq_iff_eq_inv.1 hk.symm)
+    change ⁅y ^ j, g⁆ ∈ _
+    rw [h3, hcomm, h.zpow_y_mem_zpowers_iff hs, pow_mul]
+    refine Dvd.dvd.mul_left ?_ j
+    simpa using dvd_neg.2 (hd.trans (sub_one_dvd_pow_sub_one _ k))
+
+/-- The criterion of Section 3 of the paper: for `A = ⟨y^s⟩ ≤ N` and `B = ⟨x^t⟩ ≤ C`, the subgroup
+`AB` is normal in `G` if and only if `[N, B] ≤ A`. -/
+theorem normal_coordSubgroup_iff_commutator_le (h : IsSplitMetacyclic m n lam x y) {t s : ℕ}
+    (ht : t ∣ m) (hs : s ∣ n) : (coordSubgroup x y t s).Normal ↔
+      ⁅Subgroup.zpowers y, Subgroup.zpowers (x ^ t)⁆ ≤ Subgroup.zpowers (y ^ s) :=
+  (h.normal_coordSubgroup_iff ht hs).trans (h.commutator_le_iff hs).symm
 
 /-! ### Frobenius groups -/
 
