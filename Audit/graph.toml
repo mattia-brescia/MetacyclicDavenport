@@ -188,21 +188,21 @@ deps = []
 
 [[node]]
 label = "lem:minimal-normal-block-cyclic-width"
-title = "Products of a minimal A-block"
+title = "Products of a minimal N-block"
 line = 255
 role = "main"
 kind = "lemma"
-statement = "If G' ≤ A and centralizers of non-trivial elements of A are in A, a minimal A-block B has |π(B)| ≥ |B|"
+statement = "If G/N is abelian and C_G(h) ≤ N for 1 ≠ h ∈ N, a minimal N-block B with 1 ∉ π(B) has |π(B)| ≥ |B|"
 lean = ["Davenport.card_le_ncard_prodSet_of_isMinimalBlock"]
 deps = ["def:H-blocks"]
 
 [[node]]
 label = "lem:strong-bass-normal-subgroup"
-title = "Short product-one subsequences of an A-block"
+title = "Product-one subsequences of a long N-block"
 line = 267
 role = "main"
 kind = "lemma"
-statement = "An A-block of length ≥ |A| contains a product-one subsequence of length ≤ |A|"
+statement = "If moreover N is abelian, an N-block of length ≥ |N| contains a non-empty product-one subsequence"
 lean = ["Davenport.exists_isProductOne_le_of_isBlock"]
 deps = ["lem:minimal-normal-block-cyclic-width", "scherk"]
 
@@ -323,7 +323,7 @@ line = 453
 role = "main"
 kind = "lemma"
 statement = "Partial sums are distinct; a rearrangement of a non-constant sequence gives another set; difference sets"
-lean = ["Davenport.card_partialSums", "Davenport.exists_partialSums_ne", "Davenport.card_lt_card_partialSums_sub"]
+lean = ["Davenport.IsMinimalZeroSum.card_partialSums", "Davenport.IsMinimalZeroSum.partialSums_swap_sdiff", "Davenport.sub_ne_univ_iff_of_card_eq"]
 deps = []
 
 [[node]]
@@ -362,7 +362,7 @@ title = "Terms in a coset of the kernel"
 line = 506
 role = "main"
 kind = "lemma"
-statement = "(1) at most q−1 terms in one non-trivial coset; (2) products of iM terms of a generating class"
+statement = "S M-short-free: (1) at most q + M − 2 terms in a class generating C_M; (2) iM terms of such a class give at least iM products of length M, a union of conjugacy classes in N"
 lean = ["Davenport.FrobeniusData.card_filter_cl_eq_le", "Davenport.FrobeniusData.multiplicity_products"]
 deps = ["frobenius-structure", "loc:lem:fixed-points", "cauchy-davenport"]
 
@@ -372,7 +372,7 @@ title = "Long sequences in one coset"
 line = 528
 role = "main"
 kind = "proposition"
-statement = "|A| + M − 1 terms of the same class contain a product-one subsequence of length ≤ q"
+statement = "q + 1 terms in the same coset of N contain a non-empty product-one subsequence of length ≤ q"
 lean = ["Davenport.FrobeniusData.exists_short_of_forall_cl_eq"]
 deps = ["eq:cyclic-multiwise", "lem:minimal-normal-block-cyclic-width", "cauchy-davenport", "frobenius-structure"]
 
@@ -413,7 +413,7 @@ line = 590
 role = "main"
 kind = "proposition"
 statement = "A zero-sum sequence of length M over C_M with ≥ 3 minimal factors has a configuration of weight ≥ M, unless constant"
-lean = ["Davenport.exists_insertionConfiguration_of_three_le_card"]
+lean = ["Davenport.phase_three_factors"]
 deps = ["lem:prefix-sets", "thm:Kneser"]
 
 [[node]]

@@ -24,3 +24,6 @@ public import Davenport.Metacyclic.Formula
 public import Davenport.Primary.GroupAlgebraFiltration
 public import Davenport.Primary.OrderedDavenport
 public import Davenport.Primary.ElementaryAbelian
+public import Davenport.Additive.PrefixSets
+public import Davenport.Additive.PhaseThreeFactors
+public import Davenport.Additive.PhaseLemma
