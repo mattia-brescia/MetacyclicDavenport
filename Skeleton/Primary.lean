@@ -19,7 +19,7 @@ public import Mathlib
 namespace Davenport
 
 /-- `pp:thm:primary`: the type `(rp^a, p^e, λ)` with `ord_p(λ) = r` and `rp^a ≤ p^e`. -/
-theorem davenportFormula_of_primary {p a e r : ℕ} {lam : ℤ} (hp : p.Prime) (he : 1 ≤ e)
+theorem davenportFormula_of_primary {p a e r : ℕ} {lam : ℤ} (hp : p.Prime) (he : 1 ≤ e) (hr0 : 0 < r)
     (hlam : lam ^ (r * p ^ a) ≡ 1 [ZMOD (p ^ e : ℕ)]) (hr : orderOf (lam : ZMod p) = r)
     (hle : r * p ^ a ≤ p ^ e) : DavenportFormula (r * p ^ a) (p ^ e) lam := sorry
 
