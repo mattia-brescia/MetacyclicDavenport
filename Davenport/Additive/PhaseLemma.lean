@@ -1052,7 +1052,7 @@ theorem isComplementaryPair_of_eq_add (hcard : V.card = Fintype.card Γ)
     IsComplementaryPair Z W := by
   intro l l' hl hl'
   have hconf : IsInsertionConfiguration V l [l'] := by
-    refine isInsertionConfiguration_iff.2 ⟨?_, hZ.sum_list_eq_zero hl, ?_, ?_, ?_⟩
+    refine ⟨?_, hZ.sum_list_eq_zero hl, ?_, ?_, ?_⟩
     · rintro rfl; exact hZ.ne_zero hl.symm
     · rintro w hw rfl
       rw [← List.mem_singleton.1 hw] at hl'
@@ -1376,7 +1376,7 @@ theorem insertionWeight_lt_of_eq_replicate_add {M : ℕ} {g w₁ w₂ : Γ} (hM 
     one_le_countP_ne hM hg h₁ h₂ (h.ne_nil w hw) (h.sum_eq_zero w hw) (h.mem_le hw)
   -- there are at most two terms different from `g`
   have hcount : Z.countP (· ≠ g) + (W.map (List.countP (· ≠ g))).sum ≤ 2 := by
-    have h₃ := Multiset.countP_le_of_le (· ≠ g) (isInsertionConfiguration_iff.1 h).2.2.2.2
+    have h₃ := Multiset.countP_le_of_le (· ≠ g) h.le
     have h₄ : ∀ W : List (List Γ), (W.map fun w : List Γ => (w : Multiset Γ)).sum.countP (· ≠ g) =
         (W.map (List.countP (· ≠ g))).sum := by
       intro W

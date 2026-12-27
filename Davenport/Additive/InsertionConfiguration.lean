@@ -29,7 +29,7 @@ structure IsInsertionConfiguration (V : Multiset A) (Z : List A) (W : List (List
   head_sum : Z.sum = 0
   ne_nil : ∀ w ∈ W, w ≠ []
   sum_eq_zero : ∀ w ∈ W, w.sum = 0
-  le : (Z : Multiset A) + (W.map fun w => (w : Multiset A)).sum ≤ V
+  le : (Z : Multiset A) + (W.map fun w : List A => (w : Multiset A)).sum ≤ V
 
 /-- The weight `∑ⱼ |𝒫(Z) - 𝒫(Wⱼ)|` of the configuration `(Z; W₁, …, W_ℓ)`. -/
 def insertionWeight [DecidableEq A] (Z : List A) (W : List (List A)) : ℕ :=

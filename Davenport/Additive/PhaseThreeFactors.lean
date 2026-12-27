@@ -51,35 +51,22 @@ theorem card_multiset_sum {α : Type*} (F : Multiset (Multiset α)) :
     F.sum.card = (F.map Multiset.card).sum :=
   Multiset.card_join F
 
-/-- The definition of an insertion configuration, with the condition on the disjointness written in
-terms of `List.map`. (In the definition the coercion of the `Wⱼ` to multisets is elaborated as a
-monadic bind.) -/
-theorem isInsertionConfiguration_iff {V : Multiset Γ} {Z : List Γ} {W : List (List Γ)} :
-    IsInsertionConfiguration V Z W ↔ Z ≠ [] ∧ Z.sum = 0 ∧ (∀ w ∈ W, w ≠ []) ∧
-      (∀ w ∈ W, w.sum = 0) ∧
-      (Z : Multiset Γ) + (W.map fun w : List Γ => (w : Multiset Γ)).sum ≤ V := by
-  constructor
-  · rintro ⟨h₁, h₂, h₃, h₄, h₅⟩
-    exact ⟨h₁, h₂, h₃, h₄, by simpa [List.map_eq_flatMap] using h₅⟩
-  · rintro ⟨h₁, h₂, h₃, h₄, h₅⟩
-    exact ⟨h₁, h₂, h₃, h₄, by simpa [List.map_eq_flatMap] using h₅⟩
-
 namespace IsInsertionConfiguration
 
 variable {V : Multiset Γ} {Z : List Γ} {W : List (List Γ)}
 
 theorem head_le (h : IsInsertionConfiguration V Z W) : (Z : Multiset Γ) ≤ V :=
-  (Multiset.le_add_right _ _).trans (isInsertionConfiguration_iff.1 h).2.2.2.2
+  (Multiset.le_add_right _ _).trans h.le
 
 theorem mem_le (h : IsInsertionConfiguration V Z W) {w : List Γ} (hw : w ∈ W) :
     (w : Multiset Γ) ≤ V := by
-  refine le_trans ?_ ((Multiset.le_add_left _ _).trans (isInsertionConfiguration_iff.1 h).2.2.2.2)
+  refine le_trans ?_ ((Multiset.le_add_left _ _).trans h.le)
   exact List.single_le_sum (fun _ _ => Multiset.zero_le _) _ (List.mem_map.2 ⟨w, hw, rfl⟩)
 
 /-- The length `|Z| + |W₁| + ⋯ + |W_ℓ|` of an insertion configuration in `V` is at most `|V|`. -/
 theorem length_le (h : IsInsertionConfiguration V Z W) :
     Z.length + (W.map List.length).sum ≤ V.card := by
-  have h₁ := Multiset.card_le_card (isInsertionConfiguration_iff.1 h).2.2.2.2
+  have h₁ := Multiset.card_le_card h.le
   have h₂ : ∀ W : List (List Γ),
       (W.map fun w : List Γ => (w : Multiset Γ)).sum.card = (W.map List.length).sum := by
     intro W
@@ -107,7 +94,7 @@ insertion configuration `(Z; T₁, …, T_ℓ)` for a choice of the orderings. -
 theorem isInsertionConfiguration_toList {V Z : Multiset Γ} {F : Multiset (Multiset Γ)}
     (hZ : IsMinimalZeroSum Z) (hF : ∀ T ∈ F, IsMinimalZeroSum T) (hV : Z + F.sum ≤ V) :
     IsInsertionConfiguration V Z.toList (F.toList.map Multiset.toList) := by
-  refine isInsertionConfiguration_iff.2 ⟨by simpa using hZ.ne_zero, by simpa using hZ.sum_eq_zero,
+  refine ⟨by simpa using hZ.ne_zero, by simpa using hZ.sum_eq_zero,
     ?_, ?_, ?_⟩
   · intro w hw
     obtain ⟨T, hT, rfl⟩ := List.mem_map.1 hw

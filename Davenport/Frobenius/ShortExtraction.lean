@@ -123,8 +123,8 @@ theorem IsInsertionConfiguration.exists_add_zeroSum [DecidableEq Γ] {V U : Mult
   | cons T F ih =>
     obtain ⟨W', hW', hw, hl⟩ := ih fun R hR => hF R (Multiset.mem_cons_of_mem hR)
     have hT := hF T (Multiset.mem_cons_self T F)
-    obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := isInsertionConfiguration_iff.1 hW'
-    refine ⟨T.toList :: W', isInsertionConfiguration_iff.2 ⟨h₁, h₂, ?_, ?_, ?_⟩, ?_, ?_⟩
+    obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := hW'
+    refine ⟨T.toList :: W', ⟨h₁, h₂, ?_, ?_, ?_⟩, ?_, ?_⟩
     · intro w hw
       rcases List.mem_cons.1 hw with rfl | hw
       · simpa using hT.ne_zero
@@ -206,7 +206,7 @@ theorem exists_extension (h : IsConcentrated M c J z T₀) (hM : 0 < M) {j : ℕ
     ∃ Z' W', IsInsertionConfiguration T₀ Z' W' ∧ c * M ≤ insertionWeight Z' W' ∧
       insertionLength Z' W' ≤ c * M := by
   obtain ⟨hh, ht, hht⟩ := h.card_index hM
-  obtain ⟨h₁, h₂, h₃, h₄, hle⟩ := isInsertionConfiguration_iff.1 hconf
+  obtain ⟨h₁, h₂, h₃, h₄, hle⟩ := hconf
   obtain ⟨R, hR⟩ := Multiset.le_iff_exists_add.1 hle
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hjc
   have hRc : k * M + Nat.card J - 1 ≤ R.card := by
@@ -219,11 +219,10 @@ theorem exists_extension (h : IsConcentrated M c J z T₀) (hM : 0 < M) {j : ℕ
   obtain ⟨U, hUR, hUc, hU0⟩ := exists_zeroSum_of_sub_mem hM J rfl z k R
     (fun g hg => h.sub_mem g (hR ▸ Multiset.mem_add.2 (Or.inr hg))) hRc
   obtain ⟨W', hW', hw', hl'⟩ :=
-    (isInsertionConfiguration_iff.2 ⟨h₁, h₂, h₃, h₄, le_rfl⟩).exists_add_zeroSum hU0
-  obtain ⟨h₁', h₂', h₃', h₄', hle'⟩ := isInsertionConfiguration_iff.1 hW'
+    IsInsertionConfiguration.exists_add_zeroSum ⟨h₁, h₂, h₃, h₄, le_rfl⟩ hU0
+  obtain ⟨h₁', h₂', h₃', h₄', hle'⟩ := hW'
   have h₉ : (j + k) * M = j * M + k * M := by ring
-  exact ⟨Z, W', isInsertionConfiguration_iff.2
-    ⟨h₁', h₂', h₃', h₄', hle'.trans (hR ▸ add_le_add_right hUR _)⟩, by omega, by omega⟩
+  exact ⟨Z, W', ⟨h₁', h₂', h₃', h₄', hle'.trans (hR ▸ add_le_add_right hUR _)⟩, by omega, by omega⟩
 
 /-- The consequence of `thm:phase-lemma` in the proof of
 `thm:prime-kernel-short-extraction-general`: if there is no insertion configuration in `T₀` of
@@ -427,7 +426,7 @@ theorem exists_insertionConfiguration_of_eq_four (h : IsConcentrated 4 c J z T�
   have hle : Multiset.replicate 6 u + Multiset.replicate 2 (-u) ≤ T₀ :=
     replicate_add_replicate_le (by rcases hu with rfl | rfl <;> decide) (by omega) (by omega)
   have hconf : IsInsertionConfiguration T₀ [u, u, u, u] [[u, -u], [u, -u]] := by
-    refine isInsertionConfiguration_iff.2 ⟨by simp, ?_, by simp, by simp, le_trans ?_ hle⟩
+    refine ⟨by simp, ?_, by simp, by simp, le_trans ?_ hle⟩
     · rcases hu with rfl | rfl <;> decide
     · rcases hu with rfl | rfl <;> decide
   exact h.exists_extension (by omega) hc hconf (by rcases hu with rfl | rfl <;> decide)
