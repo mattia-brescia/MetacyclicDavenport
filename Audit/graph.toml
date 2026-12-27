@@ -512,7 +512,7 @@ line = 926
 role = "main"
 kind = "theorem"
 statement = "D_ord(X) = 𝖽(X) + 1 = r p^a + Σ(p^{b_ν} − 1)"
-lean = ["Davenport.orderedDavenport_eq_and_smallDavenport_eq", "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini", "Davenport.exists_sublist_prod_eq_one_of_primary"]
+lean = ["Davenport.orderedDavenport_eq_and_smallDavenport_eq", "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini", "Davenport.exists_sublist_prod_eq_one_of_primary", "Davenport.orderedDavenport_eq_card_add_smallDavenport"]
 deps = ["eq:scalar-filtration", "def:constants"]
 
 [[node]]

@@ -50,7 +50,9 @@ does something else, with the reason. No step of the paper turned out to be wron
   the paper, is proved for every finite `p`-group.
 * **`pp:thm:ordinary`** (`Primary/GroupAlgebraFiltration.lean`). The filtration `V_t` is defined as a span.
   Only three facts are used (`1 ∈ V_0`, the action on `V_t/V_{t+1}`, `V_{m+δ} = 0`), so that no basis of
-  the group algebra is needed.
+  the group algebra is needed. The form given in the introduction, `D_ord(C ⋉ A) = 𝖽(C ⋉ A) + 1 =
+  |C| + 𝖽(A)`, is proved separately (`Primary/Olson.lean`): `|C| = r p^a` is deduced there from the
+  hypothesis that the kernel of the action is a `p`-group.
 * **`eq:intro-lower`** (`Metacyclic/LowerBound.lean`). It is a case of the general inequality
   `𝖽ₖ(A) + 𝖽(G/A) ≤ 𝖽ₖ(G)` for a normal subgroup `A`.
 * **`lem:inductive-short-packing`** (`Transfer/ShortPacking.lean`). The invariants `𝗌_{≤ℓ}` have values in
@@ -84,3 +86,6 @@ They are kept in the final statements, where they are part of the definition of 
 
 The remarks without a label which only quote the literature: the historical part of the introduction, and
 in Section 9 the inequalities for `e(Hol(C_p))`, which depend on the results of Babu, Bera, Ghosh and Sury.
+The other consequences stated in the introduction are in `Metacyclic/Introduction.lean`: the action is
+faithful if and only if `ord_n(λ) = m`, the reformulation of the equality `f(G) = n`, `f(Hol(C_p)) = p`,
+and the example `G(6,14,3) ≃ C₂ × Hol(C₇)`.

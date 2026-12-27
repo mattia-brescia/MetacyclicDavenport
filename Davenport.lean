@@ -45,6 +45,7 @@ public import Davenport.Primary.GroupAlgebraFiltration
 public import Davenport.Primary.OrderedDavenport
 public import Davenport.Primary.ElementaryAbelian
 public import Davenport.Primary.LoewyLength
+public import Davenport.Primary.Olson
 public import Davenport.Metacyclic.Defs
 public import Davenport.Metacyclic.Coordinate
 public import Davenport.Metacyclic.Formula

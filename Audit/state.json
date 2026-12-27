@@ -343,7 +343,8 @@
   "lean": {
    "Davenport.orderedDavenport_eq_and_smallDavenport_eq": "Davenport.Primary.OrderedDavenport",
    "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini": "Davenport.Primary.OrderedDavenport",
-   "Davenport.exists_sublist_prod_eq_one_of_primary": "Davenport.Primary.GroupAlgebraFiltration"
+   "Davenport.exists_sublist_prod_eq_one_of_primary": "Davenport.Primary.GroupAlgebraFiltration",
+   "Davenport.orderedDavenport_eq_card_add_smallDavenport": "Davenport.Primary.Olson"
   }
  },
  "eq:scalar-filtration": {
