@@ -45,8 +45,8 @@ The kernel cannot answer this question. What has been done about it:
   again. The reports are in [Audit/reports](../Audit/reports).
 * **Tests.** `Tests/` contains the statements of the paper written again by the reviewers in its own words and
   deduced from the library, small cases computed by hand, and counterexamples showing that some hypotheses
-  cannot be omitted. In 42 trials one of the definitions was altered: every alteration was detected by the
-  tests.
+  cannot be omitted. The definitions were altered in 42 ways, one at a time: the tests detected every
+  alteration.
 * **Changes after the review.** `scripts/graph.py` keeps a fingerprint of each reviewed statement and of the
   definitions on which it depends. If one of them changes, the state FULLY VERIFIED is lost.
 
@@ -68,7 +68,8 @@ listed in [DIFFERENCES.md](DIFFERENCES.md). The main ones:
   the same.
 * Theorem 6.6 is proved without the tree, by strengthening the inductive statement.
 * In Lemma 8.1 the constants of `L/U_p` follow from those of `W`, since the two groups have the same type.
-* Theorem 5.5 and Proposition 5.4 hold for every finite abelian group, with nearly the same proof.
+* Theorem 5.5 and Proposition 5.4 hold for every finite abelian group with at least two elements, with nearly the
+  same proof.
 * Some results quoted by the paper are proved: the constants of `C_p²`, the inequality
   `D_ord(G) ≤ L(G)` of Dimitrov, Olson's formula for abelian `p`-groups, and
   `e(Hol(C_p)) ≥ p + 1`, which with `f(G) < 𝖽(G) + 1 ⟹ e(G) < 𝖽(G) + 1` gives the inequalities after
@@ -89,7 +90,24 @@ same kernels as the rest.
 
 ## 4. Verification
 
-@@VERIFICATION@@
+The procedure of [VERIFY.md](VERIFY.md) was followed on a clean clone of commit `@@COMMIT@@` (macOS, Apple
+silicon). The output is in
+[Audit/reports/2026-12-27_final_verification.txt](../Audit/reports/2026-12-27_final_verification.txt).
+
+* **Build.** The library, the Challenge and the tests compile. The only `sorry` are in `Challenge/`, which
+  states the theorems without proving them.
+* **Integrity** (`scripts/check.sh`). The source of the paper and the Challenge are the approved versions;
+  nothing in the library can bypass the kernel; the 184 declarations listed in the graph use only the axioms
+  `propext`, `Classical.choice`, `Quot.sound`; no reviewed statement has changed; the dependencies in the
+  graph are those of the proofs.
+* **Comparator**, option `--paranoid`, for the two files of the Challenge. The statements and the definitions
+  coincide with those of the library. The proofs, with everything they use in Mathlib (23 782 declarations
+  for the first file), are checked again from their exported form by the kernel of Lean and by four other
+  programs, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. All of them accept.
+
+So the correctness of the proofs does not depend on trust in whoever wrote them. On macOS the comparator
+runs without a sandbox; this matters only for code written to deceive, but before a publication the run
+should be repeated on Linux, as `.github/workflows/ci.yml` does.
 
 ## 5. The library
 
@@ -121,7 +139,7 @@ paper. What can be used for other groups:
 | Corollary 9.2: the actions for which the formula holds | `n = p^b` |
 | Proposition 9.6 | `G = N⟨x⟩` not necessarily split, with `N` normal cyclic of order `n` and index `m`, `m ∣ n` and `x^m ∈ N^m` |
 | `D_ord` and `𝖽` from a filtration of the group algebra (`Primary/GroupAlgebraFiltration.lean`) | an abelian `p`-group extended by a cyclic group |
-| Zero-sum sequences of length `|Γ|` without heavy insertion configurations (`Additive/PhaseLemma.lean`) | every finite abelian group `Γ` |
+| Zero-sum sequences of length `|Γ|` without heavy insertion configurations (`Additive/PhaseLemma.lean`) | every finite abelian group `Γ ≠ 1` |
 
 Two things are missing for general metacyclic groups: a type for the groups given by a presentation with `x^m = y^s`, and the large Davenport constant.
 [MATHLIB.md](MATHLIB.md) lists the results which could be proposed for Mathlib.
@@ -138,10 +156,11 @@ What was learnt:
 
 * Describing the groups by their types `(m, n, λ)`, and the subgroups and quotients by congruences between
   types, removed every transport along isomorphisms from the inductions.
-* Disjoint subsequences as a multiset of multisets with sum `≤ S` made the counting arguments short.
-  Occurrences are needed in two places only, where the equivalent indexed form is used.
-* The longest proof is that of Theorem 5.5 (1500 lines). The analysis of Proposition 6.3 and the estimates of
-  Proposition 8.2 come next.
+* Disjoint subsequences as a multiset of multisets with sum `≤ S` made the counting arguments short. The
+  equivalence with disjoint sets of occurrences is a theorem (`hasDisjoint_iff_indexed`); the proofs did
+  not need it.
+* The longest proofs are those of Theorem 5.5 (one file of 1500 lines), of Proposition 6.3 (five files, 1300
+  lines) and of Theorem 5.1 (700 lines).
 * One skeleton was false in a degenerate case (`ord_p(λ) = 0` in Lean when `p ∣ λ`); two agents found it
   independently while proving it, with a counterexample.
 * The comparator found nothing wrong in the proofs, but forced the Challenge and the library to elaborate the
@@ -164,7 +183,8 @@ Remarks on the paper, none of which affects its correctness (details in [DIFFERE
 * the proof of Corollary 1.3 quotes Theorem 1.1, but the lower bound (1) is enough;
 * the inequalities `f < e < 𝖽 + 1` for `Hol(C_p)`, `p ≥ 5`, can be proved in a few lines;
 * the last assertion of Corollary 9.2 holds whenever `C_C(N)` is a `p`-group, also for `m > p^b`;
-* the hypothesis of Theorem 7.1 on the action on `A/Φ(A)` cannot be dropped, not even for `p`-groups.
+* the hypothesis of Theorem 7.1 on the action on `A/Φ(A)` cannot be dropped, not even for `p`-groups: there is
+  an example of order 16 (one of the two inequalities is formalized, the other is an exhaustive computation).
 
 ## 8. For an independent audit
 

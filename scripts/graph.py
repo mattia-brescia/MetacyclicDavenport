@@ -186,8 +186,8 @@ def main():
            "use. KERNEL VERIFIED: all the declarations are proved without `sorry`, in `Davenport/` or, for some",
            "external results, in Mathlib and `vendor/`, and use only `propext`, `Classical.choice`,",
            "`Quot.sound`. SEMANTICALLY REVIEWED: moreover the statement has passed the independent review",
-           "recorded in the last column, and has not changed since. FULLY VERIFIED: moreover all the",
-           "dependencies are FULLY VERIFIED.", "",
+           "recorded in the last column, with the commit at which it was made, and has not changed since.",
+           "FULLY VERIFIED: moreover all the dependencies are FULLY VERIFIED.", "",
            "The direct dependencies are those of the formalized proofs (`scripts/graph_deps.py` compares them",
            "with the terms accepted by Lean). *Paper* marks a result quoted in the proof of the paper which the",
            "formalized proof does not use directly; see `docs/DIFFERENCES.md`.", ""]
@@ -208,8 +208,12 @@ def main():
             note = n["statement"] + (f". Source: {n['source']}" if "source" in n else "")
             note += f". **Obstacle**: {n['blocked']}" if n.get("blocked") else ""
             note = note.replace("|", "\\|")
+            review = n.get("review", "")
+            if review:
+                commits = sorted({reviewed[d]["commit"] for d in n["lean"] if d in reviewed})
+                review += "".join(f", `{c}`" for c in commits)
             out.append(f"| {n['ref']} | `{n['label']}` ({n['line']}) | **{n['title']}.** {note} | {lean} | {deps} "
-                       f"| {n['state']} | {n.get('review', '')} |")
+                       f"| {n['state']} | {review} |")
         out.append("")
     out += ["## Graph", "", "```mermaid", "graph BT"]
     ids = {n["label"]: f"n{i}" for i, n in enumerate(nodes)}

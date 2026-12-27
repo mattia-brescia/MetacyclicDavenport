@@ -21,3 +21,33 @@
   statements rests on these reviews.
 * **External code.** See `vendor/README.md`. It was written by others, with their own use of AI; its proofs are
   checked by the same kernels.
+
+## Chronology
+
+Everything was written on 27 December 2026. Each file has one main author, as shown by `git blame`; the
+orchestrator then changed imports, names and docstrings, and added what the reviews found missing.
+
+| Branch | Commits | Merged at | Files of `Davenport/` |
+|---|---|---|---|
+| `main` (orchestrator) | | from 14:16 | definitions and basic results: `Sequences/{Defs,Basic,PartialProducts}`, `Invariants/`, `Additive/InsertionConfiguration`, `Transfer/{ShortPacking,BlockInsertion,KernelReduction}`, `Frobenius/{Defs,Class,Reduced,MinimalProductOne}`, `Primary/Olson`, `Metacyclic/{Defs,Formula,Coordinate,Frobenius,Introduction,Holomorph}` |
+| `additive` | 5 | 14:29 | `Additive/{CauchyDavenport,Kneser,Scherk,ErdosGinzburgZiv,Concentration}` |
+| `algebra` | 4 | 14:38 | `Primary/{GroupAlgebraFiltration,OrderedDavenport,ElementaryAbelian}` |
+| `phase` | 5 | 14:47, 14:54 | `Additive/{PrefixSets,PhaseThreeFactors,PhaseLemma}` |
+| `local` | 7 | 14:52, 14:54 | `Frobenius/{Moves,Dihedral,CofactorOne,Three,LocalInput}` |
+| `transfer` | 4 | 14:55 | `Transfer/{LocalAlternative,Colours,LargeCofactor}` |
+| `reductions` | 5 | 14:55 | `Metacyclic/{Reductions,Transfer,Final,Main}` |
+| `primary` | 3 | 14:55 | `Metacyclic/{OneFaithfulPrime,Primary}` |
+| `metacyclic` | 3 | 15:00 | `Metacyclic/{Basic,Presentation,Quotients,LowerBound}` |
+| `extraction` | 2 | 15:01 | `Frobenius/{Concentration,ShortExtraction}` |
+| `frobenius` | 6 | 15:01 | `Sequences/CyclicPermutations`, `Frobenius/{Structure,Insertion,Cosets,HeavyClass}` |
+| `core` | 7 | 15:03 | `Frobenius/{CoreSaving,CoreBlocks,CoreClass,CorePairs,LocalCore}` |
+| `applicationsA` | 5 | 15:18 | `Metacyclic/{NonFaithful,NonFaithfulPrimary,CentralQuotients,Exponent}` |
+| `applicationsB` | 3 | 15:20 | `Primary/LoewyLength`, `Metacyclic/{NonSplit,Congruence}` |
+
+| Review | Object | Report and tests |
+|---|---|---|
+| `referee` | the definitions and `Challenge/Main.lean` | `Audit/reports/2026-12-27_semantic_review_definitions.md`, `Tests/SemanticChecks.lean` |
+| `referee2` | the 53 labels of Sections 1–8, in three rounds | `Audit/reports/2026-12-27_semantic_review_labels.md`, `Tests/SemanticChecksLabels.lean` |
+| `referee3` | Section 9 and the introduction, in two rounds | `Audit/reports/2026-12-27_semantic_review_section9.md`, `Tests/SemanticChecksSection9.lean` |
+
+Decisions of the author: the mandate. Those which are waiting for the author are in `STATUS.md`.
