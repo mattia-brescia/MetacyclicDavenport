@@ -6,9 +6,9 @@ covered.
 
 | What | Is it proved? | Does it say what the paper says? |
 |---|---|---|
-| The 7 theorems of `Challenge/Main.lean` (Theorems 1.1, 1.2, Corollary 1.3) | comparator | read this file: 140 lines, no other needed |
+| The 7 theorems of `Challenge/Main.lean` (Theorems 1.1, 1.2, Corollary 1.3) | comparator | read this file: 140 lines, which depend only on Mathlib |
 | The 13 theorems of `Challenge/Further.lean` (other main results) | comparator | read this file and the previous one |
-| The other declarations in `Audit/graph.toml` (all the labels of the paper) | `lake check` | reviews in `Audit/reports/`; `scripts/graph.py` checks that nothing has changed since |
+| All the labels of the paper: `Challenge/Labels.lean` | comparator | read this file, or the reviews in `Audit/reports/`, which concern the same statements |
 | The rest of the library, and the files of other authors in `vendor/` | `lake check` | no statement of the paper |
 
 ## Procedure
@@ -25,19 +25,21 @@ covered.
    * `scripts/check_text.py`, before any code of the library is run: original files of the paper and of `vendor/`;
      approved versions of the Challenge; configurations of the comparator which name all the theorems of the Challenge
      and only the three standard axioms; no unknown library and no option which concerns the kernel in the configuration
-     of Lake; no word or attribute by which a proof could avoid the kernel, code could be run during the compilation, or
-     a notation could change its meaning; every label of the paper in the graph.
+     of Lake; in the Lean files, no word or attribute of a list of those by which a proof could avoid the kernel, code
+     could be run during the compilation, or a notation could change its meaning; every label of the paper in
+     `Challenge/Labels.lean`.
    * `lake exe cache get`, which downloads the compiled files of Mathlib, and `scripts/check_packages.py`: all the
      packages are at the commits which Mathlib requires.
-   * `lake comparator --paranoid`, and `lake comparator --paranoid --config=Audit/comparator/further.json`: the library
-     proves exactly the statements of the Challenge, with the axioms `propext`, `Classical.choice`, `Quot.sound` only,
-     and the proofs, with everything they use in Mathlib, are accepted by the kernel of Lean and by the independent
-     checkers distributed with it. The verdict must be `Your solution is okay!`.
+   * `lake comparator --paranoid`, and the same with `--config=Audit/comparator/further.json` and with
+     `--config=Audit/comparator/labels.json`: the library proves exactly the statements of the three files of the
+     Challenge, with the axioms `propext`, `Classical.choice`, `Quot.sound` only, and the proofs, with everything they use
+     in Mathlib, are accepted by the kernel of Lean and by the independent checkers distributed with it. The verdict must
+     be `Your solution is okay!`.
    * `lake check --paranoid`: every declaration of the library and of the files on which it depends, Mathlib included,
      is accepted by the same checkers, and no other axiom is used.
    * `lake build Davenport Challenge Tests` and `scripts/check.sh`: the tests of the definitions compile; no reviewed
-     statement has changed; the dependencies declared in the graph are those of the proofs. The only warnings about
-     `sorry` are those of the Challenge.
+     statement has changed; the dependencies declared in the graph are those of the proofs. The only declarations which
+     use `sorry` are those of the Challenge.
 
    **Each of these runs needs a tree of its own, in which nothing of the project has been compiled.** The comparator
    compiles the Challenge before the library, and would not notice that a compiled file already there is not the one
@@ -52,11 +54,16 @@ covered.
   `con-ron` are run besides the kernel of Lean).
 * The commit of Mathlib named in `lakefile.toml` and the release of Lean in `lean-toolchain`, and the compiled files of
   Mathlib which are downloaded, as far as the definitions are concerned (the proofs are checked again).
-* The scripts of this repository, if one uses them instead of doing the same by hand. They are short, and can be read:
-  whoever alters the library can alter them too.
+* `lakefile.toml`, which decides from which file each module is compiled (`Challenge.Main` too), and the configurations
+  of the comparator. `scripts/check_text.py` examines them.
+* The scripts of this repository, and the records on which they rely: the table of `Challenge/README.md`, the files
+  `SHA256SUMS`, `Audit/graph.toml`, `Audit/reviewed.json`. Whoever alters the library can alter them too: to verify a
+  version which one does not trust, take them from a version which one has examined, or do the same things by hand.
 * The definitions of Mathlib which occur in the Challenge: `Multiset`, `List`, `PresentedGroup`, `ZMod`,
   `orderOf`, `Nat.card`, `sSup`, `iInf`, …
 * That the statements of the Challenge say what the paper says; for the other labels, the reviews.
 * **Without a sandbox, that is on macOS** (option `--inadvisably-no-sandbox`): that the library does not tamper with the
-  verification while it is compiled. It contains no code which is run during the compilation; `scripts/check_text.py`
-  looks for it, but a verdict which does not depend on the good faith of the authors needs Linux.
+  verification while it is compiled. It contains no code which is run during the compilation. `scripts/check_text.py`
+  looks for it, but no list of words is complete: a verdict which does not depend on the good faith of the authors needs
+  Linux, where the comparator and `lake check` compile the library in a sandbox. The last step, the build with
+  `scripts/check.sh`, has no sandbox in any case: it is there to notice mistakes.

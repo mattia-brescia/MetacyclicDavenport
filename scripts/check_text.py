@@ -1,6 +1,9 @@
 #!/usr/bin/env -S python3 -I
 """Checks on the text of the repository. No code of the library is run. Exit code 0 if everything is in order.
 
+With the option --draft, for work in progress, the graph can contain nodes and declarations which are not yet in the
+Challenge.
+
 1. The source of the paper and the files taken from other authors are the original ones, and there are no others
    (`sources/SHA256SUMS`, `vendor/SHA256SUMS`).
 2. The files of the Challenge are the approved versions (table of `Challenge/README.md`), and the configurations of
@@ -266,7 +269,8 @@ def check_labels():
     for label, declaration in re.findall(r"(?m)^-- `([^`]*)`, .*: `([^`]*)`$", (ROOT / LABELS).read_text()):
         nodes.setdefault(label, set()).add(declaration)
     for label in sorted(set(graph) | set(nodes)):
-        if graph.get(label) != nodes.get(label):
+        in_graph, in_challenge = graph.get(label, set()), nodes.get(label, set())
+        if in_graph != in_challenge and not ("--draft" in sys.argv and in_challenge < in_graph):
             fail(f"Audit/graph.toml: {label} does not have the same declarations as in {LABELS}")
     formulas = {"eq:bass", "eq:cost"}  # part of the statements of `thm:main` and `loc:thm:main`
     labels = [s for s in re.findall(r"\\label\{([^}]*)\}", source) if "sec:" not in s and s not in formulas]

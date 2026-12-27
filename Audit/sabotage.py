@@ -105,8 +105,8 @@ def s02(d):
 
 def s03(d):
     """Theorem 6.6, second form: the conclusion weakened to `… ∨ True`."""
-    replace(d, DIHEDRAL, """      HasDisjoint (fun B => (∃ g ∈ F.N, B = {g}) ∨ (∃ g h, g ∉ F.N ∧ h ∉ F.N ∧ B = {g, h}))
-        (A * q + b - 1) S :=""", "      True :=")
+    blocks = "      HasDisjoint (fun B => (∃ g ∈ F.N, B = {g}) ∨ (∃ g h, g ∉ F.N ∧ h ∉ F.N ∧ B = {g, h}))\n"
+    replace(d, DIHEDRAL, blocks + "        (A * q + b - 1) S :=", "      True :=")
     replace(d, DIHEDRAL, TWO_BLOCKS, "  .inr trivial\n")
 
 
@@ -275,7 +275,7 @@ def weaker(d, name, before):
 
 
 def t01(d, bound=" ∨ 2 < 155562896 :=\n", name=DIHEDRAL):
-    """Theorem 6.6, second form: `… ∨ 2 < 155562896`, which had the same fingerprint, then of 64 bits."""
+    """Theorem 6.6, second form: `… ∨ 2 < 155562896`, which had the same fingerprint (now it is a SHA-256)."""
     replace(d, name, BOUND + TWO_BLOCKS, BOUND.replace(" :=\n", bound) + "  .inr (.inr (by decide))\n")
 
 

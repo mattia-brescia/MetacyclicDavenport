@@ -192,6 +192,9 @@ def main():
     if subprocess.run(["lake", "build", "Challenge.Labels"], cwd=ROOT, capture_output=True).returncode:
         sys.exit("Challenge/Labels.lean does not compile")
     names = ask(THEOREMS)
+    compared = {row[2] for row in needed(names)}
+    if missing := [d[0] for v in modules.values() for d in v if d[0] not in compared]:
+        sys.exit(f"The comparator would not look at {missing}: they occur in no statement of a theorem")
     config = json.loads((ROOT / "Audit/comparator/further.json").read_text())
     config |= {"challenge_module": "Challenge.Labels", "theorem_names": sorted(names)}
     (ROOT / "Audit/comparator/labels.json").write_text(json.dumps(config, indent=2) + "\n")

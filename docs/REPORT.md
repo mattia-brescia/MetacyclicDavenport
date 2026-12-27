@@ -32,8 +32,8 @@ The kernel cannot answer this question. What has been done about it:
 
 * **One file to read.** `Challenge/Main.lean` contains the three results above and the nine definitions on
   which they depend, 140 lines in all, and imports only Mathlib. `Challenge/Further.lean` does the same for
-  thirteen other theorems of the paper. The comparator checks that the library proves exactly these
-  statements.
+  thirteen other theorems of the paper, and `Challenge/Labels.lean`, much longer, for all its statements, each with its
+  label and its number. The comparator checks that the library proves exactly these statements.
 * **Conventions.** Sequences are multisets; `π(S)` is the set of the products in all orders; a product-one
   sequence is not empty; `𝖽ₖ(G)` is not increased by one; the action is `x⁻¹yx = y^λ`; faithful means
   `ord_n(λ) = m`, which is proved to be equivalent to the faithfulness of the action
@@ -51,8 +51,9 @@ The kernel cannot answer this question. What has been done about it:
   deduced from the library, small cases computed by hand, and counterexamples showing that some hypotheses
   cannot be omitted. The definitions were altered in 42 ways, one at a time: the tests detected every
   alteration.
-* **Changes after the review.** `scripts/graph.py` keeps a fingerprint of each reviewed statement and of the
-  definitions on which it depends. If one of them changes, the state FULLY VERIFIED is lost.
+* **Changes after the review.** The files of the Challenge are frozen: their hashes are in `Challenge/README.md`. For the
+  daily work `scripts/graph.py` keeps also a fingerprint of each reviewed statement and of the definitions on which it
+  depends; if one of them changes, the state FULLY VERIFIED is lost.
 
 The reviewers and the auditor are instances of the model which wrote the statements. Reading
 `Challenge/Main.lean` is the part of the verification which only a mathematician can do.
@@ -101,34 +102,37 @@ silicon), with `scripts/verify.sh`. The output is in
 [Audit/reports/2026-12-27_final_verification.txt](../Audit/reports/2026-12-27_final_verification.txt). Each run
 starts from its own copy of the repository, in which nothing of the project has been compiled.
 
-* **The Challenge** (`lake comparator --paranoid`, once for each of the two files). The statements and the
+* **The Challenge** (`lake comparator --paranoid`, once for each of the three files). The statements and the
   definitions coincide with those of the library. The proofs, with everything they use in Mathlib (@@MAIN@@
-  declarations for the first file, @@FURTHER@@ for the second), are checked again from their exported form by the
-  kernel of Lean and by four other programs, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. All of them accept.
+  declarations for `Main.lean`, @@FURTHER@@ for `Further.lean`, @@LABELS@@ for `Labels.lean`), are checked again from
+  their exported form by the kernel of Lean and by four other programs, `lean4lean`, `nanoda`, `con-leche` and
+  `con-ron`. All of them accept.
 * **The whole library** (`lake check --paranoid`). All the declarations of the library, of the vendored files and of
   the part of Mathlib which they import, @@CHECK@@ in all, are accepted by the same five programs. The only axioms
   are `propext`, `Classical.choice`, `Quot.sound`.
 * **Integrity** (`scripts/check.sh`). The source of the paper and the vendored files are the original ones, the
-  Challenge is the approved version. The 193 declarations listed in the graph have been reviewed, and no statement
-  has changed since; the dependencies in the graph are those of the proofs. The library contains no `sorry`, no
-  code which is run during the compilation, no notation of its own.
+  Challenge is the approved version, the packages are those required by Mathlib. The 193 declarations listed in the
+  graph have been reviewed, and no statement has changed since; the dependencies in the graph are those of the proofs.
+  The library contains no `sorry`, no code which is run during the compilation, no notation of its own.
 * **Tests.** The library, the Challenge and the tests compile. The only `sorry` are in `Challenge/`, which states
   the theorems without proving them.
 
 So the correctness of the proofs does not depend on trust in whoever wrote them, with one reservation. On macOS
 these programs work without a sandbox, and a library written to deceive could interfere with them while it is
-compiled. This one contains nothing which could do it, as both `scripts/check_text.py` and the auditor, with a
-program of its own, have verified; but before a publication the runs should be repeated on Linux, where the
-sandbox excludes it. `.github/workflows/ci.yml` does it; it has never been run.
+compiled. This one contains nothing which could do it, as both `scripts/check_text.py` and the auditor, with
+programs of its own, have verified; but before a publication the runs should be repeated on Linux, where the
+comparator and `lake check` have a sandbox. `.github/workflows/ci.yml` does it; it has never been run.
 
-**The audit.** An agent with no part in the work followed [Audit/BRIEF.md](../Audit/BRIEF.md) and tried to
-refute the claims of the project. It could not refute those about the theorems. It showed instead, by altering
-copies of the repository, that the procedure of verification had holes: in the order then prescribed, a library
-could replace the compiled Challenge and get a weaker theorem accepted; for the labelled theorems which are not in
-the Challenge, a false statement would not have been noticed by anything; and some sentences of the documents
-claimed more than had been verified. The procedure and the documents have been corrected. `Audit/sabotage.py`
-repeats the twenty alterations of the sources, and each of them is now noticed. The report of the auditor, with the
-answers, is in [Audit/reports/2026-12-27_audit.md](../Audit/reports/2026-12-27_audit.md).
+**The two audits.** An agent with no part in the work followed [Audit/BRIEF.md](../Audit/BRIEF.md) and tried to
+refute the claims of the project. It could not refute those about the theorems. It showed instead, by altering copies
+of the repository, that the procedure of verification could be deceived: the first time because a library could replace
+the compiled Challenge, and because for the labelled theorems outside the Challenge a false statement would have been
+noticed by nothing; the second time, against the corrected procedure, because the fingerprints of the statements were
+too short, and because the lakefile could name another file as the Challenge: a weakened Theorem 1.1 went through the
+whole of `scripts/verify.sh`. None of this concerned the library as it is. After the second audit the statements of all
+the labels have become a file of the Challenge, so that the comparator, and not a script of ours, vouches for them.
+`Audit/sabotage.py` repeats the alterations, and each of them is now noticed. The reports, with the answers, are
+[the first](../Audit/reports/2026-12-27_audit.md) and [the second](../Audit/reports/2026-12-27_audit2.md).
 
 ## 5. The library
 
@@ -167,7 +171,7 @@ Two things are missing for general metacyclic groups: a type for the groups give
 
 ## 6. How the work was done
 
-One orchestrator, thirteen branches of formalization, three of review and an audit; every branch in its own
+One orchestrator, thirteen branches of formalization, three of review and an auditor; every branch in its own
 worktree, at most one Lean process for each. The statements of all the nuclei were fixed first, as skeletons
 with `sorry` in a separate directory, so that each nucleus could be developed before those on which it
 depends. This is why the time was short: first commit at 14:16, Theorem 1.2 at 15:02, Theorem 1.1 at 15:03,
@@ -186,8 +190,8 @@ What was learnt:
   independently while proving it, with a counterexample.
 * The comparator found nothing wrong in the proofs, but forced the Challenge and the library to elaborate the
   same terms: one import has to stay for this reason (decision D12).
-* A procedure of verification has to be tested as a program is, by giving it something false to accept. The first
-  version of ours passed all its own checks and failed this test.
+* A procedure of verification has to be tested as a program is, by giving it something false to accept. The first two
+  versions of ours passed all their own checks and failed this test.
 
 ## 7. For the author
 
