@@ -52,6 +52,21 @@ theorem mem_normal {S : Multiset Q} {g : Q} : g ∈ F.normal S ↔ g ∈ S ∧ g
   classical
   exact Multiset.mem_filter
 
+/-- The normal terms of a subsequence. -/
+theorem normal_le_normal {S T : Multiset Q} (h : T ≤ S) : F.normal T ≤ F.normal S := by
+  classical
+  exact Multiset.filter_le_filter _ h
+
+/-- The normal terms of a concatenation. -/
+theorem normal_add (S T : Multiset Q) : F.normal (S + T) = F.normal S + F.normal T := by
+  classical
+  exact Multiset.filter_add _ _ _
+
+/-- All the terms of a sequence over `N` are normal. -/
+theorem normal_eq_self {S : Multiset Q} (h : ∀ g ∈ S, g ∈ F.N) : F.normal S = S := by
+  classical
+  exact Multiset.filter_eq_self.2 h
+
 theorem card_external_add_card_normal (S : Multiset Q) :
     (F.external S).card + (F.normal S).card = S.card := by
   rw [← Multiset.card_add, external_add_normal]

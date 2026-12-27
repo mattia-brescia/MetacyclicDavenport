@@ -80,6 +80,21 @@ theorem isBlock_N_singleton {g : Q} : IsBlock F.N {g} ↔ g ∈ F.N := by
   rw [isBlock_N_iff, mem_N_iff]
   simp
 
+/-- An `N`-block consisting of external terms has at least two terms. -/
+theorem two_le_card_of_isBlock {B : Multiset Q} (hB : IsBlock F.N B) (hE : ∀ g ∈ B, g ∉ F.N) :
+    2 ≤ B.card := by
+  by_contra! hlt
+  obtain ⟨g, rfl⟩ := Multiset.card_eq_one.1 (le_antisymm (Nat.lt_succ_iff.1 hlt) hB.card_pos)
+  exact hE g (Multiset.mem_singleton_self g) (F.isBlock_N_singleton.1 hB)
+
+/-- If `T + U` and `T` are `N`-blocks and `U` is not empty, then `U` is an `N`-block. -/
+theorem isBlock_of_isBlock_add {T U : Multiset Q} (h : IsBlock F.N (T + U)) (hT : IsBlock F.N T)
+    (hU : U ≠ 0) : IsBlock F.N U := by
+  rw [isBlock_N_iff] at h hT ⊢
+  refine ⟨hU, ?_⟩
+  have h1 := h.2
+  rwa [Multiset.map_add, Multiset.sum_add, hT.2, zero_add] at h1
+
 end FrobeniusData
 
 end Davenport

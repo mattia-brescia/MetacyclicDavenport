@@ -57,3 +57,7 @@ public import Davenport.Metacyclic.Transfer
 public import Davenport.Metacyclic.Primary
 public import Davenport.Metacyclic.Final
 public import Davenport.Metacyclic.Main
+public import Davenport.Metacyclic.NonFaithful
+public import Davenport.Metacyclic.NonFaithfulPrimary
+public import Davenport.Metacyclic.CentralQuotients
+public import Davenport.Metacyclic.Exponent

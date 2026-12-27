@@ -38,21 +38,6 @@ variable {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M q)
 
 /-! ### Blocks of external terms -/
 
-/-- An `N`-block consisting of external terms has at least two terms. -/
-theorem two_le_card_of_isBlock {B : Multiset Q} (hB : IsBlock F.N B) (hE : ∀ g ∈ B, g ∉ F.N) :
-    2 ≤ B.card := by
-  by_contra! hlt
-  obtain ⟨g, rfl⟩ := Multiset.card_eq_one.1 (le_antisymm (Nat.lt_succ_iff.1 hlt) hB.card_pos)
-  exact hE g (Multiset.mem_singleton_self g) (F.isBlock_N_singleton.1 hB)
-
-/-- If `T + U` and `T` are `N`-blocks and `U` is not empty, then `U` is an `N`-block. -/
-theorem isBlock_of_isBlock_add {T U : Multiset Q} (h : IsBlock F.N (T + U)) (hT : IsBlock F.N T)
-    (hU : U ≠ 0) : IsBlock F.N U := by
-  rw [isBlock_N_iff] at h hT ⊢
-  refine ⟨hU, ?_⟩
-  have h1 := h.2
-  rwa [Multiset.map_add, Multiset.sum_add, hT.2, zero_add] at h1
-
 /-- The normal terms of a `u`-short-free sequence, `u ≥ 1`, are different from `1`. -/
 theorem mem_N_and_ne_one_of_mem_normal {u : ℕ} (hu : 1 ≤ u) {S : Multiset Q}
     (hS : IsShortFree u S) : ∀ r ∈ F.normal S, r ∈ F.N ∧ r ≠ 1 := by

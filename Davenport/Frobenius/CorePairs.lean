@@ -199,7 +199,7 @@ theorem exists_three_isMinimalBlock (hM : 4 ≤ M) {B₁ B₂ : Multiset Q} {u�
       rw [Multiset.map_add, Multiset.sum_add, e₁, e₂, add_zero]
   have hW : IsBlock F.N (T' + T'') := by
     rw [hsum] at hBB
-    refine isBlock_of_add F hBB hV fun h => ?_
+    refine isBlock_of_isBlock_add F hBB hV fun h => ?_
     rw [h, Multiset.card_zero] at hWc
     omega
   obtain ⟨V₁, hV₁, hV₁m⟩ := hV.exists_isMinimalBlock_le

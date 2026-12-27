@@ -66,28 +66,11 @@ theorem card_le_of_isMinimalBlock (hM : 0 < M) {B : Multiset Q} (hB : IsMinimalB
   obtain ⟨T, hTB, hT, hTc⟩ := exists_isBlock_N_le F hM hlt.le
   exact hB.2 T (lt_of_le_of_ne hTB fun h => by rw [h] at hTc; omega) hT
 
-/-- An `N`-block consisting of external terms has length at least `2`. -/
-theorem two_le_card_of_isBlock {B : Multiset Q} (hB : IsBlock F.N B) (hBE : ∀ g ∈ B, g ∉ F.N) :
-    2 ≤ B.card := by
-  have h0 := hB.card_pos
-  by_contra! hlt
-  obtain ⟨g, rfl⟩ := Multiset.card_eq_one.1 (by omega : B.card = 1)
-  exact hBE g (by simp) (F.isBlock_N_singleton.1 hB)
-
 /-- A minimal `N`-block contained in a sequence of external terms has length between `2` and `M`. -/
 theorem card_mem_Icc_of_isMinimalBlock (hM : 0 < M) {S B : Multiset Q} (hS : ∀ g ∈ S, g ∉ F.N)
     (hBS : B ≤ S) (hB : IsMinimalBlock F.N B) : 2 ≤ B.card ∧ B.card ≤ M :=
   ⟨two_le_card_of_isBlock F hB.1 fun g hg => hS g (Multiset.mem_of_le hBS hg),
     card_le_of_isMinimalBlock F hM hB⟩
-
-/-- If the `N`-block `B` is the concatenation of `T` and `U`, and `T` is an `N`-block, then `U` is
-empty or an `N`-block. -/
-theorem isBlock_of_add {T U : Multiset Q} (h : IsBlock F.N (T + U)) (hT : IsBlock F.N T)
-    (hU : U ≠ 0) : IsBlock F.N U := by
-  rw [isBlock_N_iff] at h hT ⊢
-  refine ⟨hU, ?_⟩
-  have := h.2
-  rwa [Multiset.map_add, Multiset.sum_add, hT.2, zero_add] at this
 
 /-- An `N`-block which is not minimal contains two disjoint minimal `N`-blocks. -/
 theorem exists_two_isMinimalBlock {B : Multiset Q} (hB : IsBlock F.N B)
@@ -102,7 +85,7 @@ theorem exists_two_isMinimalBlock {B : Multiset Q} (hB : IsBlock F.N B)
     rintro rfl
     simp at hTB
   obtain ⟨B₁, hB₁T, hB₁⟩ := hT.exists_isMinimalBlock_le
-  obtain ⟨B₂, hB₂U, hB₂⟩ := (isBlock_of_add F hB hT hU).exists_isMinimalBlock_le
+  obtain ⟨B₂, hB₂U, hB₂⟩ := (isBlock_of_isBlock_add F hB hT hU).exists_isMinimalBlock_le
   exact ⟨B₁, B₂, add_le_add hB₁T hB₂U, hB₁, hB₂⟩
 
 /-- Two external terms of opposite classes form a minimal `N`-block. -/

@@ -5,6 +5,7 @@ Authors: Mattia Brescia, with the assistance of Claude (see README.md)
 module
 
 public import Davenport.Frobenius.Class
+import Davenport.Invariants.Basic
 import Davenport.Frobenius.Cosets
 import Davenport.Frobenius.Structure
 import Davenport.Sequences.Basic

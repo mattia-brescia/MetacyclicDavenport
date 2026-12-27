@@ -88,12 +88,8 @@ theorem orderOf_of_mem_N (hq : q.Prime) {z : Q} (hz : z ∈ F.N) (hz1 : z ≠ 1)
 theorem exists_isProductOne_of_forall_mem_N (hq : q.Prime) {T : Multiset Q}
     (hT : ∀ g ∈ T, g ∈ F.N) (hcard : q ≤ T.card) : ∃ U ≤ T, IsProductOne U ∧ U.card ≤ q := by
   have : Finite F.N := Nat.finite_of_card_ne_zero (by rw [F.card_ker]; exact hq.ne_zero)
-  lift T to Multiset F.N using hT
-  rw [Multiset.card_map] at hcard
-  obtain ⟨U, hUT, hU, hUq⟩ := exists_isProductOne_le_of_card_le (F.card_ker.le.trans hcard)
-  refine ⟨U.map F.N.subtype, Multiset.map_le_map hUT, hU.map F.N.subtype, ?_⟩
-  rw [Multiset.card_map]
-  exact hUq.trans F.card_ker.le
+  simpa only [F.card_ker] using
+    exists_isProductOne_le_of_forall_mem F.N hT (F.card_ker.le.trans hcard)
 
 /-- If `V` is a non-empty set of less than `q` elements and `z ∈ N`, `z ≠ 1`, then `gz ∉ V` for some
 `g ∈ V`, since right multiplication by `z` has only orbits of length `q`. -/
@@ -113,19 +109,6 @@ theorem exists_mul_notMem (hq : q.Prime) {z : Q} (hz : z ∈ F.N) (hz1 : z ≠ 1
   intro i hi j hj hij
   rw [Finset.coe_range, Set.mem_Iio, ← F.orderOf_of_mem_N hq hz hz1] at hi hj
   exact pow_injOn_Iio_orderOf hi hj (mul_left_cancel hij)
-
-/-- The normal terms of a subsequence. -/
-theorem normal_le_normal {S T : Multiset Q} (h : T ≤ S) : F.normal T ≤ F.normal S := by
-  classical
-  exact Multiset.filter_le_filter _ h
-
-theorem normal_add (S T : Multiset Q) : F.normal (S + T) = F.normal S + F.normal T := by
-  classical
-  exact Multiset.filter_add _ _ _
-
-theorem normal_eq_self {S : Multiset Q} (h : ∀ g ∈ S, g ∈ F.N) : F.normal S = S := by
-  classical
-  exact Multiset.filter_eq_self.2 h
 
 /-- Every `N`-block contains a term of `N` or two terms outside `N`. -/
 theorem exists_le_of_isBlock {B : Multiset Q} (hB : IsBlock F.N B) :

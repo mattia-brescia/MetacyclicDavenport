@@ -75,6 +75,16 @@ theorem exists_isProductOne_le_of_card_le [Finite G] {S : Multiset G} (h : Nat.c
   · rw [Multiset.coe_card, hlen]
     omega
 
+/-- A sequence of at least `|H|` elements of a finite subgroup `H` contains a product-one
+subsequence of length at most `|H|`. -/
+theorem exists_isProductOne_le_of_forall_mem (H : Subgroup G) [Finite H] {S : Multiset G}
+    (hS : ∀ g ∈ S, g ∈ H) (h : Nat.card H ≤ S.card) :
+    ∃ T ≤ S, IsProductOne T ∧ T.card ≤ Nat.card H := by
+  lift S to Multiset H using hS
+  rw [Multiset.card_map] at h
+  obtain ⟨T, hTS, hT, hcard⟩ := exists_isProductOne_le_of_card_le h
+  exact ⟨T.map H.subtype, Multiset.map_le_map hTS, hT.map H.subtype, by rwa [Multiset.card_map]⟩
+
 /-- Every sequence of length at least `k|G|` contains `k` disjoint product-one subsequences. -/
 theorem hasDisjoint_isProductOne_of_mul_card_le [Finite G] {k : ℕ} {S : Multiset G}
     (h : k * Nat.card G ≤ S.card) :

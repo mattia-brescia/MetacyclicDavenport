@@ -111,19 +111,13 @@ theorem fInv_eq_of_sLE_le (h : IsSplitMetacyclic m n lam x y)
 
 /-! ### Reduction to a quotient by a subgroup of the normal factor -/
 
-/-- Since `x^m = 1`, the coordinate subgroup `⟨x^m, y^r⟩` is `⟨y^r⟩`. -/
-theorem coordSubgroup_left_eq_zpowers (h : IsSplitMetacyclic m n lam x y) (r : ℕ) :
-    coordSubgroup x y m r = Subgroup.zpowers (y ^ r) := by
-  rw [coordSubgroup, ← h.orderOf_x, pow_orderOf_eq_one, Subgroup.closure_insert_one,
-    Subgroup.zpowers_eq_closure]
-
 /-- The main step of `prop:kernel-reduction`: if `r ∣ n` and `𝗌_{≤r}(G(m,r,λ)) ≤ m + r - 1`, then
 `𝗌_{≤n}(G) ≤ n + m - 1` for every group `G` of type `(m, n, λ)`. -/
 theorem sLE_le_of_dvd_right (h : IsSplitMetacyclic m n lam x y) {r : ℕ} (hr : r ∣ n)
     (hQ : sLE r (MetacyclicGroup m r lam) ≤ (m + r - 1 : ℕ)) : sLE n G ≤ (n + m - 1 : ℕ) := by
   have := h.finite
   have hr0 : 0 < r := Nat.pos_of_dvd_of_pos hr h.pos_right
-  have hA := h.coordSubgroup_left_eq_zpowers r
+  have hA := h.coordSubgroup_left r
   have hcyc : IsCyclic (coordSubgroup x y m r) := by
     rw [hA]
     infer_instance

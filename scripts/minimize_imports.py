@@ -93,11 +93,25 @@ def main(files):
     def ours_first(m):
         return (not m.startswith("Davenport."), m)
 
-    for f in files:
-        if f in FROZEN or f.endswith("Defs.lean"):
-            print(f"skipped (frozen): {f}")
-            continue
-        path, name = ROOT / f, f.removesuffix(".lean").replace("/", ".")
+    frozen = [f for f in files if f in FROZEN or f.endswith("Defs.lean")]
+    names = {f.removesuffix(".lean").replace("/", "."): f for f in files if f not in frozen}
+    order = []
+
+    def visit(m):
+        """Each file comes after the files on which it depends, whose imports have changed."""
+        if m in names and m not in order:
+            for d in sorted(public[m] | private[m]):
+                if d != m:
+                    visit(d)
+            order.append(m)
+
+    for m in names:
+        visit(m)
+    for f in frozen:
+        print(f"skipped (frozen): {f}")
+    for name in order:
+        f = names[name]
+        path = ROOT / f
         text = path.read_text()
         code = re.sub(r"--.*", " ", re.sub(r"/-.*?-/", " ", text, flags=re.S)).split("public section", 1)[-1]
         tactics = {T + v for t, v in TACTICS.items()
@@ -117,6 +131,8 @@ def main(files):
         new += ["import " + m for m in sorted(priv, key=ours_first)]
         path.write_text("\n".join(lines[:first] + new + rest))
         print(f"{len(new):3d} imports: {f}")
+        edges[name] = pub
+        memo.clear()
 
 
 if __name__ == "__main__":
