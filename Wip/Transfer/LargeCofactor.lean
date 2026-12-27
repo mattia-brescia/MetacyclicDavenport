@@ -35,7 +35,9 @@ The bound for `𝖽ₖ(G)` follows by induction on `k`.
 
 With respect to the paper there are three small simplifications. The induction starts from `k = 0`.
 All the terms of `V`, not only those of `T`, are removed from `R` before the `Z`-blocks are
-extracted. The estimate `|Ω(Wᵢ)Ω(T)⁻¹| ≥ 2` is proved directly, without `|Ω(Wᵢ)| = 1`.
+extracted. The estimate `|Ω(Wᵢ)Ω(T)⁻¹| ≥ 2` is proved directly, without `|Ω(Wᵢ)| = 1`. For this
+estimate the first term of `T` must be a *proper* partial product: `|T| ≥ 2`, because a term outside
+`L` is not in `Z`.
 
 ## Main statements
 
@@ -82,13 +84,15 @@ theorem hasDisjoint_of_forall_le_exists {P : Multiset α → Prop} {n ℓ : ℕ}
       rw [Nat.add_sub_cancel]
       omega
 
-/-- A union of sequences of length at most `ℓ`. -/
+/-- The concatenation of `|F|` sequences of length at most `ℓ` has length at most `|F|ℓ`. -/
 theorem card_sum_le_card_mul {F : Multiset (Multiset α)} {ℓ : ℕ} (h : ∀ B ∈ F, B.card ≤ ℓ) :
     F.sum.card ≤ F.card * ℓ := by
   rw [← Multiset.cardHom_apply, map_multiset_sum]
   simpa using Multiset.sum_le_card_nsmul (F.map Multiset.card) ℓ (by simpa using h)
 
 end Extraction
+
+/-! ### Blocks for a subgroup `Z` and for a subgroup `L` -/
 
 section Blocks
 
@@ -104,13 +108,17 @@ theorem isShortFree_of_not_hasDisjoint [Finite G] {k u : ℕ} {S : Multiset G}
   rw [Multiset.card_add] at h
   exact hS (hasDisjoint_succ.2 ⟨T, U, rfl, hT, hasDisjoint_of_smallDavenport_lt (by omega)⟩)
 
-/-- The terms of a sequence over a subgroup `L` form a disjoint family of `L`-blocks. -/
-theorem hasDisjoint_isBlock_card {L : Subgroup G} {R : Multiset G} (hR : ∀ g ∈ R, g ∈ L) :
-    HasDisjoint (IsBlock L) R.card R := by
-  refine ⟨R.map fun g => {g}, Multiset.card_map _ _, ?_, (Multiset.sum_map_singleton R).le⟩
-  intro B hB
+/-- The terms in `L` of a sequence are `L`-blocks of length `1`. -/
+theorem isBlock_of_mem_map_singleton {L : Subgroup G} {R : Multiset G} (hR : ∀ g ∈ R, g ∈ L)
+    {B : Multiset G} (hB : B ∈ R.map fun g => {g}) : IsBlock L B := by
   obtain ⟨g, hg, rfl⟩ := Multiset.mem_map.1 hB
   exact ⟨Multiset.singleton_ne_zero g, g, by simp, hR g hg⟩
+
+/-- A sequence `R` of terms in `L` contains `|R|` disjoint `L`-blocks. -/
+theorem hasDisjoint_isBlock_card {L : Subgroup G} {R : Multiset G} (hR : ∀ g ∈ R, g ∈ L) :
+    HasDisjoint (IsBlock L) R.card R :=
+  ⟨R.map fun g => {g}, Multiset.card_map _ _, fun _ hB => isBlock_of_mem_map_singleton hR hB,
+    (Multiset.sum_map_singleton R).le⟩
 
 /-- Let `E` be a sequence of `L`-blocks and choose a product in `L` of each of them. If the sequence
 of these products is a block for the subgroup `Z ∩ L` of `L`, the union of the blocks is a
@@ -146,9 +154,8 @@ theorem hasDisjoint_isBlock_of_smallDavenport_lt {Z L : Subgroup G} [(Z.subgroup
     [Finite L] {j : ℕ} {R : Multiset G} (hR : ∀ g ∈ R, g ∈ L)
     (h : smallDavenport j (L ⧸ Z.subgroupOf L) < R.card) : HasDisjoint (IsBlock Z) j R := by
   have h1 := hasDisjoint_isBlock_sum_of_smallDavenport_lt (Z := Z) (L := L) (j := j)
-    (E := R.map fun g => {g}) (fun B hB => by
-      obtain ⟨g, hg, rfl⟩ := Multiset.mem_map.1 hB
-      exact ⟨Multiset.singleton_ne_zero g, g, by simp, hR g hg⟩) (by rwa [Multiset.card_map])
+    (E := R.map fun g => {g}) (fun B hB => isBlock_of_mem_map_singleton hR hB)
+    (by rwa [Multiset.card_map])
   have h2 := h1.sum_map (B := id) (Q := IsBlock Z) fun E _ hE => by rwa [Multiset.map_id]
   rwa [Multiset.map_id, Multiset.sum_map_singleton] at h2
 
@@ -186,12 +193,8 @@ theorem exists_isBlock_exists_notMem {Z L : Subgroup G} [(Z.subgroupOf L).Normal
   classical
   obtain ⟨D, rfl, hD, hDE⟩ := hEu
   -- the blocks of `D` and the terms of `V` give a sequence of length `u + |V|` over `L`
-  have h1 : ∀ B ∈ D + V.map (fun g => {g}), IsBlock L B := by
-    intro B hB
-    rcases Multiset.mem_add.1 hB with hB | hB
-    · exact (hD B hB).1
-    · obtain ⟨g, hg, rfl⟩ := Multiset.mem_map.1 hB
-      exact ⟨Multiset.singleton_ne_zero g, g, by simp, hV g hg⟩
+  have h1 : ∀ B ∈ D + V.map (fun g => {g}), IsBlock L B := fun B hB =>
+    (Multiset.mem_add.1 hB).elim (fun h => (hD B h).1) (isBlock_of_mem_map_singleton hV)
   obtain ⟨D', hD', hT⟩ := hasDisjoint_one.1 <|
     hasDisjoint_isBlock_sum_of_smallDavenport_lt (Z := Z) (j := 1) h1
       (by rwa [Multiset.card_add, Multiset.card_map])
@@ -398,7 +401,8 @@ theorem FrobeniusData.hasDisjoint_isBlock_comap {W L : Subgroup G} [W.Normal] {d
     rw [Subgroup.card_top, Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
   rwa [hcard, ← MonoidHom.comap_ker, hF] at h
 
-/-- The case of `cl:lem:large-cofactor` in which at most `db` terms lie outside `L`. -/
+/-- The case of `cl:lem:large-cofactor` in which at most `db` terms lie outside `L`. Here `n` is
+`kpA`, and `E` and `R` consist of the terms outside `L` and of the terms in `L`. -/
 theorem hasDisjoint_of_card_notMem_le [Finite G] {W L : Subgroup G} [W.Normal] {d q b k n : ℕ}
     (F : FrobeniusData (G ⧸ W) d q) (hF : F.N.comap (QuotientGroup.mk' W) = L) (hd : 0 < d)
     (hb : 1 ≤ b) (hn : 1 ≤ n) (hdL : smallDavenport k L ≤ n + b - 2) {E R : Multiset G}
@@ -411,8 +415,9 @@ theorem hasDisjoint_of_card_notMem_le [Finite G] {W L : Subgroup G} [W.Normal] {
   have := LargeCofactor.add_lt_div_add hd hb he hcard
   omega
 
-/-- The case of `cl:lem:large-cofactor` in which more than `db` terms lie outside `L`: a sequence of
-length `kpA + db - 1` contains a product-one subsequence of length at most `pA`. -/
+/-- The case of `cl:lem:large-cofactor` in which more than `db` terms lie outside `L`: a sequence
+`E · R` of length `kpA + db - 1`, where `E` consists of the terms outside `L` and `R` of the terms
+in `L`, contains a product-one subsequence of length at most `pA`. -/
 theorem not_isShortFree_of_lt_card_notMem [Finite G] {Z W L : Subgroup G} [Z.Normal] [W.Normal]
     {p d A b : ℕ} (hp : p.Prime) (hd : 2 ≤ d) (hpd : 4 * d + 1 ≤ p) (hb : 1 ≤ b) (hbA : b < A)
     (hpA : p < A) (hZ : Nat.card Z = p) (hZL : Subgroup.centralizer (Z : Set G) = L)
@@ -481,7 +486,8 @@ set_option linter.unusedVariables false in
 of `G`, where `Z` has prime order `p` and centralizer `L` and `G/W` is a Frobenius group `C_d ⋉ C_p`
 with kernel `L/W`. Assume that `𝖽(W) ≤ A + b - 2`, `𝖽ⱼ(L) ≤ jpA + b - 2` and
 `𝖽ⱼ(L/Z) ≤ jA + b - 2` for every `j ≥ 1`, where `b < A` and `p < A`. If `p ≥ 4d + 1`, then
-`𝖽ₖ(G) ≤ kpA + db - 2` for every `k ≥ 1`. -/
+`𝖽ₖ(G) ≤ kpA + db - 2` for every `k ≥ 1`. The proof is that of the paper, with the simplifications
+listed at the beginning of this file. -/
 theorem smallDavenport_le_of_large_cofactor {G : Type*} [Group G] [Finite G] (Z W L : Subgroup G)
     [Z.Normal] [W.Normal] [L.Normal] {p d A b : ℕ} (hp : p.Prime) (hd : 2 ≤ d)
     (hpd : 4 * d + 1 ≤ p) (hb : 1 ≤ b) (hbA : b < A) (hpA : p < A) (hZ : Nat.card Z = p)
