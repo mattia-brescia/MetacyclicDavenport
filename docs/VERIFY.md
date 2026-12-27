@@ -6,7 +6,7 @@ listed at the end.
 1. **Clean checkout.** Clone the repository in a new directory; do not copy `.lake`.
 2. **Toolchain.** Install `elan`; the file `lean-toolchain` selects Lean v4.37.1. `lake-manifest.json`
    fixes every dependency by commit (Mathlib `58f6e1ab`).
-3. **Read the statements.** `Challenge/Main.lean` is self-contained: about 150 lines, with all the
+3. **Read the statements.** `Challenge/Main.lean` is self-contained: 140 lines, with all the
    definitions. Compare it with the introduction of the paper in `sources/`. The statements of the other
    main results (`thm:phase-lemma`, `tr:prop:local-input`, `pp:thm:ordinary`, Section 9) and the
    definitions which they need are in `Challenge/Further.lean`.

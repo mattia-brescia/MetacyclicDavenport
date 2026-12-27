@@ -9,7 +9,8 @@ Read in this order when a session starts:
 1. `STATUS.md`: where the work stands and what to do next;
 2. `AGENTS.md`: the rules, for you and for every agent;
 3. `DECISIONS.md`: what has been decided and why;
-4. `PLAN.md`: order of work and mathematical notes; `DEPENDENCIES.md`: state of every node (generated).
+4. `PLAN.md`: what may come next and mathematical notes; `DEPENDENCIES.md`: state of every node (generated);
+5. `docs/REPORT.md`: what has been proved and how it was verified.
 
 ## The orchestrator
 
@@ -33,8 +34,9 @@ remote: never push, publish or release without the author's explicit authorizati
 ```
 lake build                       # the library (no `sorry` allowed)
 lake env lean Davenport/X/Y.lean # one file, about 3 s
-scripts/check.sh                 # forbidden words, frozen files, axioms, build
+scripts/check.sh                 # forbidden words, frozen files, build, axioms, reviewed statements, graph
 scripts/graph.py                 # recompute DEPENDENCIES.md
+scripts/graph_deps.py            # compare the declared dependencies with those of the proofs
 lake comparator --inadvisably-no-sandbox      # independent check of the final statements (macOS)
 ```
 

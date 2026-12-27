@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Mattia Brescia. All rights reserved.
+Authors: Mattia Brescia, with the assistance of Claude (see README.md)
+-/
 module
 
 public import Davenport.Sequences.Defs
@@ -70,3 +74,22 @@ public import Davenport.Metacyclic.NonSplit
 public import Davenport.Metacyclic.Congruence
 public import Davenport.Metacyclic.Holomorph
 public import Davenport.Metacyclic.Introduction
+
+/-!
+# Product-one sequences over finite groups
+
+This module imports the whole library.
+
+* `Sequences`: sequences over a group as multisets, the set `π(S)` of the products of the terms of a
+  sequence in all possible orders, disjoint subsequences, blocks with product in a subgroup.
+* `Invariants`: the constants `𝖽ₖ(G)`, `𝗌_L(G)`, `𝗌_{≤ℓ}(G)`, `f(G)`, `e(G)` of a finite group; their
+  behaviour under homomorphisms; cyclic groups.
+* `Additive`: sumsets and zero-sum sequences over abelian groups.
+* `Transfer`: from a normal subgroup and its quotient to the whole group; insertion of blocks.
+* `Frobenius`: the groups `C_M ⋉ C_q` with `q` prime and faithful action.
+* `Primary`: filtrations of group algebras, the ordered Davenport constant, Olson's theorem.
+* `Metacyclic`: split metacyclic groups, and the main theorems (`Metacyclic/Main.lean`,
+  `Metacyclic/OneFaithfulPrime.lean`), with their consequences.
+
+`DEPENDENCIES.md` gives the correspondence with the labels of arXiv:2612.37532v1.
+-/

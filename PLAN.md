@@ -1,17 +1,34 @@
 # Plan
 
-## Order of work
+## Done
 
-1. Core API: `Sequences/Basic`, `Sequences/Indexed`, `Invariants/Basic`, `Invariants/Cyclic`.
-2. Pilot: `eq:intro-lower`, `eq:cyclic-multiwise`, `lem:inductive-short-packing`,
-   `lem:block-insertion`. In parallel the three nuclei which do not depend on the core:
-   additive tools and concentration; `thm:phase-lemma`; group algebra (`pp:thm:ordinary`).
-3. Statement stubs of every remaining node in `Skeleton/`, semantic review, freeze.
-4. Frobenius sections, structural reductions, local alternative, primary case (parallel).
-5. `cl:lem:centralizer`, `cl:lem:large-cofactor`, `thm:main`; then corollaries and Section 9.
-6. Comparator, clean-checkout verification, blueprint, report.
+1. Core definitions and their API; the pilot (`eq:intro-lower`, `eq:cyclic-multiwise`,
+   `lem:inductive-short-packing`, `lem:block-insertion`).
+2. Additive tools, concentration, `thm:phase-lemma`, group algebra.
+3. Frobenius groups, structural reductions, local alternative, primary case.
+4. `cl:lem:centralizer`, `cl:lem:large-cofactor`, `thm:main`, `thm:one-faithful-prime`; Section 9; the
+   remarks of the introduction.
+5. Semantic review of all the statements, comparator, verification from a clean checkout, blueprint, report.
 
-## Mathematical notes for the formalization
+## What could come next, in the order in which it seems useful
+
+Each point waits for a decision of the author, or for a new session.
+
+1. **Reading of `Challenge/Main.lean` by the author**, and licence of the library.
+2. **Release**: records of `dati/` without absolute paths, continuous integration on GitHub
+   (`.github/workflows/ci.yml` is ready), web version of the blueprint, archive with DOI.
+3. **General metacyclic groups**. The tools
+   which are already general are listed in `docs/REPORT.md`, Section 5. Missing: a type for the metacyclic groups
+   with `x^m = y^s`, to be modelled on `IsSplitMetacyclic` (elements `x`, `y` with their orders and relations, closed
+   under coordinate subgroups and quotients); the large Davenport constant. New statements start as skeletons
+   (`AGENTS.md`).
+4. **Contributions to Mathlib** (`docs/MATHLIB.md`), if the author wants to follow them personally: Olson's theorem for
+   abelian `p`-groups is the most natural one.
+5. **Maintenance**: the longest proofs (`Additive/PhaseLemma.lean`, `Frobenius/ShortExtraction.lean`,
+   `Transfer/LargeCofactor.lean`) could be divided further; a new version of Lean or Mathlib is a decision to be
+   recorded in `DECISIONS.md`, followed by the whole of `docs/VERIFY.md`.
+
+## Mathematical notes used in the formalization
 
 * **Concentration from DeVos–Goddyn–Mohar.** `T` over `C_M`, `q ≡ 1 (mod M)`, `q > M`, `|T| = q+M-1`,
   multiplicities `≤ q`, `0 ∉ X := Σ_q(T)`. With `H = Stab X`: `|X| ≥ |H|(1 - q + Σ_Q min(q, v_Q(T)))`.
@@ -34,5 +51,5 @@
   of `Q∖N`, built by adding `g zᵢ`, such that every even subset can be paired with disjoint label
   sets `W = W₊ + W₋` and `g' = g · ΠW₊ · (ΠW₋)⁻¹`. Remove the last vertex: if it is in the subset and
   its parent is too, pair them; otherwise replace it by its parent.
-* **Completion** (`loc:pre:completion`): state it for any `c'` with `q-1 ≤ c'·ℓ`; the paper's
+* **Completion** (`loc:pre:completion`): it is stated for any `c'` with `q-1 ≤ c'·ℓ`; the paper's
   `c_ℓ = ⌈(q-1)/ℓ⌉` is the special case.
