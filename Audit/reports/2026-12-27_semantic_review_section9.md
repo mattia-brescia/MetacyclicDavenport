@@ -242,3 +242,154 @@ None of them concerns the correctness of a statement.
 Not checked: the test file has not been compiled against `main`, which is one commit ahead (`8d28ec1`,
 a change in the definition of insertion configurations). That commit does not touch the files reviewed here,
 and the tests use that definition only by its name.
+
+## Second round (commit `41cf334`)
+
+Review of the changes made after the first part, on 27 December 2026. "Test" refers now to the last
+section, "Second round", of `Tests/SemanticChecksSection9.lean`.
+
+Result: all the new statements are FAITHFUL, one with a remark, and no Lean statement has to be changed.
+Two texts of `Audit/graph.toml` omit a hypothesis without which they are false (point 5; I had not
+noticed it in the first round). The section "What is not formalized" of `docs/DIFFERENCES.md` is not
+accurate: some claims without a label, in Sections 2, 5 and 7, are not in the library (point 6).
+
+| Point | Verdict |
+|---|---|
+| 1. `e(G)` and `Hol(C_p)` (1328–1336) | FAITHFUL |
+| 2. `center_metacyclicGroup_six_fourteen_ne_bot` (107) | FAITHFUL WITH REMARK |
+| 3. `insertionWeight_lt_iff` (111–115) | FAITHFUL |
+| 4. `fInv_holomorph`, `IsSplitMetacyclic.faithful_iff` | unchanged |
+| 5. `Audit/graph.toml` | correct two texts; smaller changes in five nodes; `metamn` FAITHFUL WITH REMARK |
+| 6. `docs/DIFFERENCES.md` | "Remarks on statements of the paper" is correct; "What is not formalized" has to be corrected |
+| 7. `Challenge/Further.lean` | none of the 13 theorems is left out |
+
+### 1. The invariant `e(G)` and the holomorph
+
+* `eInv G` is the definition at line 1328: `IsProductOne` excludes the empty sequence, and `T < S` is a
+  proper subsequence. It is the definition of the first-round tests (test `eInv_eq`, by `rfl`). For `G`
+  finite it is a maximum (`isGreatest_eInv`). For `G` infinite the supremum need not exist, and then the
+  value is `0`; all the theorems assume `G` finite, as the paper does.
+* `fInv_le_eInv` and `eInv_le` are `f(G) ≤ e(G) ≤ 𝖽(G) + 1`. `eInv_lt_of_fInv_lt` is not in the paper and
+  is correct.
+* `smallDavenport_holomorph` is `𝖽ₖ(Hol(C_p)) = kp + p - 3` for every prime `p` and `k ≥ 1`, with an exact
+  subtraction; for `k = 1` it is `𝖽 + 1 = 2p - 2`. `exists_isSplitMetacyclic_holomorph` is correct.
+* `fInv_lt_eInv_lt_holomorph` is the last display. Its only hypotheses are that `|C|` is prime and
+  `|C| ≥ 5`. Test `holomorph_literal` has the two values and the two inequalities.
+* `FrobeniusData.add_two_le_eInv` gives, for `M = p - 1`, the lower bound `p + 1` of line 1330.
+* The sequence of `FrobeniusData.exists_isProductOne_card_eq`. In `Hol(C₅)`, with `x⁻¹yx = y²`, it is
+  `x^[3] · xy · xy⁻¹ · x⁻¹y`, and `x · x⁻¹y · xy · xy⁻¹ · x² = 1`, since `xyx⁻¹ = y³`. By computer I
+  listed all the subsequences and all their products for the 30 triples `(M,q,λ)` with `ord_q(λ) = M` and
+  `(M,q)` one of (4,5), (3,7), (6,7), (5,11), (10,11), (3,13), (4,13), (6,13), (12,13), (9,19): the
+  sequence has length `M + 2`, is product-one, and has no proper product-one subsequence. For `Hol(C₅)`
+  an exhaustive search gives `f = 5`, `e = 6`, `𝖽 + 1 = 8`.
+
+### 2. Line 107
+
+The theorem says that the centre of `G(6,14,3)` is not trivial. This is the reason why the group is not a
+Frobenius group, and not the claim itself, because the library does not define Frobenius groups. The claim
+follows (test `not_isFrobeniusGroup_six_fourteen`): the test uses the usual definition, a subgroup
+`1 < H < G` with `H ∩ H^g = 1` for every `g ∉ H`, which includes the groups `C_M ⋉ C_q` of the paper. No
+change is needed in the library.
+
+### 3. Lines 111–115
+
+It is the statement of the first-round tests with two hypotheses exchanged (compiled as an equivalence).
+Families with `ℓ = 0` are allowed and harmless: their weight is `0`.
+
+### 4. Moved statements
+
+The types of the two theorems at `a0f6d74` and at `41cf334` are equal as expressions.
+
+### 5. `Audit/graph.toml`
+
+| Node, field | Problem | Proposed text |
+|---|---|---|
+| `app:cor:dimitrov`, `statement` | It omits that `A` is abelian. Without it the text is false: for `C = 1` and `A = (C₂ × C₂) ⋊ C₄` of order 16, `D_ord = 7` and `𝖽 + 1 = 6` | For a finite p-group C ⋉ A with A abelian and C cyclic acting trivially on A/Φ(A): … |
+| `app:prop:nonsplit`, `statement` | It omits that `N` is normal and cyclic of order `n`. Without "cyclic" the text is false: for `N = G = C₂²` and `m = 1`, `𝖽 = 2` and not `3`. The case `\|N\| = exp(G)`, whose declarations are listed, is not mentioned | N ⊴ G cyclic of order n, G = N⟨x⟩, m = \|G/N\| ∣ n, x^m ∈ N^m: 𝖽ₖ(G) = kn + m − 2 and 𝗌_{≤n}(G) ≤ n + 2m − 2; the hypotheses hold if \|N\| = exp(G) and G/N is cyclic |
+| `app:prop:nonsplit`, `deps` | The lower bound uses `smallDavenport_add_smallDavenport_quotient_le` | add `eq:intro-lower` |
+| `cor:congruence`, `deps` | The formalized proof uses `smallDavenport_of_nonsplit` and not `davenportFormula_of_dvd`; the paper cites `pre:lem:divisible` | replace `pre:lem:divisible` by `app:prop:nonsplit`; add `metacyclic-groups` |
+| `holomorph`, `deps` | The proof uses `IsSplitMetacyclic` | add `metacyclic-groups` |
+| `introduction-remarks`, `latex` | "is not a Frobenius group" is more than the declaration says | … has non-trivial centre, hence it is not a Frobenius group; it has … |
+| `introduction-remarks`, `statement` | "the short form of thm:main" is not defined, and the hypothesis on the action is not clear | for a faithful action, f(G) = n iff the conclusion of thm:one-faithful-prime holds for every k |
+| `cor:eta`, `statement` | Optional: the length for `k` subsequences is not given | …; the least length for k disjoint ones is kn + m − 1 |
+
+The other three nodes of Section 9, the two titles corrected after the first round, the added declarations
+and the `latex` of `holomorph` are right.
+
+`metamn` (441): FAITHFUL WITH REMARK. The case `k = 1` of `FrobeniusData.smallDavenport_eq` is the formula
+`𝖽(Q) = q + M - 2`. The remark of the paper also contains a proof: if `|S| = q + M - 1` and `W` is a maximal
+`N`-block of `S`, then `|SW⁻¹| ≤ M - 1`, `|W| ≥ q` and `W` contains a product-one subsequence. The library
+does not state this, and proves the formula in another way; test `metamn_literal` has the whole remark. "Not
+used by the paper" is right, and the `deps` are those of the formalized proof.
+
+### 6. `docs/DIFFERENCES.md`
+
+"Remarks on statements of the paper": the three remarks are correct. I recomputed `𝖽 + 1 = 6` and
+`D_ord = 7` for the group of order 16 with another program.
+
+"What is not formalized" begins with "Only what the paper quotes from the literature without using it".
+This is not accurate, for the following reasons.
+
+1. These claims without a label are not in the library. They follow in a few lines from its lemmas;
+   statements and proofs are in the tests.
+
+   | Line | Claim | Test |
+   |---|---|---|
+   | 164–167 | `f(G) = min{ℓ ≥ 1 : 𝗌_{≤ℓ}(G) = 𝖽(G) + 1}` | `sLE_fInv`, `fInv_le_of_sLE_le` (also `fInv_eq_min` in `Tests/SemanticChecks.lean`) |
+   | 193 | `𝖽ₖ(G) ≤ 𝖽(G) + (k-1)f(G)`; `𝖽(G) + 1 ≤ 𝗌_{≤f(A)f(G/A)}(G) ≤ f(G/A)𝖽(A) + 𝖽(G/A) + 1` for `A` normal; if `𝖽(G) = f(G/A)𝖽(A) + 𝖽(G/A)`, then `f(G) ≤ f(A)f(G/A)` | `smallDavenport_le_add_mul_fInv`, `sLE_fInv_mul_fInv_le` |
+   | 586 | `\|𝒫(W)\| = ord(b)` if all the terms of the zero-sum sequence `W` are equal to `b` | `card_partialSums_replicate` |
+   | 706 | The case of `C_M ⋉ C_{q^e}`, where `M ∣ q - 1` and `ord_{q^e}(λ) = M`: the action is faithful on the subgroup of order `q`, and `thm:one-faithful-prime` applies | `one_faithful_prime_pow` |
+   | 1020 | If `ord(x) = rα`, with `α` a power of `p`, the kernel of the action of `⟨x⟩` on `A` is a `p`-group. The other implication is `exists_orderOf_eq_mul_pow` | `isPGroup_kernel` |
+
+   The comments on the local alternative at lines 382 and 892 are proved only in
+   `Tests/SemanticChecks.lean`. That `Q` is dihedral for `M = 2` (850) follows from `dihedralData` in the
+   same file and from `FrobeniusData.nonempty_mulEquiv` (compiled in a temporary file).
+2. The paper does use the bounds for `e(Hol(C_p))`, in the display at 1332–1336. It is the formalization
+   which does not need them.
+3. The notion of a Frobenius group (line 107) is not formalized (point 2).
+4. The last sentence is incomplete. Claims without a label are also, for instance, in
+   `Invariants/MinimalProductOne.lean` (1328), `Additive/PhaseLemma.lean` (111–115), `Primary/Olson.lean`
+   (119–123), `Metacyclic/Basic.lean` (57), `Metacyclic/NonFaithfulPrimary.lean` (124),
+   `Metacyclic/Congruence.lean` (1308) and `Metacyclic/NonSplit.lean` (1373–1377).
+
+I propose to add the five claims of the table to the library, for instance in `Invariants/Basic.lean`,
+`Transfer/ShortPacking.lean`, `Additive/PrefixSets.lean`, `Metacyclic/Primary.lean` and
+`Primary/Olson.lean`, and to write:
+
+> Results which the paper quotes from the literature and which the formalization does not need: the history
+> of the conjecture and the cases known before, the bounds `p + 1 ≤ e(Hol(C_p)) ≤ (3p - 3)/2` of Babu, Bera,
+> Ghosh and Sury (of which the first one is proved here), and the references to other invariants in
+> Section 9. The notion of a Frobenius group is not defined; for `G(6,14,3)` the library proves that the
+> centre is not trivial. The comments on the local alternative which follow its definition and
+> `loc:thm:dihedral` are proved in `Tests/SemanticChecks.lean`. The other claims which the paper states
+> without a label are in the files of the corresponding sections; those of the introduction and of Section 9
+> are mainly in `Metacyclic/Introduction.lean` and `Metacyclic/Holomorph.lean`.
+
+If the five claims are not added, the paragraph should list them.
+
+### 7. `Challenge/Further.lean`
+
+* Covered by the two rounds of this report (10): `orderedDavenport_eq_card_add_smallDavenport`,
+  `bass_multiwise_nonfaithful`, `bass_multiwise_prime_pow_iff`, `bass_multiwise_quotient_center`,
+  `isLeast_dvd_card_of_faithful`, `short_constants_exponent`, `smallDavenport_of_nonsplit`,
+  `sLE_le_of_nonsplit`, `orderedDavenport_eq_loewyLength`, `fInv_holomorph`; also the definition
+  `loewyLength`.
+* Covered by `2026-12-27_semantic_review_labels.md`, with verdict FAITHFUL (3): `phase_lemma`,
+  `FrobeniusData.local_input`, `orderedDavenport_eq_and_smallDavenport_eq_of_frattini`. Their text has not
+  changed since the commit reviewed there. The other definitions of the file are covered by
+  `2026-12-27_semantic_review_definitions.md`.
+
+### Checks performed
+
+* `lake build Davenport Tests` and `lake build Challenge`: completed. This closes the item left unchecked at
+  the end of the first part, since `41cf334` contains `8d28ec1`.
+* `#check` and axioms of all the new names: only `propext`, `Classical.choice`, `Quot.sound`. The same holds
+  for the 47 declarations of the test file, which has no `sorry` and no warnings.
+* The statements reviewed in the first round have the same text at `a0f6d74` and at `41cf334`, except for the
+  two which have been moved.
+* `Challenge.Main` and `Challenge.Further` agree with the library: same types for the 33 theorems, same
+  types and values for the 32 other constants (those generated by the structures included).
+* `scripts/graph.py --check`: no errors.
+
+Not checked: `lake comparator` was not run. `blueprint/src/content.tex` and `blueprint/lean_decls` were
+generated before `41cf334` and do not contain the new nodes; they have to be generated again.

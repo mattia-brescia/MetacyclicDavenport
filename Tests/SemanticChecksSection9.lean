@@ -465,7 +465,7 @@ theorem ordinary_introduction {p : ℕ} [Fact p.Prime] {A C : Type*} [CommGroup 
 
 end Introduction
 
-/-! ## Claims of Section 9 on `e(G)` and `Hol(C_p)` which are not in the library -/
+/-! ## Claims of Section 9 on `e(G)` and `Hol(C_p)`, missing in the library at the first review -/
 
 section Missing
 
@@ -553,5 +553,222 @@ theorem fInv_lt_eInv_lt {C : Type*} [Group C] (hp : (Nat.card C).Prime) (h5 : 5 
   omega
 
 end Missing
+
+/-! ## Second round (commit `41cf334`) -/
+
+section SecondRound
+
+/-- The definition of `e(G)` in the library, given for monoids, is the one above. -/
+theorem eInv_eq (G : Type*) [Group G] : eInv G = Davenport.eInv G := rfl
+
+/-- Lines 1332–1336: if `p ≥ 5` is prime, then `𝖽(Hol(C_p)) + 1 = 2p - 2`, `f(Hol(C_p)) = p` and
+`f(Hol(C_p)) < e(Hol(C_p)) < 𝖽(Hol(C_p)) + 1`. Nothing is assumed on `e(Hol(C_p))`. -/
+theorem holomorph_literal {C : Type*} [Group C] {p : ℕ} (hC : Nat.card C = p) (hp : p.Prime)
+    (h5 : 5 ≤ p) {f e d : ℕ} (hf : f = fInv (C ⋊[MonoidHom.id (MulAut C)] MulAut C))
+    (he : e = eInv (C ⋊[MonoidHom.id (MulAut C)] MulAut C))
+    (hd : d = smallDavenport 1 (C ⋊[MonoidHom.id (MulAut C)] MulAut C)) :
+    d + 1 = 2 * p - 2 ∧ f = p ∧ f < e ∧ e < d + 1 := by
+  subst hC
+  have h1 := Davenport.smallDavenport_holomorph hp le_rfl
+  have h2 := Davenport.fInv_lt_eInv_lt_holomorph hp h5
+  rw [← hd] at h1
+  rw [← hf, ← hd, ← eInv_eq, ← he] at h2
+  exact ⟨by omega, hf.trans (fInv_holomorph hp), h2⟩
+
+/-- A Frobenius group: a subgroup `1 < H < G` satisfies `H ∩ H^g = 1` for every `g ∉ H`. -/
+def IsFrobeniusGroup (G : Type*) [Group G] : Prop :=
+  ∃ H : Subgroup G, H ≠ ⊥ ∧ H ≠ ⊤ ∧ ∀ g ∉ H, ∀ h ∈ H, g⁻¹ * h * g ∈ H → h = 1
+
+/-- The definition includes the groups `C_M ⋉ C_q` of the paper, with `M ≥ 2`. -/
+theorem isFrobeniusGroup_of_frobeniusData {Q : Type*} [Group Q] {M q : ℕ}
+    (F : FrobeniusData Q M q) (hq : q.Prime) (hM : 2 ≤ M) : IsFrobeniusGroup Q := by
+  obtain ⟨x, -, hxM, hC⟩ := F.exists_isComplement'
+  refine ⟨Subgroup.zpowers x, ?_, ?_, fun g hg h hh hgh => ?_⟩
+  · rw [Ne, Subgroup.zpowers_eq_bot]
+    rintro rfl
+    rw [orderOf_one] at hxM
+    omega
+  · intro h
+    have h1 := F.natCard_eq
+    rw [← Subgroup.card_top, ← h, Nat.card_zpowers, hxM] at h1
+    have := (Nat.mul_eq_left (by omega)).1 h1.symm
+    exact hq.one_lt.ne' this
+  · by_contra hne
+    have h1 : g⁻¹ * h * g * h⁻¹ = 1 := Subgroup.disjoint_def.1 hC.disjoint
+      (F.mem_N_iff.2 (by simp)) (mul_mem hgh (inv_mem hh))
+    refine hg (FrobeniusData.centralizer_eq_of_isComplement' hC hh hne ▸
+      Subgroup.mem_centralizer_singleton_iff.2 ?_)
+    rwa [mul_inv_eq_one, mul_assoc, inv_mul_eq_iff_eq_mul, eq_comm] at h1
+
+/-- The centre of a Frobenius group is trivial. -/
+theorem center_eq_bot_of_isFrobeniusGroup {G : Type*} [Group G] (h : IsFrobeniusGroup G) :
+    Subgroup.center G = ⊥ := by
+  obtain ⟨H, h1, h2, h3⟩ := h
+  refine (Subgroup.eq_bot_iff_forall _).2 fun z hz => ?_
+  rw [Subgroup.mem_center_iff] at hz
+  by_cases hzH : z ∈ H
+  · obtain ⟨g, hg⟩ : ∃ g, g ∉ H := by
+      by_contra! h
+      exact h2 ((Subgroup.eq_top_iff' H).2 h)
+    exact h3 g hg z hzH (by rwa [mul_assoc, ← hz g, inv_mul_cancel_left])
+  · refine absurd ((Subgroup.eq_bot_iff_forall H).2 fun h hh => h3 z hzH h hh ?_) h1
+    rwa [mul_assoc, hz h, inv_mul_cancel_left]
+
+/-- Line 107: `G(6,14,3)` is not a Frobenius group. -/
+theorem not_isFrobeniusGroup_six_fourteen : ¬ IsFrobeniusGroup (MetacyclicGroup 6 14 3) :=
+  fun h => center_metacyclicGroup_six_fourteen_ne_bot (center_eq_bot_of_isFrobeniusGroup h)
+
+/-- The remark `metamn` (line 441), with its proof: if `|S| = q + M - 1` and `W` is a maximal
+`N`-block of `S`, then `|SW⁻¹| ≤ M - 1`, `|W| ≥ q` and `W` contains a product-one subsequence;
+moreover `𝖽(Q) = q + M - 2`. -/
+theorem metamn_literal {Q : Type*} [Group Q] {M q : ℕ} (F : FrobeniusData Q M q) (hq : q.Prime)
+    (hM : 0 < M) :
+    (∀ S W : Multiset Q, S.card = q + M - 1 → W ≤ S → IsBlock F.N W →
+      (∀ W' ≤ S, IsBlock F.N W' → W ≤ W' → W' = W) →
+        S.card - W.card ≤ M - 1 ∧ q ≤ W.card ∧ ∃ T ≤ W, IsProductOne T) ∧
+      smallDavenport 1 Q = q + M - 2 := by
+  refine ⟨fun S W hS hW hWN hmax => ?_, by simpa using F.smallDavenport_eq hM hq le_rfl⟩
+  have : Finite Q := F.finite hM hq.pos
+  have : NeZero M := ⟨hM.ne'⟩
+  have := F.isMulCommutative_N hq
+  obtain ⟨R, rfl⟩ := Multiset.le_iff_exists_add.1 hW
+  have hR : R.card ≤ M - 1 := by
+    by_contra! hlt
+    have h1 : smallDavenport 1 (Multiplicative (ZMod M)) < (R.map F.cls).card := by
+      rw [smallDavenport_of_isCyclic le_rfl, Multiset.card_map,
+        Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
+      omega
+    obtain ⟨T, hT, hT1⟩ := exists_isProductOne_of_smallDavenport_lt h1
+    obtain ⟨U, hU, rfl⟩ := exists_le_map_eq F.cls hT
+    have hUb : IsBlock F.N U := (isBlock_ker_iff_isProductOne_map F.cls).2 hT1
+    have hWU : IsBlock F.N (W + U) := by
+      rw [F.isBlock_N_iff] at hWN hUb ⊢
+      refine ⟨fun h => hWN.1 (add_eq_zero.1 h).1, ?_⟩
+      rw [Multiset.map_add, Multiset.sum_add, hWN.2, hUb.2, add_zero]
+    have h2 := hmax (W + U) (by gcongr) hWU (Multiset.le_add_right _ _)
+    exact hUb.1 (by simpa using h2)
+  rw [Multiset.card_add] at hS ⊢
+  have hWq : q ≤ W.card := by omega
+  exact ⟨by omega, hWq, exists_isProductOne_le_of_isBlock F.commutator_le_N F.mem_ker_of_commute
+    hWN (by rwa [F.natCard_N])⟩
+
+/-! ### Claims without a label in Sections 2, 5 and 7 which the library does not state -/
+
+/-- Lines 164–167: `𝗌_{≤f(G)}(G) = 𝖽(G) + 1`. -/
+theorem sLE_fInv (G : Type*) [Group G] [Finite G] :
+    sLE (fInv G) G = (smallDavenport 1 G + 1 : ℕ) :=
+  le_antisymm (sLE_le_natCast_iff.2 fun _ hS => exists_isProductOne_card_le_fInv hS)
+    (smallDavenport_add_one_le_sLE _ G)
+
+theorem fInv_pos (G : Type*) [Group G] [Finite G] : 1 ≤ fInv G := by
+  obtain ⟨T, -, hT, h⟩ := exists_isProductOne_card_le_fInv (G := G)
+    (S := Multiset.replicate (smallDavenport 1 G + 1) 1) (by simp)
+  exact hT.card_pos.trans_le h
+
+/-- Lines 164–167: if `ℓ ≥ 1` and `𝗌_{≤ℓ}(G) ≤ 𝖽(G) + 1`, then `f(G) ≤ ℓ`. -/
+theorem fInv_le_of_sLE_le {G : Type*} [Group G] [Finite G] {ℓ : ℕ} (hℓ : 1 ≤ ℓ)
+    (h : sLE ℓ G ≤ (smallDavenport 1 G + 1 : ℕ)) : fInv G ≤ ℓ :=
+  Nat.sInf_le ⟨hℓ, fun S hS => sLE_le_natCast_iff.1 h S hS.ge⟩
+
+/-- Line 193: `𝖽ₖ(G) ≤ 𝖽(G) + (k-1)f(G)`. -/
+theorem smallDavenport_le_add_mul_fInv (G : Type*) [Group G] [Finite G] (k : ℕ) :
+    smallDavenport k G ≤ smallDavenport 1 G + (k - 1) * fInv G :=
+  smallDavenport_le_of_forall fun S hS =>
+    (hasDisjoint_of_forall_exists (n := smallDavenport 1 G + 1)
+      (fun _ hU => exists_isProductOne_card_le_fInv hU) k (by omega)).mono fun _ _ hT => hT.1
+
+/-- Line 193: `𝖽(G) + 1 ≤ 𝗌_{≤f(A)f(G/A)}(G) ≤ f(G/A)𝖽(A) + 𝖽(G/A) + 1` if `A` is normal in `G`. In
+particular `𝖽(G) ≤ f(G/A)𝖽(A) + 𝖽(G/A)`, and equality implies `f(G) ≤ f(A)f(G/A)`. -/
+theorem sLE_fInv_mul_fInv_le {G : Type*} [Group G] [Finite G] (A : Subgroup G) [A.Normal] :
+    (smallDavenport 1 G + 1 : ℕ) ≤ sLE (fInv A * fInv (G ⧸ A)) G ∧
+      sLE (fInv A * fInv (G ⧸ A)) G ≤
+        (fInv (G ⧸ A) * smallDavenport 1 A + smallDavenport 1 (G ⧸ A) + 1 : ℕ) ∧
+      smallDavenport 1 G ≤ fInv (G ⧸ A) * smallDavenport 1 A + smallDavenport 1 (G ⧸ A) ∧
+      (smallDavenport 1 G = fInv (G ⧸ A) * smallDavenport 1 A + smallDavenport 1 (G ⧸ A) →
+        fInv G ≤ fInv A * fInv (G ⧸ A)) := by
+  have h1 := smallDavenport_add_one_le_sLE (fInv A * fInv (G ⧸ A)) G
+  have h2 : sLE (fInv A * fInv (G ⧸ A)) G ≤
+      (fInv (G ⧸ A) * smallDavenport 1 A + smallDavenport 1 (G ⧸ A) + 1 : ℕ) := by
+    have h := sLE_mul_le A (ℓ' := fInv A) (fInv_pos (G ⧸ A))
+    rw [sLE_fInv A, sLE_fInv (G ⧸ A), mul_comm (fInv (G ⧸ A)) (fInv A)] at h
+    refine h.trans (le_of_eq ?_)
+    norm_cast
+  have h3 := Nat.cast_le.1 (h1.trans h2)
+  exact ⟨h1, h2, by omega, fun he => fInv_le_of_sLE_le
+    (Nat.mul_pos (fInv_pos A) (fInv_pos (G ⧸ A))) (by rwa [he])⟩
+
+/-- Line 586: `|𝒫(W)| = ord(b)` if `W` is a non-empty zero-sum sequence whose terms are all equal
+to `b`. -/
+theorem card_partialSums_replicate {Γ : Type*} [AddCommGroup Γ] [DecidableEq Γ] {b : Γ} {k : ℕ}
+    (hk : 0 < k) (h : k • b = 0) : (partialSums (List.replicate k b)).card = addOrderOf b := by
+  have hb : 0 < addOrderOf b :=
+    addOrderOf_pos_iff.2 (isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨k, hk, h⟩)
+  have h1 : partialSums (List.replicate k b) = (Finset.range (addOrderOf b)).image (· • b) := by
+    ext x
+    rw [mem_partialSums, Finset.mem_image, List.dropLast_replicate]
+    constructor
+    · rintro ⟨p, hp, rfl⟩
+      obtain ⟨-, hp⟩ := List.prefix_replicate_iff.1 hp
+      refine ⟨p.length % addOrderOf b, Finset.mem_range.2 (Nat.mod_lt _ hb), ?_⟩
+      rw [hp, List.sum_replicate, List.length_replicate]
+      exact mod_addOrderOf_nsmul b _
+    · rintro ⟨i, hi, rfl⟩
+      have := Nat.le_of_dvd hk (addOrderOf_dvd_of_nsmul_eq_zero h)
+      have := Finset.mem_range.1 hi
+      exact ⟨List.replicate i b, List.prefix_replicate_iff.2 ⟨by simp; omega, by simp⟩,
+        List.sum_replicate _ _⟩
+  rw [h1, Finset.card_image_of_injOn, Finset.card_range]
+  intro i hi j hj hij
+  exact nsmul_injOn_Iio_addOrderOf (by simpa using hi) (by simpa using hj) hij
+
+/-- Line 706: if `q` is prime, `e ≥ 1`, `M ∣ q - 1` and `ord_{q^e}(λ) = M`, then the action is
+faithful also on the subgroup of order `q`, every sequence over `C_M ⋉ C_{q^e}` of length
+`kq^e + M - 1` contains `k` disjoint product-one subsequences of length at most `q^e`, and
+`𝖽ₖ = kq^e + M - 2`. -/
+theorem one_faithful_prime_pow {q e M : ℕ} {lam : ℤ} (hq : q.Prime) (he : 1 ≤ e) (hM : M ∣ q - 1)
+    (hord : orderOf (lam : ZMod (q ^ e)) = M) :
+    orderOf (lam : ZMod q) = M ∧ ∀ k, 1 ≤ k →
+      (∀ S : Multiset (MetacyclicGroup M (q ^ e) lam), S.card = k * q ^ e + M - 1 →
+        HasDisjoint (fun T => IsProductOne T ∧ T.card ≤ q ^ e) k S) ∧
+      smallDavenport k (MetacyclicGroup M (q ^ e) lam) = k * q ^ e + M - 2 := by
+  have hq1 : 0 < q - 1 := Nat.sub_pos_of_lt hq.one_lt
+  have hM0 : 0 < M := Nat.pos_of_dvd_of_pos hM hq1
+  obtain ⟨s, hs⟩ := exists_orderOf_prime_pow_eq hq he lam
+  have hs0 : s = 0 := by
+    by_contra h0
+    have h1 : q ∣ q - 1 :=
+      ((dvd_pow_self q h0).trans (Dvd.intro_left _ (hs.symm.trans hord))).trans hM
+    exact absurd (Nat.le_of_dvd hq1 h1) (by omega)
+  have hord' : orderOf (lam : ZMod q) = M := by rw [← hord, hs, hs0, pow_zero, mul_one]
+  have hqe := dvd_pow_self q (by omega : e ≠ 0)
+  have hlam := pow_modEq_one_of_orderOf_eq hord
+  exact ⟨hord', fun k hk =>
+    ⟨fun S hS => one_faithful_prime hM0 (pow_pos hq.pos e) hlam hq hqe hord' hk S hS.ge,
+      davenportFormula_of_one_faithful_prime hM0 (pow_pos hq.pos e) hlam hq hqe hord' k hk⟩⟩
+
+/-- Line 1020, the implication which is not in `Davenport.exists_orderOf_eq_mul_pow`. Let `x` act
+on `A/A^p` as the power of exponent `ξ`, let `r` be the order of `ξ` modulo `p`, and let `v₀ ∈ A` be
+not a `p`-th power. If `ord(x) = r p^a`, then the kernel of the action of `⟨x⟩` on `A` is a
+`p`-group. -/
+theorem isPGroup_kernel {X : Type*} [Group X] [Finite X] {p : ℕ} [Fact p.Prime] {A : Subgroup X}
+    [A.Normal] [IsMulCommutative A] {x : X} {ξ : ℤ} {a : ℕ}
+    (hact : ∀ v ∈ A, ∃ w ∈ A, x⁻¹ * v * x = v ^ ξ * w ^ p) {v₀ : X} (hv₀ : v₀ ∈ A)
+    (hv₀p : ∀ w ∈ A, v₀ ≠ w ^ p) (hx : orderOf x = orderOf (ξ : ZMod p) * p ^ a) :
+    IsPGroup p (Subgroup.zpowers x ⊓ Subgroup.centralizer (A : Set X) : Subgroup X) := by
+  rintro ⟨z, hz, hzA⟩
+  obtain ⟨j, rfl⟩ := mem_powers_iff_mem_zpowers.2 hz
+  have h1 : orderOf ((ξ ^ j : ℤ) : ZMod p) ∣ orderOf (1 : X) :=
+    orderOf_dvd_orderOf_of_not_exists_pow (x := 1) (fun v hv => by
+      obtain ⟨w, hw, h⟩ := exists_conj_pow_eq hact j v hv
+      refine ⟨w, hw, ?_⟩
+      rw [← h, inv_one, one_mul, mul_one, mul_assoc, Subgroup.mem_centralizer_iff.1 hzA v hv,
+        inv_mul_cancel_left]) hv₀ hv₀p
+  rw [orderOf_one, Nat.dvd_one, orderOf_eq_one_iff, Int.cast_pow] at h1
+  obtain ⟨i, hi⟩ := orderOf_dvd_of_pow_eq_one h1
+  refine ⟨a, Subtype.ext ?_⟩
+  change (x ^ j) ^ p ^ a = 1
+  rw [← pow_mul, hi, mul_right_comm, ← hx, pow_mul, pow_orderOf_eq_one, one_pow]
+
+end SecondRound
 
 end Davenport.Tests
