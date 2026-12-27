@@ -260,20 +260,6 @@ theorem davenportFormula_of_isPrimePow {m n : ℕ} {lam : ℤ} (hm : 0 < m)
   rw [pow_succ']
   exact Nat.mul_le_mul hrp (Nat.pow_le_pow_right hp.pos ha)
 
-/-- The case `d = ord_p(λ) = 1`, `p ∤ m` of `thm:main`: the action on `N/U_p` is faithful. -/
-theorem orderOf_div_eq_of_modEq_one {m n p : ℕ} {lam : ℤ} (hord : orderOf (lam : ZMod n) = m)
-    (hp : p.Prime) (hpn : p ∣ n) (hpm : ¬ p ∣ m) (hlam : lam ≡ 1 [ZMOD p]) :
-    orderOf (lam : ZMod (n / p)) = m := by
-  have h1 : orderOf (lam : ZMod (n / p)) ∣ m :=
-    (orderOf_dvd_of_dvd (Nat.div_dvd_of_dvd hpn)).trans hord.dvd
-  refine Nat.dvd_antisymm h1 ?_
-  have h2 := mul_dvd_pow_sub_one
-    (modEq_one_iff_dvd_sub_one.1 (pow_modEq_one_of_orderOf_eq (lam := lam) (n := n / p) rfl))
-    ((modEq_one_iff_dvd_sub_one.1 hlam).trans (sub_one_dvd_pow_sub_one lam _))
-  rw [Nat.div_mul_cancel hpn, ← pow_mul, ← modEq_one_iff_dvd_sub_one,
-    pow_modEq_one_iff_orderOf_dvd, hord] at h2
-  exact (((Nat.Prime.coprime_iff_not_dvd hp).2 hpm).symm).dvd_of_dvd_mul_right h2
-
 /-- The case `d = ord_p(λ) = 1`, `p ∤ m` of `thm:main`. -/
 theorem davenportFormula_of_not_dvd_of_modEq_one {m n p : ℕ} {lam : ℤ} (hm : 0 < m) (hn : 0 < n)
     (hord : orderOf (lam : ZMod n) = m) (hind : InductiveHypothesis m n) (hp : p.Prime)
@@ -284,7 +270,7 @@ theorem davenportFormula_of_not_dvd_of_modEq_one {m n p : ℕ} {lam : ℤ} (hm :
     (modEq_one_iff_dvd_sub_one.1 (hlam'.of_dvd (Int.natCast_dvd_natCast.2 hdvd))) (Or.inr rfl) ?_
     (hind m (n / p) lam hm hdvd
       (Nat.mul_lt_mul_of_pos_left (Nat.div_lt_self hn hp.one_lt) hm)
-      (orderOf_div_eq_of_modEq_one hord hp hpn hpm hlam))
+      (orderOf_div_eq_of_coprime hpn hord ((Nat.Prime.coprime_iff_not_dvd hp).2 hpm).symm hlam))
   rw [Nat.div_self hm, Nat.div_div_self hpn hn.ne']
   exact (davenportFormula_one hp.pos (hlam'.of_dvd (Int.natCast_dvd_natCast.2 hpn))).1
 

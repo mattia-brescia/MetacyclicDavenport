@@ -116,17 +116,6 @@ theorem hasDisjoint_short_of_hasDisjoint (F : FrobeniusData Q M q) (hM : 2 ≤ M
     exact Nat.sub_le_sub_left (hP T hT).2 q)
   rwa [Multiset.card_map, smul_eq_mul] at h1
 
-/-- An `N`-block consisting of at most three external terms is minimal. -/
-theorem isMinimalBlock_of_card_le_three {B : Multiset Q} (hB : IsBlock F.N B)
-    (hE : ∀ g ∈ B, g ∉ F.N) (h3 : B.card ≤ 3) : IsMinimalBlock F.N B := by
-  refine ⟨hB, fun T hTB hT => ?_⟩
-  obtain ⟨U, rfl⟩ := Multiset.le_iff_exists_add.1 hTB.le
-  have hU : IsBlock F.N U := F.isBlock_of_isBlock_add hB hT fun h => by simp [h] at hTB
-  have h1 := F.two_le_card_of_isBlock hT fun g hg => hE g (Multiset.mem_add.2 (Or.inl hg))
-  have h2 := F.two_le_card_of_isBlock hU fun g hg => hE g (Multiset.mem_add.2 (Or.inr hg))
-  rw [Multiset.card_add] at h3
-  omega
-
 end Completion
 
 /-! ### The case `(M,q) = (3,7)` -/
@@ -148,18 +137,6 @@ theorem filter_cl_add_filter_cl_neg {u : ZMod 3} (hu : u ≠ 0) (S : Multiset Q)
   · refine Multiset.filter_congr fun g _ => ?_
     rw [and_comm, F.mem_N_iff]
     exact (h1 u (F.cl g) hu).2.symm
-
-/-- For `M = 3`, two terms of opposite non-zero classes form a minimal `N`-block. -/
-theorem isMinimalBlock_pair {u : ZMod 3} (hu : u ≠ 0) {x y : Q} (hx : F.cl x = u)
-    (hy : F.cl y = -u) : IsMinimalBlock F.N ({x, y} : Multiset Q) := by
-  refine F.isMinimalBlock_of_card_le_three (F.isBlock_N_iff.2 ⟨by simp, by simp [hx, hy]⟩) ?_
-    (by simp)
-  intro g hg
-  rw [F.mem_N_iff]
-  rcases Multiset.mem_cons.1 hg with rfl | hg
-  · rwa [hx]
-  · rw [Multiset.mem_singleton.1 hg, hy]
-    exact neg_ne_zero.2 hu
 
 /-- For `M = 3`, three terms of the same non-zero class form a minimal `N`-block. -/
 theorem isMinimalBlock_triple {u : ZMod 3} (hu : u ≠ 0) {T : Multiset Q}
@@ -186,7 +163,9 @@ theorem hasDisjoint_pairs_triples {u : ZMod 3} (hu : u ≠ 0) {X Y : Multiset Q}
     rw [← hcard]
     refine (hasDisjoint_pairs hcard).mono ?_
     rintro T - ⟨x, hx, y, hy, rfl⟩
-    exact ⟨F.isMinimalBlock_pair hu (hX x (Multiset.mem_add.2 (Or.inl hx))) (hY y hy),
+    have hx' : F.cl x = u := hX x (Multiset.mem_add.2 (Or.inl hx))
+    exact ⟨F.isMinimalBlock_pair (by rwa [F.mem_N_iff, hx'])
+      (by rwa [F.mem_N_iff, hY y hy, neg_eq_zero]) (by rw [hx', hY y hy, add_neg_cancel]),
       Or.inl rfl⟩
   have h2 : HasDisjoint (fun B => IsMinimalBlock F.N B ∧ (B.card = 2 ∨ B.card = 3))
       (X₂.card / 3) X₂ :=

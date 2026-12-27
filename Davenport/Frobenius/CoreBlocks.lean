@@ -88,25 +88,6 @@ theorem exists_two_isMinimalBlock {B : Multiset Q} (hB : IsBlock F.N B)
   obtain ⟨B₂, hB₂U, hB₂⟩ := (isBlock_of_isBlock_add F hB hT hU).exists_isMinimalBlock_le
   exact ⟨B₁, B₂, add_le_add hB₁T hB₂U, hB₁, hB₂⟩
 
-/-- Two external terms of opposite classes form a minimal `N`-block. -/
-theorem isMinimalBlock_pair {g g' : Q} (hg : g ∉ F.N) (hg' : g' ∉ F.N)
-    (h : F.cl g + F.cl g' = 0) : IsMinimalBlock F.N {g, g'} := by
-  have hE : ∀ x ∈ ({g, g'} : Multiset Q), x ∉ F.N := by
-    intro x hx
-    rcases Multiset.mem_cons.1 hx with rfl | hx
-    · exact hg
-    · rw [Multiset.mem_singleton.1 hx]
-      exact hg'
-  by_contra hm
-  obtain ⟨B₁, B₂, hle, hB₁, hB₂⟩ :=
-    exists_two_isMinimalBlock F (F.isBlock_N_iff.2 ⟨by simp, by simpa using h⟩) hm
-  have h1 := two_le_card_of_isBlock F hB₁.1 fun x hx =>
-    hE x (Multiset.mem_of_le hle (Multiset.mem_add.2 (Or.inl hx)))
-  have h2 := hB₂.1.card_pos
-  have h3 := Multiset.card_le_card hle
-  rw [Multiset.card_add, Multiset.card_pair] at h3
-  omega
-
 /-! ### Minimal blocks of length `M` -/
 
 /-- If `u` generates `C_M`, every element of `C_M` is `k • u` for some `k < M`. -/

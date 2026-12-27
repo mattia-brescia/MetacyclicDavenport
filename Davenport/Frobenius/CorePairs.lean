@@ -105,7 +105,7 @@ theorem hasSaving_of_opposite (hM : 3 ≤ M) (hq : q.Prime) {v : ℕ} (hqv : q =
   have hP' : ∀ B ∈ P, IsMinimalBlock F.N B ∧ 2 ≤ B.card ∧ B.card ≤ v := by
     intro B hB
     obtain ⟨g, hg, g', hg', rfl⟩ := hP B hB
-    refine ⟨isMinimalBlock_pair F ?_ ?_ ?_, by simp, by simpa using hv⟩
+    refine ⟨F.isMinimalBlock_pair ?_ ?_ ?_, by simp, by simpa using hv⟩
     · rwa [F.mem_N_iff, hB₁ g hg]
     · rwa [F.mem_N_iff, hB₂ g' hg']
     · rw [hB₁ g hg, hB₂ g' hg', hu]

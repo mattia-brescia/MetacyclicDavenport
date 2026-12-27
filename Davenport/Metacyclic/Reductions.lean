@@ -93,6 +93,22 @@ theorem mul_dvd_pow_gcd_sub_one {s r : ℕ} {mu : ℤ} (hs : (s : ℤ) ∣ mu - 
     ((Int.natCast_dvd_natCast.2 (Nat.gcd_dvd_left s r)).trans hs)
   rwa [mul_comm (Nat.lcm s r), Nat.gcd_mul_lcm] at h
 
+/-- Let `h` be a divisor of `n` which is coprime to `m = ord_n(λ)`, with `λ ≡ 1 (mod h)`. Then
+`λ` has order `m` modulo `n / h` too, i.e. `C` acts faithfully on `N ^ h`. -/
+theorem orderOf_div_eq_of_coprime {m n h : ℕ} {lam : ℤ} (hh : h ∣ n)
+    (hord : orderOf (lam : ZMod n) = m) (hmh : Nat.Coprime m h) (hlam : lam ≡ 1 [ZMOD h]) :
+    orderOf (lam : ZMod (n / h)) = m := by
+  refine Nat.dvd_antisymm (hord ▸ orderOf_dvd_of_dvd (Nat.div_dvd_of_dvd hh)) ?_
+  set d := orderOf (lam : ZMod (n / h)) with hd
+  have h1 : ((n / h : ℕ) : ℤ) ∣ lam ^ d - 1 :=
+    modEq_one_iff_dvd_sub_one.1 (pow_modEq_one_of_orderOf_eq rfl)
+  have h2 : (h : ℤ) ∣ lam ^ d - 1 := modEq_one_iff_dvd_sub_one.1 (by simpa using hlam.pow d)
+  have h3 := mul_dvd_pow_sub_one h1 h2
+  rw [Nat.div_mul_cancel hh, ← pow_mul] at h3
+  have h4 : m ∣ d * h :=
+    hord ▸ pow_modEq_one_iff_orderOf_dvd.1 (modEq_one_iff_dvd_sub_one.2 h3)
+  exact hmh.dvd_of_dvd_mul_right h4
+
 /-- If `p` is the least prime divisor of `m` and `λ^m ≡ 1 (mod p)`, then `λ ≡ 1 (mod p)`, since
 `m` and `p - 1` are coprime. -/
 theorem modEq_one_of_pow_modEq_one_minFac {m : ℕ} {lam : ℤ} (hm0 : m ≠ 0) (hm1 : m ≠ 1)

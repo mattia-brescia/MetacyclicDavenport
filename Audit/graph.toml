@@ -523,7 +523,7 @@ line = 1003
 role = "main"
 kind = "equation"
 statement = "V_t(1 − g) ⊆ V_{t+1} for the filtration defined by the augmentation ideal and the polynomials P_j"
-lean = ["Davenport.exists_sublist_prod_eq_one_of_filtration", "Davenport.ActsAsScalar.mul_one_sub_single_mem"]
+lean = ["Davenport.exists_filtration_of_hom", "Davenport.ActsAsScalar.mul_one_sub_single_mem", "Davenport.exists_sublist_prod_eq_one_of_filtration"]
 deps = []
 
 [[node]]

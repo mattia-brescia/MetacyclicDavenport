@@ -19,6 +19,8 @@ a sequence is the sum of the classes of its terms.
 * `Davenport.FrobeniusData.cl_prod_eq` : the class of every product of a sequence.
 * `Davenport.FrobeniusData.isBlock_N_iff` : `N`-blocks are the non-empty sequences of class `0`.
 * `Davenport.FrobeniusData.isMinimalBlock_N_iff` : minimal `N`-blocks in terms of classes.
+* `Davenport.FrobeniusData.isMinimalBlock_of_card_le_three` : an `N`-block of at most three terms,
+  all outside `N`, is minimal.
 -/
 
 @[expose] public section
@@ -94,6 +96,26 @@ theorem isBlock_of_isBlock_add {T U : Multiset Q} (h : IsBlock F.N (T + U)) (hT 
   refine ⟨hU, ?_⟩
   have h1 := h.2
   rwa [Multiset.map_add, Multiset.sum_add, hT.2, zero_add] at h1
+
+/-- An `N`-block consisting of at most three external terms is minimal. -/
+theorem isMinimalBlock_of_card_le_three {B : Multiset Q} (hB : IsBlock F.N B)
+    (hE : ∀ g ∈ B, g ∉ F.N) (h3 : B.card ≤ 3) : IsMinimalBlock F.N B := by
+  refine ⟨hB, fun T hTB hT => ?_⟩
+  obtain ⟨U, rfl⟩ := Multiset.le_iff_exists_add.1 hTB.le
+  have hU : IsBlock F.N U := F.isBlock_of_isBlock_add hB hT fun h => by simp [h] at hTB
+  have h1 := F.two_le_card_of_isBlock hT fun g hg => hE g (Multiset.mem_add.2 (Or.inl hg))
+  have h2 := F.two_le_card_of_isBlock hU fun g hg => hE g (Multiset.mem_add.2 (Or.inr hg))
+  rw [Multiset.card_add] at h3
+  omega
+
+/-- Two external terms of opposite classes form a minimal `N`-block. -/
+theorem isMinimalBlock_pair {g g' : Q} (hg : g ∉ F.N) (hg' : g' ∉ F.N)
+    (h : F.cl g + F.cl g' = 0) : IsMinimalBlock F.N {g, g'} := by
+  refine F.isMinimalBlock_of_card_le_three (F.isBlock_N_iff.2 ⟨by simp, by simpa using h⟩)
+    (fun x hx => ?_) (by simp)
+  rcases Multiset.mem_cons.1 hx with rfl | hx
+  · exact hg
+  · rwa [Multiset.mem_singleton.1 hx]
 
 end FrobeniusData
 
