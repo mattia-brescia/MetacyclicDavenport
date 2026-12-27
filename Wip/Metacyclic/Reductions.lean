@@ -54,6 +54,20 @@ theorem pow_modEq_one_of_orderOf_eq {m n : ℕ} {lam : ℤ} (h : orderOf (lam : 
     lam ^ m ≡ 1 [ZMOD n] :=
   pow_modEq_one_iff_orderOf_dvd.2 h.dvd
 
+/-- The order of `λ` modulo a divisor `r` of `n` divides the order of `λ` modulo `n`. -/
+theorem orderOf_dvd_of_dvd {n r : ℕ} {lam : ℤ} (hr : r ∣ n) :
+    orderOf (lam : ZMod r) ∣ orderOf (lam : ZMod n) :=
+  pow_modEq_one_iff_orderOf_dvd.1
+    ((pow_modEq_one_of_orderOf_eq rfl).of_dvd (Int.natCast_dvd_natCast.2 hr))
+
+/-- If `λ` is invertible modulo the prime `p`, its order modulo `p` divides `p - 1`. -/
+theorem orderOf_dvd_prime_sub_one {p m : ℕ} {lam : ℤ} (hp : p.Prime) (hm : m ≠ 0)
+    (h : lam ^ m ≡ 1 [ZMOD p]) : orderOf (lam : ZMod p) ∣ p - 1 := by
+  have : Fact p.Prime := ⟨hp⟩
+  refine ZMod.orderOf_dvd_card_sub_one fun h0 => ?_
+  rw [← ZMod.intCast_eq_intCast_iff, Int.cast_pow, h0, zero_pow hm, Int.cast_one] at h
+  exact zero_ne_one h
+
 /-- If `μ ≡ 1` modulo `s` and modulo `h`, then `μ^h ≡ 1` modulo `sh`. -/
 theorem mul_dvd_pow_sub_one {s h : ℕ} {mu : ℤ} (hs : (s : ℤ) ∣ mu - 1) (hh : (h : ℤ) ∣ mu - 1) :
     ((s * h : ℕ) : ℤ) ∣ mu ^ h - 1 := by
@@ -78,13 +92,8 @@ theorem mul_dvd_pow_gcd_sub_one {s r : ℕ} {mu : ℤ} (hs : (s : ℤ) ∣ mu - 
 theorem modEq_one_of_pow_modEq_one_minFac {m : ℕ} {lam : ℤ} (hm0 : m ≠ 0) (hm1 : m ≠ 1)
     (h : lam ^ m ≡ 1 [ZMOD m.minFac]) : lam ≡ 1 [ZMOD m.minFac] := by
   have hp : m.minFac.Prime := Nat.minFac_prime hm1
-  have : Fact m.minFac.Prime := ⟨hp⟩
   have h1 : orderOf (lam : ZMod m.minFac) ∣ m := pow_modEq_one_iff_orderOf_dvd.1 h
-  have h0 : (lam : ZMod m.minFac) ≠ 0 := by
-    intro h0
-    rw [← ZMod.intCast_eq_intCast_iff, Int.cast_pow, h0, zero_pow hm0, Int.cast_one] at h
-    exact zero_ne_one h
-  have h2 : orderOf (lam : ZMod m.minFac) ∣ m.minFac - 1 := ZMod.orderOf_dvd_card_sub_one h0
+  have h2 : orderOf (lam : ZMod m.minFac) ∣ m.minFac - 1 := orderOf_dvd_prime_sub_one hp hm0 h
   have h3 : orderOf (lam : ZMod m.minFac) = 1 := by
     by_contra hne
     have h4 := Nat.minFac_le_of_dvd (Nat.minFac_prime hne).two_le
