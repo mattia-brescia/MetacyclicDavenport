@@ -9,25 +9,31 @@ permissions:
   contents: read
 jobs:
   build:
-    name: Build, integrity, axioms
+    name: Text, build, tests, reviewed statements
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: scripts/check.sh --fast
       - uses: leanprover/lean-action@v1
         with:
           auto-config: "false"
           build: "true"
           build-args: "Davenport Challenge Tests"
       - run: scripts/check.sh
-  comparator:
-    name: Comparator in the sandbox, all the bundled kernels
+  kernel:
+    name: ${{ matrix.command }}
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
+      # One machine for each run: every one must start from a tree in which nothing of this project has been compiled.
       matrix:
-        config: [comparator.json, Audit/comparator/further.json]
+        command:
+          - lake comparator --paranoid
+          - lake comparator --paranoid --config=Audit/comparator/further.json
+          - lake check
     steps:
       - uses: actions/checkout@v4
-      # Only Lean and the compiled Mathlib: the comparator must start without a build of this project.
+      # Only Lean and the compiled Mathlib.
       - uses: leanprover/lean-action@v1
         with:
           auto-config: "false"
@@ -38,4 +44,4 @@ jobs:
       - run: |
           sudo apt-get update && sudo apt-get install -y bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - run: lake comparator --paranoid --config=${{ matrix.config }}
+      - run: ${{ matrix.command }}

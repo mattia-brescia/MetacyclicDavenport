@@ -44,19 +44,26 @@ correspondence between the paper and the Lean declarations, [STATUS.md](STATUS.m
 | `Primary/` | group algebras and the ordered Davenport constant; Olson's theorem |
 | `Metacyclic/` | split metacyclic groups, coordinate subgroups, reductions; the final theorems; Section 9 |
 
-The definitions and the results of the first four directories are about arbitrary finite groups.
+The definitions are given for arbitrary groups or monoids. The results of the first two directories are about
+arbitrary finite groups, except those on cyclic groups; those of `Additive/` are about abelian groups; those of
+`Transfer/` are about a finite group with a normal subgroup, sometimes with a Frobenius group as quotient.
 
 ## Verification
 
+In a clean checkout, in which nothing has been compiled:
+
 ```
-lake exe cache get          # Mathlib, precompiled
-lake build Davenport Challenge Tests
-scripts/check.sh            # integrity of sources and statements, forbidden words, axioms, dependencies
-lake comparator --paranoid  # statements, axioms, kernels (Linux; see docs/VERIFY.md for macOS)
+scripts/verify.sh
 ```
 
-The complete procedure is in [docs/VERIFY.md](docs/VERIFY.md); in a clean checkout, `scripts/verify.sh` performs all
-the steps which a machine can do.
+It downloads Mathlib and performs all the steps which a machine can do: the statements of the Challenge are compared
+with those of the library, the proofs are checked by the kernel of Lean and by other checkers, the axioms are listed.
+[docs/VERIFY.md](docs/VERIFY.md) says what each step proves and what remains to be trusted. To use the library:
+
+```
+lake exe cache get          # Mathlib, precompiled
+lake build
+```
 
 ## Provenance
 

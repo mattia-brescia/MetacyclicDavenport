@@ -13,11 +13,13 @@ the statements, the definitions, the procedure, the documents. Try to refute the
 
 ## Rules
 
-* Work on a clean clone. Change nothing in the repository; the only output is a report.
+* Work on a clean clone, and leave it as it is; the only output is a report. The experiments of C.3 are made in copies
+  of the clone (on a Mac `cp -Rc` costs neither time nor space).
 * Form your own verdict on A and B before you read `Audit/reports/`, `docs/REPORT.md` and
   `docs/DIFFERENCES.md`.
-* Every objection needs a proof: the words of the paper, the Lean statement, and a group, a sequence or a value of
-  the parameters which separates them; if possible a Lean file which compiles.
+* Every objection needs a proof. For A and B: the words of the paper, the Lean statement, and a group, a sequence or a
+  value of the parameters which separates them; if possible a Lean file which compiles. For C: the changed copy and the
+  output of the checks. For D: the fact which contradicts the sentence.
 * No opinions on style, names or length of the proofs.
 
 ## A. The final statements (essential)
@@ -41,25 +43,32 @@ theorems: FAITHFUL, STRONGER, WEAKER, DIFFERENT or EMPTY. In particular:
 1. `Challenge/Further.lean` against Theorems 5.5 and 7.1, Propositions 3.5 and 9.6, Corollaries 9.2–9.5 and 9.7,
    Proposition 9.1, and against the statements of the introduction.
 2. A sample of the labels in `DEPENDENCIES.md`, chosen by you: at least ten, among them `lem:block-insertion`,
-   `loc:def:alternative`, `loc:def:reduced`, `tr:prop:transfer`, `loc:prop:core`, `cl:lem:large-cofactor`.
+   `loc:def:alternative`, `loc:def:reduced`, `tr:prop:transfer`, `loc:prop:core`, `cl:lem:large-cofactor`, and the main
+   ones which are in no file of the Challenge: `eq:intro-lower`, `thm:prime-kernel-short-extraction-general`
+   (Theorem 5.1), `loc:thm:dihedral` (Theorem 6.6), `pp:thm:primary` (Theorem 7.2).
    Do the declarations listed cover the whole statement of the paper?
 
 ## C. The procedure
 
-1. Follow `docs/VERIFY.md` from the clean clone, on Linux with the sandbox if you can. Report the output.
+1. Follow `docs/VERIFY.md` from the clean clone, on Linux with the sandbox if you can. Report the output. Is each run of
+   `lake comparator` and of `lake check` started from a tree in which nothing of the project has been compiled?
 2. `comparator.json`, `Audit/comparator/further.json`: do they name all the theorems of the two files, and
    only the three axioms?
-3. `scripts/check.sh`, `scripts/graph.py`, `scripts/graph_deps.py`: find a change to the library which would make
-   a theorem false or unproved and which these scripts and the comparator would not notice.
+3. The scripts (`verify.sh`, `check.sh`, `check_text.py`, `graph.py`, `graph_deps.py`), the comparator and
+   `lake check`: find a change of the library, of the lakefile or of the lists which would make a labelled theorem
+   false, unproved or weaker, and which none of them would notice. The appendix of
+   `Audit/reports/2026-12-27_audit.md` lists the changes tried in the first audit; they are all noticed now
+   (`Audit/sabotage.py`). Find another.
 4. `vendor/formal-papers`: are the six files identical to those of `google-deepmind/formal-papers` at the commit
    in `vendor/README.md`? Which axioms do they use?
 5. `lake-manifest.json`: official repositories, and commits which exist there?
 
 ## D. The documents
 
-After A–C, read `docs/REPORT.md`, `docs/DIFFERENCES.md`, `docs/AI.md`, `Audit/reports/`. Is any sentence false,
-or stronger than what has been verified? In particular: "no step of the paper turned out to be wrong", and
-the simplifications which `docs/DIFFERENCES.md` attributes to the formalized proofs.
+After A–C, read `README.md`, `STATUS.md`, `Challenge/README.md`, and in `docs/` the files `REPORT.md`, `VERIFY.md`,
+`DIFFERENCES.md`, `AI.md`; then `Audit/reports/`. Is any sentence false, or stronger than what has been verified? In
+particular: what is said about the correctness of the paper, and the simplifications which
+`docs/DIFFERENCES.md` attributes to the formalized proofs.
 
 ## The report
 

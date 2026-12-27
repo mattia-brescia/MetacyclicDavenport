@@ -26,6 +26,7 @@ line = 136
 role = "main"
 kind = "definition"
 statement = "Finite sequences over G up to order; π(S); product-one sequences are non-empty; k pairwise disjoint subsequences"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.prodSet", "Davenport.IsProductOne", "Davenport.HasDisjoint", "Davenport.hasDisjoint_iff_indexed"]
 deps = []
 
@@ -38,6 +39,7 @@ line = 50
 role = "main"
 kind = "definition"
 statement = "𝖽ₖ(G), k ≥ 1: the maximal length of a sequence over G without k disjoint product-one subsequences; f(G): the least t ≥ 1 such that every sequence of length 𝖽(G) + 1 has a product-one subsequence of length ≤ t"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.smallDavenport", "Davenport.sInv", "Davenport.sLE", "Davenport.fInv", "Davenport.isGreatest_smallDavenport"]
 deps = ["def:sequences"]
 
@@ -50,6 +52,7 @@ line = 60
 role = "main"
 kind = "equation"
 statement = "𝖽ₖ(C_m ⋉ C_n) ≥ kn + m − 2, for every action; in general 𝖽ₖ(A) + 𝖽(G/A) ≤ 𝖽ₖ(G)"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.smallDavenport_add_smallDavenport_quotient_le", "Davenport.IsSplitMetacyclic.le_smallDavenport"]
 deps = ["def:constants", "eq:cyclic-multiwise", "metacyclic-groups"]
 
@@ -62,6 +65,7 @@ line = 345
 role = "main"
 kind = "text"
 statement = "Order mn. For t ∣ m and s ∣ n, ⟨x^t,y^s⟩ has type (m/t, n/s, λ^t), is normal iff s ∣ λ^t − 1 iff [N,⟨x^t⟩] ≤ N^s, and then the quotient has type (t,s,λ). For a prime p ∣ n, C_G(N/N^p) = N(C ∩ C_G(N/N^p)) = ⟨x^d,y⟩, d = ord_p(λ)"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.MetacyclicGroup", "Davenport.IsSplitMetacyclic", "Davenport.card_metacyclicGroup", "Davenport.isSplitMetacyclic_metacyclicGroup", "Davenport.IsSplitMetacyclic.nonempty_mulEquiv", "Davenport.IsSplitMetacyclic.coordSubgroup_type", "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff", "Davenport.IsSplitMetacyclic.normal_coordSubgroup_iff_commutator_le", "Davenport.IsSplitMetacyclic.quotient_type", "Davenport.IsSplitMetacyclic.mem_coordSubgroup_orderOf_iff", "Davenport.IsSplitMetacyclic.zpowers_sup_inf_coordSubgroup"]
 deps = []
 
@@ -73,6 +77,7 @@ line = 71
 role = "main"
 kind = "theorem"
 statement = "If ord_n(λ) = m, then 𝖽ₖ(G(m,n,λ)) = kn + m − 2 for every k ≥ 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.bass_multiwise", "Davenport.bass_multiwise_internal", "Davenport.davenportFormula_of_faithful"]
 deps = ["eq:intro-lower", "eq:cyclic-multiwise", "lem:inductive-short-packing", "metacyclic-groups", "loc:def:alternative", "tr:prop:transfer", "tr:prop:local-input", "pp:thm:primary", "cl:lem:centralizer", "cl:lem:large-cofactor"]
 
@@ -84,6 +89,7 @@ line = 80
 role = "main"
 kind = "theorem"
 statement = "If ord_q(λ) = m for a prime q ∣ n, every sequence of length ≥ kn + m − 1 has k disjoint product-one subsequences of length ≤ n; hence, by (1), 𝖽ₖ(G) = kn + m − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.one_faithful_prime", "Davenport.one_faithful_prime_internal", "Davenport.IsSplitMetacyclic.sLE_le_of_one_faithful_prime", "Davenport.IsSplitMetacyclic.hasDisjoint_short_of_one_faithful_prime", "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_one_faithful_prime"]
 deps = ["eq:intro-lower", "prop:kernel-reduction", "metacyclic-groups", "thm:prime-kernel-short-extraction-general"]
 
@@ -95,6 +101,7 @@ line = 86
 role = "main"
 kind = "corollary"
 statement = "Under the hypothesis of thm:one-faithful-prime, f(G) = n and 𝗌_{≤n}(G) = n + m − 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.short_constants", "Davenport.IsSplitMetacyclic.sLE_eq_of_one_faithful_prime", "Davenport.IsSplitMetacyclic.fInv_eq_of_one_faithful_prime"]
 deps = ["def:constants", "eq:intro-lower", "thm:one-faithful-prime", "prop:kernel-reduction", "metacyclic-groups"]
 paper_only = ["thm:main"]
@@ -108,6 +115,7 @@ line = 145
 role = "main"
 kind = "equation"
 statement = "𝖽ₖ(C_n) = kn − 1 and 𝗌_{≤n}(C_n) = n"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.smallDavenport_of_isCyclic", "Davenport.sLE_natCard_of_isCyclic"]
 deps = ["def:constants"]
 
@@ -119,6 +127,7 @@ line = 154
 role = "main"
 kind = "definition"
 statement = "A non-empty sequence with a product in H (equivalently, with all its products in H, if H is normal and G/H is abelian); minimal if no proper subsequence is an H-block"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.IsBlock", "Davenport.IsMinimalBlock"]
 deps = ["def:sequences"]
 
@@ -130,6 +139,7 @@ line = 160
 role = "main"
 kind = "definition"
 statement = "𝗌_L(G): the least s such that every sequence of length ≥ s has a product-one subsequence whose length is in L (∞ if there is none); 𝗌_{≤ℓ}(G) is the case L = [1,ℓ]"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.sInv", "Davenport.sLE"]
 deps = ["def:sequences"]
 
@@ -141,6 +151,7 @@ line = 172
 role = "main"
 kind = "lemma"
 statement = "For A normal in G: (1) a sequence of length ≥ 𝗌_{≤ℓ}(G/A) + (r−1)ℓ has r disjoint A-blocks of length ≤ ℓ; (2) 𝗌_{≤ℓℓ'}(G) ≤ ℓ(𝗌_{≤ℓ'}(A) − 1) + 𝗌_{≤ℓ}(G/A); (3) 𝖽ₖ(G) ≤ 𝖽_{𝖽ₖ(A)+1}(G/A)"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.hasDisjoint_isBlock_of_sLE", "Davenport.sLE_mul_le", "Davenport.smallDavenport_le_smallDavenport_quotient"]
 deps = ["def:constants", "def:H-blocks"]
 
@@ -152,6 +163,7 @@ line = 197
 role = "main"
 kind = "proposition"
 statement = "For G = G(m,n,λ) and every action: if r ∣ n and 𝗌_{≤r}(G/N^r) ≤ m + r − 1, then every sequence of length ≥ kn + m − 1 has k disjoint product-one subsequences of length ≤ n, and 𝖽ₖ(G) = kn + m − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.IsSplitMetacyclic.kernel_reduction", "Davenport.sLE_le_of_isCyclic_of_quotient", "Davenport.hasDisjoint_short_of_sLE_le_add", "Davenport.smallDavenport_le_of_sLE_le_add", "Davenport.IsSplitMetacyclic.sLE_le_of_dvd_right"]
 deps = ["eq:intro-lower", "eq:cyclic-multiwise", "lem:inductive-short-packing", "metacyclic-groups"]
 
@@ -164,6 +176,7 @@ line = 211
 role = "external"
 kind = "theorem"
 statement = "|A₁ ⋯ A_t| ≥ min(p, Σ|A_i| − t + 1) for non-empty subsets of C_p, p prime"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.min_card_le_card_prod", "Davenport.min_card_le_card_sum", "cauchy_davenport_minOrder_mul"]
 source = "Mathlib (two sets), induction"
 deps = []
@@ -176,6 +189,7 @@ line = 218
 role = "external"
 kind = "theorem"
 statement = "For finite subsets A_i ∋ 1 of an abelian group: if a₁ ⋯ a_r = 1 with a_i ∈ A_i only for a₁ = … = a_r = 1, then |A₁ ⋯ A_r| ≥ Σ|A_i| − r + 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.kemperman_scherk", "Davenport.kemperman_scherk_add"]
 source = "Kemperman's inequality from google-deepmind/formal-papers (vendored), induction"
 deps = []
@@ -188,6 +202,7 @@ line = 227
 role = "external"
 kind = "theorem"
 statement = "For non-empty subsets of a finite abelian group, |A₁ ⋯ A_t| ≥ Σ|A_iH| − (t−1)|H|, where H is the stabilizer of A₁ ⋯ A_t"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.kneser_mul_stabilizer", "Davenport.kneser_prod_stabilizer", "Finset.card_add_stabilizer_add_le"]
 source = "google-deepmind/formal-papers (vendored), induction"
 deps = []
@@ -201,6 +216,7 @@ line = 558
 role = "external"
 kind = "theorem"
 statement = "Lower bound for the set of the products of the ℓ-term subsequences of a sequence over an abelian group. Replaces Grynkiewicz–Marchan–Ordaz, Thm 2.4, quoted by the paper (decision D4)"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Multiset.card_subsumSet_ge_add_stabilizer"]
 source = "google-deepmind/formal-papers (vendored)"
 deps = ["thm:Kneser"]
@@ -213,6 +229,7 @@ line = 242
 role = "external"
 kind = "theorem"
 statement = "Every sequence of length ≥ (s+1)h − 1 over C_h has s disjoint zero-sum subsequences of length h, and 𝗌_{{sh}}(C_h) = (s+1)h − 1; a version for terms in one coset, used in Section 5"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.hasDisjoint_zeroSum_of_card", "Davenport.sInv_singleton_mul", "Davenport.exists_zeroSum_of_sub_mem"]
 source = "Mathlib (n terms out of 2n − 1), induction"
 deps = ["def:constants", "def:sequences"]
@@ -225,6 +242,7 @@ line = 255
 role = "main"
 kind = "lemma"
 statement = "If G/N is abelian and C_G(h) ≤ N for 1 ≠ h ∈ N, a minimal N-block B with 1 ∉ π(B) has |π(B)| ≥ |B|"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.card_le_ncard_prodSet_of_isMinimalBlock"]
 deps = ["def:H-blocks"]
 
@@ -236,6 +254,7 @@ line = 267
 role = "main"
 kind = "lemma"
 statement = "If moreover N is abelian, an N-block of length ≥ |N| contains a non-empty product-one subsequence"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.exists_isProductOne_le_of_isBlock"]
 deps = ["lem:minimal-normal-block-cyclic-width", "scherk"]
 
@@ -247,6 +266,7 @@ line = 282
 role = "main"
 kind = "lemma"
 statement = "N normal and abelian; Z, W₁, …, W_ℓ disjoint N-blocks, ordered, with products u, w₁, …, w_ℓ ∈ N. (1) The products of Z together with some of the W_j contain u + Σ_j({0} ∪ w_j^{Ω(W_j)Ω(Z)⁻¹}); (2) if |N| = q is prime, no w_j is 0 and Σ_j|Ω(W_j)Ω(Z)⁻¹| ≥ q − 1, then Z together with some of the W_j is product-one"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.block_insertion_subset", "Davenport.exists_isProductOne_of_card_le"]
 deps = ["def:sequences", "cauchy-davenport"]
 
@@ -258,6 +278,7 @@ line = 308
 role = "main"
 kind = "lemma"
 statement = "𝖽ₖ(C_p²) = kp + p − 2 and 𝗌_{≤p}(C_p²) = 3p − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.smallDavenport_rank_two", "Davenport.sLE_rank_two", "Davenport.davenportFormula_prime_prime", "Davenport.hasDisjoint_zero_sum_rank_two", "Davenport.exists_short_zero_sum_rank_two"]
 deps = ["eq:intro-lower", "metacyclic-groups", "pp:thm:ordinary", "eq:inductive-hypothesis"]
 
@@ -269,6 +290,7 @@ line = 319
 role = "main"
 kind = "lemma"
 statement = "If m ∣ n then, for every action, 𝖽ₖ(G) = kn + m − 2 and 𝗌_{≤n}(G) ≤ n + 2m − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.davenportFormula_of_dvd"]
 deps = ["pre:lem:ranktwo", "lem:inductive-short-packing", "eq:cyclic-multiwise", "eq:intro-lower", "metacyclic-groups"]
 
@@ -280,6 +302,7 @@ line = 337
 role = "main"
 kind = "lemma"
 statement = "K normal in X, X/K = C_d ⋉ C_q a Frobenius group, L the preimage of C_q: if d(𝖽(K)+1) ≤ u, a u-short-free sequence over X has at most d𝖽(K) + q(d−1) terms outside L"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.card_filter_notMem_le"]
 deps = ["def:constants", "def:sequences", "def:H-blocks", "frobenius-structure"]
 
@@ -291,6 +314,7 @@ line = 351
 role = "main"
 kind = "lemma"
 statement = "If the action is faithful and eq:inductive-hypothesis holds, then 𝖽ₖ(⟨x^t,y^s⟩) = kn/s + m/t − 2 for every proper normal subgroup ⟨x^t,y^s⟩ with t ∣ m, s ∣ n"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.davenportFormula_coordSubgroup", "Davenport.smallDavenport_coordSubgroup"]
 deps = ["eq:inductive-hypothesis", "pre:lem:divisible", "lem:inductive-short-packing", "metacyclic-groups", "eq:intro-lower"]
 
@@ -302,6 +326,7 @@ line = 372
 role = "main"
 kind = "definition"
 statement = "Q = C_M ⋉ C_q, M ≥ 2: every sequence of length Aq + bM − 1 over Q has A + b − 1 disjoint product-one subsequences (for LA_s, of length ≤ q) or Aq + b − 1 disjoint N-blocks"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.LA", "Davenport.FrobeniusData.LAs", "Davenport.FrobeniusData.LAs.LA"]
 deps = ["def:H-blocks", "frobenius-structure"]
 
@@ -313,6 +338,7 @@ line = 386
 role = "main"
 kind = "proposition"
 statement = "H ≤ K normal in G, G/H ≃ C_M ⋉ C_q with K/H the subgroup of order q: LA(A,b), 𝖽ₖ(H) ≤ A + b − 2 and 𝖽ₖ(K) ≤ Aq + b − 2 give 𝖽ₖ(G) ≤ Aq + bM − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.smallDavenport_le_of_LA"]
 deps = ["loc:def:alternative", "def:constants"]
 
@@ -324,6 +350,7 @@ line = 395
 role = "main"
 kind = "proposition"
 statement = "If the action is faithful, eq:inductive-hypothesis holds and p ∣ n is prime, then 𝖽ₖ(G) = kn + m − 2 for every k ≥ 1 in two cases: (1) p ∣ m and λ ≡ 1 mod p; (2) d = ord_p(λ) ≥ 2 and LA(C_d ⋉ C_p; kn/p, m/d) for every k ≥ 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.davenportFormula_of_dvd_of_modEq_one", "Davenport.davenportFormula_of_LA"]
 deps = ["eq:intro-lower", "lem:inductive-short-packing", "pre:lem:ranktwo", "metacyclic-groups", "tr:lem:normal", "loc:int:transfer", "frobenius-structure", "eq:inductive-hypothesis"]
 paper_only = ["pre:lem:divisible"]
@@ -336,6 +363,7 @@ line = 416
 role = "main"
 kind = "proposition"
 statement = "LA_s(C_d ⋉ C_q; A, b), where q = dc + 1 is prime, holds if (1) d = 2, or (d,q) = (3,7) and A ≥ b; (2) c = 1, d ≥ 4, A ≥ d − 2; (3) c ∈ {2,3}, d ≥ 4, A ≥ b − 1 and (A−b−d+2)q + b(d+1) − 2 ≥ 0"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.local_input"]
 deps = ["loc:thm:dihedral", "loc:thm:three", "loc:cor:cofactor-one", "loc:thm:main"]
 
@@ -348,6 +376,7 @@ line = 433
 role = "main"
 kind = "text"
 statement = "Q = C_M ⋉ C_q with q prime, M ≥ 2 and faithful action, N its subgroup of order q: order Mq, M ∣ q−1, Q determined by q and M; C_Q(h) = N for 1 ≠ h ∈ N; each g ∉ N lies in a unique conjugate of a complement, which is its centralizer; the q conjugates cover Q∖N; ord(g) = ord(gN) for g ∉ N. For a prime p ∣ n with d = ord_p(λ) ≥ 2, G(m,n,λ)/⟨x^d,y^p⟩ is such a group C_d ⋉ C_p"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData", "Davenport.nonempty_frobeniusData_iff", "Davenport.FrobeniusData.nonempty_mulEquiv", "Davenport.FrobeniusData.natCard_eq", "Davenport.FrobeniusData.dvd_sub_one", "Davenport.FrobeniusData.commutator_le_N", "Davenport.FrobeniusData.exists_isComplement'", "Davenport.FrobeniusData.existsUnique_mem_conj_smul", "Davenport.FrobeniusData.conj_smul_eq_centralizer", "Davenport.FrobeniusData.centralizer_eq_N", "Davenport.FrobeniusData.orderOf_eq_addOrderOf_cl", "Davenport.FrobeniusData.exists_colouring", "Davenport.IsSplitMetacyclic.exists_frobeniusData_quotient"]
 deps = ["metacyclic-groups"]
 
@@ -359,6 +388,7 @@ line = 441
 role = "accessory"
 kind = "remark"
 statement = "If S is a sequence over Q = C_M ⋉ C_q, |S| = q + M − 1 and W is a maximal N-block of S, then |SW⁻¹| ≤ M − 1, |W| ≥ q and W contains a product-one subsequence; hence 𝖽(Q) = q + M − 2. A remark, not used by the paper; the formula is proved here for every k, in another way"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.exists_isProductOne_le_of_maximal_block", "Davenport.FrobeniusData.smallDavenport_eq"]
 deps = ["eq:intro-lower", "eq:cyclic-multiwise", "prop:kernel-reduction", "frobenius-structure", "lem:strong-bass-normal-subgroup", "thm:prime-kernel-short-extraction-general"]
 
@@ -370,6 +400,7 @@ line = 453
 role = "main"
 kind = "lemma"
 statement = "For X zero-sum over a finite abelian group Γ and A, B ⊆ Γ: (1) |𝒫(X)| = |X| if X is minimal; (2) ⟨𝒫(X)⟩ = ⟨X⟩; (3) |X| ≤ |⟨X⟩| if X is minimal, with equality iff X is constant; (4) A − B = Γ if |A| + |B| > |Γ|, and the case of equality"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.IsMinimalZeroSum.card_partialSums", "Davenport.closure_partialSums", "Davenport.IsMinimalZeroSum.card_le_card_closure", "Davenport.IsMinimalZeroSum.card_eq_card_closure_iff", "Davenport.IsMinimalZeroSum.partialSums_swap_sdiff", "Davenport.sub_eq_univ_of_card_lt", "Davenport.sub_ne_univ_iff_of_card_eq"]
 deps = []
 
@@ -382,6 +413,7 @@ line = 480
 role = "main"
 kind = "equation"
 statement = "|Ω(W)Ω(Z)⁻¹| = |𝒫(W) − 𝒫(Z)| for ordered sequences over C_M ⋉ C_q"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.ncard_inv_Omega_mul_Omega", "Davenport.FrobeniusData.exists_isProductOne_of_insertionConfiguration"]
 deps = ["lem:block-insertion", "frobenius-structure", "def:insertion-configuration"]
 
@@ -393,6 +425,7 @@ line = 486
 role = "main"
 kind = "corollary"
 statement = "A minimal N-block of length ℓ ≥ 2 and c_ℓ = ⌈(q−1)/ℓ⌉ further terms in N ∖ {1} contain a product-one subsequence which contains the block; ℓ + c_ℓ ≤ (q−1)/2 + 2 ≤ q if (q−1)/M ≥ 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.exists_completion", "Davenport.FrobeniusData.card_add_ceilDiv_le"]
 deps = ["def:H-blocks", "lem:block-insertion", "eq:insertion-partial-sums"]
 paper_only = ["lem:prefix-sets"]
@@ -405,6 +438,7 @@ line = 498
 role = "main"
 kind = "lemma"
 statement = "An M-short-free sequence over C_M ⋉ C_q has at most q(M−1) terms outside N, and an element outside N occurs in it fewer times than its order"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.card_external_le", "Davenport.FrobeniusData.count_lt_addOrderOf_cl"]
 deps = ["def:sequences", "frobenius-structure"]
 
@@ -416,6 +450,7 @@ line = 506
 role = "main"
 kind = "lemma"
 statement = "S M-short-free: (1) at most q + M − 2 terms in a class generating C_M; (2) iM terms of such a class give at least iM products of length M, a union of conjugacy classes in N"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.card_filter_cl_eq_le", "Davenport.FrobeniusData.multiplicity_products"]
 deps = ["frobenius-structure", "loc:lem:fixed-points", "cauchy-davenport"]
 
@@ -427,6 +462,7 @@ line = 528
 role = "main"
 kind = "proposition"
 statement = "q + 1 terms in the same coset of N contain a non-empty product-one subsequence of length ≤ q"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.exists_short_of_forall_cl_eq"]
 deps = ["cauchy-davenport", "lem:minimal-normal-block-cyclic-width", "frobenius-structure"]
 paper_only = ["eq:cyclic-multiwise"]
@@ -439,6 +475,7 @@ line = 550
 role = "main"
 kind = "theorem"
 statement = "𝗌_{≤q}(C_M ⋉ C_q) ≤ q + M − 1, k disjoint short subsequences in length kq + M − 1, and 𝖽ₖ(C_M ⋉ C_q) = kq + M − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.sLE_le", "Davenport.FrobeniusData.hasDisjoint_short", "Davenport.FrobeniusData.smallDavenport_eq"]
 deps = ["eq:intro-lower", "eq:cyclic-multiwise", "prop:kernel-reduction", "thm:EGZ", "frobenius-structure", "lem:prefix-sets", "eq:insertion-partial-sums", "prop:concentration", "thm:phase-lemma"]
 paper_only = ["lem:block-insertion"]
@@ -451,6 +488,7 @@ line = 558
 role = "main"
 kind = "proposition"
 statement = "S over C_M ⋉ C_q of length q + M − 1 without product-one subsequences of length ≤ q: its image T in C_M has no zero-sum subsequence of length q and no multiplicity greater than q, and all but at most [C_M:J] − 2 terms of T lie in one coset, not containing 0, of a proper non-trivial subgroup J"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.exists_coset_of_no_zeroSum", "Davenport.FrobeniusData.concentration"]
 deps = ["lem:strong-bass-normal-subgroup", "frobenius-structure", "prop:general-identity-free-heavy-class", "devos-goddyn-mohar"]
 
@@ -462,6 +500,7 @@ line = 578
 role = "main"
 kind = "definition"
 statement = "Disjoint non-empty ordered zero-sum subsequences Z; W₁, …, W_ℓ of V, with weight Σ|𝒫(Z) − 𝒫(W_j)| and length |Z| + Σ|W_j|"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.IsInsertionConfiguration", "Davenport.insertionWeight", "Davenport.insertionLength"]
 deps = []
 
@@ -473,6 +512,7 @@ line = 590
 role = "main"
 kind = "proposition"
 statement = "A zero-sum sequence of length M over C_M ∖ {0}, not constant, with a factorization into at least three minimal zero-sum sequences, contains an insertion configuration of weight ≥ M"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.phase_three_factors", "Davenport.exists_insertionConfiguration_of_three_factors"]
 deps = ["thm:Kneser", "lem:prefix-sets", "def:insertion-configuration"]
 
@@ -484,6 +524,7 @@ line = 620
 role = "main"
 kind = "theorem"
 statement = "A zero-sum sequence V of length M ≥ 2 over C_M ∖ {0} contains no insertion configuration of weight ≥ M if and only if V = b^[M] or V = g^[M−2] w₁ w₂, ord(g) = M, w₁, w₂ ≠ g"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.phase_lemma", "Davenport.insertionWeight_lt_iff"]
 deps = ["prop:phase-three-factors", "lem:prefix-sets"]
 
@@ -495,6 +536,7 @@ line = 717
 role = "main"
 kind = "lemma"
 statement = "For S of length Aq + bM − 1: (1) at most A + b − 1 disjoint short product-one subsequences with total saving ≥ (b−1)(q−M) give (I_s); (2) (I_s) holds if b = 1; (3) if b ≥ 2 and LA_s(A,b−1) holds, a product-one subsequence of length ≤ M gives (I_s) or (II); (4) if (II) fails, at least bM + 1 terms lie outside N and at most Aq − 2 in N"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.hasDisjoint_short_of_saving", "Davenport.FrobeniusData.hasDisjoint_short", "Davenport.FrobeniusData.LAs_one", "Davenport.FrobeniusData.LAs_of_not_isShortFree", "Davenport.FrobeniusData.hasDisjoint_isBlock_of_card_external_le", "Davenport.FrobeniusData.LAs_of_forall_isReduced"]
 deps = ["prop:kernel-reduction", "loc:def:alternative", "thm:prime-kernel-short-extraction-general", "loc:def:reduced"]
 
@@ -506,6 +548,7 @@ line = 744
 role = "main"
 kind = "definition"
 statement = "|S| = Aq + bM − 1, S has no product-one subsequence of length ≤ M, more than bM terms outside N"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.IsReduced"]
 deps = ["frobenius-structure"]
 
@@ -517,6 +560,7 @@ line = 754
 role = "main"
 kind = "proposition"
 statement = "q = Mc + 1, M ≥ 4, c ∈ {2,3}, b ≥ 2, A ≥ b − 1: a reduced sequence with at least (b−1)(q−1) terms in N satisfies (I_s)"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.hasDisjoint_short_of_isReduced"]
 deps = ["cauchy-davenport", "thm:EGZ", "lem:block-insertion", "loc:pre:completion", "loc:lem:multiplicity", "loc:lem:moves"]
 paper_only = ["lem:prefix-sets"]
@@ -529,6 +573,7 @@ line = 810
 role = "main"
 kind = "corollary"
 statement = "LA_s(A,b) for q = Mc + 1, M ≥ 4, c ∈ {2,3}, A ≥ b − 1 and (A−b−M+2)q + b(M+1) − 2 ≥ 0"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.LAs_of_cofactor_two_or_three"]
 deps = ["loc:lem:moves", "loc:lem:fixed-points", "loc:prop:core"]
 
@@ -540,6 +585,7 @@ line = 834
 role = "main"
 kind = "proposition"
 statement = "LA_s(A,b) for q = M + 1, M ≥ 4, A ≥ M − 2, b ≥ 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.LAs_of_cofactor_one"]
 deps = ["loc:lem:moves", "loc:lem:fixed-points", "thm:prime-kernel-short-extraction-general", "loc:pre:completion"]
 
@@ -551,6 +597,7 @@ line = 852
 role = "main"
 kind = "theorem"
 statement = "LA_s(C_2 ⋉ C_q; A, b) for all A, b ≥ 1; the N-blocks in (II) can be taken to be terms of N or pairs of reflections"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.LAs_of_two", "Davenport.FrobeniusData.LAs_of_two_blocks"]
 deps = ["loc:def:alternative", "frobenius-structure"]
 
@@ -562,6 +609,7 @@ line = 898
 role = "main"
 kind = "theorem"
 statement = "LA_s(C_3 ⋉ C_7; A, b) for A ≥ b ≥ 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.FrobeniusData.LAs_of_three"]
 deps = ["loc:lem:moves", "loc:lem:multiplicity", "loc:lem:fixed-points", "loc:pre:completion"]
 
@@ -573,6 +621,7 @@ line = 926
 role = "main"
 kind = "theorem"
 statement = "X = A ⋊ ⟨x⟩, A = ∏ C_{p^{b_ν}}, ord(x) = r p^a with r ∣ p − 1, x acting on A/Φ(A) as a scalar of order r: D_ord(X) = 𝖽(X) + 1 = r p^a + Σ(p^{b_ν} − 1). For x acting in this way on A ≠ 1, ord(x) = r p^a for some a iff the kernel of the action of ⟨x⟩ on A is a p-group"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.orderedDavenport_eq_and_smallDavenport_eq", "Davenport.orderedDavenport_eq_and_smallDavenport_eq_of_frattini", "Davenport.exists_sublist_prod_eq_one_of_primary", "Davenport.orderedDavenport_eq_card_add_smallDavenport", "Davenport.exists_orderOf_eq_mul_pow_iff", "Davenport.smallDavenport_one_of_primary", "Davenport.exists_sublist_prod_eq_one_of_hom"]
 deps = ["eq:scalar-filtration", "def:constants"]
 
@@ -585,6 +634,7 @@ line = 1003
 role = "main"
 kind = "equation"
 statement = "In the notation of pp:thm:ordinary, V_t(1 − ξ^{−tu} g) ⊆ V_{t+1} for g = x^u v, where V_t = Σ_{i+j≥t} P_j(x) I^i; moreover 1 ∈ V_0 and V_{m+δ} = 0, m = ord(x), δ = Σ(p^{b_ν} − 1)"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.groupFiltration", "Davenport.mul_one_sub_single_mem_groupFiltration", "Davenport.groupFiltration_eq_bot", "Davenport.exists_sublist_prod_eq_one_of_filtration", "Davenport.one_mem_mixedFiltration"]
 deps = []
 
@@ -596,6 +646,7 @@ line = 1022
 role = "main"
 kind = "theorem"
 statement = "If m ≤ p^b and C_C(N) is a p-group, then 𝖽ₖ(G(m,p^b,λ)) = kp^b + m − 2; here m = r p^a with r = ord_p(λ)"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.IsSplitMetacyclic.smallDavenport_eq_of_isPGroup", "Davenport.IsSplitMetacyclic.exists_eq_orderOf_mul_pow", "Davenport.davenportFormula_of_primary"]
 deps = ["eq:intro-lower", "thm:one-faithful-prime", "pre:lem:divisible", "pre:lem:colours", "metacyclic-groups", "loc:def:alternative", "loc:int:transfer", "tr:prop:local-input", "frobenius-structure", "pp:thm:ordinary"]
 
@@ -608,6 +659,7 @@ line = 1074
 role = "main"
 kind = "equation"
 statement = "The formula for the faithful types (m',n',λ') with n' ∣ n and m'n' < mn"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.DavenportFormula", "Davenport.InductiveHypothesis"]
 deps = ["def:constants", "metacyclic-groups"]
 
@@ -619,6 +671,7 @@ line = 1079
 role = "main"
 kind = "lemma"
 statement = "If the action is faithful, eq:inductive-hypothesis holds, n is not a prime power and d = ord_p(λ) > 1 for a prime p ∣ n, then for A = n/p, b = m/d, L = ⟨x^d,y⟩, W = ⟨x^d,y^p⟩: b < A, 𝖽ⱼ(W) = 𝖽ⱼ(L/U_p) = jA + b − 2, 𝖽ⱼ(L) = jn + b − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.div_orderOf_lt_div", "Davenport.smallDavenport_coordSubgroup", "Davenport.smallDavenport_quotient_zpowers"]
 deps = ["metacyclic-groups", "tr:lem:normal", "eq:inductive-hypothesis"]
 paper_only = ["eq:intro-lower", "lem:inductive-short-packing", "pre:lem:ranktwo"]
@@ -631,6 +684,7 @@ line = 1121
 role = "main"
 kind = "proposition"
 statement = "If the action is faithful, eq:inductive-hypothesis holds, n is not a prime power, p is its least prime divisor, d = ord_p(λ) > 1 and p ≥ 4d + 1, then 𝖽ₖ(G) = kn + m − 2 for every k ≥ 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.smallDavenport_le_of_large_cofactor", "Davenport.davenportFormula_of_large_cofactor"]
 deps = ["eq:intro-lower", "lem:block-insertion", "pre:lem:colours", "metacyclic-groups", "frobenius-structure", "eq:inductive-hypothesis", "cl:lem:centralizer"]
 
@@ -642,6 +696,7 @@ line = 1224
 role = "accessory"
 kind = "proposition"
 statement = "If v_p(m) ≤ v_p(n) and λ ≡ 1 mod p for every prime p dividing |C_C(N)|, then 𝖽ₖ(G) = kn + m − 2 for every k ≥ 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.bass_multiwise_nonfaithful", "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful", "Davenport.davenportFormula_of_nonfaithful"]
 deps = ["thm:main", "lem:inductive-short-packing", "pre:lem:ranktwo", "eq:intro-lower", "metacyclic-groups"]
 
@@ -653,6 +708,7 @@ line = 1244
 role = "accessory"
 kind = "corollary"
 statement = "For n = p^b: 𝖽ₖ(G) = kn + m − 2 for every k iff m ≤ n and C_C(N) is a p-group; then D_ord(G) = n + m − 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.bass_multiwise_prime_pow_iff", "Davenport.IsSplitMetacyclic.forall_smallDavenport_eq_iff_of_prime_pow", "Davenport.IsSplitMetacyclic.orderedDavenport_eq_of_isPGroup"]
 deps = ["def:constants", "eq:intro-lower", "metacyclic-groups", "pp:thm:ordinary", "pp:thm:primary"]
 
@@ -664,6 +720,7 @@ line = 1265
 role = "accessory"
 kind = "corollary"
 statement = "If the action is faithful and Z ≤ Z(G), then 𝖽ₖ(G/Z) = kn/|Z| + m − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.bass_multiwise_quotient_center", "Davenport.bass_multiwise_quotient_center_internal"]
 deps = ["app:prop:nonfaithful", "metacyclic-groups"]
 
@@ -675,6 +732,7 @@ line = 1281
 role = "accessory"
 kind = "corollary"
 statement = "For a faithful action, r ≥ 1, h = gcd(n,r), gcd(m,h) = 1 and λ ≡ 1 mod h: the least length which forces k disjoint product-one subsequences of length divisible by r is k·lcm(n,r) + mh − 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.isLeast_dvd_card_of_faithful", "Davenport.sInv_dvd_card_of_faithful", "Davenport.isLeast_dvd_card_of_coprime"]
 deps = ["thm:main", "lem:inductive-short-packing", "metacyclic-groups", "app:prop:nonsplit"]
 paper_only = ["pre:lem:divisible"]
@@ -687,6 +745,7 @@ line = 1314
 role = "accessory"
 kind = "corollary"
 statement = "Under the hypothesis of app:prop:nonfaithful, if m ∤ n or ord_q(λ) = m for a prime q ∣ n: the least length which forces k disjoint product-one subsequences of length ≤ exp(G) is kn + m − 1; 𝗌_{≤exp(G)}(G) = n + m − 1"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.short_constants_exponent", "Davenport.IsSplitMetacyclic.isLeast_length_short_exponent", "Davenport.IsSplitMetacyclic.sLE_exponent_eq"]
 deps = ["def:constants", "thm:one-faithful-prime", "metacyclic-groups", "app:prop:nonfaithful"]
 
@@ -698,6 +757,7 @@ line = 1342
 role = "accessory"
 kind = "proposition"
 statement = "N ⊴ G cyclic of order n, G = N⟨x⟩, m = |G/N| ∣ n, x^m ∈ N^m: 𝖽ₖ(G) = kn + m − 2 and 𝗌_{≤n}(G) ≤ n + 2m − 2; the hypotheses hold if |N| = exp(G) and G/N is cyclic"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.smallDavenport_of_nonsplit", "Davenport.sLE_le_of_nonsplit", "Davenport.smallDavenport_of_natCard_eq_exponent", "Davenport.nonsplit_hypotheses_of_natCard_eq_exponent"]
 deps = ["eq:intro-lower", "eq:cyclic-multiwise", "lem:inductive-short-packing", "pre:lem:ranktwo"]
 
@@ -709,6 +769,7 @@ line = 1383
 role = "accessory"
 kind = "corollary"
 statement = "For a finite p-group C ⋉ A with A abelian and C cyclic acting trivially on A/Φ(A): D_ord(G) = 𝖽(G) + 1 = L(G); also D_ord(G) ≤ L(G) for every finite p-group"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.loewyLength", "Davenport.orderedDavenport_le_loewyLength", "Davenport.orderedDavenport_eq_loewyLength"]
 deps = ["pp:thm:ordinary", "eq:scalar-filtration"]
 
@@ -721,6 +782,7 @@ line = 57
 role = "accessory"
 kind = "text"
 statement = "Faithful action iff ord_n(λ) = m; for a faithful action, f(G) = n iff the conclusion of thm:one-faithful-prime holds for every k; the example G(6,14,3) ≃ C₂ × Hol(C₇)"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.IsSplitMetacyclic.faithful_iff", "Davenport.IsSplitMetacyclic.fInv_eq_iff", "Davenport.nonempty_metacyclicGroup_six_fourteen_mulEquiv", "Davenport.center_metacyclicGroup_six_fourteen_ne_bot", "Davenport.fInv_metacyclicGroup_six_fourteen", "Davenport.smallDavenport_metacyclicGroup_six_fourteen"]
 deps = ["eq:intro-lower", "thm:main", "thm:one-faithful-prime", "cor:short-constants", "prop:kernel-reduction", "metacyclic-groups"]
 
@@ -733,6 +795,7 @@ line = 1328
 role = "accessory"
 kind = "text"
 statement = "f(G) ≤ e(G) ≤ 𝖽(G) + 1; f(Hol(C_p)) = p, 𝖽ₖ(Hol(C_p)) = kp + p − 3; f < e < 𝖽 + 1 for Hol(C_p), p ≥ 5"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_section9.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.eInv", "Davenport.isGreatest_eInv", "Davenport.fInv_le_eInv", "Davenport.eInv_le", "Davenport.fInv_holomorph", "Davenport.smallDavenport_holomorph", "Davenport.fInv_lt_eInv_lt_holomorph"]
 deps = ["introduction-remarks", "thm:main", "cor:short-constants", "metacyclic-groups", "frobenius-structure"]
 
@@ -745,5 +808,6 @@ line = 165
 role = "accessory"
 kind = "text"
 statement = "Lines 165, 193, 586 and 706: f(G) = min{ℓ ≥ 1 : 𝗌_{≤ℓ}(G) = 𝖽(G) + 1}; 𝖽ₖ(G) ≤ 𝖽(G) + (k−1)f(G); for A ⊴ G, 𝗌_{≤f(A)f(G/A)}(G) ≤ f(G/A)𝖽(A) + 𝖽(G/A) + 1, hence 𝖽(G) ≤ f(G/A)𝖽(A) + 𝖽(G/A), with f(G) ≤ f(A)f(G/A) in case of equality; |𝒫(W)| = ord(b) if W is non-empty and zero-sum with all terms equal to b; if q is prime, e ≥ 1, M ∣ q − 1 and ord_{q^e}(λ) = M, then ord_q(λ) = M, so that thm:one-faithful-prime applies to C_M ⋉_λ C_{q^e} and 𝖽ₖ = kq^e + M − 2"
+review = "Faithful ([review](Audit/reports/2026-12-27_semantic_review_labels.md), [audit](Audit/reports/2026-12-27_audit.md))"
 lean = ["Davenport.isLeast_fInv", "Davenport.smallDavenport_le_add_mul_fInv", "Davenport.sLE_fInv_mul_fInv_le", "Davenport.smallDavenport_le_fInv_mul_add", "Davenport.fInv_le_fInv_mul_fInv", "Davenport.card_partialSums_replicate", "Davenport.one_faithful_prime_of_prime_pow"]
 deps = ["def:constants", "lem:inductive-short-packing", "metacyclic-groups", "thm:one-faithful-prime"]

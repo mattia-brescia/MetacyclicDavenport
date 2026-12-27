@@ -1,48 +1,59 @@
 # Independent verification
 
-Nothing in this procedure requires trust in the agents who wrote the proofs. What has to be trusted is
-listed at the end. In a clean checkout `scripts/verify.sh` performs steps 4, 5 and 6.
+There are two different questions: whether the proofs are correct, which is decided by machines, and whether the
+statements say what the paper says, which is a matter of reading. The table says how each part of the library is
+covered.
+
+| What | Is it proved? | Does it say what the paper says? |
+|---|---|---|
+| The 7 theorems of `Challenge/Main.lean` (Theorems 1.1, 1.2, Corollary 1.3) | comparator | read this file: 140 lines, no other needed |
+| The 13 theorems of `Challenge/Further.lean` (other main results) | comparator | read this file and the previous one |
+| The other declarations in `Audit/graph.toml` (all the labels of the paper) | `lake check` | reviews in `Audit/reports/`; `scripts/graph.py` checks that nothing has changed since |
+| The rest of the library, and the files of other authors in `vendor/` | `lake check` | no statement of the paper |
+
+## Procedure
 
 1. **Clean checkout.** Clone the repository in a new directory; do not copy `.lake`.
-2. **Toolchain.** Install `elan`; the file `lean-toolchain` selects Lean v4.37.1. `lake-manifest.json`
-   fixes every dependency by commit (Mathlib `58f6e1ab`). The scripts need Python 3.11 or later.
-3. **Read the statements.** `Challenge/Main.lean` is self-contained: 140 lines, with all the
-   definitions. Compare it with the introduction of the paper in `sources/`. The statements of the other
-   main results (`thm:phase-lemma`, `tr:prop:local-input`, `pp:thm:ordinary`, Section 9) and the
-   definitions which they need are in `Challenge/Further.lean`.
-4. **Compare and check**, before any other build: the comparator supposes that nothing of the project has been
-   compiled yet. On Linux, with `bubblewrap` installed:
+2. **Toolchain.** Install `elan`; the file `lean-toolchain` selects Lean v4.37.1. `lake-manifest.json` fixes every
+   dependency by commit (Mathlib `58f6e1ab`). The scripts need Python 3.11 or later. On Linux install also
+   `bubblewrap`, which isolates the code to be checked; it needs unprivileged user namespaces, which some systems
+   forbid (Ubuntu from 24.04 on, where an AppArmor profile for `bwrap` is needed).
+3. **Read the statements** of the Challenge, and compare them with the introduction of the paper in `sources/`.
+4. **Run the machines**: `scripts/verify.sh`. The last line must be `Everything is in order.` It does the following,
+   and one can do the same by hand:
 
-   ```
-   lake exe cache get
-   lake comparator --paranoid
-   lake comparator --paranoid --config=Audit/comparator/further.json
-   ```
+   * `scripts/check_text.py`, before any code of the library is run: original files of the paper and of `vendor/`;
+     approved versions of the Challenge; configurations of the comparator which name all the theorems of the Challenge
+     and only the three standard axioms; no options which concern the kernel; no word by which a proof could avoid the
+     kernel, code could be run during the compilation, or a notation could change its meaning; every label of the paper
+     in the graph.
+   * `lake exe cache get`, which downloads the compiled files of Mathlib.
+   * `lake comparator --paranoid`, and `lake comparator --paranoid --config=Audit/comparator/further.json`: the library
+     proves exactly the statements of the Challenge, with the axioms `propext`, `Classical.choice`, `Quot.sound` only,
+     and the proofs, with everything they use in Mathlib, are accepted by the kernel of Lean and by the independent
+     checkers distributed with it. The verdict must be `Your solution is okay!`.
+   * `lake check`: every declaration of the library and of the files on which it depends is accepted by the kernel, and
+     no other axiom is used.
+   * `lake build Davenport Challenge Tests` and `scripts/check.sh`: the tests of the definitions compile; no reviewed
+     statement has changed; the dependencies declared in the graph are those of the proofs. The only warnings about
+     `sorry` are those of the Challenge.
 
-   The first line downloads the compiled Mathlib. The second is about `Challenge/Main.lean`, the third about
-   `Challenge/Further.lean`: they verify that the library proves exactly the statements of the Challenge, with
-   axioms among `propext`, `Classical.choice`, `Quot.sound`, and replay the proofs in the kernel of Lean and in
-   the independent checkers distributed with it. The verdict must be `Your solution is okay!`. For the
-   strictest guarantee each of the two runs should have its own clean checkout.
-
-   `bubblewrap` needs unprivileged user namespaces, which some systems forbid (Ubuntu from 24.04 on, where an
-   AppArmor profile for `bwrap` is needed). On macOS there is no sandbox: add `--inadvisably-no-sandbox`.
-5. **Build.** `lake build Davenport Challenge Tests`. The only warnings about `sorry` are those of the
-   Challenge.
-6. **Integrity.** `scripts/check.sh` verifies the hash of the paper, the frozen statements, the absence
-   of `sorry` and of anything that could bypass the kernel, the axioms of every declaration listed in
-   `Audit/graph.toml`, that no statement has changed after its review (`Audit/reviewed.json`), and that the
-   dependencies declared in the graph are those of the proofs (`scripts/graph_deps.py`).
-7. **Tests of the definitions.** `Tests/` contains small computations with the definitions (not needed
-   for the proofs) which would fail if a definition did not mean what it should. The three files
-   `SemanticChecks*.lean` were written by the reviewers of the statements.
+   **Each of these runs needs a tree of its own, in which nothing of the project has been compiled.** The comparator
+   compiles the Challenge before the library, and would not notice that a compiled file already there is not the one
+   which corresponds to the source. The script makes a copy for each run.
+5. **Tests of the definitions.** `Tests/` contains small computations with the definitions (not needed for the
+   proofs) which would fail if a definition did not mean what it should. The three files `SemanticChecks*.lean`
+   were written by the reviewers of the statements.
 
 ## What has to be trusted
 
-* The kernel of Lean, or one of the independent checkers (the comparator runs `lean4lean`, `nanoda`,
-  `con-leche` and `con-ron` besides the kernel of Lean).
-* `lakefile.toml` and `lake-manifest.json`, short files which only name official repositories and commits, and
-  those repositories.
+* The kernel of Lean, or one of the independent checkers (the comparator runs `lean4lean`, `nanoda`, `con-leche` and
+  `con-ron` besides the kernel of Lean).
+* `lakefile.toml` and `lake-manifest.json`, short files which only name official repositories and commits; those
+  repositories; their compiled files, as far as the definitions are concerned (the proofs are checked again).
 * The definitions of Mathlib which occur in the Challenge: `Multiset`, `List`, `PresentedGroup`, `ZMod`,
   `orderOf`, `Nat.card`, `sSup`, `iInf`, …
-* That the statements of the Challenge say what the paper says, which is a matter of reading.
+* That the statements of the Challenge say what the paper says; for the other labels, the reviews.
+* **Without a sandbox, that is on macOS** (option `--inadvisably-no-sandbox`): that the library does not tamper with the
+  verification while it is compiled. It contains no code which is run during the compilation; `scripts/check_text.py`
+  looks for it, but a verdict which does not depend on the good faith of the authors needs Linux.

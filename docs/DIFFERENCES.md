@@ -1,8 +1,12 @@
 # Differences between the proofs of the paper and the formalized proofs
 
 The statements are those of arXiv:2612.37532v1. This file lists the points where the formalized proof
-does something else, with the reason. No step of the paper turned out to be wrong. Labels are those of
-`Bass_multiwise.tex`; the details are in the docstrings of the files quoted.
+does something else, with the reason. Labels are those of `Bass_multiwise.tex`; the details are in the
+docstrings of the files quoted.
+
+No statement of the paper turned out to be false, and no step which the formalized proofs follow turned out to
+be wrong. The steps which are replaced here by another argument are not verified by Lean: the agents who
+replaced them and the auditor (`Audit/reports/2026-12-27_audit.md`) have read them and found no error.
 
 ## Simplifications which could be useful in the paper
 
@@ -84,9 +88,10 @@ does something else, with the reason. No step of the paper turned out to be wron
 
 ## Redundant hypotheses
 
-They are kept in the final statements, where they are part of the definition of `G(m,n,λ)`:
-`λ^m ≡ 1 (mod n)` follows from `ord_n(λ) = m`. In `tr:prop:transfer`, `cl:lem:large-cofactor` and
-`thm:one-faithful-prime` the hypothesis `k ≥ 1` can be dropped.
+They are kept in the Lean statements. The condition `λ^m ≡ 1 (mod n)`, which is part of the definition of
+`G(m,n,λ)`, follows from `ord_n(λ) = m`. The hypothesis `k ≥ 1` is not needed in `thm:one-faithful-prime`, in
+`loc:int:transfer` and for the inequality `𝖽ₖ(G) ≤ kn + m - 2` of `cl:lem:large-cofactor`. It is needed for the
+equality `𝖽ₖ(G) = kn + m - 2`, here as in `thm:main`: `𝖽₀(G) = 0` for every group, while `m - 2` can be positive.
 
 ## Remarks on statements of the paper
 

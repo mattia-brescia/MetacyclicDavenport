@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
 """Compute the state of every node of Audit/graph.toml; write DEPENDENCIES.md, Audit/state.json.
 
-Usage: scripts/graph.py [--check | --fingerprints | --reviewed COMMIT LABEL...]
+Usage: scripts/graph.py [--check [--draft] | --fingerprints | --reviewed COMMIT LABEL...]
 
 The script asks Lean, for each declaration named in the graph, whether it exists in the library
 `Davenport`, in which module, which axioms it uses, and the fingerprint of its statement: a hash of its
 type and of all the definitions of the library on which the type depends. The names which do not exist are
 searched in the text of `Skeleton/` and `Wip/`. Run `lake build Davenport` first.
 
+The axioms are found by following the terms, proofs included, and not read from the table which Lean stores with
+the compiled files. The same is done for all the declarations of the library, also those of no node.
+
 A node counts as reviewed if it has a field `review` and the fingerprints of all its declarations are
 those recorded in Audit/reviewed.json at the time of the review: if a statement, or a definition on which it
 depends, changes after the review, the node loses the state SEMANTICALLY REVIEWED.
 
-  --check         write nothing; the exit code is 1 if DEPENDENCIES.md is not up to date, if a declaration
-                  uses a non-standard axiom, or if a reviewed statement has changed
+  --check         write nothing; the exit code is 1 if DEPENDENCIES.md is not up to date, if a declaration of the
+                  library uses a non-standard axiom, if a node is not FULLY VERIFIED, for instance because a
+                  statement has no review or has changed after it, or if a reviewed declaration has left the graph
+  --draft         with --check: nodes which are not FULLY VERIFIED are only listed
   --fingerprints  print the fingerprints of all the declarations
   --reviewed      record the present statements of the nodes LABEL... (`all`: of the nodes which have a field
                   `review`) as those reviewed at COMMIT
 """
+import collections
 import json
 import pathlib
 import re
@@ -63,23 +69,60 @@ def fingerprint (env : Environment) (n : Name) : UInt64 := Id.run do
     h := mixHash h (mixHash d.hash (mixHash (hash ci.levelParams.length) (hash ((meaning ci).map (·.hash)))))
   return h
 
+/-- The constants which occur in a declaration; for an inductive type, in the whole mutual block. -/
+def occurring (env : Environment) (ci : ConstantInfo) : Array Name :=
+  match ci with
+  | .inductInfo i => i.all.toArray.flatMap fun t => match env.find? t with
+    | some (.inductInfo j) => j.type.getUsedConstants ++
+        j.ctors.toArray.flatMap fun c => ((env.find? c).map (·.type.getUsedConstants)).getD #[]
+    | _ => #[]
+  | .ctorInfo c => #[c.induct]
+  | ci => ci.type.getUsedConstants ++
+      ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[]
+
+/-- The axioms on which `n` depends, found by following the terms, proofs included. -/
+partial def axiomsOf (env : Environment) (n : Name) : StateM (NameMap NameSet) NameSet := do
+  if let some a := (← get).find? n then return a
+  modify (·.insert n {{}})
+  let some ci := env.find? n | return {{}}
+  let mut ax : NameSet := if ci matches .axiomInfo _ then NameSet.empty.insert n else {{}}
+  for d in occurring env ci do
+    ax := (← axiomsOf env d).foldl (·.insert ·) ax
+  modify (·.insert n ax)
+  return ax
+
+def show' (a : NameSet) : String := ",".intercalate (a.toList.map toString)
+
 run_cmd do
   let env ← getEnv
+  let mut st : NameMap NameSet := {{}}
   for n in [{names}] do
     match env.find? n with
     | none => IO.println s!"@@ {{n}} | MISSING | | |"
     | some _ =>
-      let ax ← liftCoreM (collectAxioms n)
+      let (ax, st') := (axiomsOf env n).run st
+      st := st'
       let mod := match env.getModuleIdxFor? n with
         | some i => toString (env.header.moduleNames[i.toNat]!)
         | none => "?"
-      let axs := ",".intercalate (ax.toList.map toString)
-      IO.println s!"@@ {{n}} | FOUND | {{mod}} | {{axs}} | {{fingerprint env n}}"
+      IO.println s!"@@ {{n}} | FOUND | {{mod}} | {{show' ax}} | {{fingerprint env n}}"
+  let library := env.constants.fold (init := #[]) fun (a : Array Name) n _ =>
+    match env.getModuleIdxFor? n with
+    | some i => if (`Davenport).isPrefixOf env.header.moduleNames[i.toNat]! ||
+        (`PaperLib).isPrefixOf env.header.moduleNames[i.toNat]! then a.push n else a
+    | none => a
+  let mut all : NameSet := {{}}
+  for n in library do
+    let (ax, st') := (axiomsOf env n).run st
+    st := st'
+    all := ax.foldl (·.insert ·) all
+  IO.println s!"@@ * | FOUND | {{library.size}} | {{show' all}} | 0"
 """
 
 
 def query(imports, names):
-    """Return {name: (module, axioms, fingerprint)} for the names which exist after importing `imports`."""
+    """Return {name: (module, axioms, fingerprint)} for the names which exist after importing `imports`; under `*`,
+    the number of all the declarations of the library, and the axioms which they use."""
     if not names:
         return {}
     text = LEAN.format(imports="\n".join(f"import {i}" for i in imports),
@@ -130,6 +173,7 @@ def main():
     nodes = tomllib.loads((ROOT / "Audit/graph.toml").read_text())["node"]
     names = sorted({d for n in nodes for d in n["lean"]})
     main_lib = query(["Davenport"], names)
+    total, used, _ = main_lib.pop("*")
     rest = [n for n in names if n not in main_lib]
     draft = drafts(rest)
 
@@ -229,22 +273,35 @@ def main():
             "  class " + ",".join(closed) + " closed;", "```", ""]
     text = "\n".join(out)
     target = ROOT / "DEPENDENCIES.md"
+
+    lost = sorted(set(reviewed) - set(names))
+    failed = bool(bad or changed_since or lost or used - ALLOWED)
     for d in bad:
         print("non-standard axioms:", d, sorted(main_lib[d][1] - ALLOWED))
+    if used - ALLOWED:
+        print("non-standard axioms in the library:", sorted(used - ALLOWED))
     for d in changed_since:
         print("not reviewed in its present form:", d)
-    for n in nodes:
-        print(f"{n['state']:28} {n['label']}")
+    for d in lost:
+        print("reviewed, but in no node of the graph:", d)
+    incomplete = [n for n in nodes if n["state"] != "FULLY VERIFIED"]
+    for n in incomplete:
+        print(f"{n['state']}: {n['label']}")
+    states = collections.Counter(n["state"] for n in nodes)
+    print(f"{len(nodes)} nodes with {len(names)} declarations: " + ", ".join(
+        f"{k} {state}" for state, k in states.items()) + f". The {total} declarations of the library use the axioms "
+        + (", ".join(sorted(used)) or "none") + ".")
     if check:
         if not target.exists() or target.read_text() != text:
             print("DEPENDENCIES.md is not up to date")
-            sys.exit(1)
+            failed = True
+        failed |= bool(incomplete) and "--draft" not in sys.argv
     else:
         target.write_text(text)
         state = {n["label"]: {"state": n["state"], "lean": {d: main_lib[d][0] for d in n["lean"]
                                                             if d in main_lib}} for n in nodes}
         (ROOT / "Audit/state.json").write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n")
-    sys.exit(1 if bad or changed_since else 0)
+    sys.exit(1 if failed else 0)
 
 
 main()
