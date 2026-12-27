@@ -76,18 +76,18 @@ the dependencies are FULLY VERIFIED.
 
 ## Accessory results
 
-0 of 8 closed.
+4 of 8 closed.
 
 | Label (line) | Statement | Lean | Direct dependencies | State | Review |
 |---|---|---|---|---|---|
 | `metamn` (441) | **Remark on metacyclic groups of the form C_m ⋉ C_n.** Not used |  |  | NOT STARTED |  |
-| `app:prop:nonfaithful` (1224) | **Non-faithful actions.** Section 9 |  | `thm:main` | NOT STARTED |  |
-| `app:cor:primary-nonfaithful` (1244) | **Non-faithful actions, n a prime power.** Section 9 |  | `app:prop:nonfaithful` | NOT STARTED |  |
-| `app:cor:central-quotients` (1265) | **Central quotients.** Section 9 |  | `app:prop:nonfaithful` | NOT STARTED |  |
-| `cor:congruence` (1281) | **Congruence conditions on λ.** Section 9 |  | `thm:main` | NOT STARTED |  |
-| `cor:eta` (1314) | **The invariant η.** Section 9 |  | `thm:one-faithful-prime` | NOT STARTED |  |
-| `app:prop:nonsplit` (1342) | **Non-split metacyclic groups.** Section 9 |  | `thm:main` | NOT STARTED |  |
-| `app:cor:dimitrov` (1383) | **Dimitrov's inequality.** Section 9 |  | `app:prop:nonsplit` | NOT STARTED |  |
+| `app:prop:nonfaithful` (1224) | **Non-faithful actions.** If v_p(m) ≤ v_p(n) and λ ≡ 1 mod p for every prime p dividing \|C_C(N)\|, then 𝖽ₖ(G) = kn + m − 2 | `bass_multiwise_nonfaithful` (Metacyclic.NonFaithful)<br>`IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful` (Metacyclic.NonFaithful) | `thm:main`, `lem:inductive-short-packing`, `pre:lem:ranktwo`, `eq:intro-lower`, `metacyclic-groups` | KERNEL VERIFIED |  |
+| `app:cor:primary-nonfaithful` (1244) | **Non-faithful actions, n a prime power.** For n = p^b: 𝖽ₖ(G) = kn + m − 2 for every k iff m ≤ n and C_C(N) is a p-group; then D_ord(G) = n + m − 1 | `bass_multiwise_prime_pow_iff` (Metacyclic.NonFaithfulPrimary)<br>`IsSplitMetacyclic.forall_smallDavenport_eq_iff_of_prime_pow` (Metacyclic.NonFaithfulPrimary)<br>`IsSplitMetacyclic.orderedDavenport_eq_of_isPGroup` (Metacyclic.NonFaithfulPrimary) | `pp:thm:primary`, `pp:thm:ordinary`, `eq:intro-lower`, `metacyclic-groups` | KERNEL VERIFIED |  |
+| `app:cor:central-quotients` (1265) | **Central quotients.** If the action is faithful and Z ≤ Z(G), then 𝖽ₖ(G/Z) = kn/\|Z\| + m − 2 | `bass_multiwise_quotient_center` (Metacyclic.CentralQuotients)<br>`bass_multiwise_quotient_center_internal` (Metacyclic.CentralQuotients) | `app:prop:nonfaithful`, `metacyclic-groups` | KERNEL VERIFIED |  |
+| `cor:congruence` (1281) | **Congruence conditions on λ.** Least length forcing k disjoint product-one subsequences of length divisible by r: k·lcm(n,r) + m·gcd(n,r) − 1 |  | `thm:main`, `lem:inductive-short-packing`, `pre:lem:divisible` | NOT STARTED |  |
+| `cor:eta` (1314) | **The invariant η.** Under the hypotheses of app:prop:nonfaithful, if m ∤ n or ord_q(λ) = m for a prime q ∣ n: 𝗌_{≤exp(G)}(G) = n + m − 1, with k disjoint subsequences | `short_constants_exponent` (Metacyclic.Exponent)<br>`IsSplitMetacyclic.isLeast_length_short_exponent` (Metacyclic.Exponent)<br>`IsSplitMetacyclic.sLE_exponent_eq` (Metacyclic.Exponent) | `app:prop:nonfaithful`, `thm:one-faithful-prime`, `eq:intro-lower` | KERNEL VERIFIED |  |
+| `app:prop:nonsplit` (1342) | **Non-split metacyclic groups.** G/N cyclic of order m ∣ n, G = N⟨x⟩, x^m ∈ N^m: 𝖽ₖ(G) = kn + m − 2 and 𝗌_{≤n}(G) ≤ n + 2m − 2 |  | `lem:inductive-short-packing`, `pre:lem:ranktwo`, `eq:cyclic-multiwise` | NOT STARTED |  |
+| `app:cor:dimitrov` (1383) | **Dimitrov's inequality.** For a p-group C ⋉ A with C cyclic acting trivially on A/Φ(A): D_ord(G) = 𝖽(G) + 1 = L(G) |  | `pp:thm:ordinary`, `eq:scalar-filtration` | NOT STARTED |  |
 
 ## Graph
 

@@ -573,9 +573,9 @@ title = "Non-faithful actions"
 line = 1224
 role = "accessory"
 kind = "proposition"
-statement = "Section 9"
-lean = []
-deps = ["thm:main"]
+statement = "If v_p(m) ≤ v_p(n) and λ ≡ 1 mod p for every prime p dividing |C_C(N)|, then 𝖽ₖ(G) = kn + m − 2"
+lean = ["Davenport.bass_multiwise_nonfaithful", "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful"]
+deps = ["thm:main", "lem:inductive-short-packing", "pre:lem:ranktwo", "eq:intro-lower", "metacyclic-groups"]
 
 [[node]]
 label = "app:cor:primary-nonfaithful"
@@ -583,9 +583,9 @@ title = "Non-faithful actions, n a prime power"
 line = 1244
 role = "accessory"
 kind = "corollary"
-statement = "Section 9"
-lean = []
-deps = ["app:prop:nonfaithful"]
+statement = "For n = p^b: 𝖽ₖ(G) = kn + m − 2 for every k iff m ≤ n and C_C(N) is a p-group; then D_ord(G) = n + m − 1"
+lean = ["Davenport.bass_multiwise_prime_pow_iff", "Davenport.IsSplitMetacyclic.forall_smallDavenport_eq_iff_of_prime_pow", "Davenport.IsSplitMetacyclic.orderedDavenport_eq_of_isPGroup"]
+deps = ["pp:thm:primary", "pp:thm:ordinary", "eq:intro-lower", "metacyclic-groups"]
 
 [[node]]
 label = "app:cor:central-quotients"
@@ -593,9 +593,9 @@ title = "Central quotients"
 line = 1265
 role = "accessory"
 kind = "corollary"
-statement = "Section 9"
-lean = []
-deps = ["app:prop:nonfaithful"]
+statement = "If the action is faithful and Z ≤ Z(G), then 𝖽ₖ(G/Z) = kn/|Z| + m − 2"
+lean = ["Davenport.bass_multiwise_quotient_center", "Davenport.bass_multiwise_quotient_center_internal"]
+deps = ["app:prop:nonfaithful", "metacyclic-groups"]
 
 [[node]]
 label = "cor:congruence"
@@ -603,9 +603,9 @@ title = "Congruence conditions on λ"
 line = 1281
 role = "accessory"
 kind = "corollary"
-statement = "Section 9"
+statement = "Least length forcing k disjoint product-one subsequences of length divisible by r: k·lcm(n,r) + m·gcd(n,r) − 1"
 lean = []
-deps = ["thm:main"]
+deps = ["thm:main", "lem:inductive-short-packing", "pre:lem:divisible"]
 
 [[node]]
 label = "cor:eta"
@@ -613,9 +613,9 @@ title = "The invariant η"
 line = 1314
 role = "accessory"
 kind = "corollary"
-statement = "Section 9"
-lean = []
-deps = ["thm:one-faithful-prime"]
+statement = "Under the hypotheses of app:prop:nonfaithful, if m ∤ n or ord_q(λ) = m for a prime q ∣ n: 𝗌_{≤exp(G)}(G) = n + m − 1, with k disjoint subsequences"
+lean = ["Davenport.short_constants_exponent", "Davenport.IsSplitMetacyclic.isLeast_length_short_exponent", "Davenport.IsSplitMetacyclic.sLE_exponent_eq"]
+deps = ["app:prop:nonfaithful", "thm:one-faithful-prime", "eq:intro-lower"]
 
 [[node]]
 label = "app:prop:nonsplit"
@@ -623,9 +623,9 @@ title = "Non-split metacyclic groups"
 line = 1342
 role = "accessory"
 kind = "proposition"
-statement = "Section 9"
+statement = "G/N cyclic of order m ∣ n, G = N⟨x⟩, x^m ∈ N^m: 𝖽ₖ(G) = kn + m − 2 and 𝗌_{≤n}(G) ≤ n + 2m − 2"
 lean = []
-deps = ["thm:main"]
+deps = ["lem:inductive-short-packing", "pre:lem:ranktwo", "eq:cyclic-multiwise"]
 
 [[node]]
 label = "app:cor:dimitrov"
@@ -633,6 +633,6 @@ title = "Dimitrov's inequality"
 line = 1383
 role = "accessory"
 kind = "corollary"
-statement = "Section 9"
+statement = "For a p-group C ⋉ A with C cyclic acting trivially on A/Φ(A): D_ord(G) = 𝖽(G) + 1 = L(G)"
 lean = []
-deps = ["app:prop:nonsplit"]
+deps = ["pp:thm:ordinary", "eq:scalar-filtration"]

@@ -378,24 +378,38 @@
   }
  },
  "app:prop:nonfaithful": {
-  "state": "NOT STARTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.bass_multiwise_nonfaithful": "Davenport.Metacyclic.NonFaithful",
+   "Davenport.IsSplitMetacyclic.smallDavenport_eq_of_nonfaithful": "Davenport.Metacyclic.NonFaithful"
+  }
  },
  "app:cor:primary-nonfaithful": {
-  "state": "NOT STARTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.bass_multiwise_prime_pow_iff": "Davenport.Metacyclic.NonFaithfulPrimary",
+   "Davenport.IsSplitMetacyclic.forall_smallDavenport_eq_iff_of_prime_pow": "Davenport.Metacyclic.NonFaithfulPrimary",
+   "Davenport.IsSplitMetacyclic.orderedDavenport_eq_of_isPGroup": "Davenport.Metacyclic.NonFaithfulPrimary"
+  }
  },
  "app:cor:central-quotients": {
-  "state": "NOT STARTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.bass_multiwise_quotient_center": "Davenport.Metacyclic.CentralQuotients",
+   "Davenport.bass_multiwise_quotient_center_internal": "Davenport.Metacyclic.CentralQuotients"
+  }
  },
  "cor:congruence": {
   "state": "NOT STARTED",
   "lean": {}
  },
  "cor:eta": {
-  "state": "NOT STARTED",
-  "lean": {}
+  "state": "KERNEL VERIFIED",
+  "lean": {
+   "Davenport.short_constants_exponent": "Davenport.Metacyclic.Exponent",
+   "Davenport.IsSplitMetacyclic.isLeast_length_short_exponent": "Davenport.Metacyclic.Exponent",
+   "Davenport.IsSplitMetacyclic.sLE_exponent_eq": "Davenport.Metacyclic.Exponent"
+  }
  },
  "app:prop:nonsplit": {
   "state": "NOT STARTED",
