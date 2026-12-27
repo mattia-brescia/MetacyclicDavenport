@@ -9,7 +9,7 @@ public import Davenport.Primary.OrderedDavenport
 public import Skeleton.LocalInput
 public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Quotients
-public import Skeleton.Reductions
+public import Davenport.Metacyclic.Reductions
 public import Skeleton.Transfer
 public import Wip.Metacyclic.OneFaithfulPrime
 public import Mathlib

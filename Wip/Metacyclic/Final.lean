@@ -10,7 +10,7 @@ public import Davenport.Metacyclic.LowerBound
 public import Davenport.Metacyclic.Quotients
 public import Skeleton.Primary
 public import Skeleton.Transfer
-public import Wip.Metacyclic.Reductions
+public import Davenport.Metacyclic.Reductions
 public import Wip.Metacyclic.Transfer
 public import Mathlib
 
