@@ -1,4 +1,4 @@
-# DavenportLean
+# MetacyclicDavenport
 
 Lean 4 formalization of M. Brescia, *Bass' conjecture and the multiwise Davenport constants of split
 metacyclic groups* (arXiv:2612.37532v1). The author's mandate is in `docs/MANDATE.md` and governs the

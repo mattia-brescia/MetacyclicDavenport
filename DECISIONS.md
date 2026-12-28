@@ -36,5 +36,6 @@ the orchestrator, open to revision.
 | D29 | 2026-12-27 | The records of `dati/` no longer contain local paths and the name of the computer (D16). For the earlier commits see D31. |
 | D30 | 2026-12-28 | The author read and approved `Challenge/Main.lean`. |
 | D31 | 2026-12-28 | At the request of the author the published repository shows neither a personal e-mail address nor the names of local folders, in any commit. The commits have therefore been written again in this repository, with `docs/HISTORY.md`, which says what was changed and gives the new name of every commit cited in the documents. |
+| D32 | 2026-12-28 | Name of the public repository, chosen by the author: `MetacyclicDavenport` (https://github.com/mattia-brescia/MetacyclicDavenport). The Lake package keeps the name `DavenportLean`: to change it would touch files already verified, for no gain. |
 
-Open for the author: publication (`docs/RELEASE.md`); nothing is published until then.
+Open for the author: the version 1.0.0 (`docs/RELEASE.md`).

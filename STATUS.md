@@ -20,12 +20,12 @@ Updated 28 December 2026. The state of every node is computed by `scripts/graph.
   `Audit/sabotage.py` tries them again; nobody but their author has examined the last corrections.
 * **The author has read and approved `Challenge/Main.lean`** (28 December 2026), and has had an external audit made with
   another model, GPT 6.3, which found no error. The author reported its outcome; its text is not in the repository.
-* No agent is at work, no process is running, `Skeleton/` and `Wip/` are empty. There is no remote.
+* No agent is at work, no process is running, `Skeleton/` and `Wip/` are empty.
 
 ## What waits for the author
 
-1. Publication. The author wants to open the repository on GitHub, from an institutional account; `docs/RELEASE.md` lists
-   the steps.
+1. The version 1.0.0: tag, archive with a DOI, blueprint in the web (`docs/RELEASE.md`). The repository is
+   https://github.com/mattia-brescia/MetacyclicDavenport.
 2. A later version of the paper on arXiv, with the improvements which the author takes from `docs/DIFFERENCES.md`.
    `sources/` keeps version 1, which is the one formalized.
 

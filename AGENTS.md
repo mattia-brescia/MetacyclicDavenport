@@ -1,4 +1,4 @@
-# Rules for every agent working on DavenportLean
+# Rules for every agent working on MetacyclicDavenport
 
 Goal: a Lean 4 formalization, checked by the kernel and faithful to the paper, of
 arXiv:2612.37532v1 (`sources/arXiv-2612.37532v1/Bass_multiwise.tex`, read-only). The only

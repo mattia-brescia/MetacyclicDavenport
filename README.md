@@ -1,4 +1,4 @@
-# DavenportLean
+# MetacyclicDavenport
 
 A Lean 4 library on product-one sequences over finite groups, and the formalization of
 
@@ -65,6 +65,8 @@ with those of the library, the proofs are checked by the kernel of Lean and by o
 lake exe cache get          # Mathlib, precompiled
 lake build
 ```
+
+The name of the Lake package is `DavenportLean`, the first name of the project; the library is imported as `Davenport`.
 
 ## Provenance
 

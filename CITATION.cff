@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: If you use this library, please cite it together with the paper which it formalizes.
 type: software
-title: "DavenportLean: a Lean 4 formalization of the multiwise Davenport constants of split metacyclic groups"
+title: "MetacyclicDavenport: a Lean 4 formalization of the multiwise Davenport constants of split metacyclic groups"
 version: 1.0.0
 license: Apache-2.0
+repository-code: https://github.com/mattia-brescia/MetacyclicDavenport
 authors:
   - family-names: Brescia
     given-names: Mattia
