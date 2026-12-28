@@ -1,6 +1,6 @@
 # Status
 
-Updated 27 December 2026. The state of every node is computed by `scripts/graph.py` and is in
+Updated 28 December 2026. The state of every node is computed by `scripts/graph.py` and is in
 [DEPENDENCIES.md](DEPENDENCIES.md); the report is [docs/REPORT.md](docs/REPORT.md).
 
 ## Where the work stands
@@ -18,18 +18,16 @@ Updated 27 December 2026. The state of every node is computed by `scripts/graph.
   `2026-12-27_audit2.md`). It had no objection to the theorems. With altered copies of the library it deceived the
   procedure of verification, the second time after a first correction. The ways which it found are closed, and
   `Audit/sabotage.py` tries them again; nobody but their author has examined the last corrections.
+* **The author has read and approved `Challenge/Main.lean`** (28 December 2026), and has had an external audit made with
+  another model, GPT 6.3, which found no error. The author reported its outcome; its text is not in the repository.
 * No agent is at work, no process is running, `Skeleton/` and `Wip/` are empty. There is no remote.
 
 ## What waits for the author
 
-1. To read `Challenge/Main.lean` (140 lines, only Mathlib), with the help of `docs/READING.md`, which explains the
-   notation. No machine can say whether a statement is that of the paper. For the other results there are the reviews,
-   and the two other files of `Challenge/` for whoever wants to compare them with the paper.
-2. Publication, if and when wanted. The repository is ready, with licence Apache-2.0; `docs/RELEASE.md` lists the steps,
-   and begins with a decision about the history.
-3. The remarks on the paper in `docs/DIFFERENCES.md`: no error was found, some proofs can be shortened.
-4. If wanted, an audit by Codex or by another reviewer: `Audit/BRIEF.md` is ready to be handed over. The first
-   auditor was an instance of the model which wrote the library.
+1. Publication. The author wants to open the repository on GitHub, from an institutional account; `docs/RELEASE.md` lists
+   the steps.
+2. A later version of the paper on arXiv, with the improvements which the author takes from `docs/DIFFERENCES.md`.
+   `sources/` keeps version 1, which is the one formalized.
 
 ## How to resume
 

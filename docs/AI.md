@@ -17,8 +17,9 @@
 * **Checks of the statements.** The correspondence between the Lean statements and the paper was reviewed by
   three agents who had not written them, and again by the auditor (`Audit/reports/`). They are instances of the
   same model which wrote the statements: this review is not a substitute for reading `Challenge/Main.lean`, which is
-  short and self-contained. As long as the author, or another mathematician, has not read it, the faithfulness of
-  the statements rests on these reviews.
+  short and self-contained. The author read and approved that file on 28 December 2026, and reported that an external
+  audit made with another model, GPT 6.3, found no error (its text is not in the repository). For the statements which
+  are not in that file the correspondence with the paper rests on the reviews and on the audits.
 * **Checks of the procedure.** The scripts which verify the repository were written by the orchestrator. The auditor
   tried twice to deceive them and succeeded; `docs/REPORT.md`, Section 4, says how, and what has been changed.
 * **External code.** See `vendor/README.md`. It was written by others, with their own use of AI; its proofs are
@@ -54,4 +55,5 @@ orchestrator then changed imports, names and docstrings, and added what the revi
 | auditor, first round (commit `f226bcd`) | everything, following `Audit/BRIEF.md`: the Challenge, the graph, the procedure of verification, the documents; the proofs of the paper, read by hand | `Audit/reports/2026-12-27_audit.md`; its alterations of the library are in `Audit/sabotage.py` |
 | the same auditor, second round (commits `0e7e264` and `f71c0a4`) | the corrected procedure and documents | `Audit/reports/2026-12-27_audit2.md`; `Audit/sabotage.py` |
 
-Decisions of the author: the mandate, the verification on Linux, the licence. Those which are waiting for the author are in `STATUS.md`.
+Decisions of the author: the mandate, the verification on Linux, the licence, the approval of `Challenge/Main.lean`, what the
+public history contains. Those which are waiting for the author are in `STATUS.md`.

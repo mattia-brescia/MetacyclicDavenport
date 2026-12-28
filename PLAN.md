@@ -14,8 +14,9 @@
 
 Each point waits for a decision of the author, or for a new session.
 
-1. **Reading of `Challenge/Main.lean` by the author**.
-2. **Release**: the steps are in `docs/RELEASE.md`.
+1. **Release**: the steps are in `docs/RELEASE.md`.
+2. **A later version of the paper on arXiv**, in which the author will use the remarks of `docs/DIFFERENCES.md`. The library
+   states and proves version 1, and `sources/` keeps that version.
 3. **General metacyclic groups**. The tools
    which are already general are listed in `docs/REPORT.md`, Section 5. Missing: a type for the metacyclic groups
    with `x^m = y^s`, to be modelled on `IsSplitMetacyclic` (elements `x`, `y` with their orders and relations, closed

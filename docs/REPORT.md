@@ -208,11 +208,11 @@ What was learnt:
 
 ## 7. For the author
 
-Decisions which only the author can take:
+The author read and approved `Challenge/Main.lean` on 28 December 2026, and reported that an external audit made with
+GPT 6.3 found no error (its text is not in the repository). Decisions which only the author can take:
 
-1. to read and approve `Challenge/Main.lean` ([READING.md](READING.md) explains the notation);
-2. publication ([RELEASE.md](RELEASE.md)); the licence, Apache-2.0, has been chosen;
-3. whether to propose something for Mathlib, and what.
+1. publication ([RELEASE.md](RELEASE.md)); the licence, Apache-2.0, has been chosen;
+2. whether to propose something for Mathlib, and what.
 
 Remarks on the paper, none of which affects its correctness (details in [DIFFERENCES.md](DIFFERENCES.md)):
 
