@@ -8,7 +8,8 @@
   (Anthropic), model Opus 5.6, run in Claude Code as one orchestrator and several agents: thirteen branches of
   formalization, each on a separate nucleus of the paper, three of review, and an auditor. The history of the
   repository records who did what: every nucleus was developed on a branch `work/NAME`, and the commits
-  carry the line `Co-Authored-By: Claude`.
+  carry the line `Co-Authored-By: Claude`. The commits were written again before the publication to remove private data:
+  [HISTORY.md](HISTORY.md).
 * **Author.** The author of the paper gave the mandate (`docs/MANDATE.md`), which fixes the aim, the
   standards of correctness and what may not be changed, and takes the decisions listed under "Author" in
   `DECISIONS.md`. No line of Lean was written by the author.
