@@ -134,7 +134,7 @@ interfere with these programs while it is compiled; on Linux the comparator and 
 where it sees neither the files of the user nor the network, and can change only the compiled files of its own copy.
 `Audit/sandbox.sh` tries this with a small library which attempts to do harm: without the sandbox it succeeds, with it it
 does not. The last step, the build with `scripts/check.sh`, has no sandbox: it notices mistakes, and no claim on the
-theorems rests on it. The workflow `.github/workflows/ci.yml` repeats the runs on GitHub; it has never been run.
+theorems rests on it. The workflow `.github/workflows/ci.yml` repeats the runs on GitHub.
 
 **The two audits.** An agent with no part in the work followed [Audit/BRIEF.md](../Audit/BRIEF.md) and tried to
 refute the claims of the project. It could not refute those about the theorems. It showed instead, by altering copies

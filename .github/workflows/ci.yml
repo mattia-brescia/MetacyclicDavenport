@@ -1,4 +1,4 @@
-# Runs only if the author publishes the repository on GitHub. Not tested yet: the repository has no remote.
+# The verification of docs/VERIFY.md on the machines of GitHub.
 name: CI
 on:
   push:
@@ -23,6 +23,7 @@ jobs:
   kernel:
     name: ${{ matrix.command }}
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       # One machine for each run: every one must start from a tree in which nothing of this project has been compiled.
@@ -47,4 +48,15 @@ jobs:
           sudo apt-get update && sudo apt-get install -y bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: Audit/sandbox.sh
+      # `lake check` replays 355 000 declarations, and the smallest runners of GitHub do not have enough memory for it. We
+      # make room on the disk by removing programs which are not used here, and add swap.
+      - name: Swap
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+          sudo fallocate -l 16G /swap.lean && sudo chmod 600 /swap.lean
+          sudo mkswap /swap.lean && sudo swapon /swap.lean
+          free -h && df -h /
       - run: ${{ matrix.command }}
+      - name: Memory used
+        if: always()
+        run: free -h && grep pswp /proc/vmstat

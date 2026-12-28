@@ -10,8 +10,8 @@ explicit authorization.
 3. **Check** that nothing has come back: `git grep -nE '/Users/|/private/|\.local"' -- ':!docs/RELEASE.md'` must find
    nothing.
    (`archivio.py` writes the name of the computer in every new record.)
-4. **Push** `main`. The workflow `.github/workflows/ci.yml` starts by itself. It has
-   never been run: correct it if necessary before going on.
+4. **Push** `main`. The workflow `.github/workflows/ci.yml` starts by itself. It must
+   succeed before going on.
 5. **Zenodo**: when the repository is public, the author enters Zenodo with the GitHub account and turns the repository on.
    This comes before the release: Zenodo archives only the releases made after it.
 6. **Release** 1.0.0: `date-released` in `CITATION.cff`, tag `v1.0.0`, release on GitHub. Then the DOI goes in
