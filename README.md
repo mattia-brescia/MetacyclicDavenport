@@ -18,8 +18,8 @@ conjecture of Bass. The orders `m` and `n` need not be coprime.
 
 **State of the work.** All the numbered statements of the paper are proved in Lean, without `sorry` and with
 the three standard axioms only. The proof is accepted by the kernel of Lean and by the independent checkers
-distributed with it, and the statements have been compared with the paper by reviewers who had not written
-them. The statements are those of version 1 of the paper, and no error was found in its proofs. In some places the
+distributed with it, and the statements have been compared with the paper by AI agents who had not written
+them; the author has read and approved those of the main theorems ([docs/AI.md](docs/AI.md)). The statements are those of version 1 of the paper, and no error was found in its proofs. In some places the
 formalization takes another route, because it is simpler or better suited to Lean:
 [docs/DIFFERENCES.md](docs/DIFFERENCES.md) describes these places.
 
