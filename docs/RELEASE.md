@@ -12,8 +12,9 @@ explicit authorization.
    (`archivio.py` writes the name of the computer in every new record.)
 4. **Push** `main`. The workflow `.github/workflows/ci.yml` starts by itself. It has
    never been run: correct it if necessary before going on.
-5. **Tag** the version, `git tag -a v1.0.0`, and push the tag. `CITATION.cff` has the number of the version; add
-   `date-released` and, if wanted, the ORCID of the author.
-6. **Archive** the release with a DOI (Zenodo can do it from GitHub), and add the DOI to `CITATION.cff` and `README.md`.
+5. **Zenodo**: when the repository is public, the author enters Zenodo with the GitHub account and turns the repository on.
+   This comes before the release: Zenodo archives only the releases made after it.
+6. **Release** 1.0.0: `date-released` in `CITATION.cff`, tag `v1.0.0`, release on GitHub. Then the DOI goes in
+   `CITATION.cff` and `README.md`.
 7. **Blueprint**: `scripts/build_blueprint.sh` generates `blueprint/web/`, which can be put on GitHub Pages.
 8. **Paper**: a later version on arXiv can refer to the repository and to its DOI.

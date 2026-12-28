@@ -8,6 +8,7 @@ repository-code: https://github.com/mattia-brescia/MetacyclicDavenport
 authors:
   - family-names: Brescia
     given-names: Mattia
+    orcid: https://orcid.org/0000-0003-0910-6445
     affiliation: "Dipartimento di Matematica e Applicazioni \"Renato Caccioppoli\", Università degli Studi di Napoli Federico II"
 keywords:
   - Lean
@@ -21,6 +22,7 @@ references:
     authors:
       - family-names: Brescia
         given-names: Mattia
+        orcid: https://orcid.org/0000-0003-0910-6445
     year: 2026
     url: https://arxiv.org/abs/2612.37532v1
     identifiers:
