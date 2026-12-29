@@ -25,7 +25,7 @@ Updated 29 December 2026. The state of every node is computed by `scripts/graph.
 ## What waits for the author
 
 1. The blueprint in the web, if wanted (`docs/RELEASE.md`). The version 1.0.0 is released on 29 December 2026 at
-   https://github.com/mattia-brescia/MetacyclicDavenport and archived by Zenodo.
+   https://github.com/mattia-brescia/MetacyclicDavenport and archived by Zenodo (doi:10.5281/zenodo.25755665).
 2. A later version of the paper on arXiv, with the improvements which the author takes from `docs/DIFFERENCES.md`.
    `sources/` keeps version 1, which is the one formalized.
 

@@ -1,5 +1,7 @@
 # MetacyclicDavenport
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25755664.svg)](https://doi.org/10.5281/zenodo.25755664)
+
 A Lean 4 library on product-one sequences over finite groups, and the formalization of
 
 > M. Brescia, *Bass' conjecture and the multiwise Davenport constants of split metacyclic groups*,
@@ -86,4 +88,6 @@ Mathlib; so are the files of `vendor/`, by their own authors. The paper in `sour
 `blueprint/src/content.tex`, adapted by adding links to the Lean declarations, notes and new entries, are distributed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the paper on arXiv.
 
-To cite the library see [CITATION.cff](CITATION.cff); please cite the paper too.
+To cite the library see [CITATION.cff](CITATION.cff); please cite the paper too. Zenodo archives the releases: version 1.0.0
+is [doi:10.5281/zenodo.25755665](https://doi.org/10.5281/zenodo.25755665), and
+[doi:10.5281/zenodo.25755664](https://doi.org/10.5281/zenodo.25755664) always leads to the latest version.

@@ -4,6 +4,14 @@ type: software
 title: "MetacyclicDavenport: a Lean 4 formalization of the multiwise Davenport constants of split metacyclic groups"
 version: 1.0.0
 date-released: "2026-12-29"
+doi: 10.5281/zenodo.25755665
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25755665
+    description: Version 1.0.0
+  - type: doi
+    value: 10.5281/zenodo.25755664
+    description: All the versions
 license: Apache-2.0
 repository-code: https://github.com/mattia-brescia/MetacyclicDavenport
 authors:
