@@ -8,6 +8,27 @@ No statement of the paper turned out to be false, and no step which the formaliz
 be wrong. The steps which are replaced here by another argument are not verified by Lean: the agents who
 replaced them and the auditor (`Audit/reports/2026-12-27_audit.md`) have read them and found no error.
 
+Except where version 2 is named, "the paper" in this file is version 1.
+
+## Version 2 of the paper
+
+Version 2 (arXiv:2612.37532v2) has the same numbered statements as version 1, with the same numbers, so that the formalization
+corresponds to both. The author has taken some of the proofs from the formalization. In these points version 2 no longer
+differs from the library, or differs less:
+
+* **`cor:short-constants`**: only the lower bound `eq:intro-lower` is used.
+* **`prop:concentration`**: deduced from the theorem of DeVos, Goddyn and Mohar.
+* **`loc:prop:core`**: the convexity argument is gone. The bound `M + c` comes from `(ℓ - c)(M - ℓ) ≥ 0`, which is neither
+  the argument of version 1 nor the one of the library; the rest of the proof is that of version 1.
+* **`pp:thm:ordinary`**: the filtration is defined by generators, without bases.
+* **`cl:lem:centralizer`**: `L/U_p` and `W` are isomorphic, and the separate argument is gone.
+* **`cl:lem:large-cofactor`**: `|T| ≥ 2` is stated and proved.
+* **`app:prop:nonfaithful`**: induction, one prime at a time.
+* **`app:cor:central-quotients`**: congruences instead of the argument on the Sylow subgroups of `N`.
+
+The proof of **`loc:thm:dihedral`** by means of a tree is kept, with a reference to the inductive proof of the library.
+The other simplifications listed below have not been adopted, and the corresponding proofs are those of version 1.
+
 ## Simplifications which could be useful in the paper
 
 * **`loc:thm:dihedral`** (`Frobenius/Dihedral.lean`). No tree is needed. The paper builds a tree on
